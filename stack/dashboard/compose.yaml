@@ -1,0 +1,64 @@
+# Tableaux de bord : socket-proxy + Homepage + Dozzle.
+# Lancé par le rôle Ansible "stack" à chaque déploiement.
+
+services:
+  # Filtre devant le socket Docker : n'autorise QUE la lecture (GET).
+  # Les autres services n'ont jamais le vrai socket, qui équivaut à un accès root.
+  socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:3.4   # [À VÉRIFIER] tag au déploiement
+    container_name: socket-proxy
+    restart: unless-stopped
+    privileged: true            # exigé par l'image pour lire le socket (cf. sa doc)
+    environment:
+      CONTAINERS: 1             # lire la liste et les logs des conteneurs
+      NETWORKS: 1               # lire les réseaux (TSDProxy en a besoin)
+      INFO: 1
+      POST: 0                   # aucune écriture : impossible de lancer ou arrêter un conteneur
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [socket]          # réseau interne, sans accès Internet
+    mem_limit: 64m
+
+  # Page d'accueil qui liste toutes les applis grâce à leurs labels "homepage.*"
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v1.4.0          # [À VÉRIFIER] dernière version
+    container_name: homepage
+    restart: unless-stopped
+    depends_on: [socket-proxy]
+    environment:
+      # Noms d'hôte autorisés à afficher la page (adresse Tailscale)
+      HOMEPAGE_ALLOWED_HOSTS: home.${TAILNET_DOMAIN:-example.ts.net}
+    env_file: [{ path: .env, required: false }]
+    volumes:
+      - ./homepage:/app/config      # configuration versionnée dans le dépôt (Homepage y écrit ses logs)
+    networks: [socket, admin]
+    mem_limit: 256m
+    labels:
+      tsdproxy.enable: "true"
+      tsdproxy.name: home
+      tsdproxy.port.1: "443/https:3000/http"
+
+  # Logs en direct de tous les conteneurs, dans le navigateur
+  dozzle:
+    image: amir20/dozzle:v8.12.0                        # [À VÉRIFIER] dernière version
+    container_name: dozzle
+    restart: unless-stopped
+    depends_on: [socket-proxy]
+    environment:
+      DOCKER_HOST: tcp://socket-proxy:2375
+      DOZZLE_NO_ANALYTICS: "true"
+    networks: [socket, admin]
+    mem_limit: 128m
+    labels:
+      tsdproxy.enable: "true"
+      tsdproxy.name: logs
+      tsdproxy.port.1: "443/https:8080/http"
+      homepage.group: Administration
+      homepage.name: Logs (Dozzle)
+      homepage.icon: dozzle.png
+      homepage.href: https://logs.${TAILNET_DOMAIN:-example.ts.net}
+      homepage.description: Logs en direct des conteneurs
+
+networks:
+  socket: { external: true }
+  admin: { external: true }

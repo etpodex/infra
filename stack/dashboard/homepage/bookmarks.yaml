@@ -1,0 +1,6 @@
+# Raccourcis affichés sur la page d'accueil.
+- Pilotage:
+    - Dépôt infra:
+        - href: https://github.com/etpodex/infra
+    - Pull requests d'Hermes:
+        - href: https://github.com/etpodex/infra/pulls

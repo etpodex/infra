@@ -1,0 +1,154 @@
+# Rôle stack : déploie les conteneurs décrits dans stack/ et apps/.
+# Principe GitOps : ce qui est dans le dépôt tourne, ce qui n'y est plus est arrêté.
+
+- name: Créer les dossiers de travail et de données
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+  loop:
+    - "{{ infra_dir }}"
+    - "{{ infra_dir }}/stack"
+    - "{{ infra_dir }}/apps"
+    - "{{ data_dir }}"
+
+# ---------- Réseaux Docker séparés (cloisonnement) ----------
+# socket : accès en lecture à Docker (socket-proxy), interne, sans Internet
+# admin  : tableaux de bord
+# apps   : tes applications
+# hermes : l'agent, isolé des applis
+- name: Créer les réseaux Docker
+  community.docker.docker_network:
+    name: "{{ item.name }}"
+    internal: "{{ item.internal }}"
+  loop:
+    - { name: socket, internal: true }
+    - { name: admin, internal: false }
+    - { name: apps, internal: false }
+    - { name: hermes, internal: false }
+
+# ---------- Applis supprimées du dépôt : on les arrête ----------
+- name: Lister les applis présentes sur le serveur
+  ansible.builtin.find:
+    paths: "{{ infra_dir }}/apps"
+    file_type: directory
+  register: stack_apps_on_server
+
+- name: Calculer les applis présentes dans le dépôt
+  ansible.builtin.set_fact:
+    stack_apps_in_repo: >-
+      {{ query('ansible.builtin.fileglob', playbook_dir ~ '/../apps/*/compose.yaml')
+         | map('dirname') | map('basename') | list }}
+
+- name: Arrêter les applis qui ne sont plus dans le dépôt
+  community.docker.docker_compose_v2:
+    project_src: "{{ item.path }}"
+    state: absent
+  loop: "{{ stack_apps_on_server.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+  when: (item.path | basename) not in stack_apps_in_repo
+
+# ---------- Copie des fichiers ----------
+- name: Copier stack/ et apps/ sur le serveur (miroir exact du dépôt)
+  ansible.posix.synchronize:
+    src: "{{ playbook_dir }}/../{{ item }}/"
+    dest: "{{ infra_dir }}/{{ item }}/"
+    delete: true                  # supprime ce qui n'est plus dans le dépôt
+    rsync_opts: ["--exclude=.env"] # ne jamais écraser les secrets déchiffrés
+  loop: [stack, apps]
+
+# ---------- Secrets ----------
+# Chaque fichier secrets/<dossier>/<nom>.env est chiffré avec SOPS dans le dépôt.
+# Il est déchiffré ICI, sur la machine GitHub, puis copié en .env (lisible par root seul).
+- name: Déchiffrer et installer les secrets
+  ansible.builtin.copy:
+    content: "{{ lookup('community.sops.sops', item, input_type='dotenv', output_type='dotenv') }}"
+    dest: "{{ infra_dir }}/{{ item | dirname | basename }}/{{ item | basename | splitext | first }}/.env"
+    mode: "0600"
+  loop: "{{ query('ansible.builtin.fileglob', playbook_dir ~ '/../secrets/*/*.env') }}"
+  loop_control:
+    label: "{{ item | dirname | basename }}/{{ item | basename }}"
+  no_log: true
+
+- name: Dossier de données de TSDProxy
+  ansible.builtin.file:
+    path: "{{ data_dir }}/tsdproxy"
+    state: directory
+    mode: "0700"
+
+- name: Clé Tailscale de TSDProxy (lue depuis secrets/stack/tsdproxy.env)
+  ansible.builtin.copy:
+    content: "{{ (lookup('community.sops.sops', tsdproxy_secret, input_type='dotenv', output_type='json') | from_json).TSDPROXY_AUTHKEY }}"
+    dest: "{{ data_dir }}/tsdproxy/authkey"
+    mode: "0600"
+  vars:
+    tsdproxy_secret: "{{ playbook_dir }}/../secrets/stack/tsdproxy.env"
+  when: tsdproxy_secret is ansible.builtin.file
+  no_log: true
+
+# ---------- Variables communes (non secrètes) ----------
+# Lues par Docker Compose pour remplacer ${TAILNET_DOMAIN} dans les compose.yaml.
+- name: Écrire les variables communes à tous les compose.yaml
+  ansible.builtin.copy:
+    dest: "{{ infra_dir }}/common.env"
+    content: |
+      TAILNET_DOMAIN={{ tailnet_domain }}
+    mode: "0644"
+
+# ---------- Configuration d'Hermes ----------
+- name: Dossier de données d'Hermes
+  ansible.builtin.file:
+    path: "{{ data_dir }}/hermes"
+    state: directory
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0700"
+
+- name: Installer la configuration d'Hermes (versionnée dans le dépôt)
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../stack/hermes/{{ item }}"
+    dest: "{{ data_dir }}/hermes/{{ item }}"
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0600"
+  loop: [config.yaml, SOUL.md]
+
+# ---------- Lancement ----------
+- name: Lancer les services du socle
+  community.docker.docker_compose_v2:
+    project_src: "{{ infra_dir }}/stack/{{ item }}"
+    state: present
+    env_files: ["{{ infra_dir }}/common.env"]
+    build: always          # reconstruit l'image si son Dockerfile a changé (cache Docker)
+    remove_orphans: true
+  loop: "{{ stack_services }}"
+
+- name: Lancer Traefik (seulement si des applis sont publiques)
+  community.docker.docker_compose_v2:
+    project_src: "{{ infra_dir }}/stack/traefik"
+    state: "{{ 'present' if public_apps else 'absent' }}"
+    env_files: ["{{ infra_dir }}/common.env"]
+
+- name: Lancer les applis
+  community.docker.docker_compose_v2:
+    project_src: "{{ infra_dir }}/apps/{{ item }}"
+    state: present
+    env_files: ["{{ infra_dir }}/common.env"]
+    pull: missing
+    remove_orphans: true
+  loop: "{{ stack_apps_in_repo }}"
+
+# ---------- Plugin Claude d'Hermes ----------
+# Installé dans le volume de données d'Hermes, donc une seule fois.
+- name: Lister les plugins d'Hermes
+  ansible.builtin.command: docker exec hermes hermes plugins list
+  register: stack_hermes_plugins
+  changed_when: false
+
+- name: Installer le plugin Claude Subscription DirectSDK
+  ansible.builtin.command: docker exec hermes hermes plugins install claude-subscription-directsdk
+  when: "'claude-subscription-directsdk' not in stack_hermes_plugins.stdout"
+  changed_when: true

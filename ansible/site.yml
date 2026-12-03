@@ -1,0 +1,11 @@
+# Playbook PRINCIPAL : l'état voulu du serveur.
+# Lancé par .github/workflows/deploy.yml à chaque fusion dans main.
+# Il est idempotent : le relancer sans changement dans le dépôt ne change rien.
+- name: Appliquer l'état voulu du VPS
+  hosts: vps
+  become: true
+  roles:
+    - base       # système, utilisateurs, SSH, pare-feu, swap, mises à jour auto
+    - tailscale  # vérifie que le VPS est toujours dans le réseau privé
+    - docker     # Docker Engine + Compose, rotation des logs
+    - stack      # copie stack/ et apps/, déchiffre les secrets, lance les conteneurs

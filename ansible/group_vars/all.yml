@@ -1,0 +1,32 @@
+# Variables communes à tous les rôles. C'est ici qu'on règle le serveur.
+# Les valeurs secrètes ne sont JAMAIS ici : elles sont dans secrets/ (chiffrées).
+
+# --- Identité du serveur ---
+server_hostname: vps
+server_timezone: Europe/Paris
+
+# --- Utilisateur utilisé par le pipeline pour se connecter ---
+deploy_user: deploy
+
+# --- Mémoire d'échange (swap) : un filet de sécurité si la RAM est pleine ---
+swap_size_mb: 2048
+
+# --- Applis publiques ---
+# false : tout est privé (Tailscale seulement), les ports 80/443 restent fermés.
+# true  : Traefik est déployé et les ports 80/443 sont ouverts pour les applis publiques.
+public_apps: false
+
+# --- Emplacements sur le serveur ---
+infra_dir: /opt/infra          # copie de stack/ et apps/ depuis le dépôt
+data_dir: /srv/data            # données persistantes des conteneurs (sauvegardées)
+
+# --- Services du socle, déployés dans cet ordre ---
+stack_services:
+  - dashboard   # socket-proxy + Homepage + Dozzle
+  - tsdproxy    # adresses privées *.ts.net pour chaque appli
+  - hermes      # l'agent
+
+# --- Réseau Tailscale ---
+# Le domaine de ton réseau Tailscale, visible dans la console Tailscale
+# (onglet DNS), ex. "tail1234.ts.net". Les applis seront sur https://<nom>.<ce domaine>.
+tailnet_domain: CHANGE-MOI.ts.net

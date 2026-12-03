@@ -1,0 +1,42 @@
+# Rôle docker : installe Docker Engine et le plugin Compose depuis le dépôt officiel.
+
+- name: Ajouter le dépôt officiel de Docker
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: deb
+    uris: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: stable
+    signed_by: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg"
+
+- name: Installer Docker et Compose
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+
+- name: Configurer le démon Docker (rotation des logs, pas de privilèges en plus)
+  ansible.builtin.copy:
+    dest: /etc/docker/daemon.json
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "10m", "max-file": "3" },
+        "no-new-privileges": true,
+        "live-restore": true
+      }
+    mode: "0644"
+  notify: Redémarrer Docker
+
+- name: Démarrer Docker au boot
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+# Remarque sécurité : l'utilisateur deploy n'est PAS ajouté au groupe docker.
+# Être dans ce groupe équivaut à être root. Ansible passe par sudo (become).

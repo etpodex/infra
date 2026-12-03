@@ -1,0 +1,127 @@
+# Rôle base : le socle système. Exécuté au bootstrap puis à chaque déploiement.
+
+# ---------- Système ----------
+- name: Mettre à jour la liste des paquets et appliquer les mises à jour
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600   # pas plus d'une mise à jour du cache par heure
+    upgrade: safe
+
+- name: Installer les paquets de base
+  ansible.builtin.apt:
+    name: "{{ base_packages }}"
+    state: present
+
+- name: Nom d'hôte
+  ansible.builtin.hostname:
+    name: "{{ server_hostname }}"
+
+- name: Fuseau horaire
+  community.general.timezone:
+    name: "{{ server_timezone }}"
+
+- name: Activer les mises à jour de sécurité automatiques
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+
+- name: Limiter la taille des journaux système (journald)
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/10-taille.conf
+    content: |
+      [Journal]
+      SystemMaxUse=500M
+    mode: "0644"
+  notify: Redémarrer journald
+
+# ---------- Utilisateur de déploiement ----------
+- name: Créer l'utilisateur de déploiement
+  ansible.builtin.user:
+    name: "{{ deploy_user }}"
+    shell: /bin/bash
+    groups: sudo
+    append: true
+
+- name: Autoriser la clé SSH du pipeline (et seulement elle)
+  ansible.posix.authorized_key:
+    user: "{{ deploy_user }}"
+    key: "{{ lookup('ansible.builtin.env', 'DEPLOY_SSH_PUBKEY') }}"
+    exclusive: true   # supprime toute autre clé : une seule porte d'entrée
+  when: lookup('ansible.builtin.env', 'DEPLOY_SSH_PUBKEY') | length > 0
+
+- name: Sudo sans mot de passe pour l'utilisateur de déploiement (Ansible en a besoin)
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/{{ deploy_user }}"
+    content: "{{ deploy_user }} ALL=(ALL) NOPASSWD: ALL\n"
+    mode: "0440"
+    validate: visudo -cf %s   # refuse un fichier invalide qui casserait sudo
+
+# ---------- SSH durci ----------
+- name: Durcir le serveur SSH
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/10-durcissement.conf
+    content: |
+      # Clés uniquement, pas de mot de passe, pas de root
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      # Seul l'utilisateur de déploiement peut se connecter
+      AllowUsers {{ deploy_user }} {{ ansible_user }}
+      MaxAuthTries 3
+      X11Forwarding no
+    mode: "0644"
+    validate: sshd -t -f %s
+  notify: Recharger sshd
+
+# ---------- Swap ----------
+- name: Créer le fichier d'échange (swap)
+  ansible.builtin.command: >
+    sh -c 'fallocate -l {{ swap_size_mb }}M /swapfile && chmod 600 /swapfile
+    && mkswap /swapfile && swapon /swapfile'
+  args:
+    creates: /swapfile   # ne fait rien si le fichier existe déjà
+
+- name: Activer le swap au démarrage
+  ansible.posix.mount:
+    path: none
+    src: /swapfile
+    fstype: swap
+    opts: sw
+    state: present
+
+# ---------- Pare-feu ----------
+- name: Pare-feu - autoriser tout ce qui arrive par Tailscale
+  community.general.ufw:
+    rule: allow
+    interface: tailscale0
+    direction: in
+
+- name: Pare-feu - autoriser les connexions directes Tailscale (WireGuard)
+  community.general.ufw:
+    rule: allow
+    port: "41641"
+    proto: udp
+
+- name: Pare-feu - SSH public (ouvert seulement pendant le bootstrap)
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    delete: "{{ not base_ssh_public_open }}"
+
+- name: Pare-feu - web public (seulement si des applis sont publiques)
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+    delete: "{{ not public_apps }}"
+  loop: ["80", "443"]
+
+- name: Pare-feu - tout le reste est refusé en entrée, puis activation
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

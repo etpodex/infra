@@ -1,0 +1,12 @@
+# Valeurs par défaut du rôle base (écrasables dans group_vars/all.yml).
+base_ssh_public_open: false   # true uniquement pendant le bootstrap
+base_packages:
+  - ufw                  # pare-feu simple
+  - fail2ban             # bannit les IP qui ratent trop de connexions
+  - unattended-upgrades  # correctifs de sécurité automatiques
+  - auditd               # journal d'audit du noyau (sudo, fichiers sensibles)
+  - ca-certificates
+  - curl
+  - gnupg
+  - rsync                # utilisé par le rôle stack pour copier les fichiers
+  - python3-debian       # requis par le module deb822_repository

@@ -1,0 +1,29 @@
+# Traefik : seulement pour les applis PUBLIQUES (public_apps: true dans group_vars).
+# Sans nom de domaine, une appli publique utilise sslip.io :
+#   hello.51-68-12-34.sslip.io  ->  51.68.12.34 (l'IP du VPS)
+# et Traefik obtient pour ce nom un certificat Let's Encrypt.
+
+services:
+  traefik:
+    image: traefik:v3.4                     # [À VÉRIFIER] dernière v3
+    container_name: traefik
+    restart: unless-stopped
+    command:
+      - --providers.docker.endpoint=tcp://socket-proxy:2375
+      - --providers.docker.exposedbydefault=false   # une appli n'est publique que si elle le demande
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.tlschallenge=true
+      - --certificatesresolvers.le.acme.storage=/letsencrypt/acme.json
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /srv/data/traefik:/letsencrypt
+    networks: [socket, apps]
+    mem_limit: 128m
+
+networks:
+  socket: { external: true }
+  apps: { external: true }

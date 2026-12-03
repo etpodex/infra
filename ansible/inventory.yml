@@ -1,0 +1,11 @@
+# Inventaire : la liste des serveurs qu'Ansible configure.
+# Il n'y en a qu'un. Son adresse n'est pas écrite ici : elle vient de la variable
+# d'environnement VPS_HOST, remplie par le workflow GitHub.
+#   - bootstrap.yml : l'IP publique du VPS (secret VPS_IP), une seule fois
+#   - deploy.yml    : le nom Tailscale du VPS (ex. "vps"), toutes les autres fois
+all:
+  hosts:
+    vps:
+      ansible_host: "{{ lookup('ansible.builtin.env', 'VPS_HOST') }}"
+      ansible_user: "{{ lookup('ansible.builtin.env', 'VPS_USER') | default('deploy', true) }}"
+      ansible_python_interpreter: /usr/bin/python3

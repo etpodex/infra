@@ -1,0 +1,29 @@
+# RÈGLES TAILSCALE en GitOps : le fichier tailscale/policy.hujson est la seule
+# source des droits d'accès du réseau privé.
+# PR : on teste les règles. Fusion dans main : on les applique.
+name: tailscale-acl
+
+on:
+  push:
+    branches: [main]
+    paths: [tailscale/policy.hujson]
+  pull_request:
+    paths: [tailscale/policy.hujson]
+
+permissions:
+  contents: read
+
+jobs:
+  acl:
+    if: github.actor == 'etpodex'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tailscale/gitops-acl-action@v1   # [À VÉRIFIER] version
+        with:
+          # Client OAuth distinct de celui du déploiement, avec le droit "policy_file"
+          oauth-client-id: ${{ secrets.TS_ACL_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_ACL_OAUTH_SECRET }}
+          tailnet: "-"                          # "-" = ton réseau par défaut
+          policy-file: tailscale/policy.hujson
+          action: ${{ github.event_name == 'pull_request' && 'test' || 'apply' }}

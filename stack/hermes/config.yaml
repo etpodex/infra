@@ -1,0 +1,29 @@
+# Configuration d'Hermes, copiée dans /srv/data/hermes/config.yaml par le rôle
+# Ansible "stack" à chaque déploiement, et lue par Hermes à son démarrage.
+# Source : doc Hermes (configuration) et page du plugin DirectSDK, déc. 2026.
+# [À VÉRIFIER] au premier déploiement : noms exacts des clés pour la version installée.
+
+# ---------- Modèle principal : Claude via l'abonnement Pro ----------
+# Le plugin pilote le CLI officiel Claude Code connecté à ton compte.
+model:
+  provider: claude-subscription-directsdk-experimental
+  default: sonnet
+
+providers:
+  claude-subscription-directsdk-experimental:
+    stale_timeout_seconds: 900
+
+# ---------- Préparation multi-IA (rien d'activé pour l'instant) ----------
+# Tâches internes (compression de la mémoire, etc.) : "auto" = même modèle que le
+# principal. Plus tard, on pourra les envoyer vers un modèle moins cher :
+#   provider: gemini   ou   provider: openrouter  (+ clé dans le .env)
+auxiliary:
+  compression:
+    model: ""
+    provider: auto
+    base_url: null
+
+# ---------- Exécution des commandes ----------
+# "local" = dans le conteneur d'Hermes lui-même, qui n'a pas accès à Docker.
+terminal:
+  backend: local

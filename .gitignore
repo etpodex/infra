@@ -1,0 +1,8 @@
+# Clés privées : jamais dans Git
+*.key
+*.pem
+age.txt
+# Fichiers de secrets déchiffrés par erreur
+*.dec
+*.decrypted
+.env

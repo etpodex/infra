@@ -1,0 +1,5 @@
+# Où Homepage lit la liste des conteneurs : via socket-proxy (lecture seule),
+# jamais directement sur le socket Docker.
+local:
+  host: socket-proxy
+  port: 2375

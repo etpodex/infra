@@ -1,0 +1,4 @@
+# Règles de style YAML (utilisées par check.yml)
+extends: relaxed
+rules:
+  line-length: disable   # les commentaires pédagogiques sont parfois longs

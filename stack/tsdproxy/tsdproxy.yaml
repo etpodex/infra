@@ -1,0 +1,25 @@
+# Configuration de TSDProxy (lue au démarrage du conteneur tsdproxy).
+# [À VÉRIFIER] au premier déploiement : syntaxe de la version installée.
+defaultProxyProvider: default
+
+docker:
+  local:
+    # Lecture des conteneurs via socket-proxy, jamais le vrai socket Docker
+    host: tcp://socket-proxy:2375
+    # Joindre les applis par leur réseau Docker plutôt que par l'hôte
+    tryDockerInternalNetwork: true
+
+tailscale:
+  providers:
+    default:
+      # Clé lue dans un fichier monté depuis le secret .env (voir README)
+      authKeyFile: /data/authkey
+      controlUrl: https://controlplane.tailscale.com
+  dataDir: /data/
+
+http:
+  hostname: 0.0.0.0
+  port: 8080
+
+log:
+  level: info

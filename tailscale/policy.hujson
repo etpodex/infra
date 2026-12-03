@@ -1,0 +1,26 @@
+// Règles d'accès du réseau privé Tailscale (Zero Trust : tout est refusé
+// sauf ce qui est écrit ici). Appliquées par .github/workflows/tailscale-acl.yml.
+{
+  // Qui a le droit d'attribuer chaque étiquette à une machine
+  "tagOwners": {
+    "tag:vps":  ["autogroup:admin"], // le serveur
+    "tag:ci":   ["autogroup:admin"], // les machines GitHub Actions, éphémères
+    "tag:apps": ["autogroup:admin"]  // les adresses créées par TSDProxy
+  },
+
+  "acls": [
+    // Tes appareils (PC, téléphone) accèdent à tout : SSH du VPS, applis, tableaux de bord
+    {"action": "accept", "src": ["autogroup:member"], "dst": ["*:*"]},
+
+    // GitHub Actions n'a droit qu'au SSH du VPS, rien d'autre
+    {"action": "accept", "src": ["tag:ci"], "dst": ["tag:vps:22"]}
+
+    // Remarque : aucune règle ne part de tag:vps ni de tag:apps.
+    // Un serveur compromis ne peut donc pas atteindre tes appareils.
+  ],
+
+  // Tests exécutés avant chaque application des règles
+  "tests": [
+    {"src": "tag:ci", "accept": ["tag:vps:22"], "deny": ["tag:vps:443", "tag:apps:443"]}
+  ]
+}

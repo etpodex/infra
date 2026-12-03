@@ -1,0 +1,5 @@
+# Petits indicateurs en haut de la page : charge du serveur.
+- resources:
+    cpu: true
+    memory: true
+    disk: /

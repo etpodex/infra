@@ -1,0 +1,43 @@
+# Rôle tailscale : installe Tailscale et rattache le VPS au réseau privé.
+# Au bootstrap, il utilise la clé TS_AUTHKEY. Aux déploiements suivants,
+# le VPS est déjà connecté : le rôle vérifie juste que c'est toujours le cas.
+
+- name: Ajouter le dépôt de paquets officiel de Tailscale
+  ansible.builtin.deb822_repository:
+    name: tailscale
+    types: deb
+    uris: "https://pkgs.tailscale.com/stable/{{ ansible_facts['distribution'] | lower }}"
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: main
+    signed_by: "https://pkgs.tailscale.com/stable/{{ ansible_facts['distribution'] | lower }}/{{ ansible_facts['distribution_release'] }}.noarmor.gpg"
+
+- name: Installer Tailscale
+  ansible.builtin.apt:
+    name: tailscale
+    state: present
+    update_cache: true
+
+- name: Démarrer le service Tailscale au boot
+  ansible.builtin.service:
+    name: tailscaled
+    state: started
+    enabled: true
+
+- name: Lire l'état de Tailscale
+  ansible.builtin.command: tailscale status --json
+  register: tailscale_state
+  changed_when: false
+  failed_when: false
+
+- name: Connecter le VPS au réseau privé (une seule fois)
+  ansible.builtin.command: >
+    tailscale up
+    --authkey={{ tailscale_authkey }}
+    --hostname={{ server_hostname }}
+    --advertise-tags=tag:vps
+  # On ne se connecte que si ce n'est pas déjà fait
+  when: >
+    tailscale_state.rc != 0 or
+    (tailscale_state.stdout | from_json).BackendState != 'Running'
+  no_log: true   # la clé ne doit jamais apparaître dans les logs GitHub
+  changed_when: true

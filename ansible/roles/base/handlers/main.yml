@@ -1,0 +1,10 @@
+# Actions déclenchées seulement si une tâche a changé quelque chose (notify).
+- name: Recharger sshd
+  ansible.builtin.service:
+    name: ssh
+    state: reloaded
+
+- name: Redémarrer journald
+  ansible.builtin.service:
+    name: systemd-journald
+    state: restarted

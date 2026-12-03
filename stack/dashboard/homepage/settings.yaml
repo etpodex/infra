@@ -1,0 +1,13 @@
+# Réglages généraux de Homepage (lu au démarrage du conteneur homepage).
+title: Mon serveur
+language: fr
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  Administration:
+    style: row
+    columns: 3
+  Mes applis:
+    style: row
+    columns: 3

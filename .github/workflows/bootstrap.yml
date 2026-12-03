@@ -1,0 +1,58 @@
+# PREMIÈRE INSTALLATION du VPS. À lancer UNE fois, à la main :
+# onglet Actions > bootstrap > "Run workflow", en tapant "oui".
+# Aussi après une réinstallation complète du VPS depuis l'espace client OVHcloud.
+name: bootstrap
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Tape "oui" pour installer le VPS depuis zéro'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    if: github.actor == 'etpodex' && inputs.confirmation == 'oui'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Ansible
+        run: |
+          pipx install ansible-core
+          ansible-galaxy collection install -r ansible/requirements.yml
+
+      # La clé SSH de déploiement a été ajoutée au VPS lors de la commande chez
+      # OVHcloud (champ "clé SSH"). C'est elle qui ouvre la toute première porte.
+      - name: Préparer la clé SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "DEPLOY_SSH_PUBKEY=$(ssh-keygen -y -f ~/.ssh/id_ed25519)" >> "$GITHUB_ENV"
+
+      # Connexion par l'IP PUBLIQUE, pour la dernière fois : à la fin de ce
+      # playbook, le port 22 est fermé sur Internet.
+      - name: Ansible (bootstrap)
+        working-directory: ansible
+        env:
+          VPS_HOST: ${{ secrets.VPS_IP }}
+          VPS_USER: ${{ secrets.VPS_BOOTSTRAP_USER }}   # ex. "debian", fourni par OVHcloud
+          TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
+        run: ansible-playbook bootstrap.yml
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519
+
+  # Enchaîne directement sur le déploiement complet, via Tailscale cette fois
+  deploy:
+    needs: bootstrap
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

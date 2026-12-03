@@ -1,0 +1,28 @@
+# Appli de démonstration : affiche les infos de la requête reçue.
+# Modèle à copier pour toute nouvelle appli : un dossier apps/<nom>/ avec ce fichier.
+# Déployée par le rôle Ansible "stack" à chaque fusion dans main.
+
+services:
+  hello:
+    image: traefik/whoami:v1.10.4      # version figée : jamais "latest" en production
+    restart: unless-stopped
+    read_only: true                    # système de fichiers en lecture seule
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]                    # aucun privilège Linux superflu
+    mem_limit: 64m                     # plafond de RAM
+    networks: [apps]
+    labels:
+      # --- Affichage dans Homepage ---
+      homepage.group: Mes applis
+      homepage.name: Hello
+      homepage.icon: mdi-hand-wave
+      homepage.href: https://hello.${TAILNET_DOMAIN}
+      homepage.description: Appli de test
+      # --- Adresse privée https://hello.<ton-réseau>.ts.net ---
+      tsdproxy.enable: "true"
+      tsdproxy.name: hello
+      tsdproxy.port.1: "443/https:80/http"
+
+networks:
+  apps:
+    external: true

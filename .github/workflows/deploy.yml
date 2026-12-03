@@ -1,0 +1,76 @@
+# DÉPLOIEMENT : applique l'état du dépôt sur le VPS.
+# Quand : à chaque fusion dans main, à la fin du bootstrap, ou à la main (bouton).
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:          # appelé par bootstrap.yml
+
+concurrency:
+  group: deploy           # jamais deux déploiements en même temps
+  cancel-in-progress: false
+
+permissions:
+  contents: read          # moindre privilège : lecture du dépôt seulement
+
+jobs:
+  deploy:
+    # Garde-fou : seul ton compte déclenche un déploiement.
+    # Un push sur main par le compte robot d'Hermes ne déploie rien.
+    if: github.actor == 'etpodex'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # 1. Rejoindre le réseau Tailscale comme machine éphémère "tag:ci".
+      #    Les règles Tailscale (tailscale/policy.hujson) ne lui ouvrent que le SSH du VPS.
+      - name: Rejoindre Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      # 2. Outils : Ansible (configure le serveur), sops + age (déchiffrent les secrets)
+      - name: Installer Ansible, sops et age
+        env:
+          SOPS_VERSION: v3.10.2   # [À VÉRIFIER] dernière version stable
+        run: |
+          pipx install ansible-core
+          sudo apt-get update && sudo apt-get install -y age
+          curl -fsSLo /tmp/sops "https://github.com/getsops/sops/releases/download/${SOPS_VERSION}/sops-${SOPS_VERSION}.linux.amd64"
+          sudo install -m 755 /tmp/sops /usr/local/bin/sops
+          ansible-galaxy collection install -r ansible/requirements.yml
+
+      # 3. Clés : SSH pour entrer sur le VPS, age pour déchiffrer les secrets.
+      #    Elles ne vivent que le temps du job, dans le dossier temporaire du runner.
+      - name: Préparer les clés
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SOPS_AGE_KEY" > "$RUNNER_TEMP/age.key"
+          chmod 600 "$RUNNER_TEMP/age.key"
+          # Clé publique, que le rôle base autorise sur le VPS
+          echo "DEPLOY_SSH_PUBKEY=$(ssh-keygen -y -f ~/.ssh/id_ed25519)" >> "$GITHUB_ENV"
+          # Adresse Tailscale du VPS
+          echo "VPS_HOST=$(tailscale ip -4 vps)" >> "$GITHUB_ENV"
+
+      # 4. Appliquer l'état voulu (idempotent : sans changement, rien ne bouge)
+      - name: Ansible
+        working-directory: ansible
+        env:
+          VPS_USER: deploy
+          SOPS_AGE_KEY_FILE: ${{ runner.temp }}/age.key
+        run: ansible-playbook site.yml
+
+      # 5. Nettoyage explicite des clés, même si une étape a échoué
+      - name: Effacer les clés
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 "$RUNNER_TEMP/age.key"

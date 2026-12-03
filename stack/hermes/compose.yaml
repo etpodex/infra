@@ -1,0 +1,40 @@
+# Hermes : l'agent permanent. Lancé par le rôle Ansible "stack".
+#
+# Sécurité : PAS de socket Docker ici. Hermes ne pilote pas les conteneurs
+# directement : il modifie le dépôt infra et ouvre une pull request.
+
+services:
+  hermes:
+    build: .
+    image: local/hermes:latest
+    container_name: hermes
+    restart: unless-stopped
+    command: gateway run                 # passerelle : Telegram + API + tableau de bord
+    env_file: [{ path: .env, required: false }]   # secrets : jetons Telegram, GitHub...
+    environment:
+      HERMES_DASHBOARD: "1"              # tableau de bord web (port 9119)
+      # La connexion Claude (claude auth login) est rangée dans le volume de données,
+      # pour survivre aux redémarrages et être sauvegardée. [À VÉRIFIER] variable
+      CLAUDE_CONFIG_DIR: /opt/data/claude
+    volumes:
+      - /srv/data/hermes:/opt/data       # mémoire, config, sessions, connexion Claude
+    networks: [hermes]                   # isolé des applis
+    # Limites : un agent qui s'emballe ne fait pas tomber le serveur
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 512
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    labels:
+      homepage.group: Administration
+      homepage.name: Hermes
+      homepage.icon: mdi-robot
+      homepage.href: https://hermes.${TAILNET_DOMAIN}
+      homepage.description: Agent IA (tableau de bord)
+      tsdproxy.enable: "true"
+      tsdproxy.name: hermes
+      tsdproxy.port.1: "443/https:9119/http"
+
+networks:
+  hermes:
+    external: true

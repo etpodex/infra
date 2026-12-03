@@ -1,0 +1,66 @@
+# VÉRIFICATION de chaque pull request (les tiennes et celles d'Hermes).
+# Ne déploie rien et n'utilise AUCUN secret : une PR malveillante ne peut rien voler.
+name: check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tout l'historique, pour comparer avec main
+
+      # 1. Zones réservées : seul ton compte peut modifier le pipeline, Ansible et les secrets
+      - name: Zones réservées
+        if: github.event.pull_request.user.login != 'etpodex'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          interdits=$(git diff --name-only "$BASE"...HEAD | grep -E '^(\.github/|ansible/|secrets/|\.sops\.yaml)' || true)
+          if [ -n "$interdits" ]; then
+            echo "::error::Cette PR modifie des fichiers réservés à etpodex :"
+            echo "$interdits"
+            exit 1
+          fi
+
+      # 2. Les secrets doivent être chiffrés (SOPS ajoute des lignes "sops_...")
+      - name: Secrets chiffrés
+        run: |
+          for f in $(find secrets -name '*.env'); do
+            grep -q '^sops_' "$f" || { echo "::error::$f n'est pas chiffré"; exit 1; }
+          done
+
+      # 3. Aucun mot de passe ou jeton en clair ailleurs dans le dépôt
+      - name: Recherche de secrets en clair (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.2 \
+            detect --source /repo --no-banner --redact
+
+      # 4. Syntaxe des fichiers YAML
+      - name: yamllint
+        run: pipx run yamllint .
+
+      # 5. Bonnes pratiques Ansible
+      - name: ansible-lint
+        run: |
+          pipx install ansible-core
+          pipx inject ansible-core ansible-lint --include-apps
+          ansible-galaxy collection install -r ansible/requirements.yml
+          cd ansible && ansible-lint site.yml bootstrap.yml
+
+      # 6. Chaque compose.yaml doit être valide
+      - name: docker compose config
+        env:
+          TAILNET_DOMAIN: exemple.ts.net
+        run: |
+          for f in $(find stack apps -name compose.yaml); do
+            echo "--- $f"
+            docker compose -f "$f" config --quiet
+          done

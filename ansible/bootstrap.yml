@@ -1,0 +1,31 @@
+# Playbook de PREMIÈRE INSTALLATION.
+# Lancé une seule fois par le workflow .github/workflows/bootstrap.yml,
+# sur l'IP publique du VPS, avec l'utilisateur fourni par OVHcloud (ex. "debian").
+#
+# À la fin : l'utilisateur "deploy" existe, le VPS est dans le réseau Tailscale,
+# et le SSH public (port 22 sur Internet) est fermé. Toutes les connexions
+# suivantes passent par Tailscale.
+- name: Bootstrap du VPS
+  hosts: vps
+  become: true
+  vars:
+    # Clé d'enregistrement Tailscale, passée par le workflow (secret TS_AUTHKEY)
+    tailscale_authkey: "{{ lookup('ansible.builtin.env', 'TS_AUTHKEY') }}"
+    # Pendant le bootstrap, on garde le port 22 ouvert jusqu'à ce que Tailscale marche
+    base_ssh_public_open: true
+  roles:
+    - base
+    - tailscale
+  post_tasks:
+    - name: Vérifier que Tailscale répond avant de fermer le SSH public
+      ansible.builtin.command: tailscale status --json
+      register: ts_status
+      changed_when: false
+
+    - name: Fermer le SSH public (on passe désormais par Tailscale)
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+        delete: true
+      when: (ts_status.stdout | from_json).BackendState == 'Running'

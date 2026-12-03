@@ -1,0 +1,3 @@
+# Identifiant (UID) de l'utilisateur qui tourne dans l'image Hermes.
+# [À VÉRIFIER] au premier déploiement avec : docker run --rm nousresearch/hermes-agent id
+stack_hermes_uid: 1000

@@ -1,0 +1,7 @@
+# Collections Ansible utilisées par les rôles.
+# Installées par les workflows avec : ansible-galaxy collection install -r requirements.yml
+collections:
+  - name: community.general   # module ufw (pare-feu)
+  - name: community.docker    # module docker_compose_v2
+  - name: community.sops      # déchiffrement des secrets SOPS
+  - name: ansible.posix       # module authorized_key, synchronize

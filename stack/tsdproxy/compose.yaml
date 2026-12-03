@@ -1,0 +1,23 @@
+# TSDProxy : donne à chaque conteneur portant le label "tsdproxy.enable"
+# sa propre adresse privée https://<nom>.<ton-réseau>.ts.net, avec un vrai certificat.
+# Lancé par le rôle Ansible "stack".
+
+services:
+  tsdproxy:
+    image: almeidapaulopt/tsdproxy:2        # [À VÉRIFIER] figer une version précise (ex. 2.x.y)
+    container_name: tsdproxy
+    restart: unless-stopped
+    # La clé Tailscale (TSDPROXY_AUTHKEY) vient du fichier secret .env
+    env_file: [{ path: .env, required: false }]
+    volumes:
+      - ./tsdproxy.yaml:/config/tsdproxy.yaml:ro
+      - /srv/data/tsdproxy:/data            # identités Tailscale des applis (à sauvegarder)
+    # Joint tous les réseaux pour pouvoir joindre chaque appli directement
+    networks: [socket, admin, apps, hermes]
+    mem_limit: 256m
+
+networks:
+  socket: { external: true }
+  admin: { external: true }
+  apps: { external: true }
+  hermes: { external: true }
