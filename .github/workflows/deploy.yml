@@ -34,13 +34,15 @@ jobs:
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
-      # 2. Outils : Ansible (configure le serveur), sops + age (déchiffrent les secrets)
-      - name: Installer Ansible, sops et age
+      # 2. Outils : Ansible (configure le serveur) et sops (déchiffre les secrets).
+      #    sops contient son propre moteur age : pas besoin d'installer age à part.
+      - name: Installer Ansible et sops
         env:
-          SOPS_VERSION: v3.10.2   # [À VÉRIFIER] dernière version stable
+          # Même version que sur le PC d'ethan : elle lit les clés age post-quantiques
+          # (age1pq1...) créées par age 1.4. Une version plus ancienne ne les lit pas.
+          SOPS_VERSION: v3.13.3
         run: |
           pipx install ansible-core
-          sudo apt-get update && sudo apt-get install -y age
           curl -fsSLo /tmp/sops "https://github.com/getsops/sops/releases/download/${SOPS_VERSION}/sops-${SOPS_VERSION}.linux.amd64"
           sudo install -m 755 /tmp/sops /usr/local/bin/sops
           ansible-galaxy collection install -r ansible/requirements.yml
