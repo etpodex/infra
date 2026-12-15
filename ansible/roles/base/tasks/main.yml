@@ -64,12 +64,12 @@
   ansible.builtin.copy:
     dest: /etc/ssh/sshd_config.d/10-durcissement.conf
     content: |
-      # Clés uniquement, pas de mot de passe, pas de root
-      PasswordAuthentication no
+      # Clés uniquement (sauf si aucune clé n'existe encore), pas de root par mot de passe
+      PasswordAuthentication {{ 'yes' if ssh_password_auth else 'no' }}
       KbdInteractiveAuthentication no
-      PermitRootLogin no
-      # Seul l'utilisateur de déploiement peut se connecter
-      AllowUsers {{ deploy_user }} {{ ansible_user }}
+      PermitRootLogin {{ 'prohibit-password' if ansible_user | default('') == 'root' else 'no' }}
+      # Seuls l'utilisateur de déploiement et l'administrateur peuvent se connecter
+      AllowUsers {{ ([deploy_user, ansible_user | default(deploy_user)]) | unique | join(' ') }}
       MaxAuthTries 3
       X11Forwarding no
     mode: "0644"

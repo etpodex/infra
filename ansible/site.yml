@@ -1,5 +1,7 @@
 # Playbook PRINCIPAL : l'état voulu du serveur.
-# Lancé par .github/workflows/deploy.yml à chaque fusion dans main.
+# Lancé de deux façons possibles :
+#   - install.sh sur le serveur, puis le service infra-sync à chaque fusion dans main ;
+#   - ou .github/workflows/deploy.yml (mode "ci", si DEPLOY_MODE=ci dans GitHub).
 # Il est idempotent : le relancer sans changement dans le dépôt ne change rien.
 - name: Appliquer l'état voulu du VPS
   hosts: vps
@@ -8,4 +10,6 @@
     - base       # système, utilisateurs, SSH, pare-feu, swap, mises à jour auto
     - tailscale  # vérifie que le VPS est toujours dans le réseau privé
     - docker     # Docker Engine + Compose, rotation des logs
-    - stack      # copie stack/ et apps/, déchiffre les secrets, lance les conteneurs
+    - stack      # copie stack/ et apps/, installe les secrets, lance les conteneurs
+    - role: autosync   # mise à jour automatique depuis GitHub (install.sh seulement)
+      when: infra_mode == 'local'

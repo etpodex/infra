@@ -1,0 +1,2 @@
+# false pour suspendre les mises à jour automatiques (ex. pendant un dépannage)
+autosync_enabled: true

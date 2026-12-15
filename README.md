@@ -2,7 +2,57 @@
 
 Ce dépôt décrit **tout** le serveur : système, sécurité, conteneurs, agent Hermes,
 applications. On ne se connecte jamais au serveur pour le modifier : on modifie
-ce dépôt, et GitHub Actions applique les changements (principe **GitOps**).
+ce dépôt, et le serveur applique les changements tout seul (principe **GitOps**).
+
+## Installation en une commande
+
+Sur un VPS **Debian 12/13 ou Ubuntu 22.04/24.04** tout neuf, connecté en SSH :
+
+```bash
+git clone https://github.com/etpodex/infra.git   # récupère le plan du serveur
+cd infra
+sudo ./install.sh                                # installe et configure TOUT
+```
+
+Le script pose quelques questions (toutes facultatives, Entrée pour passer), puis
+installe : pare-feu, Docker, Tailscale, **Hermes + Claude Code** (avec **ECC**),
+le tableau de bord **Homepage**, les logs **Dozzle**, et la mise à jour automatique.
+À la fin, il affiche un lien pour connecter ton abonnement Claude, et les adresses
+du tableau de bord.
+
+**Avant de lancer**, prépare (5 minutes) :
+
+| Quoi | Où | Obligatoire ? |
+| --- | --- | --- |
+| Compte Tailscale gratuit, avec **MagicDNS** et **HTTPS Certificates** activés | [console Tailscale](https://login.tailscale.com/admin) > DNS | Oui (sinon pas d'accès au tableau de bord) |
+| Tailscale installé sur ton PC | [tailscale.com/download](https://tailscale.com/download) | Oui, pour ouvrir les adresses |
+| Bot Telegram + ton identifiant | @BotFather et @userinfobot | Non (pour parler à Hermes) |
+| Jeton GitHub du compte robot d'Hermes | étape 5 plus bas | Non (pour qu'Hermes ouvre des PR) |
+| Clé Tailscale `tag:apps` réutilisable | étape 3 plus bas | Non (une adresse par appli) |
+
+**Ensuite, plus rien à faire sur le serveur** : toutes les 5 minutes, le service
+`infra-sync` regarde la branche `main` sur GitHub. Dès qu'une PR est fusionnée, il
+l'applique (`journalctl -u infra-sync` pour voir ce qu'il a fait).
+
+> Analogie : le serveur est abonné au plan de la maison. Quand tu valides une
+> modification du plan, il fait les travaux lui-même.
+
+Commandes utiles sur le serveur :
+
+| Commande | Rôle |
+| --- | --- |
+| `sudo ./install.sh --reconfigure` | Changer un jeton ou une réponse |
+| `sudo ./install.sh --apply` | Réappliquer tout de suite, sans attendre les 5 minutes |
+| `sudo ./scripts/connecter-claude.sh` | Reconnecter Claude si la connexion a expiré |
+| `sudo ./scripts/desinstaller.sh` | Arrêter les conteneurs (données et secrets conservés) |
+
+Où sont les choses sur le serveur : secrets et réponses dans `/etc/infra/` (root seul,
+**jamais dans Git**), données des conteneurs dans `/srv/data/`, copie déployée dans `/opt/infra/`.
+
+**Sécurité de ce mode** : rien n'est ouvert sur Internet (sauf SSH si tu choisis de le
+garder), aucun secret dans GitHub. Le serveur applique tout ce qui arrive sur `main` :
+active la **protection de branche** sur `main` (*Settings > Branches* : PR obligatoire,
+1 approbation) pour que le compte robot d'Hermes ne puisse jamais y pousser directement.
 
 > Analogie : ce dépôt est le plan de la maison, GitHub Actions est l'entreprise
 > de construction. Si la maison brûle, on reconstruit la même avec le même plan.
@@ -15,10 +65,10 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 
 | Service | Rôle | Adresse (privée, via Tailscale) |
 | --- | --- | --- |
-| **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro | `https://hermes.<ton-réseau>.ts.net` |
-| **Homepage** | Tableau de bord de toutes les applis | `https://home.<ton-réseau>.ts.net` |
-| **Dozzle** | Logs en direct des conteneurs | `https://logs.<ton-réseau>.ts.net` |
-| **TSDProxy** | Donne une adresse `.ts.net` en HTTPS à chaque appli | (interne) |
+| **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
+| **Homepage** | Tableau de bord de toutes les applis | `https://vps.<ton-réseau>.ts.net` |
+| **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
+| **TSDProxy** | Si tu as donné la clé `tag:apps` : une adresse par appli (`https://hermes.…`, `https://home.…`, `https://hello.…`) | (interne) |
 | **socket-proxy** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
 | **Traefik** | Seulement si `public_apps: true` : applis publiques via `sslip.io` | ports 80/443 |
 
@@ -26,8 +76,13 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 
 | Fichier | Rôle | Quand il est utilisé |
 | --- | --- | --- |
+| `install.sh` | **Installation en une commande** sur le serveur | Une fois, à la main ; puis par `infra-sync` (`--apply`) |
+| `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | Toutes les 5 minutes (minuteur systemd) |
+| `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
+| `ansible/inventory-local.yml` | Dit à Ansible de configurer la machine sur laquelle il tourne | Par `install.sh` |
+| `ansible/roles/autosync/` | Installe le minuteur `infra-sync` | Par `install.sh` (mode `local`) |
 | `.github/workflows/bootstrap.yml` | Première installation du VPS (passe par l'IP publique, puis la ferme) | Une fois, à la main (bouton *Run workflow*) |
-| `.github/workflows/deploy.yml` | Applique tout le dépôt sur le serveur, via Tailscale | À chaque fusion dans `main` |
+| `.github/workflows/deploy.yml` | Autre méthode : GitHub applique le dépôt sur le serveur via Tailscale | À chaque fusion dans `main`, **si** la variable `DEPLOY_MODE=ci` existe |
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées) | À chaque pull request |
 | `.github/workflows/tailscale-acl.yml` | Applique les règles d'accès du réseau privé | Quand `tailscale/policy.hujson` change |
 | `ansible/site.yml` | L'état voulu du serveur (rôles base, tailscale, docker, stack) | Lancé par `deploy.yml` |
@@ -42,10 +97,12 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 
 ---
 
-## Mise en place (une seule fois, environ 45 minutes)
+## Autre méthode : tout piloter depuis GitHub Actions (mode « ci »)
 
-Ces étapes créent des comptes et des clés : un robot ne peut pas les faire à ta place.
-Tout le reste est automatique.
+Plus long à préparer (environ 45 minutes), utile si tu veux que GitHub pousse les
+changements au serveur au lieu que le serveur vienne les chercher. Il faut alors créer
+la variable de dépôt `DEPLOY_MODE` = `ci` (*Settings > Secrets and variables > Actions > Variables*).
+Les étapes 3 et 5 servent aussi à la méthode `install.sh` (clé `tag:apps`, compte robot).
 
 ### 1. Sur ton PC : deux clés
 
@@ -136,7 +193,7 @@ git commit -m "Secrets et réglages initiaux" && git push
 1. Tu demandes à Hermes (Telegram) : « installe-moi un Vaultwarden ».
 2. Hermes crée `apps/vaultwarden/compose.yaml` sur une branche et ouvre une PR.
 3. `check.yml` vérifie la PR.
-4. Tu relis, tu fusionnes : `deploy.yml` déploie, l'appli apparaît dans Homepage.
+4. Tu relis, tu fusionnes : en moins de 5 minutes le serveur la déploie (`infra-sync`), l'appli apparaît dans Homepage.
 
 ## Sécurité, en résumé
 
@@ -146,8 +203,16 @@ git commit -m "Secrets et réglages initiaux" && git push
 - **Need to know** : chaque secret n'est déchiffré que là où il sert.
 - **Traçabilité** : chaque changement est un commit ; `git revert` annule n'importe quelle action.
 
+## Ce qui est installé dans Hermes
+
+- **Claude Code** (CLI officiel) et le plugin Hermes **Claude Subscription DirectSDK** :
+  Hermes utilise ton abonnement Claude Pro, sans clé d'API.
+- **ECC** (*Everything Claude Code*) : agents, skills et commandes en plus pour Claude Code,
+  installé comme plugin. C'est du code tiers : mets `hermes_ecc: false` dans
+  `ansible/group_vars/all.yml` pour ne pas l'installer.
+
 ## À vérifier au premier déploiement
 
 Les points marqués `[À VÉRIFIER]` dans les fichiers n'ont pas pu être testés sans serveur :
-versions exactes des images, utilisateur interne de l'image Hermes, nom des clés de
-configuration Hermes, syntaxe TSDProxy, variable `CLAUDE_CONFIG_DIR`.
+versions exactes des images, nom des clés de configuration Hermes (`webapp`),
+syntaxe TSDProxy, commandes `claude plugin` pour ECC.

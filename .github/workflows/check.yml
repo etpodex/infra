@@ -23,7 +23,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          interdits=$(git diff --name-only "$BASE"...HEAD | grep -E '^(\.github/|ansible/|secrets/|\.sops\.yaml)' || true)
+          interdits=$(git diff --name-only "$BASE"...HEAD | grep -E '^(\.github/|ansible/|secrets/|scripts/|install\.sh|\.sops\.yaml)' || true)
           if [ -n "$interdits" ]; then
             echo "::error::Cette PR modifie des fichiers réservés à etpodex :"
             echo "$interdits"
@@ -43,11 +43,15 @@ jobs:
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.2 \
             detect --source /repo --no-banner --redact
 
-      # 4. Syntaxe des fichiers YAML
+      # 4. Scripts shell (install.sh, scripts/) : erreurs classiques de bash
+      - name: shellcheck
+        run: shellcheck install.sh scripts/*.sh
+
+      # 5. Syntaxe des fichiers YAML
       - name: yamllint
         run: pipx run yamllint .
 
-      # 5. Bonnes pratiques Ansible
+      # 6. Bonnes pratiques Ansible
       - name: ansible-lint
         run: |
           pipx install ansible-core
@@ -55,7 +59,7 @@ jobs:
           ansible-galaxy collection install -r ansible/requirements.yml
           cd ansible && ansible-lint site.yml bootstrap.yml
 
-      # 6. Chaque compose.yaml doit être valide
+      # 7. Chaque compose.yaml doit être valide
       - name: docker compose config
         env:
           TAILNET_DOMAIN: exemple.ts.net

@@ -1,0 +1,10 @@
+# Inventaire LOCAL : utilisé par install.sh, quand Ansible tourne SUR le serveur
+# lui-même (pas de SSH). Même nom d'hôte "vps" que inventory.yml : site.yml
+# s'applique pareil dans les deux cas.
+all:
+  hosts:
+    vps:
+      ansible_connection: local
+      ansible_python_interpreter: /usr/bin/python3
+      # L'utilisateur humain qui a lancé sudo (écrit par install.sh)
+      ansible_user: "{{ infra_admin_user | default('root') }}"
