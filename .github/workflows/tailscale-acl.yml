@@ -15,7 +15,9 @@ permissions:
 
 jobs:
   acl:
-    if: github.actor == 'etpodex'
+    # Désactivé tant que la variable TAILSCALE_GITOPS n'est pas "true"
+    # (il faut d'abord créer le client OAuth "policy_file", voir README)
+    if: github.actor == 'etpodex' && vars.TAILSCALE_GITOPS == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

@@ -9,31 +9,39 @@ services:
     image: local/hermes:latest
     container_name: hermes
     restart: unless-stopped
-    command: gateway run                 # passerelle : Telegram + API + tableau de bord
-    env_file: [{ path: .env, required: false }]   # secrets : jetons Telegram, GitHub...
+    command: gateway run                 # passerelle : Telegram + API + interface web
+    # Secrets (jetons Telegram, GitHub, mot de passe de l'interface) : écrits par
+    # install.sh ou déchiffrés par le pipeline, lisibles par root seulement sur l'hôte
+    env_file: [{ path: .env, required: false }]
     environment:
-      HERMES_DASHBOARD: "1"              # tableau de bord web (port 9119)
-      # La connexion Claude (claude auth login) est rangée dans le volume de données,
-      # pour survivre aux redémarrages et être sauvegardée. [À VÉRIFIER] variable
+      # Connexion Claude rangée dans le volume : survit aux redémarrages, sauvegardée
       CLAUDE_CONFIG_DIR: /opt/data/claude
+      CLAUDE_SUBSCRIPTION_DIRECTSDK_CONFIG_DIR: /opt/data/claude
     volumes:
       - /srv/data/hermes:/opt/data       # mémoire, config, sessions, connexion Claude
+    # Interface web, sur la boucle locale seulement : Tailscale la publie dans ton
+    # réseau privé (tailscale serve, port 8443). Rien n'est ouvert sur Internet.
+    ports: ["127.0.0.1:9120:9120"]
     networks: [hermes]                   # isolé des applis
     # Limites : un agent qui s'emballe ne fait pas tomber le serveur
     mem_limit: 3g
     cpus: 2
     pids_limit: 512
+    shm_size: 1g                         # requis par les outils navigateur d'Hermes
     security_opt: ["no-new-privileges:true"]
+    # Moindre privilège : on retire tout, puis on rend juste ce dont s6 a besoin
+    # pour démarrer et passer sous l'utilisateur hermes.
     cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
     labels:
       homepage.group: Administration
       homepage.name: Hermes
       homepage.icon: mdi-robot
-      homepage.href: https://hermes.${TAILNET_DOMAIN}
-      homepage.description: Agent IA (tableau de bord)
+      homepage.href: ${URL_HERMES:-https://hermes.example.ts.net}
+      homepage.description: Agent IA (interface web)
       tsdproxy.enable: "true"
       tsdproxy.name: hermes
-      tsdproxy.port.1: "443/https:9119/http"
+      tsdproxy.port.1: "443/https:9120/http"
 
 networks:
   hermes:

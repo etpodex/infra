@@ -1,0 +1,11 @@
+# Géré par Ansible (rôle autosync). Ne pas modifier à la main.
+[Unit]
+Description=Applique la branche main du dépôt infra
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart={{ infra_repo_dir }}/scripts/infra-sync.sh {{ infra_repo_dir }}
+# Une mise à jour ne doit jamais tourner plus de 30 minutes
+TimeoutStartSec=30min

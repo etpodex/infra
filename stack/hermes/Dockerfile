@@ -1,27 +1,28 @@
 # Image d'Hermes + Claude Code.
-# Construite SUR le VPS par le rôle Ansible "stack" (docker compose build).
+# Construite SUR le serveur par le rôle Ansible "stack" (docker compose build).
 # Pourquoi une image maison : le plugin "Claude Subscription DirectSDK" pilote le
 # vrai CLI Claude Code, qui doit donc être installé à côté d'Hermes.
+#
+# Image officielle (doc Docker d'Hermes, déc. 2026) : Debian 13, Python, Node.js
+# déjà inclus ; supervision par s6-overlay (/init) qui démarre en root puis passe
+# les programmes sous l'utilisateur "hermes" (UID 10000).
 
-# [À VÉRIFIER] figer la version d'Hermes (0.21.4 minimum pour le plugin DirectSDK)
+# [À VÉRIFIER] figer une version précise (X.Y.Z) une fois le 1er déploiement validé
 ARG HERMES_VERSION=stable
 FROM nousresearch/hermes-agent:${HERMES_VERSION}
 
-# [À VÉRIFIER] figer la version de Claude Code testée
+# Claude Code, le CLI officiel d'Anthropic, non modifié.
+# Sonnet 5.5 demande Claude Code >= 2.1.284 : "latest" convient.
 ARG CLAUDE_CODE_VERSION=latest
 
 USER root
 
-# Node.js (requis par Claude Code), git (pour cloner et pousser le dépôt infra)
-# [À VÉRIFIER] l'image de base est-elle bien Debian/Ubuntu (apt-get) ?
+# git : pour cloner le dépôt infra et ouvrir des PR
 RUN apt-get update \
- && apt-get install -y --no-install-recommends nodejs npm git ca-certificates \
- && rm -rf /var/lib/apt/lists/*
-
-# Claude Code, le CLI officiel d'Anthropic, non modifié
-RUN npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
  && npm cache clean --force
 
-# On redonne la main à l'utilisateur non root de l'image d'origine.
-# [À VÉRIFIER] nom ou UID de cet utilisateur (docker run --rm nousresearch/hermes-agent id)
-USER 1000
+# On NE change PAS d'utilisateur ici : s6 (/init) doit démarrer en root pour
+# passer ensuite Hermes sous l'utilisateur hermes. Hermes ne tourne donc pas en root.

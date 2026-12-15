@@ -1,0 +1,36 @@
+# Rôle autosync : installe le service qui relit le dépôt GitHub toutes les 5 minutes
+# et applique les changements de main (scripts/infra-sync.sh).
+# Seulement en mode "local" (installation par install.sh).
+
+- name: Service infra-sync (une exécution de la synchronisation)
+  ansible.builtin.template:
+    src: infra-sync.service.j2
+    dest: /etc/systemd/system/infra-sync.service
+    mode: "0644"
+  notify: Recharger systemd
+
+- name: Minuteur infra-sync (toutes les 5 minutes)
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/infra-sync.timer
+    content: |
+      [Unit]
+      Description=Synchronisation du serveur avec GitHub (toutes les 5 minutes)
+
+      [Timer]
+      OnBootSec=2min
+      OnUnitActiveSec=5min
+      RandomizedDelaySec=30
+
+      [Install]
+      WantedBy=timers.target
+    mode: "0644"
+  notify: Recharger systemd
+
+- name: Prendre en compte les nouveaux fichiers systemd
+  ansible.builtin.meta: flush_handlers
+
+- name: Activer le minuteur
+  ansible.builtin.systemd_service:
+    name: infra-sync.timer
+    enabled: "{{ autosync_enabled }}"
+    state: "{{ 'started' if autosync_enabled else 'stopped' }}"

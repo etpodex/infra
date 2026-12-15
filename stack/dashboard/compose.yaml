@@ -27,10 +27,13 @@ services:
     depends_on: [socket-proxy]
     environment:
       # Noms d'hôte autorisés à afficher la page (adresse Tailscale)
-      HOMEPAGE_ALLOWED_HOSTS: home.${TAILNET_DOMAIN:-example.ts.net}
+      # Noms d'hôte autorisés : par TSDProxy (home.) ou par le nom du serveur
+      HOMEPAGE_ALLOWED_HOSTS: home.${TAILNET_DOMAIN:-example.ts.net},${SERVER_FQDN:-vps.example.ts.net},127.0.0.1:3000
     env_file: [{ path: .env, required: false }]
     volumes:
       - ./homepage:/app/config      # configuration versionnée dans le dépôt (Homepage y écrit ses logs)
+    # Boucle locale seulement : publié dans le réseau Tailscale par "tailscale serve" (port 443)
+    ports: ["127.0.0.1:3000:3000"]
     networks: [socket, admin]
     mem_limit: 256m
     labels:
@@ -47,6 +50,8 @@ services:
     environment:
       DOCKER_HOST: tcp://socket-proxy:2375
       DOZZLE_NO_ANALYTICS: "true"
+    # Boucle locale seulement : publié par "tailscale serve" (port 10000)
+    ports: ["127.0.0.1:8080:8080"]
     networks: [socket, admin]
     mem_limit: 128m
     labels:
@@ -56,7 +61,7 @@ services:
       homepage.group: Administration
       homepage.name: Logs (Dozzle)
       homepage.icon: dozzle.png
-      homepage.href: https://logs.${TAILNET_DOMAIN:-example.ts.net}
+      homepage.href: ${URL_LOGS:-https://logs.example.ts.net}
       homepage.description: Logs en direct des conteneurs
 
 networks:

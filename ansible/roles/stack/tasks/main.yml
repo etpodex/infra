@@ -61,9 +61,12 @@
   loop: [stack, apps]
 
 # ---------- Secrets ----------
-# Chaque fichier secrets/<dossier>/<nom>.env est chiffré avec SOPS dans le dépôt.
-# Il est déchiffré ICI, sur la machine GitHub, puis copié en .env (lisible par root seul).
-- name: Déchiffrer et installer les secrets
+# Mode "ci" : chaque fichier secrets/<dossier>/<nom>.env est chiffré avec SOPS dans
+# le dépôt. Il est déchiffré sur la machine GitHub, puis copié en .env (root seul).
+# Mode "local" : install.sh a rangé les secrets dans /etc/infra/secrets/<dossier>/<nom>.env
+# (jamais dans Git). On les recopie au même endroit.
+- name: Déchiffrer et installer les secrets (mode ci)
+  when: infra_mode == 'ci'
   ansible.builtin.copy:
     content: "{{ lookup('community.sops.sops', item, input_type='dotenv', output_type='dotenv') }}"
     dest: "{{ infra_dir }}/{{ item | dirname | basename }}/{{ item | basename | splitext | first }}/.env"
@@ -73,21 +76,74 @@
     label: "{{ item | dirname | basename }}/{{ item | basename }}"
   no_log: true
 
+- name: Lister les secrets locaux (mode local)
+  when: infra_mode == 'local'
+  ansible.builtin.find:
+    paths: ["{{ stack_local_secrets }}/stack", "{{ stack_local_secrets }}/apps"]
+    patterns: "*.env"
+  register: stack_local_env
+
+- name: Installer les secrets locaux (mode local)
+  when: infra_mode == 'local'
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    remote_src: true
+    dest: "{{ infra_dir }}/{{ item.path | dirname | basename }}/{{ item.path | basename | splitext | first }}/.env"
+    mode: "0600"
+  loop: "{{ stack_local_env.files }}"
+  loop_control:
+    label: "{{ item.path | dirname | basename }}/{{ item.path | basename }}"
+  # Le dossier de l'appli doit exister (secret d'une appli supprimée : on l'ignore)
+  failed_when: false
+
 - name: Dossier de données de TSDProxy
   ansible.builtin.file:
     path: "{{ data_dir }}/tsdproxy"
     state: directory
     mode: "0700"
 
-- name: Clé Tailscale de TSDProxy (lue depuis secrets/stack/tsdproxy.env)
+- name: Clé Tailscale de TSDProxy (mode ci, lue depuis secrets/stack/tsdproxy.env)
   ansible.builtin.copy:
     content: "{{ (lookup('community.sops.sops', tsdproxy_secret, input_type='dotenv', output_type='json') | from_json).TSDPROXY_AUTHKEY }}"
     dest: "{{ data_dir }}/tsdproxy/authkey"
     mode: "0600"
   vars:
     tsdproxy_secret: "{{ playbook_dir }}/../secrets/stack/tsdproxy.env"
-  when: tsdproxy_secret is ansible.builtin.file
+  when: infra_mode == 'ci' and tsdproxy_secret is ansible.builtin.file
   no_log: true
+
+- name: Clé Tailscale de TSDProxy (mode local)
+  when: infra_mode == 'local'
+  ansible.builtin.shell: |
+    set -o pipefail
+    f={{ stack_local_secrets }}/stack/tsdproxy.env
+    [ -f "$f" ] || exit 0
+    umask 077
+    sed -n 's/^TSDPROXY_AUTHKEY=//p' "$f" | head -n1 > {{ data_dir }}/tsdproxy/authkey.new
+    if cmp -s {{ data_dir }}/tsdproxy/authkey.new {{ data_dir }}/tsdproxy/authkey; then
+      rm {{ data_dir }}/tsdproxy/authkey.new
+    else
+      mv {{ data_dir }}/tsdproxy/authkey.new {{ data_dir }}/tsdproxy/authkey; echo changed
+    fi
+  args:
+    executable: /bin/bash
+  register: stack_tsd_key
+  changed_when: "'changed' in stack_tsd_key.stdout"
+  no_log: true
+
+# Sans clé, TSDProxy redémarrerait en boucle : on ne le lance pas, et les adresses
+# passent par le nom du serveur (https://<serveur>:<port>, voir "tailscale serve" plus bas).
+- name: TSDProxy a-t-il une clé ?
+  ansible.builtin.stat:
+    path: "{{ data_dir }}/tsdproxy/authkey"
+  register: stack_tsd_authkey
+
+- name: Calculer les services à lancer et les adresses
+  ansible.builtin.set_fact:
+    stack_tsdproxy_on: "{{ stack_tsd_authkey.stat.exists and stack_tsd_authkey.stat.size > 1 }}"
+    stack_services_on: >-
+      {{ stack_services if (stack_tsd_authkey.stat.exists and stack_tsd_authkey.stat.size > 1)
+         else stack_services | difference(['tsdproxy']) }}
 
 # ---------- Variables communes (non secrètes) ----------
 # Lues par Docker Compose pour remplacer ${TAILNET_DOMAIN} dans les compose.yaml.
@@ -96,7 +152,16 @@
     dest: "{{ infra_dir }}/common.env"
     content: |
       TAILNET_DOMAIN={{ tailnet_domain }}
+      SERVER_FQDN={{ server_fqdn }}
+      URL_HERMES={{ stack_urls.hermes }}
+      URL_LOGS={{ stack_urls.logs }}
     mode: "0644"
+  vars:
+    # Avec TSDProxy : une adresse par service. Sans : un port par service sur le serveur.
+    stack_urls: >-
+      {{ {'hermes': 'https://hermes.' ~ tailnet_domain, 'logs': 'https://logs.' ~ tailnet_domain}
+         if stack_tsdproxy_on else
+         {'hermes': 'https://' ~ server_fqdn ~ ':8443', 'logs': 'https://' ~ server_fqdn ~ ':10000'} }}
 
 # ---------- Configuration d'Hermes ----------
 - name: Dossier de données d'Hermes
@@ -107,14 +172,23 @@
     group: "{{ stack_hermes_uid }}"
     mode: "0700"
 
+# template (et non copy) : config.yaml contient des variables, ex. l'adresse publique
 - name: Installer la configuration d'Hermes (versionnée dans le dépôt)
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: "{{ playbook_dir }}/../stack/hermes/{{ item }}"
     dest: "{{ data_dir }}/hermes/{{ item }}"
     owner: "{{ stack_hermes_uid }}"
     group: "{{ stack_hermes_uid }}"
     mode: "0600"
   loop: [config.yaml, SOUL.md]
+
+- name: Dossier de la connexion Claude Code d'Hermes
+  ansible.builtin.file:
+    path: "{{ data_dir }}/hermes/claude"
+    state: directory
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0700"
 
 # ---------- Lancement ----------
 - name: Lancer les services du socle
@@ -124,7 +198,13 @@
     env_files: ["{{ infra_dir }}/common.env"]
     build: always          # reconstruit l'image si son Dockerfile a changé (cache Docker)
     remove_orphans: true
-  loop: "{{ stack_services }}"
+  loop: "{{ stack_services_on }}"
+
+- name: Arrêter TSDProxy s'il n'a pas de clé
+  community.docker.docker_compose_v2:
+    project_src: "{{ infra_dir }}/stack/tsdproxy"
+    state: absent
+  when: not stack_tsdproxy_on
 
 - name: Lancer Traefik (seulement si des applis sont publiques)
   community.docker.docker_compose_v2:
@@ -152,3 +232,44 @@
   ansible.builtin.command: docker exec hermes hermes plugins install claude-subscription-directsdk
   when: "'claude-subscription-directsdk' not in stack_hermes_plugins.stdout"
   changed_when: true
+
+# ---------- ECC (Everything Claude Code) dans le Claude Code d'Hermes ----------
+# [À VÉRIFIER] au 1er déploiement : sous-commandes "claude plugin" de la version installée.
+- name: Lister les plugins Claude Code d'Hermes
+  ansible.builtin.command: >
+    docker exec -u {{ stack_hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data
+    hermes claude plugin list
+  register: stack_claude_plugins
+  changed_when: false
+  failed_when: false
+  when: hermes_ecc
+
+- name: Installer ECC dans le Claude Code d'Hermes
+  ansible.builtin.shell: >
+    docker exec -u {{ stack_hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes
+    sh -c 'claude plugin marketplace add {{ hermes_ecc_marketplace }} && claude plugin install ecc@ecc'
+  when: hermes_ecc and 'ecc' not in (stack_claude_plugins.stdout | default(''))
+  register: stack_ecc
+  changed_when: stack_ecc.rc == 0
+  failed_when: false   # un plugin optionnel ne doit pas bloquer tout le déploiement
+
+# ---------- Adresses HTTPS privées du serveur (tailscale serve) ----------
+# Tailscale publie, dans TON réseau seulement, les services écoutant sur 127.0.0.1,
+# avec un vrai certificat HTTPS. Ports HTTPS autorisés par Tailscale : 443, 8443, 10000.
+# timeout : si HTTPS n'est pas activé dans la console Tailscale, la commande attendrait.
+- name: Publier le tableau de bord, Hermes et les logs dans le réseau Tailscale
+  ansible.builtin.command: "timeout 30 tailscale serve --bg --https={{ item.https }} http://127.0.0.1:{{ item.port }}"
+  loop:
+    - { https: 443, port: 3000 }     # Homepage
+    - { https: 8443, port: 9120 }    # Hermes (interface web)
+    - { https: 10000, port: 8080 }   # Dozzle
+  register: stack_ts_serve
+  changed_when: false
+  failed_when: false
+
+- name: Prévenir si HTTPS n'est pas activé dans Tailscale
+  ansible.builtin.debug:
+    msg: >-
+      tailscale serve a échoué : dans la console Tailscale, onglet DNS, active
+      MagicDNS et « HTTPS Certificates », puis relance sudo ./install.sh --apply.
+  when: stack_ts_serve.results | selectattr('rc', 'ne', 0) | list | length > 0

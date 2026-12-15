@@ -1,3 +1,5 @@
+# Méthode SIMPLE recommandée : sudo ./install.sh sur le serveur (voir README).
+# Ce workflow est l'autre méthode, 100 % depuis GitHub (mode "ci").
 # PREMIÈRE INSTALLATION du VPS. À lancer UNE fois, à la main :
 # onglet Actions > bootstrap > "Run workflow", en tapant "oui".
 # Aussi après une réinstallation complète du VPS depuis l'espace client OVHcloud.

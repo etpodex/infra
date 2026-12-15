@@ -2,7 +2,15 @@
 # Au bootstrap, il utilise la clé TS_AUTHKEY. Aux déploiements suivants,
 # le VPS est déjà connecté : le rôle vérifie juste que c'est toujours le cas.
 
+# install.sh installe Tailscale avec le script officiel, qui crée tailscale.list.
+# Ajouter en plus notre tailscale.sources ferait planter apt (dépôt déclaré deux fois).
+- name: Tailscale déjà installé par le script officiel ?
+  ansible.builtin.stat:
+    path: /etc/apt/sources.list.d/tailscale.list
+  register: tailscale_list
+
 - name: Ajouter le dépôt de paquets officiel de Tailscale
+  when: not tailscale_list.stat.exists
   ansible.builtin.deb822_repository:
     name: tailscale
     types: deb
