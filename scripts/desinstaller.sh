@@ -9,7 +9,9 @@ read -r -p "Arrêter tous les conteneurs du serveur d'agents ? (oui/non) : " ok
 
 systemctl disable --now infra-sync.timer 2>/dev/null || true
 for dossier in /opt/infra/apps/* /opt/infra/stack/*; do
-  [[ -f "$dossier/compose.yaml" ]] && docker compose --project-directory "$dossier" down || true
+  if [[ -f "$dossier/compose.yaml" ]]; then
+    docker compose --project-directory "$dossier" down || true
+  fi
 done
 tailscale serve reset 2>/dev/null || true
 echo "Conteneurs arrêtés. Données conservées dans /srv/data, secrets dans /etc/infra."

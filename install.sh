@@ -72,7 +72,9 @@ demander() {
 }
 
 # Lit une valeur KEY=valeur dans un fichier .env existant (pour ne pas reposer la question)
-lire_env() { [[ -f "$1" ]] && sed -n "s/^$2=//p" "$1" | head -n1 || true; }
+lire_env() {
+  if [[ -f "$1" ]]; then sed -n "s/^$2=//p" "$1" | head -n1; fi
+}
 
 # =============================================================================
 # 1. Vérifications
