@@ -78,8 +78,9 @@ active-la : une batterie toujours à 100 % gonfle avec le temps.
 - **Pas de réglage « Power On after AC loss »** sur Surface : après une coupure, la
   batterie tient. Si elle se vide complètement, il faudra appuyer sur le bouton.
 - **Clavier intégré** : il passe par une puce Surface que le noyau ne charge pas toujours
-  au tout début du démarrage. Prévois un **clavier USB** pour l'installeur (et
-  obligatoirement si tu choisis le chiffrement LUKS).
+  au tout début du démarrage. Teste-le dans le menu de l'installeur : s'il ne répond pas,
+  il faut un **clavier USB** le temps de l'installation. Une fois Debian installé, il
+  fonctionne. Pas de chiffrement LUKS sans clavier USB branché en permanence.
 - **Pas de port Ethernet** : un **adaptateur USB-C ou USB-A vers Ethernet** (≈ 15 €) est
   conseillé. Le Wi-Fi Intel fonctionne aussi (l'installeur Debian 13 inclut son firmware).
 
@@ -162,6 +163,21 @@ que `ssh ton-user@vps.<ton-réseau>.ts.net` marche via Tailscale, puis relance
 - Température : `sensors`.
 - Après une coupure de courant : le PC redémarre seul (réglage BIOS), Docker relance
   les conteneurs, Tailscale se reconnecte. Rien à faire.
+
+## Revenir à Windows un jour
+
+Installer Debian n'abîme pas le PC : on peut toujours tout effacer et remettre Windows.
+
+- **Licence Windows** : elle est enregistrée dans la carte mère (licence numérique) et se
+  réactive toute seule après réinstallation.
+- **Image de récupération du fabricant** : à télécharger **avant** d'effacer Windows, ou
+  plus tard depuis un autre PC. Pour une Surface :
+  [support.microsoft.com/surfacerecoveryimage](https://support.microsoft.com/surfacerecoveryimage)
+  (demande le numéro de série, visible sous le PC ou dans *Paramètres > Système > À propos*).
+  Elle contient Windows **et** les pilotes Surface. Les instructions pour la copier sur une
+  clé USB de 16 Go sont sur la même page.
+- Avant de rendre ou revendre le PC : lancer `sudo ./scripts/desinstaller.sh`, retirer
+  la machine de la console Tailscale, puis réinstaller Windows depuis l'image.
 
 ## Pour aller plus loin
 
