@@ -66,6 +66,23 @@ Sur un **portable** : laisse-le branché en permanence. La batterie sert d'ondul
 (elle tient pendant les micro-coupures). Si le BIOS propose une limite de charge (60 à 80 %),
 active-la : une batterie toujours à 100 % gonfle avec le temps.
 
+### Cas particulier : Microsoft Surface (ex. Surface Laptop 4)
+
+- **Entrer dans l'UEFI** : PC éteint, maintenir **Volume +** puis appuyer sur le bouton
+  d'alimentation. **Démarrer sur la clé USB** : maintenir **Volume -** au démarrage.
+- **Secure Boot** : dans *Security*, choisir **« Microsoft & 3rd party CA »**, sinon Debian
+  ne démarre pas.
+- **Limite de batterie** : dans *Boot configuration*, activer **Battery Limit** (charge
+  bloquée à 50 %). Indispensable pour un portable branché 24 h/24. Mets d'abord le
+  firmware à jour via Windows Update : les anciennes versions ignoraient ce réglage.
+- **Pas de réglage « Power On after AC loss »** sur Surface : après une coupure, la
+  batterie tient. Si elle se vide complètement, il faudra appuyer sur le bouton.
+- **Clavier intégré** : il passe par une puce Surface que le noyau ne charge pas toujours
+  au tout début du démarrage. Prévois un **clavier USB** pour l'installeur (et
+  obligatoirement si tu choisis le chiffrement LUKS).
+- **Pas de port Ethernet** : un **adaptateur USB-C ou USB-A vers Ethernet** (≈ 15 €) est
+  conseillé. Le Wi-Fi Intel fonctionne aussi (l'installeur Debian 13 inclut son firmware).
+
 ## Étape 3 : installer Debian (≈ 20 minutes)
 
 Démarre sur la clé, choisis **Install** (pas *Graphical install*, c'est pareil mais plus lent).
