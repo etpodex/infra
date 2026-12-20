@@ -84,6 +84,30 @@ active-la : une batterie toujours à 100 % gonfle avec le temps.
 - **Pas de port Ethernet** : un **adaptateur USB-C ou USB-A vers Ethernet** (≈ 15 €) est
   conseillé. Le Wi-Fi Intel fonctionne aussi (l'installeur Debian 13 inclut son firmware).
 
+## Variante : garder Windows à côté (double démarrage)
+
+Le PC propose alors un menu au démarrage : Debian (le serveur, choix par défaut) ou
+Windows. **Pendant que tu es sous Windows, le serveur est éteint.**
+
+À faire sous Windows, **avant** l'installation :
+
+1. **Sauvegarder la clé de récupération BitLocker** : sur [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey)
+   ou dans *Paramètres > Confidentialité et sécurité > Chiffrement de l'appareil*.
+   Sans elle, Windows peut refuser de redémarrer après la modification du disque.
+2. **Suspendre BitLocker** (PowerShell administrateur) : `manage-bde -protectors -disable C: -RebootCount 3`
+3. **Désactiver le démarrage rapide** : *Panneau de configuration > Options d'alimentation >
+   Choisir l'action des boutons*, décocher *Activer le démarrage rapide*. Sinon Windows
+   laisse le disque « verrouillé » en s'éteignant.
+4. **Faire de la place** : *Gestion des disques* (`diskmgmt.msc`), clic droit sur `C:` >
+   *Réduire le volume*. Libérer au moins **150 Go** pour Debian (plus si beaucoup d'applis).
+
+Pendant l'installation de Debian, au partitionnement, choisir **« Assisté - utiliser le
+plus grand espace disponible »** : Debian s'installe dans l'espace libéré, sans toucher à
+Windows. GRUB détecte Windows et l'ajoute au menu.
+
+Après une coupure de courant ou une mise à jour, le PC redémarre sur **Debian** (choix
+par défaut après 5 secondes) : le serveur revient tout seul.
+
 ## Étape 3 : installer Debian (≈ 20 minutes)
 
 Démarre sur la clé, choisis **Install** (pas *Graphical install*, c'est pareil mais plus lent).
