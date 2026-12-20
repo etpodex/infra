@@ -6,6 +6,10 @@ ce dépôt, et le serveur applique les changements tout seul (principe **GitOps*
 
 ## Installation en une commande
 
+> **Pas de VPS ? Ton ancien PC fait l'affaire.** Le guide
+> [docs/serveur-maison.md](docs/serveur-maison.md) explique comment le réinstaller
+> (Debian 13 sans interface graphique) avant de lancer la même commande.
+
 Sur un VPS **Debian 12/13 ou Ubuntu 22.04/24.04** tout neuf, connecté en SSH :
 
 ```bash
@@ -80,6 +84,8 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | Toutes les 5 minutes (minuteur systemd) |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
 | `ansible/inventory-local.yml` | Dit à Ansible de configurer la machine sur laquelle il tourne | Par `install.sh` |
+| `ansible/roles/homelab/` | Réglages d'un vrai PC (pas de veille, santé des disques, TRIM) | Si `server_type: homelab` (détecté par `install.sh`) |
+| `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
 | `ansible/roles/autosync/` | Installe le minuteur `infra-sync` | Par `install.sh` (mode `local`) |
 | `.github/workflows/bootstrap.yml` | Première installation du VPS (passe par l'IP publique, puis la ferme) | Une fois, à la main (bouton *Run workflow*) |
 | `.github/workflows/deploy.yml` | Autre méthode : GitHub applique le dépôt sur le serveur via Tailscale | À chaque fusion dans `main`, **si** la variable `DEPLOY_MODE=ci` existe |

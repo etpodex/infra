@@ -7,7 +7,8 @@
 #   sudo ./install.sh
 #
 # Quand le lancer :
-#   - une fois, sur un VPS Debian 12/13 ou Ubuntu 22.04/24.04 tout neuf ;
+#   - une fois, sur un VPS ou un PC (voir docs/serveur-maison.md) sous Debian 12/13
+#     ou Ubuntu 22.04/24.04 tout neuf ;
 #   - ensuite, plus besoin : le service "infra-sync" relit le dépôt GitHub toutes
 #     les 5 minutes et applique tout seul ce qui a été fusionné dans main.
 #   - le relancer à la main ne casse rien (tout est idempotent).
@@ -207,6 +208,10 @@ EOF
     grep -q '^base_ssh_public_open: false' "$VARS_FILE" && CLOSE_PUBLIC_SSH=oui || CLOSE_PUBLIC_SSH=non
   fi
   if [[ -z "$CLOSE_PUBLIC_SSH" ]]; then
+    if [[ "$SERVER_TYPE" == homelab ]]; then
+      info "À la maison, « public » veut dire : depuis ton réseau local (la box ne laisse"
+      info "rien entrer depuis Internet). Le fermer reste plus sûr (Zero Trust)."
+    fi
     info "Fermer le SSH public = on ne peut plus se connecter que par Tailscale"
     info "(ssh $ADMIN_USER@$SERVER_FQDN depuis ton PC connecté à Tailscale). Plus sûr."
     info "Conseil : réponds « non » la première fois, teste ssh $ADMIN_USER@$SERVER_FQDN, puis relance."
@@ -214,10 +219,22 @@ EOF
   fi
   [[ "$CLOSE_PUBLIC_SSH" == oui ]] && SSH_OPEN=false || SSH_OPEN=true
 
+  # --- Type de machine : VPS loué ou vrai PC à la maison ? ---
+  # systemd-detect-virt répond "kvm", "vmware"... dans une machine virtuelle (VPS),
+  # et "none" (code de retour 1) sur un vrai ordinateur.
+  if systemd-detect-virt -q; then
+    SERVER_TYPE=vps
+  else
+    SERVER_TYPE=homelab
+    info "Vrai ordinateur détecté : réglages « serveur maison » activés"
+    info "(pas de mise en veille, écran fermé ignoré, surveillance des disques)."
+  fi
+
   # Réglages locaux, lus par Ansible avec -e @fichier (ils écrasent group_vars)
   cat > "$VARS_FILE" <<EOF
 # Écrit par install.sh le $(date '+%F %T'). Réglages propres à CE serveur.
 infra_mode: local
+server_type: $SERVER_TYPE
 infra_repo_dir: $REPO_DIR
 infra_admin_user: $ADMIN_USER
 tailnet_domain: $TAILNET_DOMAIN

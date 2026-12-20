@@ -1,0 +1,9 @@
+# Actions déclenchées seulement si une tâche du rôle homelab a changé quelque chose.
+- name: Redémarrer logind
+  ansible.builtin.service:
+    name: systemd-logind
+    state: restarted
+
+- name: Régénérer la configuration de GRUB
+  ansible.builtin.command: update-grub
+  changed_when: true

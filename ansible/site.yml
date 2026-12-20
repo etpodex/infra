@@ -3,11 +3,13 @@
 #   - install.sh sur le serveur, puis le service infra-sync à chaque fusion dans main ;
 #   - ou .github/workflows/deploy.yml (mode "ci", si DEPLOY_MODE=ci dans GitHub).
 # Il est idempotent : le relancer sans changement dans le dépôt ne change rien.
-- name: Appliquer l'état voulu du VPS
+- name: Appliquer l'état voulu du serveur (VPS ou PC à la maison)
   hosts: vps
   become: true
   roles:
     - base       # système, utilisateurs, SSH, pare-feu, swap, mises à jour auto
+    - role: homelab    # vrai PC à la maison : pas de veille, santé des disques
+      when: server_type == 'homelab'
     - tailscale  # vérifie que le VPS est toujours dans le réseau privé
     - docker     # Docker Engine + Compose, rotation des logs
     - stack      # copie stack/ et apps/, installe les secrets, lance les conteneurs

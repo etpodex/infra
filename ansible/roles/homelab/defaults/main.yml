@@ -1,0 +1,7 @@
+# Valeurs par défaut du rôle homelab (écrasables dans group_vars/all.yml).
+homelab_packages:
+  - smartmontools   # santé des disques (S.M.A.R.T.) : prévient avant qu'un vieux disque lâche
+  - lm-sensors      # températures du processeur (commande : sensors)
+  - ethtool         # diagnostic de la carte réseau
+# Écran éteint après N secondes d'inactivité (économie d'énergie, surtout sur un portable)
+homelab_console_blank_seconds: 60

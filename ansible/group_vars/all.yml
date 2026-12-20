@@ -5,6 +5,13 @@
 server_hostname: vps
 server_timezone: Europe/Paris
 
+# --- Type de machine ---
+# vps     : serveur loué chez un hébergeur (le matériel est géré par lui).
+# homelab : un vrai PC chez toi (ancien PC, portable, mini-PC) : ajoute le rôle homelab
+#           (pas de mise en veille, surveillance des disques...).
+# install.sh le détecte tout seul (systemd-detect-virt) et l'écrit dans /etc/infra/local-vars.yml.
+server_type: vps
+
 # --- Mode d'installation ---
 # ci    : le pipeline GitHub (deploy.yml) se connecte au serveur en SSH via Tailscale.
 # local : install.sh a été lancé SUR le serveur, qui se met à jour tout seul
