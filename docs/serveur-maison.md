@@ -94,7 +94,10 @@ Windows. **Pendant que tu es sous Windows, le serveur est éteint.**
 1. **Sauvegarder la clé de récupération BitLocker** : sur [account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey)
    ou dans *Paramètres > Confidentialité et sécurité > Chiffrement de l'appareil*.
    Sans elle, Windows peut refuser de redémarrer après la modification du disque.
-2. **Suspendre BitLocker** (PowerShell administrateur) : `manage-bde -protectors -disable C: -RebootCount 3`
+2. **Suspendre BitLocker** (PowerShell administrateur) : `manage-bde -protectors -disable C: -RebootCount 3`.
+   Sur **Windows Famille**, cette commande n'existe pas : ouvrir *Paramètres > Confidentialité
+   et sécurité > Chiffrement de l'appareil* et le **désactiver** (attendre la fin du
+   déchiffrement), puis le réactiver une fois Debian installé.
 3. **Désactiver le démarrage rapide** : *Panneau de configuration > Options d'alimentation >
    Choisir l'action des boutons*, décocher *Activer le démarrage rapide*. Sinon Windows
    laisse le disque « verrouillé » en s'éteignant.
