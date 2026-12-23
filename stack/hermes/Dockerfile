@@ -17,12 +17,17 @@ ARG CLAUDE_CODE_VERSION=latest
 
 USER root
 
-# git : pour cloner le dépôt infra et ouvrir des PR
+# git : pour cloner le dépôt infra et ouvrir des PR.
+# Le dossier des commandes npm globales n'est pas dans le PATH de l'image
+# ("claude: executable file not found") : on expose "claude" dans /usr/bin,
+# visible par root comme par l'utilisateur hermes, puis on vérifie qu'il répond.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
- && npm cache clean --force
+ && npm cache clean --force \
+ && ln -sf "$(npm prefix -g)/bin/claude" /usr/bin/claude \
+ && claude --version
 
 # On NE change PAS d'utilisateur ici : s6 (/init) doit démarrer en root pour
 # passer ensuite Hermes sous l'utilisateur hermes. Hermes ne tourne donc pas en root.
