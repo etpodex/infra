@@ -92,6 +92,17 @@ esac
 ADMIN_USER="${SUDO_USER:-root}"
 info "Utilisateur administrateur : $ADMIN_USER"
 
+# --- Type de machine : VPS loué ou vrai PC à la maison ? ---
+# systemd-detect-virt répond "kvm", "vmware"... dans une machine virtuelle (VPS),
+# et "none" (code de retour 1) sur un vrai ordinateur.
+if systemd-detect-virt -q; then
+  SERVER_TYPE=vps
+else
+  SERVER_TYPE=homelab
+  info "Vrai ordinateur détecté : réglages « serveur maison » activés"
+  info "(pas de mise en veille, écran fermé ignoré, surveillance des disques)."
+fi
+
 # =============================================================================
 # 2. Outils : git, Python, Ansible
 # =============================================================================
@@ -218,17 +229,6 @@ EOF
     demander CLOSE_PUBLIC_SSH "Fermer le port SSH public ? (oui/non)"
   fi
   [[ "$CLOSE_PUBLIC_SSH" == oui ]] && SSH_OPEN=false || SSH_OPEN=true
-
-  # --- Type de machine : VPS loué ou vrai PC à la maison ? ---
-  # systemd-detect-virt répond "kvm", "vmware"... dans une machine virtuelle (VPS),
-  # et "none" (code de retour 1) sur un vrai ordinateur.
-  if systemd-detect-virt -q; then
-    SERVER_TYPE=vps
-  else
-    SERVER_TYPE=homelab
-    info "Vrai ordinateur détecté : réglages « serveur maison » activés"
-    info "(pas de mise en veille, écran fermé ignoré, surveillance des disques)."
-  fi
 
   # Réglages locaux, lus par Ansible avec -e @fichier (ils écrasent group_vars)
   cat > "$VARS_FILE" <<EOF
