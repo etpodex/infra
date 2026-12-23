@@ -21,10 +21,13 @@ USER root
 # Le dossier des commandes npm globales n'est pas dans le PATH de l'image
 # ("claude: executable file not found") : on expose "claude" dans /usr/bin,
 # visible par root comme par l'utilisateur hermes, puis on vérifie qu'il répond.
+# Claude Code télécharge son vrai programme via un paquet "optionnel" par plateforme
+# (@anthropic-ai/claude-code-linux-x64) que l'image n'installait pas : on force
+# --include=optional, sinon il ne reste qu'un fichier provisoire ("exec format error").
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
- && npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+ && npm install -g --include=optional --ignore-scripts=false "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
  && npm cache clean --force \
  && ln -sf "$(npm prefix -g)/bin/claude" /usr/bin/claude \
  && claude --version
