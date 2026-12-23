@@ -262,8 +262,11 @@ ANSIBLE_CONFIG="$REPO_DIR/ansible/ansible.cfg" \
 # =============================================================================
 etape "6/7 Connexion de Claude à Hermes"
 # Commande lancée dans le conteneur, en tant qu'utilisateur hermes (UID 10000)
+# Usage : claude_dans_hermes [-it] <arguments de claude...>
 claude_dans_hermes() {
-  docker exec "$@" -u 10000 -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes claude
+  local opts=()
+  if [[ "${1:-}" == -it ]]; then opts=(-it); shift; fi   # -it = terminal interactif (pour le login)
+  docker exec "${opts[@]}" -u 10000 -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes claude "$@"
 }
 if claude_dans_hermes auth status >/dev/null 2>&1; then
   info "Claude est déjà connecté."
