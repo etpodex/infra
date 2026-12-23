@@ -17,6 +17,12 @@
     - hibernate.target
     - hybrid-sleep.target
 
+- name: Créer le dossier de réglages de logind
+  ansible.builtin.file:
+    path: /etc/systemd/logind.conf.d
+    state: directory
+    mode: "0755"
+
 - name: Portable - fermer l'écran ne doit rien faire
   ansible.builtin.copy:
     dest: /etc/systemd/logind.conf.d/10-serveur.conf

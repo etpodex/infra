@@ -34,6 +34,12 @@
       APT::Periodic::Unattended-Upgrade "1";
     mode: "0644"
 
+- name: Créer le dossier de réglages de journald (absent sur une Debian minimale)
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
+
 - name: Limiter la taille des journaux système (journald)
   ansible.builtin.copy:
     dest: /etc/systemd/journald.conf.d/10-taille.conf
