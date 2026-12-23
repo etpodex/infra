@@ -5,8 +5,26 @@
 server_hostname: vps
 server_timezone: Europe/Paris
 
+# --- Type de machine ---
+# vps     : serveur loué chez un hébergeur (le matériel est géré par lui).
+# homelab : un vrai PC chez toi (ancien PC, portable, mini-PC) : ajoute le rôle homelab
+#           (pas de mise en veille, surveillance des disques...).
+# install.sh le détecte tout seul (systemd-detect-virt) et l'écrit dans /etc/infra/local-vars.yml.
+server_type: vps
+
+# --- Mode d'installation ---
+# ci    : le pipeline GitHub (deploy.yml) se connecte au serveur en SSH via Tailscale.
+# local : install.sh a été lancé SUR le serveur, qui se met à jour tout seul
+#         (service infra-sync). install.sh écrase cette valeur dans /etc/infra/local-vars.yml.
+infra_mode: ci
+
 # --- Utilisateur utilisé par le pipeline pour se connecter ---
 deploy_user: deploy
+
+# --- SSH ---
+# Connexion par mot de passe : false = clés uniquement (recommandé).
+# install.sh la laisse à true seulement si ton utilisateur n'a encore aucune clé SSH.
+ssh_password_auth: false
 
 # --- Mémoire d'échange (swap) : un filet de sécurité si la RAM est pleine ---
 swap_size_mb: 2048
@@ -30,3 +48,12 @@ stack_services:
 # Le domaine de ton réseau Tailscale, visible dans la console Tailscale
 # (onglet DNS), ex. "tail1234.ts.net". Les applis seront sur https://<nom>.<ce domaine>.
 tailnet_domain: CHANGE-MOI.ts.net
+# Nom complet du serveur dans le réseau (install.sh le lit dans Tailscale)
+server_fqdn: "{{ server_hostname }}.{{ tailnet_domain }}"
+
+# --- Hermes ---
+# ECC (Everything Claude Code) : collection d'agents, skills et commandes pour
+# Claude Code, installée comme plugin dans le Claude Code qu'utilise Hermes.
+# Code tiers : mettre false pour ne pas l'installer.
+hermes_ecc: true
+hermes_ecc_marketplace: affaan-m/ECC

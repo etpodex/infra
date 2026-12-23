@@ -1,5 +1,6 @@
-# Configuration d'Hermes, copiée dans /srv/data/hermes/config.yaml par le rôle
-# Ansible "stack" à chaque déploiement, et lue par Hermes à son démarrage.
+# Configuration d'Hermes, installée dans /srv/data/hermes/config.yaml par le rôle
+# Ansible "stack" à chaque déploiement (modèle Jinja : les variables entre doubles accolades sont remplacées),
+# et lue par Hermes à son démarrage.
 # Source : doc Hermes (configuration) et page du plugin DirectSDK, déc. 2026.
 # [À VÉRIFIER] au premier déploiement : noms exacts des clés pour la version installée.
 
@@ -22,6 +23,21 @@ auxiliary:
     model: ""
     provider: auto
     base_url: null
+
+# ---------- Interface web (webapp, port 9120) ----------
+# 0.0.0.0 DANS le conteneur ; sur le serveur, le port n'écoute que sur 127.0.0.1
+# et Tailscale le publie dans ton réseau privé. Connexion par identifiant/mot de
+# passe (HERMES_DASHBOARD_BASIC_AUTH_* dans le .env).
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9120
+  public_url: "{{ 'https://hermes.' ~ tailnet_domain if stack_tsdproxy_on else 'https://' ~ server_fqdn ~ ':8443' }}"
+
+# Les requêtes arrivent par le réseau Docker (tailscale serve ou TSDProxy)
+dashboard:
+  trusted_proxies:
+    - "172.16.0.0/12"
 
 # ---------- Exécution des commandes ----------
 # "local" = dans le conteneur d'Hermes lui-même, qui n'a pas accès à Docker.

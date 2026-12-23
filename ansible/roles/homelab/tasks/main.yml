@@ -1,0 +1,68 @@
+# Rôle homelab : réglages propres à un VRAI ordinateur (ancien PC, mini-PC, portable)
+# utilisé comme serveur. Inutile sur un VPS, où l'hébergeur gère le matériel.
+# Activé par site.yml quand server_type == 'homelab' (install.sh le détecte tout seul).
+#
+# Analogie : un VPS est un appartement meublé, l'hébergeur s'occupe de la chaudière.
+# À la maison, c'est toi le propriétaire : il faut empêcher la machine de s'endormir,
+# surveiller les disques et la température.
+
+# ---------- Ne jamais dormir ----------
+- name: Interdire la mise en veille et l'hibernation (un serveur reste allumé)
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    masked: true   # "masquer" = rendre impossible à démarrer, même par erreur
+  loop:
+    - sleep.target
+    - suspend.target
+    - hibernate.target
+    - hybrid-sleep.target
+
+- name: Portable - fermer l'écran ne doit rien faire
+  ansible.builtin.copy:
+    dest: /etc/systemd/logind.conf.d/10-serveur.conf
+    content: |
+      # Écrit par Ansible (rôle homelab). Un portable-serveur garde l'écran fermé.
+      [Login]
+      HandleLidSwitch=ignore
+      HandleLidSwitchExternalPower=ignore
+      HandleLidSwitchDocked=ignore
+      HandleSuspendKey=ignore
+      HandleHibernateKey=ignore
+    mode: "0644"
+  notify: Redémarrer logind
+
+- name: Créer le dossier des réglages de GRUB
+  ansible.builtin.file:
+    path: /etc/default/grub.d
+    state: directory
+    mode: "0755"
+
+- name: Éteindre l'écran après une minute (le serveur n'a pas besoin d'écran)
+  ansible.builtin.copy:
+    dest: /etc/default/grub.d/90-infra.cfg
+    content: |
+      # Écrit par Ansible (rôle homelab) : écran noir après inactivité
+      GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT consoleblank={{ homelab_console_blank_seconds }}"
+    mode: "0644"
+  notify: Régénérer la configuration de GRUB
+
+# ---------- Surveillance du matériel ----------
+- name: Installer les outils de surveillance du matériel
+  ansible.builtin.apt:
+    name: "{{ homelab_packages }}"
+    state: present
+
+- name: Surveiller les disques en continu (smartd)
+  ansible.builtin.service:
+    name: smartmontools
+    enabled: true
+    state: started
+  # Sur certaines machines (disque derrière un contrôleur exotique), smartd ne trouve
+  # aucun disque et refuse de démarrer : ce n'est pas bloquant pour le serveur.
+  failed_when: false
+
+- name: SSD - libérer régulièrement les blocs inutilisés (TRIM, une fois par semaine)
+  ansible.builtin.systemd_service:
+    name: fstrim.timer
+    enabled: true
+    state: started

@@ -1,5 +1,10 @@
-# DÉPLOIEMENT : applique l'état du dépôt sur le VPS.
+# DÉPLOIEMENT "push" : GitHub se connecte au VPS et applique l'état du dépôt.
 # Quand : à chaque fusion dans main, à la fin du bootstrap, ou à la main (bouton).
+#
+# DÉSACTIVÉ PAR DÉFAUT : avec install.sh, c'est le serveur qui vient chercher les
+# changements lui-même (service infra-sync), sans aucun secret dans GitHub.
+# Pour utiliser ce workflow à la place : Settings > Secrets and variables > Actions >
+# Variables > New repository variable : DEPLOY_MODE = ci (et les secrets du README).
 name: deploy
 
 on:
@@ -19,7 +24,7 @@ jobs:
   deploy:
     # Garde-fou : seul ton compte déclenche un déploiement.
     # Un push sur main par le compte robot d'Hermes ne déploie rien.
-    if: github.actor == 'etpodex'
+    if: github.actor == 'etpodex' && vars.DEPLOY_MODE == 'ci'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
