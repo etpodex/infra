@@ -1,6 +1,7 @@
 # Valeurs par défaut du rôle base (écrasables dans group_vars/all.yml).
 base_ssh_public_open: false   # true uniquement pendant le bootstrap
 base_packages:
+  - dbus                 # bus système : requis par hostnamectl et timedatectl
   - ufw                  # pare-feu simple
   - fail2ban             # bannit les IP qui ratent trop de connexions
   - unattended-upgrades  # correctifs de sécurité automatiques

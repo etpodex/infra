@@ -12,6 +12,12 @@
     name: "{{ base_packages }}"
     state: present
 
+- name: Démarrer le bus système (D-Bus), absent des installations Debian minimales
+  ansible.builtin.service:
+    name: dbus
+    state: started
+    enabled: true
+
 - name: Nom d'hôte
   ansible.builtin.hostname:
     name: "{{ server_hostname }}"
