@@ -12,6 +12,12 @@
     name: "{{ base_packages }}"
     state: present
 
+- name: Démarrer le bus système (D-Bus), absent des installations Debian minimales
+  ansible.builtin.service:
+    name: dbus
+    state: started
+    enabled: true
+
 - name: Nom d'hôte
   ansible.builtin.hostname:
     name: "{{ server_hostname }}"
@@ -27,6 +33,12 @@
       APT::Periodic::Update-Package-Lists "1";
       APT::Periodic::Unattended-Upgrade "1";
     mode: "0644"
+
+- name: Créer le dossier de réglages de journald (absent sur une Debian minimale)
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
 
 - name: Limiter la taille des journaux système (journald)
   ansible.builtin.copy:
