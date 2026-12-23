@@ -24,10 +24,12 @@ USER root
 # Claude Code télécharge son vrai programme via un paquet "optionnel" par plateforme
 # (@anthropic-ai/claude-code-linux-x64) que l'image n'installait pas : on force
 # --include=optional, sinon il ne reste qu'un fichier provisoire ("exec format error").
+# npm 12 bloque par défaut les scripts d'installation : --allow-scripts autorise
+# UNIQUEMENT celui de Claude Code (moindre privilège), qui copie le vrai programme.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
- && npm install -g --include=optional --ignore-scripts=false "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+ && npm install -g --include=optional --allow-scripts=@anthropic-ai/claude-code "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
  && npm cache clean --force \
  && ln -sf "$(npm prefix -g)/bin/claude" /usr/bin/claude \
  && claude --version

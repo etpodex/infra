@@ -36,11 +36,22 @@
     file_type: directory
   register: stack_apps_on_server
 
+# fileglob n'accepte pas de joker dans un nom de dossier (apps/*/compose.yaml
+# renvoyait toujours une liste vide) : on cherche les compose.yaml avec find,
+# sur la machine qui lance Ansible (là où se trouve le dépôt).
+- name: Chercher les applis présentes dans le dépôt
+  ansible.builtin.find:
+    paths: "{{ playbook_dir }}/../apps"
+    patterns: compose.yaml
+    recurse: true
+    depth: 2
+  delegate_to: localhost
+  become: false
+  register: stack_apps_found
+
 - name: Calculer les applis présentes dans le dépôt
   ansible.builtin.set_fact:
-    stack_apps_in_repo: >-
-      {{ query('ansible.builtin.fileglob', playbook_dir ~ '/../apps/*/compose.yaml')
-         | map('dirname') | map('basename') | list }}
+    stack_apps_in_repo: "{{ stack_apps_found.files | map(attribute='path') | map('dirname') | map('basename') | list }}"
 
 - name: Arrêter les applis qui ne sont plus dans le dépôt
   community.docker.docker_compose_v2:
@@ -65,13 +76,24 @@
 # le dépôt. Il est déchiffré sur la machine GitHub, puis copié en .env (root seul).
 # Mode "local" : install.sh a rangé les secrets dans /etc/infra/secrets/<dossier>/<nom>.env
 # (jamais dans Git). On les recopie au même endroit.
+- name: Chercher les secrets chiffrés du dépôt (mode ci)
+  when: infra_mode == 'ci'
+  ansible.builtin.find:
+    paths: "{{ playbook_dir }}/../secrets"
+    patterns: "*.env"
+    recurse: true
+    depth: 2
+  delegate_to: localhost
+  become: false
+  register: stack_secrets_found
+
 - name: Déchiffrer et installer les secrets (mode ci)
   when: infra_mode == 'ci'
   ansible.builtin.copy:
     content: "{{ lookup('community.sops.sops', item, input_type='dotenv', output_type='dotenv') }}"
     dest: "{{ infra_dir }}/{{ item | dirname | basename }}/{{ item | basename | splitext | first }}/.env"
     mode: "0600"
-  loop: "{{ query('ansible.builtin.fileglob', playbook_dir ~ '/../secrets/*/*.env') }}"
+  loop: "{{ stack_secrets_found.files | map(attribute='path') | list }}"
   loop_control:
     label: "{{ item | dirname | basename }}/{{ item | basename }}"
   no_log: true
