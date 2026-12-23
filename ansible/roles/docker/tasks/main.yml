@@ -16,6 +16,8 @@
       - docker-ce-cli
       - containerd.io
       - docker-compose-plugin
+      - python3-requests   # requis par les modules Ansible community.docker
+      - python3-yaml       # idem (lecture des fichiers compose)
     state: present
     update_cache: true
 
