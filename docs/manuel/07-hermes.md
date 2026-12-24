@@ -55,7 +55,7 @@
 
 **Rôle global** : les réglages d'Hermes. **Quand** : transformé par Ansible, copié dans `/srv/data/hermes/`, puis lu au démarrage d'Hermes.
 
-@@ stack/hermes/config.yaml 1 45
+@@ stack/hermes/config.yaml 1 60
 
 - `provider` désigne qui répond : ici le plugin qui pilote le programme Claude Code. `default: sonnet` est le modèle.
 - `stale_timeout_seconds: 900` : d'après son nom, le délai avant de considérer une réponse comme bloquée, soit 15 minutes.
@@ -64,6 +64,8 @@
 - `public_url` choisit l'adresse selon la présence de TSDProxy.
 - `trusted_proxies: 172.16.0.0/12` est la plage d'adresses habituelle des réseaux Docker.
 - `terminal: local` : les commandes d'Hermes s'exécutent dans son conteneur, donc sans accès à Docker.
+- `kanban` règle le tableau de tâches : une carte à la fois, relecture automatique, et rien ne part de la colonne « triage » sans toi.
+- `skills.auto_load` charge la compétence `dev` dans chaque session, sans la choisir sur la carte.
 - Les mentions `[À VÉRIFIER]` marquent des noms de clés écrits d'après la documentation, sans test préalable.
 
 ## stack/hermes/SOUL.md
@@ -83,6 +85,16 @@
 | Pas de version `latest`, pas de port ouvert | **Rien** : c'est ta relecture |
 
 - La section « Prudence » vise l'**injection de prompt** : une page web qui contiendrait de faux ordres.
+
+## stack/hermes/skills/dev/SKILL.md
+
+**Rôle global** : la méthode imposée à Hermes pour développer une carte du tableau de tâches. **Quand** : chargée au début de chaque session, appliquée seulement aux cartes de développement.
+
+@@ stack/hermes/skills/dev/SKILL.md 1 72
+
+- `OBJECTIF.md` garde le but final **dans un fichier** : chaque nouvel agent le relit, même s'il n'a aucun souvenir des cartes précédentes.
+- Celui qui réalise ne valide pas lui-même son travail. C'est la **séparation des rôles**, comme une PR relue par quelqu'un d'autre.
+- C'est une consigne, pas une barrière technique. Les vraies barrières restent l'absence d'accès à Docker, `check.yml` et ta relecture des PR.
 
 ## stack/hermes/skills/gardien/SKILL.md
 

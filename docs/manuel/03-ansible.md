@@ -85,12 +85,12 @@ Ces fichiers disent à Ansible **où** travailler, **avec quels réglages** et *
 - `ssh_password_auth: false` : le défaut est la valeur **sûre**. On doit faire un effort pour ouvrir, pas pour fermer (*secure by default*).
 - `stack_services` est une **liste**. Le rôle `stack` boucle dessus, dans cet ordre.
 
-### Lignes 47 à 62 : réseau, ECC et gardien
+### Lignes 47 à 65 : réseau, ECC, gardien et dev
 
-@@ ansible/group_vars/all.yml 47 62
+@@ ansible/group_vars/all.yml 47 65
 
 - `server_fqdn` est construit à partir de deux autres variables. Les guillemets sont obligatoires : en YAML, une valeur qui commence par `{` serait prise pour un dictionnaire.
-- `hermes_gardien` est un interrupteur : `false` retire l'agent du serveur au déploiement suivant.
+- `hermes_gardien` et `hermes_dev` sont des interrupteurs : `false` retire la compétence du serveur au déploiement suivant.
 
 ## Qui gagne quand une variable est définie deux fois ?
 
