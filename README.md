@@ -201,6 +201,32 @@ git commit -m "Secrets et réglages initiaux" && git push
 3. `check.yml` vérifie la PR.
 4. Tu relis, tu fusionnes : en moins de 5 minutes le serveur la déploie (`infra-sync`), l'appli apparaît dans Homepage.
 
+## Donner des tâches depuis le téléphone
+
+Hermes a un tableau de tâches (Kanban). Tu écris une carte, il la réalise pendant ton
+absence, puis un second passage, avec une mémoire neuve, la relit avant de la terminer.
+
+**Première fois**, sur le téléphone :
+
+1. Installe **Tailscale**, connecte-toi au même compte et active-le.
+2. Ouvre `https://vps.<ton-réseau>.ts.net:8443` et connecte-toi à Hermes.
+3. Icône en haut à gauche > **Capabilities** > active **Kanban** (à refaire sur chaque appareil).
+
+**Ensuite** : menu **Kanban**, bouton **+** de la colonne **Ready**. Écris le but et à quoi
+tu verras que c'est réussi. Le bouton **New task** du haut crée un brouillon dans **Triage** :
+il attend que tu le déplaces dans **Ready**.
+
+| Colonne | Ce que cela veut dire |
+| --- | --- |
+| **Triage** | Brouillon, rien ne démarre |
+| **Ready** | Prête, Hermes la prend dans la minute (une carte à la fois) |
+| **Running** / **Review** | En cours / en relecture |
+| **Blocked** | Hermes attend ta réponse : écris un commentaire, puis débloque la carte |
+| **Done** | Terminée et relue |
+
+La méthode imposée à Hermes est dans `stack/hermes/skills/dev/SKILL.md`. Le code produit est
+dans `/srv/data/hermes/projets/` sur le serveur. `hermes_dev: false` retire la méthode.
+
 ## Sécurité, en résumé
 
 - **Zero Trust** : aucun port d'administration sur Internet, tout passe par Tailscale.

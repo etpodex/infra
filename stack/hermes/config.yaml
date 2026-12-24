@@ -43,3 +43,18 @@ dashboard:
 # "local" = dans le conteneur d'Hermes lui-même, qui n'a pas accès à Docker.
 terminal:
   backend: local
+
+# ---------- Tableau de tâches (Kanban) ----------
+# ethan ajoute une carte depuis son téléphone ; Hermes la prend dans la minute, la
+# réalise, puis un second passage, avec une mémoire neuve, la relit avant "done".
+kanban:
+  max_in_progress: 1        # une carte à la fois : l'abonnement Claude Pro est partagé
+  review_dispatch: true     # relecture automatique des cartes de la colonne "review"
+  auto_decompose: false     # "triage" reste un brouillon : rien ne part sans ethan
+  default_assignee: default # une carte sans agent désigné revient à Hermes, elle n'attend pas
+  failure_limit: 2          # après 2 échecs de suite, la carte passe en "blocked"
+
+# Compétence chargée d'office : inutile de la choisir sur chaque carte.
+# Un nom vide est ignoré par Hermes (cas hermes_dev: false).
+skills:
+  auto_load: ["{{ 'dev' if hermes_dev else '' }}"]

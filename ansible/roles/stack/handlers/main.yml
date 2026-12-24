@@ -1,0 +1,6 @@
+# Lancé seulement quand une tâche le demande (notify).
+# Hermes lit config.yaml à son démarrage : sans redémarrage, un réglage modifié dans Git
+# ne serait pas pris en compte. Une carte en cours est reprise après le redémarrage.
+- name: Redémarrer Hermes
+  ansible.builtin.command: docker restart hermes
+  changed_when: true
