@@ -33,7 +33,7 @@ La dernière ligne, `PLAY RECAP`, donne les totaux. Un `changed` qui revient à 
 | `--reconfigure` puis Entrée | Efface les jetons déjà donnés | `sudo ./install.sh` sans option pour ajouter un jeton |
 | Réponse autre que `oui` au port SSH | Le port 22 se rouvre sur le Wi-Fi | Taper exactement `oui` |
 | Docker contourne ufw | Un port sans `127.0.0.1` est visible sur le Wi-Fi | Vérifier `ports:` dans chaque PR |
-| `config.yaml` modifié seul | Hermes garde l'ancienne configuration | `sudo docker restart hermes` |
+| `config.yaml` ou `SOUL.md` modifié | Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite | Fusionner quand aucune carte ne tourne |
 | `latest` et cache Docker | Claude Code ne se met pas à jour seul | Fixer une version dans le `Dockerfile` |
 | `check.yml` ne protège pas `stack/` | Hermes peut proposer d'y toucher | Relire, et ajouter `stack/` à la liste |
 | `main` non protégée | Un check rouge n'empêche rien | Activer la protection de branche |

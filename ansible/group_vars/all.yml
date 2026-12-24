@@ -60,3 +60,6 @@ hermes_ecc_marketplace: affaan-m/ECC
 # Agent "gardien" : chaque jour à 8 h, un rapport sur les versions des applis (lecture
 # seule). Compétence dans stack/hermes/skills/gardien/. false = le retirer du serveur.
 hermes_gardien: true
+# Compétence "dev" : méthode imposée aux cartes du tableau de tâches (objectif final,
+# étapes, vérifications). Dans stack/hermes/skills/dev/. false = la retirer du serveur.
+hermes_dev: true

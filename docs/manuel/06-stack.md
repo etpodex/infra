@@ -71,34 +71,36 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - `common.env` nourrit les `${…}` de tous les `compose.yaml`. Il n'y a aucun secret, d'où le mode 0644.
 - `~` colle deux textes en Jinja. `stack_urls` est un dictionnaire choisi selon la présence de TSDProxy.
 
-### Lignes 188 à 213 : la configuration d'Hermes
+### Lignes 188 à 241 : la configuration d'Hermes
 
-@@ ansible/roles/stack/tasks/main.yml 188 213
+@@ ansible/roles/stack/tasks/main.yml 188 241
 
 - `template` remplace les `{{ }}` de `config.yaml`. Avec `copy`, Hermes recevrait les accolades telles quelles.
 - Le propriétaire est l'UID 10000 : Hermes doit pouvoir lire et écrire dans son dossier.
-- **Piège** : Hermes lit `config.yaml` à son démarrage, et cette tâche ne le redémarre pas. Si une PR ne modifie que ce fichier, le conteneur n'est pas recréé. Il faut alors `sudo docker restart hermes`.
+- `notify` demande le redémarrage d'Hermes si l'un des fichiers a changé, car il lit `config.yaml` à son démarrage. Le redémarrage lui-même est décrit dans `handlers/main.yml`, plus bas.
+- `hermes_dev` est un interrupteur : il installe ou retire la compétence `dev`. Le dossier `projets/`, où Hermes range son code, n'est jamais supprimé.
 
-### Lignes 215 à 244 : le lancement
+### Lignes 243 à 277 : le lancement
 
-@@ ansible/roles/stack/tasks/main.yml 215 244
+@@ ansible/roles/stack/tasks/main.yml 243 277
 
 - `docker_compose_v2` avec `state: present` équivaut à `docker compose up -d`. Compose ne recrée que les conteneurs dont la définition, l'image ou le `.env` a changé.
 - `build: always` relance la construction à chaque fois, mais le cache la rend rapide si rien n'a bougé.
+- `meta: flush_handlers` exécute tout de suite les redémarrages demandés, au lieu d'attendre la fin du playbook.
 - `remove_orphans` supprime les conteneurs d'un service retiré du `compose.yaml`.
 - `state: "{{ 'present' if public_apps else 'absent' }}"` : le même interrupteur que pour les ports 80 et 443 du pare-feu.
 - `pull: missing` : télécharger l'image seulement si elle manque.
 
-### Lignes 246 à 263 : le plugin Claude d'Hermes
+### Lignes 279 à 296 : le plugin Claude d'Hermes
 
-@@ ansible/roles/stack/tasks/main.yml 246 263
+@@ ansible/roles/stack/tasks/main.yml 279 296
 
 - `find` cherche le dossier du plugin, et `matched` compte les résultats. Zéro : on installe.
 - `rc` est le code de retour. `failed_when` : échec seulement si le code est mauvais **et** que le message n'est pas « already exists ».
 
-### Lignes 265 à 316 : l'agent gardien
+### Lignes 298 à 349 : l'agent gardien
 
-@@ ansible/roles/stack/tasks/main.yml 265 316
+@@ ansible/roles/stack/tasks/main.yml 298 349
 
 - Deux moitiés opposées : `when: hermes_gardien` installe, `when: not hermes_gardien` retire.
 - `argv` donne la commande mot par mot. C'est plus sûr pour les espaces et les étoiles de `0 8 * * *`.
@@ -106,18 +108,26 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - `'gardien' not in …stdout` : on ne crée la tâche que si elle n'existe pas déjà. C'est l'idempotence.
 - `failed_when: false`, puis un message `debug` : un agent facultatif prévient, mais ne bloque pas le déploiement.
 
-### Lignes 318 à 336 : ECC
+### Lignes 351 à 369 : ECC
 
-@@ ansible/roles/stack/tasks/main.yml 318 336
+@@ ansible/roles/stack/tasks/main.yml 351 369
 
 - Lister, puis installer si le nom est absent. `(… | default(''))` évite une erreur si la tâche précédente a été sautée.
 - Avec `failed_when: false`, un échec serait **silencieux**. Pour vérifier : `sudo docker exec -u 10000 -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes claude plugin list`.
 - ECC ne sert que si on lance `claude` directement : le plugin DirectSDK coupe les plugins de Claude Code quand Hermes répond.
 
-### Lignes 338 à 358 : publier les adresses
+### Lignes 371 à 391 : publier les adresses
 
-@@ ansible/roles/stack/tasks/main.yml 338 358
+@@ ansible/roles/stack/tasks/main.yml 371 391
 
 - `tailscale serve` est un *reverse proxy* : il reçoit en HTTPS et transmet à un port local.
 - `--bg` rend le réglage permanent. `timeout 30` évite un blocage si HTTPS n'est pas activé dans la console.
 - Une boucle avec `register` range un résultat par tour dans `.results`. `selectattr('rc', 'ne', 0)` garde ceux qui ont échoué, et le message ne s'affiche que s'il y en a.
+
+## ansible/roles/stack/handlers/main.yml
+
+**Rôle global** : redémarrer Hermes. **Quand** : seulement si la tâche « Installer la configuration d'Hermes » a changé un fichier.
+
+@@ ansible/roles/stack/handlers/main.yml 1 6
+
+- Un **handler** est une tâche en attente : elle ne s'exécute que si une autre tâche l'appelle par son nom avec `notify`.

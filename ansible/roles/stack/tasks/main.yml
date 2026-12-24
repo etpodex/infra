@@ -203,6 +203,34 @@
     group: "{{ stack_hermes_uid }}"
     mode: "0600"
   loop: [config.yaml, SOUL.md]
+  notify: Redémarrer Hermes
+
+# ---------- Compétence "dev" : méthode des cartes du tableau de tâches ----------
+- name: Dossiers de la compétence dev et des projets
+  ansible.builtin.file:
+    path: "{{ data_dir }}/hermes/{{ item }}"
+    state: directory
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0700"
+  loop: [skills, skills/dev, projets]
+  when: hermes_dev
+
+- name: Installer la compétence dev
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../stack/hermes/skills/dev/SKILL.md"
+    dest: "{{ data_dir }}/hermes/skills/dev/SKILL.md"
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0600"
+  when: hermes_dev
+
+# Les projets déjà créés dans projets/ sont conservés.
+- name: Retirer la compétence dev
+  ansible.builtin.file:
+    path: "{{ data_dir }}/hermes/skills/dev"
+    state: absent
+  when: not hermes_dev
 
 - name: Dossier de la connexion Claude Code d'Hermes
   ansible.builtin.file:
@@ -221,6 +249,11 @@
     build: always          # reconstruit l'image si son Dockerfile a changé (cache Docker)
     remove_orphans: true
   loop: "{{ stack_services_on }}"
+
+# Exécute maintenant le redémarrage demandé si config.yaml ou SOUL.md a changé
+# (voir handlers/main.yml), avant les commandes "docker exec hermes" plus bas.
+- name: Appliquer la nouvelle configuration d'Hermes
+  ansible.builtin.meta: flush_handlers
 
 - name: Arrêter TSDProxy s'il n'a pas de clé
   community.docker.docker_compose_v2:
