@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc du code</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--fond:#fbfbfa;--texte:#22272e;--doux:#5d6672;--trait:#dfe2e6;--accent:#0b6b5d;--surligne:#ffe08a;--code:#eceeef;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fond:#16191d;--texte:#dfe3e8;--doux:#98a2ae;--trait:#2d333b;--accent:#5cc9b5;--surligne:#7a5c00;--code:#262b32;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem}
+body{margin:0;background:var(--fond);color:var(--texte);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;background:var(--fond);border-bottom:1px solid var(--trait)}
+header strong{white-space:nowrap}
+#menu-bouton{display:none}
+button{font:inherit;padding:.45rem .8rem;border:1px solid var(--trait);border-radius:6px;background:var(--fond);color:var(--texte);cursor:pointer}
+#q{flex:1;min-width:0;max-width:34rem;font:inherit;padding:.45rem .8rem;border:1px solid var(--trait);border-radius:6px;background:var(--fond);color:var(--texte)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:grid;grid-template-columns:18rem minmax(0,1fr)}
+nav{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);overflow:auto;padding:1rem;border-right:1px solid var(--trait);font-size:.92rem}
+nav ul{list-style:none;margin:0;padding:0}
+nav ul ul{padding-left:.8rem;margin:.1rem 0 .7rem}
+nav a{display:block;padding:.18rem 0;color:var(--texte);text-decoration:none;overflow-wrap:anywhere}
+nav>ul>li>a{font-weight:600}
+nav ul ul a{color:var(--doux)}
+nav a:hover,nav a.ici{color:var(--accent)}
+main{padding:1rem clamp(1rem,4vw,3rem) 6rem;max-width:62rem;min-width:0}
+section+section{border-top:1px solid var(--trait);margin-top:3rem;padding-top:1rem}
+h1{font-size:1.8rem;line-height:1.25}h2{font-size:1.35rem;margin-top:2.4rem}h3{font-size:1.08rem;margin-top:2rem}
+h1,h2,h3{overflow-wrap:anywhere}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#1d2228;color:#dfe3e8;padding:.9rem 1rem;border-radius:8px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;overflow-wrap:normal;font-size:.84rem}
+pre code a{display:none}
+.co{color:#8fa1b3;font-style:italic}.st,.vs,.ss,.ch{color:#a5d6a7}.kw,.cf{color:#82b7ff}.at,.fu,.bu,.ex{color:#8bd5ca}.va,.dt{color:#f2c17d}.dv,.fl,.bn,.cn{color:#f5a97f}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--trait)}
+mark{background:var(--surligne);color:inherit;border-radius:2px}
+#resultats{list-style:none;padding:0}
+#resultats li{padding:.8rem 0;border-bottom:1px solid var(--trait)}
+#resultats small{color:var(--doux)}
+#resultats p{margin:.2rem 0 0;color:var(--doux);overflow-wrap:anywhere}
+@media(max-width:55rem){
+  .page{display:block}#menu-bouton{display:block}header strong{display:none}
+  nav{display:none;position:fixed;inset:3.6rem 0 0;height:auto;background:var(--fond);border:0;z-index:1}
+  nav.ouvert{display:block}nav a{padding:.4rem 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <button id="menu-bouton" aria-expanded="false" aria-controls="menu">Sommaire</button>
+  <strong>Doc du code</strong>
+  <input id="q" type="search" placeholder="Chercher : demander, ufw, .env…" aria-label="Chercher dans la doc" autocomplete="off">
+</header>
+<div class="page">
+<nav id="menu" aria-label="Sommaire"><ul><!--MENU--></ul></nav>
+<main>
+<div id="recherche" hidden><p id="compte" role="status"></p><ul id="resultats"></ul></div>
+<div id="doc"><!--CORPS--></div>
+</main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// Index : un passage par titre (du titre jusqu'au titre suivant)
+const passages = [];
+for (const s of document.querySelectorAll('section')) {
+  let p;
+  for (const e of s.children) {
+    if (/^H[1-3]$/.test(e.tagName)) {
+      p = {id: e.id || s.id, chapitre: s.dataset.titre, titre: e.textContent, texte: ''};
+      passages.push(p);
+    } else if (p) p.texte += ' ' + e.textContent;
+  }
+}
+for (const p of passages) {
+  p.texte = p.texte.replace(/\s+/g, ' ').normalize('NFC');
+  p.t = simple(p.titre); p.c = simple(p.texte);
+}
+
+function chercher() {
+  const mots = simple($('q').value).split(/\s+/).filter(Boolean);
+  $('recherche').hidden = !mots.length;
+  $('doc').hidden = !!mots.length;
+  if (!mots.length) return;
+  const trouves = passages
+    .filter(p => mots.every(m => p.t.includes(m) || p.c.includes(m)))
+    .sort((a, b) => mots.every(m => b.t.includes(m)) - mots.every(m => a.t.includes(m)));
+  $('compte').textContent = trouves.length ? trouves.length + (trouves.length > 1 ? ' passages' : ' passage')
+    : 'Aucun passage. Essaie un seul mot, ou un nom de fichier.';
+  $('resultats').replaceChildren(...trouves.map(p => {
+    const li = document.createElement('li'), a = document.createElement('a'),
+          c = document.createElement('small'), x = document.createElement('p');
+    a.href = '#' + p.id; a.textContent = p.titre;
+    c.textContent = ' ' + p.chapitre;
+    const i = p.c.indexOf(mots[0]);
+    if (i >= 0) {   // extrait autour du premier mot trouvé
+      const m = document.createElement('mark');
+      m.textContent = p.texte.slice(i, i + mots[0].length);
+      x.append('…' + p.texte.slice(Math.max(0, i - 70), i), m, p.texte.slice(i + mots[0].length, i + 130) + '…');
+    } else x.textContent = p.texte.slice(0, 160) + '…';
+    li.append(a, c, x);
+    return li;
+  }));
+  scrollTo(0, 0);
+}
+$('q').addEventListener('input', chercher);
+
+function menu(ouvert) {
+  $('menu').classList.toggle('ouvert', ouvert);
+  $('menu-bouton').setAttribute('aria-expanded', ouvert);
+}
+$('menu-bouton').addEventListener('click', () => menu(!$('menu').classList.contains('ouvert')));
+
+// Un lien (sommaire ou résultat) ferme la recherche, puis va au passage
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  $('q').value = ''; chercher(); menu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
+  if (e.key === 'Escape') { $('q').value = ''; chercher(); menu(false); }
+});
+
+// Le chapitre affiché est repéré dans le sommaire
+const vue = new IntersectionObserver(l => l.forEach(x => x.isIntersecting &&
+  document.querySelectorAll('nav>ul>li>a').forEach(a => a.classList.toggle('ici', a.hash === '#' + x.target.id))),
+  {rootMargin: '-10% 0px -85% 0px'});
+document.querySelectorAll('section').forEach(s => vue.observe(s));
+</script>
+</body>
+</html>
