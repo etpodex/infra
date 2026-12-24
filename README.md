@@ -71,6 +71,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | --- | --- | --- |
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord de toutes les applis | `https://vps.<ton-réseau>.ts.net` |
+| **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **TSDProxy** | Si tu as donné la clé `tag:apps` : une adresse par appli (`https://hermes.…`, `https://home.…`, `https://hello.…`) | (interne) |
 | **socket-proxy** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
@@ -203,26 +204,26 @@ git commit -m "Secrets et réglages initiaux" && git push
 
 ## Donner des tâches depuis le téléphone
 
-Hermes a un tableau de tâches (Kanban). Tu écris une carte, il la réalise pendant ton
-absence, puis un second passage, avec une mémoire neuve, la relit avant de la terminer.
+L'appli **Tâches** (`apps/taches/`) affiche le tableau de tâches (Kanban) d'Hermes. Tu écris
+une tâche, il la réalise pendant ton absence, puis un second passage, avec une mémoire
+neuve, la relit avant de la terminer.
 
 **Première fois**, sur le téléphone :
 
 1. Installe **Tailscale**, connecte-toi au même compte et active-le.
-2. Ouvre `https://vps.<ton-réseau>.ts.net:8443` et connecte-toi à Hermes.
-3. Icône en haut à gauche > **Capabilities** > active **Kanban** (à refaire sur chaque appareil).
+2. Ouvre `https://vps.<ton-réseau>.ts.net:8443/taches/` et connecte-toi avec l'identifiant d'Hermes.
+3. Menu du navigateur > **Ajouter à l'écran d'accueil**.
 
-**Ensuite** : menu **Kanban**, bouton **+** de la colonne **Ready**. Écris le but et à quoi
-tu verras que c'est réussi. Le bouton **New task** du haut crée un brouillon dans **Triage** :
-il attend que tu le déplaces dans **Ready**.
+| Dans l'appli | Ce que cela veut dire | Colonne d'Hermes |
+| --- | --- | --- |
+| **Hermes attend ta réponse** | Réponds, puis relance | Blocked |
+| **En cours** | Hermes réalise la tâche, ou la relit | Running, Review |
+| **En attente** | Hermes la prendra à son tour, une à la fois | Ready, Todo, Scheduled |
+| **Brouillons** | Rien ne démarre | Triage |
+| **Terminées** | Réalisées et relues | Done |
 
-| Colonne | Ce que cela veut dire |
-| --- | --- |
-| **Triage** | Brouillon, rien ne démarre |
-| **Ready** | Prête, Hermes la prend dans la minute (une carte à la fois) |
-| **Running** / **Review** | En cours / en relecture |
-| **Blocked** | Hermes attend ta réponse : écris un commentaire, puis débloque la carte |
-| **Done** | Terminée et relue |
+L'appli n'envoie pas de notification : il faut l'ouvrir pour voir les réponses. Elle ne
+fonctionne pas avec TSDProxy, qui donne une autre adresse à Hermes.
 
 La méthode imposée à Hermes est dans `stack/hermes/skills/dev/SKILL.md`. Le code produit est
 dans `/srv/data/hermes/projets/` sur le serveur. `hermes_dev: false` retire la méthode.

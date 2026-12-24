@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- La page ne charge que ses propres fichiers et ne parle qu'à sa propre adresse. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121714" media="(prefers-color-scheme: dark)">
+<title>Tâches</title>
+<link rel="manifest" href="/taches/manifest.json">
+<link rel="icon" href="/taches/icone-192.png">
+<link rel="apple-touch-icon" href="/taches/icone-192.png">
+<link rel="stylesheet" href="/taches/style.css">
+</head>
+<body>
+<header>
+  <h1>Tâches</h1>
+  <p id="etat" role="status">Chargement…</p>
+</header>
+<main id="listes"></main>
+<button id="ajouter" class="principal">Nouvelle tâche</button>
+
+<dialog id="nouvelle" aria-labelledby="n-titre">
+  <form id="formulaire">
+    <h2 id="n-titre">Nouvelle tâche</h2>
+    <label>Nom
+      <input name="titre" required maxlength="120" autocomplete="off" placeholder="Appli liste de courses"></label>
+    <label>But
+      <textarea name="but" required rows="4" placeholder="À quoi ça doit servir, avec tes mots"></textarea></label>
+    <label>C'est réussi si…
+      <textarea name="reussi" rows="3" placeholder="Je peux ajouter un article, le cocher, et le retrouver demain"></textarea></label>
+    <p class="erreur" hidden></p>
+    <button class="principal" value="lancer">Lancer</button>
+    <button class="second" value="brouillon">Garder en brouillon</button>
+    <button class="discret" type="button" data-fermer>Annuler</button>
+  </form>
+</dialog>
+
+<dialog id="detail" aria-labelledby="d-titre">
+  <h2 id="d-titre"></h2>
+  <p id="d-statut"></p>
+  <div id="d-contenu"></div>
+  <label id="d-reponse">Ton message à Hermes
+    <textarea rows="3"></textarea></label>
+  <p class="erreur" hidden></p>
+  <div id="d-actions"></div>
+  <button class="discret" type="button" data-fermer>Fermer</button>
+</dialog>
+<script src="/taches/app.js" defer></script>
+</body>
+</html>

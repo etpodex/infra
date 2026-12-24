@@ -116,11 +116,12 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - Avec `failed_when: false`, un échec serait **silencieux**. Pour vérifier : `sudo docker exec -u 10000 -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes claude plugin list`.
 - ECC ne sert que si on lance `claude` directement : le plugin DirectSDK coupe les plugins de Claude Code quand Hermes répond.
 
-### Lignes 371 à 391 : publier les adresses
+### Lignes 371 à 395 : publier les adresses
 
-@@ ansible/roles/stack/tasks/main.yml 371 391
+@@ ansible/roles/stack/tasks/main.yml 371 395
 
 - `tailscale serve` est un *reverse proxy* : il reçoit en HTTPS et transmet à un port local.
+- `--set-path=/taches` range l'appli Tâches sous la même adresse qu'Hermes. Pour le navigateur, c'est donc le même site : elle profite de ta connexion.
 - `--bg` rend le réglage permanent. `timeout 30` évite un blocage si HTTPS n'est pas activé dans la console.
 - Une boucle avec `register` range un résultat par tour dans `.results`. `selectattr('rc', 'ne', 0)` garde ceux qui ont échoué, et le message ne s'affiche que s'il y en a.
 

@@ -16,10 +16,10 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 DEPOT = ICI.parent.parent
 SORTIE = DEPOT / "apps/doc/site/index.html"
-LANGAGES = {".sh": "bash", ".yml": "yaml", ".yaml": "yaml", ".j2": "ini", ".cfg": "ini",
+LANGAGES = {".sh": "bash", ".yml": "yaml", ".yaml": "yaml", ".j2": "ini", ".cfg": "ini", ".js": "javascript",
             ".md": "markdown", ".hujson": "javascript"}
 # Textes et modèles volontairement résumés, ou fichiers de la doc elle-même
-IGNORES = ("README.md", "docs/", "apps/doc/site/", ".sops.yaml")
+IGNORES = ("README.md", "docs/", "apps/doc/site/", "apps/taches/site/", ".sops.yaml")
 
 
 def langage(chemin):

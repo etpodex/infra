@@ -74,6 +74,22 @@
 - `127.0.0.1:8081:8080` se lit « adresse du serveur, port du serveur, port du conteneur ». C'est `tailscale serve` qui la publie ensuite en HTTPS sur le port 8444.
 - La page est fabriquée par `docs/manuel/construire.py`, à partir des fichiers `.md` voisins.
 
+## apps/taches/
+
+**Rôle global** : l'appli de téléphone qui affiche le tableau de tâches d'Hermes. **Quand** : le conteneur est lancé par le rôle `stack` ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
+
+@@ apps/taches/compose.yaml 1 30
+
+- Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle pas à Hermes.
+
+Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utilisée par toutes les autres pour parler à Hermes :
+
+@@ apps/taches/site/app.js 27 45
+
+- `fetch` envoie la demande. Le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
+- Code 401 : tu n'es pas connecté, la page t'envoie vers la connexion d'Hermes.
+- Les textes écrits par l'agent sont affichés avec `textContent`, jamais comme du HTML. C'est la protection contre l'injection de script (**XSS**).
+
 ## stack/tsdproxy/
 
 **Rôle global** : donner une adresse Tailscale à chaque appli. **Quand** : seulement si une clé `tag:apps` a été fournie. Arrêté chez toi.
