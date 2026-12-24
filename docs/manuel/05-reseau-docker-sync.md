@@ -1,0 +1,87 @@
+# Rôles tailscale, docker et autosync
+
+## ansible/roles/tailscale/defaults/main.yml
+
+**Rôle global** : une seule variable, la clé d'enregistrement, vide par défaut. **Quand** : avec le rôle. Seul `bootstrap.yml` lui donne une valeur.
+
+@@ ansible/roles/tailscale/defaults/main.yml 1 2
+
+## ansible/roles/tailscale/tasks/main.yml
+
+**Rôle global** : installer Tailscale et garantir que le serveur est connecté. **Quand** : après `base` et `homelab`.
+
+### Lignes 1 à 26 : installer sans conflit
+
+@@ ansible/roles/tailscale/tasks/main.yml 1 26
+
+- `stat` examine un fichier sans y toucher. `register` garde le résultat, utilisé juste après par `when: not tailscale_list.stat.exists`.
+- Chez toi, `install.sh` a déjà ajouté le dépôt : la 2e tâche apparaît donc en `skipping` dans le journal.
+- `ansible_facts` contient ce qu'Ansible a appris de la machine au début (la tâche *Gathering Facts*). `| lower` met en minuscules : `Debian` devient `debian`, comme dans l'URL.
+- `signed_by` donne la clé GPG : apt refuse un paquet qui n'est pas signé par Tailscale.
+
+### Lignes 28 à 51 : démarrer et connecter
+
+@@ ansible/roles/tailscale/tasks/main.yml 28 51
+
+- `failed_when: false` sur la lecture d'état : un Tailscale arrêté n'est pas une erreur ici, c'est une information.
+- Le `when: >` teste deux cas : la commande a échoué, **ou** l'état n'est pas `Running`. Python s'arrête au premier `or` vrai, donc on ne lit jamais un JSON vide.
+- `--advertise-tags=tag:vps` donne une étiquette. Ton serveur s'est connecté avec `install.sh`, qui ne la met pas.
+- `no_log: true` masque toute la tâche, car la clé est dans la commande.
+
+## ansible/roles/docker/tasks/main.yml
+
+**Rôle global** : installer Docker depuis son dépôt officiel et le régler. **Quand** : après `tailscale`.
+
+### Lignes 1 à 22 : installer
+
+@@ ansible/roles/docker/tasks/main.yml 1 22
+
+- `deb822_repository` crée un fichier `docker.sources`, le format moderne des dépôts apt.
+- `docker-ce` est le moteur, `docker-ce-cli` la commande, `containerd.io` ce qui exécute vraiment les conteneurs, `docker-compose-plugin` la commande `docker compose`.
+- Les deux paquets `python3-…` servent aux modules Ansible, pas à Docker (PR #5).
+
+### Lignes 24 à 44 : régler et démarrer
+
+@@ ansible/roles/docker/tasks/main.yml 24 44
+
+- 10 Mo × 3 fichiers = 30 Mo de logs au maximum **par conteneur**.
+- `no-new-privileges` : un programme du conteneur ne peut pas gagner de droits en route.
+- `live-restore` : les conteneurs survivent au redémarrage du démon Docker.
+- Le dernier commentaire est essentiel : le groupe `docker` équivaut à root. Il suffirait de monter le disque du serveur dans un conteneur.
+
+## ansible/roles/docker/handlers/main.yml
+
+**Rôle global** : redémarrer Docker si `daemon.json` a changé. **Quand** : au moment où Ansible vide la liste des handlers, donc après le lancement des conteneurs.
+
+@@ ansible/roles/docker/handlers/main.yml 1 4
+
+## ansible/roles/autosync/
+
+**Rôle global** : installer le minuteur qui rend le serveur autonome. **Quand** : dernier rôle, seulement si `infra_mode == 'local'`.
+
+### defaults/main.yml et handlers/main.yml
+
+@@ ansible/roles/autosync/defaults/main.yml 1 2
+@@ ansible/roles/autosync/handlers/main.yml 1 3
+
+- `daemon_reload` : systemd garde ses fichiers en mémoire, il faut lui demander de les relire.
+- **Attention** si tu mets `autosync_enabled: false` par une PR : le serveur l'applique, puis **n'écoute plus GitHub**. Pour réactiver, il faudra faire `git pull` et `sudo ./install.sh --apply` à la main.
+
+### tasks/main.yml
+
+@@ ansible/roles/autosync/tasks/main.yml 1 36
+
+- `template` remplace les `{{ }}` du modèle, `copy` écrit le texte de la tâche.
+- `OnBootSec=2min` : 2 minutes après l'allumage. `OnUnitActiveSec=5min` : 5 minutes après le dernier lancement.
+- `RandomizedDelaySec=30` ajoute un délai au hasard, de 0 à 30 secondes. Utile quand beaucoup de serveurs visent le même service.
+- `flush_handlers` fait tourner les handlers **maintenant** : il faut que systemd connaisse le minuteur avant de l'activer.
+- `state: "{{ 'started' if … }}"` : une seule variable pilote les deux paramètres.
+
+### templates/infra-sync.service.j2
+
+@@ ansible/roles/autosync/templates/infra-sync.service.j2 1 11
+
+- `Type=oneshot` : le programme fait son travail et se termine. Ce n'est pas un service permanent.
+- `After` règle l'**ordre**, `Wants` demande que l'autre unité soit lancée. L'un sans l'autre ne suffit pas.
+- `{{ infra_repo_dir }}` apparaît deux fois : le chemin du script, puis son argument `$1`.
+- Pas de `User=` : le service tourne en root, nécessaire pour Ansible.
