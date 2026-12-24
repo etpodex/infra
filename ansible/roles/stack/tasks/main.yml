@@ -370,14 +370,15 @@
 
 # ---------- Adresses HTTPS privées du serveur (tailscale serve) ----------
 # Tailscale publie, dans TON réseau seulement, les services écoutant sur 127.0.0.1,
-# avec un vrai certificat HTTPS. Ports HTTPS autorisés par Tailscale : 443, 8443, 10000.
+# avec un vrai certificat HTTPS.
 # timeout : si HTTPS n'est pas activé dans la console Tailscale, la commande attendrait.
-- name: Publier le tableau de bord, Hermes et les logs dans le réseau Tailscale
+- name: Publier le tableau de bord, Hermes, les logs et la doc dans le réseau Tailscale
   ansible.builtin.command: "timeout 30 tailscale serve --bg --https={{ item.https }} http://127.0.0.1:{{ item.port }}"
   loop:
     - { https: 443, port: 3000 }     # Homepage
     - { https: 8443, port: 9120 }    # Hermes (interface web)
     - { https: 10000, port: 8080 }   # Dozzle
+    - { https: 8444, port: 8081 }    # Doc du code (apps/doc)
   register: stack_ts_serve
   changed_when: false
   failed_when: false

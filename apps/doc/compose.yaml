@@ -1,0 +1,27 @@
+# Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).
+# Adresse privée : https://<serveur>:8444, publiée par "tailscale serve" (rôle stack).
+
+services:
+  doc:
+    image: busybox:1.37.0              # contient un mini serveur web (httpd)
+    command: httpd -f -p 8080 -h /www  # -f : reste au premier plan ; -h : dossier servi
+    user: "65534:65534"                # "nobody" : aucun droit particulier
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 32m
+    volumes:
+      - ./site:/www:ro                 # la page, en lecture seule
+    ports: ["127.0.0.1:8081:8080"]     # invisible du Wi-Fi, seul Tailscale la publie
+    networks: [apps]
+    labels:
+      homepage.group: Mes applis
+      homepage.name: Doc du code
+      homepage.icon: mdi-book-open-variant
+      homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8444
+      homepage.description: Le code expliqué bloc par bloc
+
+networks:
+  apps:
+    external: true
