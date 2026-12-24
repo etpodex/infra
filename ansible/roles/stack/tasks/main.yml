@@ -245,17 +245,20 @@
 
 # ---------- Plugin Claude d'Hermes ----------
 # Installé dans le volume de données d'Hermes, donc une seule fois.
-- name: Lister les plugins d'Hermes
-  ansible.builtin.command: docker exec hermes hermes plugins list
-  register: stack_hermes_plugins
-  changed_when: false
+# On regarde le dossier plutôt que "hermes plugins list" : cette liste tronque les noms
+# longs, ce qui relançait un téléchargement (donc un échec sans réseau) à chaque fois.
+- name: Chercher le plugin Claude Subscription DirectSDK déjà installé
+  ansible.builtin.find:
+    paths: "{{ data_dir }}/hermes/plugins"
+    patterns: "claude-subscription-directsdk*"
+    file_type: directory
+  register: stack_directsdk_dir
 
 - name: Installer le plugin Claude Subscription DirectSDK
   ansible.builtin.command: docker exec hermes hermes plugins install claude-subscription-directsdk
-  when: "'claude-subscription-directsdk' not in stack_hermes_plugins.stdout"
+  when: stack_directsdk_dir.matched == 0
   register: stack_directsdk
-  # La liste d'Hermes peut tronquer les noms longs : si le plugin est déjà là,
-  # l'installation répond "already exists". Ce n'est pas une erreur.
+  # "already exists" = le plugin est déjà là : ce n'est pas une erreur.
   changed_when: stack_directsdk.rc == 0
   failed_when: stack_directsdk.rc != 0 and 'already exists' not in stack_directsdk.stdout
 
