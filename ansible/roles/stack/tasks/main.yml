@@ -372,13 +372,17 @@
 # Tailscale publie, dans TON réseau seulement, les services écoutant sur 127.0.0.1,
 # avec un vrai certificat HTTPS.
 # timeout : si HTTPS n'est pas activé dans la console Tailscale, la commande attendrait.
-- name: Publier le tableau de bord, Hermes, les logs et la doc dans le réseau Tailscale
-  ansible.builtin.command: "timeout 30 tailscale serve --bg --https={{ item.https }} http://127.0.0.1:{{ item.port }}"
+- name: Publier le tableau de bord, Hermes, les logs, la doc et les tâches dans le réseau Tailscale
+  ansible.builtin.command: >-
+    timeout 30 tailscale serve --bg --https={{ item.https }} --set-path={{ item.path | default('/') }}
+    http://127.0.0.1:{{ item.port }}
   loop:
     - { https: 443, port: 3000 }     # Homepage
     - { https: 8443, port: 9120 }    # Hermes (interface web)
     - { https: 10000, port: 8080 }   # Dozzle
     - { https: 8444, port: 8081 }    # Doc du code (apps/doc)
+    # Tâches (apps/taches) : même adresse qu'Hermes, pour profiter de sa connexion
+    - { https: 8443, port: 8082, path: /taches }
   register: stack_ts_serve
   changed_when: false
   failed_when: false

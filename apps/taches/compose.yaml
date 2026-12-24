@@ -1,0 +1,30 @@
+# Appli « Tâches » : le tableau de tâches d'Hermes, en français, pensé pour le téléphone.
+# Adresse privée : https://<serveur>:8443/taches/, publiée par "tailscale serve" (rôle stack).
+#
+# Ce conteneur ne sert que des fichiers fixes. C'est le navigateur qui parle à Hermes, avec
+# la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.
+
+services:
+  taches:
+    image: busybox:1.37.0              # contient un mini serveur web (httpd)
+    command: httpd -f -p 8080 -h /www  # -f : reste au premier plan ; -h : dossier servi
+    user: "65534:65534"                # "nobody" : aucun droit particulier
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 32m
+    volumes:
+      - ./site:/www:ro                 # les pages, en lecture seule
+    ports: ["127.0.0.1:8082:8080"]     # invisible du Wi-Fi, seul Tailscale la publie
+    networks: [apps]
+    labels:
+      homepage.group: Mes applis
+      homepage.name: Tâches
+      homepage.icon: mdi-checkbox-marked-circle-outline
+      homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/
+      homepage.description: Donner du travail à Hermes
+
+networks:
+  apps:
+    external: true

@@ -1,0 +1,69 @@
+/* Couleurs : une seule palette, redéfinie en mode sombre. */
+:root {
+  color-scheme: light dark;
+  --fond: #f3f5f1; --carte: #ffffff; --texte: #18211c; --doux: #5a675f; --trait: #d5dcd5;
+  --accent: #17603f; --sur-accent: #ffffff; --alerte: #a13d0c; --fond-alerte: #fdeee3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #121714; --carte: #1c2420; --texte: #e8eee9; --doux: #9fada4; --trait: #303b35;
+    --accent: #7fd0a5; --sur-accent: #0c2418; --alerte: #ffb086; --fond-alerte: #35231a;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  font: 1rem/1.45 system-ui, sans-serif; background: var(--fond); color: var(--texte);
+  max-width: 40rem; margin: 0 auto;
+  padding: calc(1.25rem + env(safe-area-inset-top)) 1rem calc(6.5rem + env(safe-area-inset-bottom));
+}
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
+#etat, #d-statut { color: var(--doux); font-size: .9375rem; }
+#etat.erreur { color: var(--alerte); }
+
+.carte {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  background: var(--carte); border: 1px solid var(--trait); border-radius: .75rem;
+  padding: .875rem 1rem; margin-bottom: .5rem;
+}
+.carte strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.carte span {
+  color: var(--doux); font-size: .9375rem; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.carte.attend { background: var(--fond-alerte); border-color: var(--alerte); }
+.carte.attend span { color: var(--texte); }
+.vide { color: var(--doux); padding: 2.5rem 0; }
+
+button { -webkit-tap-highlight-color: transparent; font: inherit; min-height: 3rem; border-radius: .75rem; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.principal { background: var(--accent); color: var(--sur-accent); border: 0; font-weight: 600; }
+.second { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.discret { background: transparent; color: var(--doux); border: 0; }
+#ajouter {
+  position: fixed; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  max-width: 38rem; margin: 0 auto;
+}
+
+dialog {
+  width: 100%; max-width: 40rem; max-height: 92dvh; overflow-y: auto; margin: auto auto 0;
+  border: 0; border-radius: 1rem 1rem 0 0; background: var(--fond); color: var(--texte);
+  padding: 1.25rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog button { width: 100%; margin-top: .5rem; }
+label { display: block; margin-top: 1rem; font-weight: 600; }
+input, textarea {
+  display: block; width: 100%; margin-top: .375rem; padding: .75rem; font: inherit; font-weight: 400;
+  color: inherit; background: var(--carte); border: 1px solid var(--trait); border-radius: .625rem;
+  resize: vertical;
+}
+::placeholder { color: var(--doux); opacity: 1; }
+p.erreur { color: var(--alerte); margin-top: .75rem; }
+.texte { white-space: pre-wrap; overflow-wrap: anywhere; }
+.message { border-top: 1px solid var(--trait); padding: .625rem 0; }
+.message small { color: var(--doux); display: block; }
+#d-contenu a { color: var(--accent); display: block; padding: .5rem 0; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
