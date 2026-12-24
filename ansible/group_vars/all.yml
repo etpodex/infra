@@ -57,3 +57,6 @@ server_fqdn: "{{ server_hostname }}.{{ tailnet_domain }}"
 # Code tiers : mettre false pour ne pas l'installer.
 hermes_ecc: true
 hermes_ecc_marketplace: affaan-m/ECC
+# Agent "gardien" : chaque jour à 8 h, un rapport sur les versions des applis (lecture
+# seule). Compétence dans stack/hermes/skills/gardien/. false = le retirer du serveur.
+hermes_gardien: true

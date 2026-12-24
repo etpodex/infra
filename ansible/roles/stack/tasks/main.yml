@@ -259,6 +259,59 @@
   changed_when: stack_directsdk.rc == 0
   failed_when: stack_directsdk.rc != 0 and 'already exists' not in stack_directsdk.stdout
 
+# ---------- Agent "gardien" : rapport quotidien des versions, en lecture seule ----------
+# Une compétence (SKILL.md) + une tâche planifiée d'Hermes. hermes_gardien: false retire les deux.
+- name: Dossiers de la compétence gardien
+  ansible.builtin.file:
+    path: "{{ data_dir }}/hermes/{{ item }}"
+    state: directory
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0700"
+  loop: [skills, skills/gardien]
+  when: hermes_gardien
+
+- name: Installer la compétence gardien
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../stack/hermes/skills/gardien/SKILL.md"
+    dest: "{{ data_dir }}/hermes/skills/gardien/SKILL.md"
+    owner: "{{ stack_hermes_uid }}"
+    group: "{{ stack_hermes_uid }}"
+    mode: "0600"
+  when: hermes_gardien
+
+- name: Lister les tâches planifiées d'Hermes
+  ansible.builtin.command: docker exec -u {{ stack_hermes_uid }} hermes hermes cron list
+  register: stack_hermes_cron
+  changed_when: false
+  failed_when: false   # un agent facultatif ne doit pas bloquer tout le déploiement
+
+- name: Planifier le gardien tous les jours à 8 h
+  ansible.builtin.command:
+    argv: [docker, exec, -u, "{{ stack_hermes_uid }}", hermes, hermes, cron, create, "0 8 * * *",
+           "Fais le rapport du gardien.", --name, gardien, --skill, gardien,
+           --deliver, local, --timezone, Europe/Paris]
+  when: hermes_gardien and stack_hermes_cron.rc == 0 and 'gardien' not in stack_hermes_cron.stdout
+  register: stack_gardien
+  changed_when: stack_gardien.rc == 0
+  failed_when: false
+
+- name: Signaler que le gardien n'a pas pu être planifié
+  ansible.builtin.debug:
+    msg: "Gardien non planifié : {{ stack_gardien.stderr | default(stack_hermes_cron.stderr, true) }}"
+  when: hermes_gardien and (stack_hermes_cron.rc != 0 or (stack_gardien.rc | default(0)) != 0)
+
+- name: Retirer la tâche du gardien
+  ansible.builtin.command: docker exec -u {{ stack_hermes_uid }} hermes hermes cron remove gardien
+  when: not hermes_gardien and 'gardien' in stack_hermes_cron.stdout
+  changed_when: true
+
+- name: Retirer la compétence gardien
+  ansible.builtin.file:
+    path: "{{ data_dir }}/hermes/skills/gardien"
+    state: absent
+  when: not hermes_gardien
+
 # ---------- ECC (Everything Claude Code) dans le Claude Code d'Hermes ----------
 # [À VÉRIFIER] au 1er déploiement : sous-commandes "claude plugin" de la version installée.
 - name: Lister les plugins Claude Code d'Hermes
