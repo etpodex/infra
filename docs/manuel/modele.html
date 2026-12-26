@@ -155,7 +155,9 @@ chapitres.forEach((s, n) => {
 
 // L'adresse (#...) décide du chapitre affiché : liens directs et bouton Retour compris
 function afficher() {
-  const cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  let ancre = location.hash.slice(1);
+  try { ancre = decodeURIComponent(ancre); } catch {}   // adresse mal formée : gardée telle quelle
+  const cible = document.getElementById(ancre);
   const actif = cible?.closest('#doc>section') || chapitres[0];
   chapitres.forEach((s, n) => {
     const ici = s === actif;
@@ -174,7 +176,8 @@ afficher();
 $('onglets').addEventListener('keydown', e => {
   const n = onglets.indexOf(e.target), total = onglets.length;
   const vers = {ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: total - 1}[e.key];
-  if (n < 0 || vers === undefined) return;
+  // avec Alt, Ctrl, Cmd ou Maj, la touche reste au navigateur (Alt+← = Retour)
+  if (n < 0 || vers === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   const a = onglets[(vers + total) % total];
   a.focus({preventScroll: true});
