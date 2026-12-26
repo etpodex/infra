@@ -6,28 +6,38 @@
 <title>Doc du code</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--fond:#fbfbfa;--texte:#22272e;--doux:#5d6672;--trait:#dfe2e6;--accent:#0b6b5d;--surligne:#ffe08a;--code:#eceeef;color-scheme:light}
+:root{--fond:#fbfbfa;--texte:#22272e;--doux:#5d6672;--trait:#dfe2e6;--accent:#0b6b5d;--surligne:#ffe08a;--code:#eceeef;color-scheme:light;--haut:6.4rem}
 @media(prefers-color-scheme:dark){:root{--fond:#16191d;--texte:#dfe3e8;--doux:#98a2ae;--trait:#2d333b;--accent:#5cc9b5;--surligne:#7a5c00;--code:#262b32;color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-padding-top:4.5rem}
+html{scroll-padding-top:calc(var(--haut) + .9rem)}
 body{margin:0;background:var(--fond);color:var(--texte);font:1rem/1.6 system-ui,sans-serif}
 a{color:var(--accent)}
-header{position:sticky;top:0;z-index:2;display:flex;gap:.6rem;align-items:center;padding:.6rem 1rem;background:var(--fond);border-bottom:1px solid var(--trait)}
+header{position:sticky;top:0;z-index:2;height:var(--haut);background:var(--fond);border-bottom:1px solid var(--trait)}
+.barre{display:flex;gap:.6rem;align-items:center;height:3.6rem;padding:0 1rem}
+#onglets{position:relative;display:flex;gap:.2rem;height:calc(var(--haut) - 3.6rem - 1px);padding:0 .5rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#onglets a{flex:none;display:flex;align-items:center;padding:0 .8rem;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;color:var(--doux);font-size:.92rem;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s,border-color .15s}
+#onglets a:hover{color:var(--texte);background:var(--code)}
+#onglets a:focus-visible{outline-offset:-2px}
+#onglets a[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.pied{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:3rem}
+.pied a{padding:.6rem .9rem;border:1px solid var(--trait);border-radius:8px;text-decoration:none}
+.pied a:hover{border-color:var(--accent);background:var(--code)}
+.suivant{margin-left:auto;text-align:right}
 header strong{white-space:nowrap}
 #menu-bouton{display:none}
 button{font:inherit;padding:.45rem .8rem;border:1px solid var(--trait);border-radius:6px;background:var(--fond);color:var(--texte);cursor:pointer}
 #q{flex:1;min-width:0;max-width:34rem;font:inherit;padding:.45rem .8rem;border:1px solid var(--trait);border-radius:6px;background:var(--fond);color:var(--texte)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .page{display:grid;grid-template-columns:18rem minmax(0,1fr)}
-nav{position:sticky;top:3.6rem;height:calc(100vh - 3.6rem);overflow:auto;padding:1rem;border-right:1px solid var(--trait);font-size:.92rem}
+nav{position:sticky;top:var(--haut);height:calc(100vh - var(--haut));overflow:auto;padding:1rem;border-right:1px solid var(--trait);font-size:.92rem}
 nav ul{list-style:none;margin:0;padding:0}
 nav ul ul{padding-left:.8rem;margin:.1rem 0 .7rem}
+nav>ul>li:not(.ici)>ul{display:none}
 nav a{display:block;padding:.18rem 0;color:var(--texte);text-decoration:none;overflow-wrap:anywhere}
 nav>ul>li>a{font-weight:600}
 nav ul ul a{color:var(--doux)}
-nav a:hover,nav a.ici{color:var(--accent)}
+nav a:hover,nav li.ici>a{color:var(--accent)}
 main{padding:1rem clamp(1rem,4vw,3rem) 6rem;max-width:62rem;min-width:0}
-section+section{border-top:1px solid var(--trait);margin-top:3rem;padding-top:1rem}
 h1{font-size:1.8rem;line-height:1.25}h2{font-size:1.35rem;margin-top:2.4rem}h3{font-size:1.08rem;margin-top:2rem}
 h1,h2,h3{overflow-wrap:anywhere}
 code{font:.88em ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
@@ -44,16 +54,19 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 #resultats p{margin:.2rem 0 0;color:var(--doux);overflow-wrap:anywhere}
 @media(max-width:55rem){
   .page{display:block}#menu-bouton{display:block}header strong{display:none}
-  nav{display:none;position:fixed;inset:3.6rem 0 0;height:auto;background:var(--fond);border:0;z-index:1}
+  nav{display:none;position:fixed;inset:var(--haut) 0 0;height:auto;background:var(--fond);border:0;z-index:1}
   nav.ouvert{display:block}nav a{padding:.4rem 0}
 }
 </style>
 </head>
 <body>
 <header>
+ <div class="barre">
   <button id="menu-bouton" aria-expanded="false" aria-controls="menu">Sommaire</button>
   <strong>Doc du code</strong>
   <input id="q" type="search" placeholder="Chercher : demander, ufw, .env…" aria-label="Chercher dans la doc" autocomplete="off">
+ </div>
+ <div id="onglets" role="tablist" aria-label="Chapitres"></div>
 </header>
 <div class="page">
 <nav id="menu" aria-label="Sommaire"><ul><!--MENU--></ul></nav>
@@ -116,22 +129,73 @@ function menu(ouvert) {
 }
 $('menu-bouton').addEventListener('click', () => menu(!$('menu').classList.contains('ouvert')));
 
-// Un lien (sommaire ou résultat) ferme la recherche, puis va au passage
+// Onglets : un par chapitre, un seul chapitre affiché à la fois
+const chapitres = [...document.querySelectorAll('#doc>section')];
+const onglets = chapitres.map((s, n) => {
+  const a = document.createElement('a');
+  a.id = 'onglet' + n; a.href = '#' + s.id; a.textContent = s.dataset.titre;
+  a.setAttribute('role', 'tab'); a.setAttribute('aria-controls', s.id);
+  s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', a.id);
+  $('onglets').append(a);
+  return a;
+});
+// Précédent / Suivant (ajoutés après l'index, pour que la recherche les ignore)
+chapitres.forEach((s, n) => {
+  const pied = document.createElement('p');
+  pied.className = 'pied';
+  for (const [i, classe, avant, apres] of [[n - 1, 'precedent', '← ', ''], [n + 1, 'suivant', '', ' →']]) {
+    if (!chapitres[i]) continue;
+    const a = document.createElement('a');
+    a.href = '#' + chapitres[i].id; a.className = classe;
+    a.textContent = avant + chapitres[i].dataset.titre + apres;
+    pied.append(a);
+  }
+  s.append(pied);
+});
+
+// L'adresse (#...) décide du chapitre affiché : liens directs et bouton Retour compris
+function afficher() {
+  let ancre = location.hash.slice(1);
+  try { ancre = decodeURIComponent(ancre); } catch {}   // adresse mal formée : gardée telle quelle
+  const cible = document.getElementById(ancre);
+  const actif = cible?.closest('#doc>section') || chapitres[0];
+  chapitres.forEach((s, n) => {
+    const ici = s === actif;
+    s.hidden = !ici;
+    onglets[n].setAttribute('aria-selected', ici);
+    onglets[n].tabIndex = ici ? 0 : -1;
+    document.querySelector('nav>ul').children[n].classList.toggle('ici', ici);
+    if (ici) $('onglets').scrollLeft = onglets[n].offsetLeft - ($('onglets').clientWidth - onglets[n].offsetWidth) / 2;
+  });
+  if (cible && cible !== actif) cible.scrollIntoView();
+  else scrollTo(0, 0);
+}
+addEventListener('hashchange', afficher);
+afficher();
+
+$('onglets').addEventListener('keydown', e => {
+  const n = onglets.indexOf(e.target), total = onglets.length;
+  const vers = {ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: total - 1}[e.key];
+  // avec Alt, Ctrl, Cmd ou Maj, la touche reste au navigateur (Alt+← = Retour)
+  if (n < 0 || vers === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const a = onglets[(vers + total) % total];
+  a.focus({preventScroll: true});
+  history.pushState(null, '', a.hash);   // changer location.hash ferait perdre le focus
+  afficher();
+});
+
+// Un lien (onglet, sommaire ou résultat) ferme la recherche, puis va au passage
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   $('q').value = ''; chercher(); menu(false);
+  if (a.hash === location.hash) afficher();   // même adresse : pas de "hashchange"
 });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
   if (e.key === 'Escape') { $('q').value = ''; chercher(); menu(false); }
 });
-
-// Le chapitre affiché est repéré dans le sommaire
-const vue = new IntersectionObserver(l => l.forEach(x => x.isIntersecting &&
-  document.querySelectorAll('nav>ul>li>a').forEach(a => a.classList.toggle('ici', a.hash === '#' + x.target.id))),
-  {rootMargin: '-10% 0px -85% 0px'});
-document.querySelectorAll('section').forEach(s => vue.observe(s));
 </script>
 </body>
 </html>

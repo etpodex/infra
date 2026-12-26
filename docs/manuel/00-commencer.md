@@ -15,6 +15,7 @@ Cette doc montre le vrai code du dépôt, bloc par bloc, avec l'explication just
 | GitHub Actions | Comprendre le check vert ou rouge |
 | Secrets et règles | Savoir ce qui ne doit jamais entrer dans Git |
 | Maîtriser | Relire une PR, éviter les pièges, faire les exercices |
+| Carte du dépôt et des applis | Retrouver un fichier, une appli ou son adresse |
 
 **Méthode conseillée** : lis le bloc de code, essaie de deviner ce qu'il fait, puis seulement après lis l'explication.
 
