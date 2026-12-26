@@ -4,6 +4,7 @@ Cette doc montre le vrai code du dépôt, bloc par bloc, avec l'explication just
 
 | Chapitre | Ce que tu sauras faire après |
 | --- | --- |
+| Comprendre en schémas | Raconter ce qui se passe quand tu cliques sur « Installer » |
 | install.sh | Suivre l'installation du début à la fin, et lire du Bash sérieux |
 | Scripts | Expliquer comment le serveur se met à jour |
 | Ansible, les bases | Savoir où une variable est définie, et laquelle gagne |
@@ -18,6 +19,8 @@ Cette doc montre le vrai code du dépôt, bloc par bloc, avec l'explication just
 | Carte du dépôt et des applis | Retrouver un fichier, une appli ou son adresse |
 
 **Méthode conseillée** : lis le bloc de code, essaie de deviner ce qu'il fait, puis seulement après lis l'explication.
+
+**Tu préfères voir ?** Le chapitre suivant explique tout avec [onze schémas à manipuler](#schema-carte).
 
 ## Qui remplace quoi ?
 

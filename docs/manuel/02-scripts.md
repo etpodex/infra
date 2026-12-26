@@ -1,5 +1,7 @@
 # Les scripts, ligne par ligne
 
+**En schéma** : [le trajet d'un clic](#schema-clic).
+
 Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur ton PC.
 
 ## scripts/infra-sync.sh

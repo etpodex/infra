@@ -1,5 +1,7 @@
 # Rôles tailscale, docker et synchro
 
+**En schéma** : [le trajet d'un clic](#schema-clic), [qui peut entrer](#schema-acces).
+
 ## ansible/roles/tailscale/defaults/main.yml
 
 **Rôle global** : une seule variable, la clé d'enregistrement, vide par défaut. **Quand** : avec le rôle. Seul `bootstrap.yml` lui donne une valeur.

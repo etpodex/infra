@@ -4,6 +4,9 @@
 Quand : à la main, après avoir changé un fichier .md ou le code expliqué.
 Usage : python3 docs/manuel/construire.py     (il faut pandoc)
 
+Les schémas interactifs viennent de docs/manuel/schemas/ : contenu.js (les textes),
+moteur.js (le dessin) et style.css.
+
 Une ligne "@@ fichier début fin" dans un .md est remplacée par ces lignes du vrai
 fichier. Le script signale les lignes de code qu'aucun chapitre ne montre : c'est
 souvent le signe que les numéros sont à mettre à jour.
@@ -55,6 +58,8 @@ def main():
     for n, fichier in enumerate(sorted(ICI.glob("[0-9]*.md"))):
         page = pandoc(inserer_code(fichier.read_text(encoding="utf-8"), montrees),
                       f"--id-prefix=c{n}-", "--wrap=none")
+        # pandoc préfixe aussi les liens vers les schémas, qui eux n'ont pas de préfixe
+        page = page.replace(f'href="#c{n}-schema-', 'href="#schema-')
         titre = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)[1]
         titre = html.escape(html.unescape(re.sub(r"<[^>]+>", "", titre)))
         sous = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>'
@@ -63,6 +68,9 @@ def main():
         corps.append(f'<section id="chap{n}" data-titre="{titre}">{page}</section>')
 
     modele = (ICI / "modele.html").read_text(encoding="utf-8")
+    schemas = {f: (ICI / "schemas" / f).read_text(encoding="utf-8") for f in ("style.css", "contenu.js", "moteur.js")}
+    modele = (modele.replace("/*SCHEMAS-STYLE*/", schemas["style.css"])
+                    .replace("/*SCHEMAS-CODE*/", schemas["contenu.js"] + schemas["moteur.js"]))
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(modele.replace("<!--MENU-->", "".join(menu))
                             .replace("<!--CORPS-->", "\n".join(corps)), encoding="utf-8")

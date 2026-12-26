@@ -57,7 +57,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
   nav{display:none;position:fixed;inset:var(--haut) 0 0;height:auto;background:var(--fond);border:0;z-index:1}
   nav.ouvert{display:block}nav a{padding:.4rem 0}
 }
-</style>
+/*SCHEMAS-STYLE*/</style>
 </head>
 <body>
 <header>
@@ -75,6 +75,11 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <div id="doc"><!--CORPS--></div>
 </main>
 </div>
+<script>
+{
+/*SCHEMAS-CODE*/
+}
+</script>
 <script>
 const $ = id => document.getElementById(id);
 const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

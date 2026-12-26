@@ -1,5 +1,7 @@
 # GitHub Actions, ligne par ligne
 
+**En schéma** : [le chemin d'une PR](#schema-pr).
+
 Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine jetable chacun), qui contiennent des **steps** (étapes). Une étape utilise soit `uses:` (une action toute faite), soit `run:` (des commandes).
 
 ## .github/workflows/check.yml
