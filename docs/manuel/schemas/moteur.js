@@ -126,7 +126,7 @@ dessins.trajet = (hote, nom) => {
       const etat = id === e.ou ? (e.ko ? 'ko' : 'actif') : vus.includes(id) ? 'vu' : '';
       c.dataset.etat = etat;
       c.disabled = !utiles.has(id);
-      c.querySelector('.marque').textContent = { ko: '✕ bloqué', actif: '● ici', vu: '✓ passé' }[etat] || '';
+      c.querySelector('.marque').textContent = { ko: `✕ ${e.mot || 'bloqué'}`, actif: '● ici', vu: '✓ passé' }[etat] || '';
     }
     texte.replaceChildren(el('h4', '', e.titre), el('p', '', e.texte));
     compteur.textContent = `${n + 1} / ${scenario.etapes.length}`;
@@ -207,7 +207,9 @@ dessins.ansible = hote => {
   const lignes = REGLAGES.map(r => ({ ...r, reel: r.voulu }));
   const bilan = legende(), corps = el('tbody');
   const lancer = bouton('Lancer Ansible', async () => {
+    const boutons = corps.querySelectorAll('button');
     lancer.disabled = true;
+    boutons.forEach(b => { b.disabled = true; });
     let change = 0;
     for (const l of lignes) { l.avis.textContent = ''; l.tr.dataset.etat = ''; }
     for (const l of lignes) {
@@ -223,6 +225,8 @@ dessins.ansible = hote => {
     bilan.replaceChildren(el('p', '', `\`PLAY RECAP : ok=5 changed=${change}\``), el('p', '',
       (change ? `${change} réglage${change > 1 ? 's' : ''} sur 5 remis en place. Relance : tout sera « ok ».` : 'Tout était conforme : rien n\'a été touché. C\'est l\'idempotence.')
       + (reste ? ' Le port 5000, lui, est toujours ouvert : Ansible ne corrige que ce que le code décrit.' : '')));
+    for (const l of lignes) l.raz();
+    boutons.forEach(b => { b.disabled = false; });
     lancer.disabled = false;
   }, 'fort');
   for (const l of lignes) {
@@ -233,15 +237,17 @@ dessins.ansible = hote => {
       l.valeur.textContent = l.reel;
       l.tr.dataset.etat = l.reel === l.voulu ? '' : 'ko';
       l.avis.textContent = l.reel === l.voulu ? '' : 'différent du code';
-      b.textContent = l.reel === l.voulu ? 'Dérégler' : 'Remettre';
+      l.raz();
     });
-    b.setAttribute('aria-label', `Dérégler : ${l.nom}`);
-    l.raz = () => { b.textContent = l.reel === l.voulu ? 'Dérégler' : 'Remettre'; };
+    l.raz = () => {
+      b.textContent = l.reel === l.voulu ? 'Dérégler' : 'Remettre';
+      b.setAttribute('aria-label', `${b.textContent} : ${l.nom}`);
+    };
+    l.raz();
     l.tr = el('tr', '', '', el('th', '', l.nom), el('td', '', l.hors ? 'rien' : l.voulu), el('td', '', '', l.valeur), el('td', '', '', l.avis), el('td', '', '', b));
     ['Le code veut', 'Le serveur a', 'Ansible dit', ''].forEach((t, i) => { l.tr.children[i + 1].dataset.titre = t; });
     corps.append(l.tr);
   }
-  lancer.addEventListener('click', async () => { while (lancer.disabled) await new Promise(f => setTimeout(f, 100)); lignes.forEach(l => l.raz()); });
   const tete = el('thead', '', '', el('tr', '', '', ...['Réglage', 'Le code veut', 'Le serveur a', 'Ansible dit', ''].map(t => el('th', '', t))));
   bilan.append(el('p', '', 'Dérègle une ou deux lignes, puis lance Ansible. Lance-le ensuite une deuxième fois.'));
   hote.append(el('table', 'reglages', '', tete, corps), el('div', 'commandes', '', lancer), bilan);
@@ -317,7 +323,10 @@ dessins.fonction = hote => {
     texte.replaceChildren(el('p', '', e.texte));
     const vars = Object.assign({}, ...etapes.slice(0, n + 1).map(x => x.memoire || {}));
     memoire.replaceChildren(el('h4', '', 'En mémoire'), ...(Object.keys(vars).length
-      ? Object.entries(vars).map(([k, v]) => el('div', (e.memoire || {})[k] !== undefined ? 'neuf' : '', '', el('code', '', k), el('strong', '', v || '(vide)')))
+      ? Object.entries(vars).map(([k, v]) => {
+        const neuf = n > 0 && (e.memoire || {})[k] !== undefined;
+        return el('div', neuf ? 'neuf' : '', '', el('code', '', k), el('strong', '', v || '(vide)'), el('span', '', neuf ? 'vient de changer' : ''));
+      })
       : [el('p', '', 'Rien pour l\'instant.')]));
     compteur.textContent = `${n + 1} / ${etapes.length}`;
     avant.disabled = !n;

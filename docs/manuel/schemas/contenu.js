@@ -5,7 +5,7 @@
 // Un trajet :  noeuds   = les cases. "ici" = [colonne, ligne] sur grand écran, "tel" = sur téléphone
 //              liens    = les flèches, de case en case
 //              scenarios = les histoires à dérouler. Une étape : ou (la case), titre, texte,
-//                          val (valeurs du bandeau "suivi"), et ko: true si ça bloque
+//                          val (valeurs du bandeau "suivi"), et ko: true si ça bloque ("mot" remplace « bloqué »)
 const TRAJETS = {
   clic: {
     noeuds: {
@@ -82,14 +82,14 @@ const TRAJETS = {
           { ou: 'branche', titre: 'On travaille sur une copie', texte: 'Une branche est une copie du code à côté de la version officielle. On peut y faire des erreurs sans rien casser.', val: ['présent', 'absent', 'absent'] },
           { ou: 'pr', titre: 'On propose le changement', texte: 'PR veut dire *pull request* : « voici ce que je veux ajouter à `main`, tu es d\'accord ? ». On y voit chaque ligne modifiée.' },
           { ou: 'check', titre: 'Un robot vérifie', texte: '`check.yml` tourne sur GitHub : mots de passe oubliés, erreurs de syntaxe, zones réservées. Le résultat est vert ou rouge.' },
-          { ou: 'toi', titre: 'Tu décides', texte: 'Tu lis, tu poses des questions, puis tu acceptes ou non. Tu peux me confier les petits changements sans risque.' },
+          { ou: 'toi', titre: 'Tu décides', texte: 'Tu lis, tu poses des questions, puis tu acceptes ou non. Tu peux confier à Claude les petits changements sans risque.' },
           { ou: 'main', titre: 'Fusionner, c\'est accepter', texte: 'Le changement entre dans `main`, la version officielle. Sur ton serveur, il ne s\'est encore rien passé.', val: ['présent', 'présent', 'absent'] },
           { ou: 'serveur', titre: 'Ton clic l\'installe', texte: 'Le bouton « Synchroniser » récupère `main`. Le deuxième schéma de cette page montre la suite.', val: ['présent', 'présent', 'présent'] },
         ] },
       { nom: 'Un contrôle est rouge',
         etapes: [
           { ou: 'pr', titre: 'Le changement est proposé', texte: 'Imagine qu\'il contienne une faute dans un `compose.yaml`.' },
-          { ou: 'check', titre: 'Le robot trouve la faute', texte: 'Le contrôle devient rouge, avec la ligne à corriger dans son journal.', ko: true },
+          { ou: 'check', titre: 'Le robot trouve la faute', texte: 'Le contrôle devient rouge, avec la ligne à corriger dans son journal. GitHub n\'empêche pas forcément de fusionner : c\'est à toi d\'attendre le vert.', ko: true, mot: 'à corriger' },
           { ou: 'branche', titre: 'On corrige dans la branche', texte: 'La PR se met à jour toute seule. `main` et ton serveur n\'ont rien vu.' },
           { ou: 'pr', titre: 'Même PR, nouveau contenu', texte: 'Les contrôles repartent automatiquement.' },
           { ou: 'check', titre: 'Cette fois, c\'est vert', texte: 'La PR peut être relue et acceptée.' },
@@ -97,7 +97,7 @@ const TRAJETS = {
       { nom: 'Tu refuses',
         etapes: [
           { ou: 'check', titre: 'Les contrôles sont verts', texte: 'Vert veut dire « pas de faute connue », pas « bonne idée ».' },
-          { ou: 'toi', titre: 'Tu fermes la PR', texte: 'Rien n\'entre dans `main`, donc rien n\'arrive sur ton serveur. La proposition reste lisible sur GitHub.', ko: true },
+          { ou: 'toi', titre: 'Tu fermes la PR', texte: 'Rien n\'entre dans `main`, donc rien n\'arrive sur ton serveur. La proposition reste lisible sur GitHub.', ko: true, mot: 'refusée' },
         ] },
     ],
   },
@@ -153,20 +153,20 @@ const TRAJETS = {
           { ou: 'tailscale', titre: 'Un tunnel chiffré', texte: 'Tailscale vérifie l\'identité de l\'appareil, puis relie les deux machines directement.' },
           { ou: 'ufw', titre: 'Le pare-feu laisse passer', texte: 'Une règle autorise ce qui arrive par l\'interface `tailscale0`.' },
           { ou: 'serve', titre: 'L\'adresse HTTPS', texte: '`tailscale serve` reçoit la demande et la transmet au bon port de la machine.' },
-          { ou: 'appli', titre: 'L\'appli répond', texte: 'Elle n\'écoute que sur `127.0.0.1`, c\'est-à-dire la machine elle-même. Seul `tailscale serve` peut lui parler.' },
+          { ou: 'appli', titre: 'L\'appli répond', texte: 'Elle n\'écoute que sur `127.0.0.1`, c\'est-à-dire la machine elle-même. Depuis un autre appareil, il faut donc passer par `tailscale serve`.' },
         ] },
       { nom: 'Toi, en SSH',
         etapes: [
           { ou: 'appareil', titre: 'Tu tapes ssh ethan@vps', texte: 'Même départ : un appareil de ton réseau Tailscale.' },
-          { ou: 'tailscale', titre: 'Le même tunnel', texte: 'Sans Tailscale, le port SSH de la Surface est fermé.' },
+          { ou: 'tailscale', titre: 'Le même tunnel', texte: 'Une fois le SSH public fermé (réponse `oui` dans `install.sh`), c\'est le seul chemin.' },
           { ou: 'ufw', titre: 'Le pare-feu laisse passer', texte: 'Pour la même raison : ça vient de `tailscale0`.' },
-          { ou: 'ssh', titre: 'SSH demande ta clé', texte: 'Le mot de passe est refusé. Il faut le fichier de clé rangé sur ton PC. Deux barrières valent mieux qu\'une : c\'est la défense en profondeur.' },
+          { ou: 'ssh', titre: 'SSH demande ta clé', texte: 'Une fois ta clé installée, le mot de passe est refusé : il faut le fichier de clé rangé sur ton PC. Deux barrières valent mieux qu\'une : c\'est la défense en profondeur.' },
         ] },
       { nom: 'Quelqu\'un sur ton Wi-Fi',
         etapes: [
           { ou: 'appareil', titre: 'Un appareil sans ton Tailscale', texte: 'Un invité, ou un objet connecté piraté.' },
           { ou: 'box', titre: 'La box le laisse circuler', texte: 'Il est sur le même réseau local que la Surface.' },
-          { ou: 'ufw', titre: 'Bloqué par le pare-feu', texte: 'Tout ce qui n\'est pas autorisé est refusé : `policy: deny`.', ko: true },
+          { ou: 'ufw', titre: 'Bloqué par le pare-feu', texte: 'Tout ce qui n\'est pas autorisé est refusé : `policy: deny`. C\'est vrai aussi pour SSH si tu as répondu `oui` à sa fermeture dans `install.sh`.', ko: true },
         ] },
       { nom: 'Quelqu\'un sur Internet',
         etapes: [
@@ -230,13 +230,13 @@ const CARTE = [
     tel: { nom: 'Ton téléphone', role: 'Pour donner une tâche à Hermes de n\'importe où.', ou: 'Tailscale + l\'appli Tâches', quand: 'Quand tu veux', parle: ['tailscale'] },
   } },
   { zone: 'Internet', elements: {
-    github: { nom: 'GitHub', role: 'Garde le code et son historique, et vérifie chaque PR.', ou: '`etpodex/infra`', quand: 'En permanence', parle: ['sync', 'pc'] },
+    github: { nom: 'GitHub', role: 'Garde le code et son historique, et vérifie chaque PR.', ou: '`etpodex/infra`', quand: 'En permanence', parle: ['sync', 'pc', 'hermes'] },
     claude: { nom: 'Claude', role: 'Le modèle d\'IA qu\'Hermes interroge.', ou: 'Ton abonnement', quand: 'Quand Hermes travaille', parle: ['hermes'] },
   } },
   { zone: 'La Surface, sous Debian', elements: {
-    ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['tailscale', 'ssh'] },
-    tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/roles/tailscale/`', quand: 'En permanence', parle: ['pc', 'tel', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
-    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Clé obligatoire.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['pc'] },
+    ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['tailscale', 'ssh', 'ansible'] },
+    tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/roles/tailscale/`', quand: 'En permanence', parle: ['pc', 'tel', 'ufw', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
+    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé, une fois la tienne installée.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
     sonnette: { nom: 'Sonnette', role: 'Surveille le fichier écrit par le bouton, et lance la synchronisation.', ou: '`ansible/roles/synchro/`', quand: 'En permanence', parle: ['bouton', 'sync'] },
     sync: { nom: 'infra-sync.sh', role: 'Télécharge `main`, puis lance `install.sh --apply` s\'il y a du nouveau.', ou: '`scripts/infra-sync.sh`', quand: 'À ton clic', parle: ['sonnette', 'github', 'ansible'] },
     ansible: { nom: 'Ansible', role: 'Compare le serveur au code, et corrige les différences.', ou: '`ansible/site.yml`', quand: 'Lancé par `install.sh`', parle: ['sync', 'ufw', 'ssh', 'docker'] },
@@ -248,7 +248,7 @@ const CARTE = [
     bouton: { nom: 'Bouton', role: 'Montre ce qui attend, et sonne quand tu cliques.', ou: '`stack/bouton/`', quand: 'En permanence', parle: ['tailscale', 'donnees', 'sonnette'] },
     dozzle: { nom: 'Logs', role: 'Dozzle : les journaux des conteneurs, en direct.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['tailscale', 'proxy'] },
     proxy: { nom: 'socket-proxy', role: 'Laisse lire l\'état de Docker, sans pouvoir lui donner d\'ordre.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['docker', 'homepage', 'dozzle'] },
-    hermes: { nom: 'Hermes', role: 'Ton agent IA. Isolé des autres applis, sans accès à Docker.', ou: '`stack/hermes/`', quand: 'En permanence', parle: ['tailscale', 'claude', 'donnees'] },
+    hermes: { nom: 'Hermes', role: 'Ton agent IA. Isolé des autres applis, sans accès à Docker.', ou: '`stack/hermes/`', quand: 'En permanence', parle: ['tailscale', 'claude', 'github', 'donnees'] },
     taches: { nom: 'Tâches', role: 'La page pour donner du travail à Hermes.', ou: '`apps/taches/`', quand: 'En permanence', parle: ['tailscale'] },
     doc: { nom: 'Doc du code', role: 'Tu es ici.', ou: '`apps/doc/`', quand: 'En permanence', parle: ['tailscale'] },
     hello: { nom: 'Hello', role: 'L\'appli d\'exemple, à copier pour en créer une.', ou: '`apps/hello/`', quand: 'En permanence', parle: [] },
@@ -275,7 +275,7 @@ const ETAPES = [
   { nom: 'Vérifier le système', modes: ['Es-tu root ? Est-ce bien Debian ou Ubuntu ?', 'Même vérification, en une seconde.', 'Même vérification.'] },
   { nom: 'Installer les outils', modes: ['Installe git, Python et Ansible.', 'Ils sont déjà là : il vérifie seulement les modules d\'Ansible.', 'Ils sont déjà là.'] },
   { nom: 'Connecter Tailscale', modes: ['Affiche un lien pour relier la machine à ton compte.', 'non : le bloc `if [[ "$MODE" == install ]]` est sauté.', 'Déjà connecté : rien à faire.'] },
-  { nom: 'Poser les questions', modes: ['Range tes réponses dans `/etc/infra/`.', 'non : même bloc `if`. Il relit les réponses déjà rangées.', 'Repose tout. Attention : appuyer sur Entrée efface le jeton déjà donné.'] },
+  { nom: 'Poser les questions', modes: ['Range tes réponses dans `/etc/infra/`.', 'non : même bloc `if`. Il relit les réponses déjà rangées.', 'Repose tout. Attention : appuyer sur Entrée efface le jeton GitHub ou Telegram déjà donné.'] },
   { nom: 'Lancer Ansible', modes: ['Installe tout : 5 à 10 minutes.', 'Compare, puis corrige les différences. C\'est le but du clic.', 'Applique tes nouvelles réponses.'] },
   { nom: 'Connecter Claude', modes: ['Affiche un lien pour relier ton abonnement.', 'non : `exit 0` a déjà terminé le script.', 'Déjà connecté : rien à faire.'] },
   { nom: 'Afficher le résumé', modes: ['Tes adresses, et où trouver le mot de passe.', 'non : le script est déjà terminé.', 'Tes adresses, à nouveau.'] },
@@ -312,9 +312,9 @@ const CIBLES = {
 const EFFETS = { recree: 'recréé', redemarre: 'redémarre', modifie: 'modifié', arrete: 'arrêté et retiré' };
 const CHANGEMENTS = [
   { nom: 'Le compose.yaml de Tâches', effets: { taches: 'recree' }, texte: 'Docker voit que le conteneur ne correspond plus au fichier. Il recrée celui-là, et lui seul.' },
-  { nom: 'Le SOUL.md d\'Hermes', effets: { hermes: 'redemarre' }, texte: 'Le fichier est copié, puis un *handler* redémarre Hermes : il ne lit ce fichier qu\'à son démarrage. Sa mémoire reste, car elle est dans `/srv/data`.' },
-  { nom: 'Un chapitre de la doc', effets: { doc: 'modifie' }, texte: 'La page est remplacée sur le disque, et le petit serveur web la relit à chaque visite. Aucun redémarrage.' },
+  { nom: 'Le SOUL.md d\'Hermes', effets: { hermes: 'redemarre' }, texte: 'Le fichier est copié, puis un *handler*, une tâche lancée seulement en cas de changement, redémarre Hermes. Sa mémoire reste, car elle est dans `/srv/data`.' },
+  { nom: 'Un chapitre de la doc', effets: { doc: 'modifie' }, texte: 'On reconstruit la page avec `construire.py`, puis elle est remplacée sur le disque, et le petit serveur web la relit à chaque visite. Aucun redémarrage.' },
   { nom: 'Une règle de pare-feu', effets: { debian: 'modifie' }, texte: 'Le rôle `base` corrige le pare-feu. Docker n\'est pas concerné.' },
   { nom: 'Le dossier apps/hello est supprimé', effets: { hello: 'arrete' }, texte: 'Ce qui n\'est plus dans le dépôt ne doit plus tourner. L\'appli est arrêtée, puis ses fichiers sont retirés de `/opt/infra`.' },
-  { nom: 'Rien de tout ça, juste le README', effets: {}, texte: 'Ansible fait quand même le tour complet, et trouve tout conforme. Seules les mises à jour de Debian peuvent s\'installer, si certaines sont disponibles.' },
+  { nom: 'Rien de tout ça, juste le README', effets: {}, texte: 'Ansible fait quand même le tour complet, et trouve tout conforme. Seules les mises à jour des paquets (Debian, Docker, Tailscale) peuvent s\'installer, si certaines sont disponibles.' },
 ];
