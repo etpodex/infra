@@ -1,5 +1,7 @@
 # install.sh, ligne par ligne
 
+**En schéma** : [les étapes selon l'option](#schema-install), [la fonction `demander` pas à pas](#schema-fonction).
+
 **Rôle global** : transformer une Debian ou une Ubuntu neuve en serveur complet, avec une seule commande. **Quand** : à la main la première fois, puis par `infra-sync` avec `--apply` à chaque nouveau commit sur `main`. **Lancé par** : root (`sudo`), sur le serveur.
 
 L'idée à garder en tête : `install.sh` ne configure presque rien lui-même. Il prépare le terrain (outils, réseau, réponses), puis laisse Ansible faire le vrai travail à l'étape 5.

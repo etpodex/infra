@@ -1,5 +1,7 @@
 # Hermes : image, conteneur, configuration
 
+**En schéma** : [le chemin d'une tâche](#schema-tache).
+
 ## stack/hermes/Dockerfile
 
 **Rôle global** : la recette de l'image `local/hermes:latest`, soit Hermes plus Claude Code. **Quand** : lue par `docker compose build`, à chaque passage du rôle `stack`.

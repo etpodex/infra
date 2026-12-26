@@ -1,5 +1,7 @@
 # Ansible : les fichiers de base
 
+**En schéma** : [comparer puis corriger](#schema-ansible), [ce qui bouge et ce qui reste](#schema-effets).
+
 Ces fichiers disent à Ansible **où** travailler, **avec quels réglages** et **dans quel ordre**. Le travail lui-même est dans les rôles, aux chapitres suivants.
 
 ## ansible/ansible.cfg

@@ -1,5 +1,7 @@
 # Secrets, règles et fichiers de réglage
 
+**En schéma** : [le chemin d'un jeton](#schema-secrets).
+
 ## AGENTS.md
 
 **Rôle global** : les règles communes à tout agent qui modifie le dépôt. **Quand** : lu par Hermes et par Claude avant de travailler. Jamais exécuté.

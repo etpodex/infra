@@ -1,5 +1,7 @@
 # Tableau de bord, TSDProxy, Traefik et applis
 
+**En schéma** : [conteneur et volume](#schema-conteneur).
+
 ## stack/dashboard/compose.yaml
 
 **Rôle global** : trois conteneurs d'observation. **Quand** : premier projet lancé par le rôle `stack`.
