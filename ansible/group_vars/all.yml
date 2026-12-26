@@ -14,8 +14,8 @@ server_type: vps
 
 # --- Mode d'installation ---
 # ci    : le pipeline GitHub (deploy.yml) se connecte au serveur en SSH via Tailscale.
-# local : install.sh a été lancé SUR le serveur, qui se met à jour tout seul
-#         (service infra-sync). install.sh écrase cette valeur dans /etc/infra/local-vars.yml.
+# local : install.sh a été lancé SUR le serveur, mis à jour par le bouton
+#         « Synchroniser » (service infra-sync). install.sh écrase cette valeur dans /etc/infra/local-vars.yml.
 infra_mode: ci
 
 # --- Utilisateur utilisé par le pipeline pour se connecter ---

@@ -3,6 +3,8 @@
 Description=Applique la branche main du dépôt infra
 After=network-online.target docker.service
 Wants=network-online.target
+# Sans cette ligne, plus de 5 clics en 10 secondes couperaient la sonnette pour de bon
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot

@@ -88,7 +88,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 </tr>
 <tr class="even">
 <td>Scripts</td>
-<td>Expliquer comment le serveur se met à jour seul</td>
+<td>Expliquer comment le serveur se met à jour</td>
 </tr>
 <tr class="odd">
 <td>Ansible, les bases</td>
@@ -800,9 +800,9 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li><code>git_()</code> est une fonction qui remplace <code>git</code>. <code>runuser -u ethan --</code> exécute la commande sous ton identité.</li>
 <li>Pourquoi : si root créait des fichiers dans <code>~/infra</code>, tu ne pourrais plus les modifier. Git refuse aussi, par sécurité, de travailler en root dans un dépôt appartenant à quelqu'un d'autre.</li>
 </ul>
-<h3 id="c2-lignes-21-à-32--retenir-où-on-en-est">Lignes 21 à 32 : retenir où on en est</h3>
-<p><strong>Nature du bloc : deux variables, deux définitions de fonctions (<code>noter</code>, <code>fin</code>), puis un appel et un <code>trap</code>.</strong></p>
-<p><em>scripts/infra-sync.sh, lignes 21 à 32</em></p>
+<h3 id="c2-lignes-21-à-33--retenir-où-on-en-est">Lignes 21 à 33 : retenir où on en est</h3>
+<p><strong>Nature du bloc : des variables, la définition de la fonction <code>noter</code>, un appel, puis un <code>trap</code>.</strong></p>
+<p><em>scripts/infra-sync.sh, lignes 21 à 33</em></p>
 <div class="sourceCode" id="c2-cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="c2-cb3-1"><a href="#c2-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dernière version appliquée AVEC SUCCÈS. Sans cette mémoire, un déploiement raté</span></span>
 <span id="c2-cb3-2"><a href="#c2-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (réseau coupé, par exemple) passerait pour installé, et recliquer ne ferait rien.</span></span>
 <span id="c2-cb3-3"><a href="#c2-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">SUIVI</span><span class="op">=</span>/var/lib/infra-sync</span>
@@ -812,32 +812,34 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c2-cb3-7"><a href="#c2-cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Écrit l&#39;état et l&#39;heure, lus par la page du bouton.</span></span>
 <span id="c2-cb3-8"><a href="#c2-cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">noter()</span> <span class="kw">{</span> <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$1</span><span class="st"> </span><span class="va">$(</span><span class="fu">date</span> +%s<span class="va">)</span><span class="st">&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$SUIVI</span><span class="st">/etat&quot;</span><span class="kw">;</span> <span class="kw">}</span></span>
 <span id="c2-cb3-9"><a href="#c2-cb3-9" aria-hidden="true" tabindex="-1"></a><span class="ex">noter</span> en-cours</span>
-<span id="c2-cb3-10"><a href="#c2-cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">fin()</span> <span class="kw">{</span> <span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$1</span><span class="st">&quot;</span> <span class="ot">-eq</span> 0 <span class="kw">]];</span> <span class="cf">then</span> <span class="ex">noter</span> reussi<span class="kw">;</span> <span class="cf">else</span> <span class="ex">noter</span> echec<span class="kw">;</span> <span class="cf">fi</span><span class="kw">;</span> <span class="kw">}</span></span>
-<span id="c2-cb3-11"><a href="#c2-cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># &quot;trap ... EXIT&quot; : exécuté à la fin du script, même après une erreur ($? = 0 si tout va bien)</span></span>
-<span id="c2-cb3-12"><a href="#c2-cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">trap</span> <span class="st">&#39;fin $?&#39;</span> EXIT</span></code></pre></div>
+<span id="c2-cb3-10"><a href="#c2-cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># &quot;trap ... EXIT&quot; : exécuté à la fin du script, même coupé ou en erreur. On part du principe</span></span>
+<span id="c2-cb3-11"><a href="#c2-cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># que c&#39;est un échec : seul un script arrivé au bout écrit &quot;reussi&quot;.</span></span>
+<span id="c2-cb3-12"><a href="#c2-cb3-12" aria-hidden="true" tabindex="-1"></a><span class="va">resultat</span><span class="op">=</span>echec</span>
+<span id="c2-cb3-13"><a href="#c2-cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">trap</span> <span class="st">&#39;noter &quot;$resultat&quot;&#39;</span> EXIT</span></code></pre></div>
 <ul>
 <li><code>ETAT</code> est un petit fichier qui retient le dernier commit appliqué <strong>avec succès</strong>.</li>
 <li><code>noter en-cours</code> est un <strong>appel</strong> : il écrit l'état et l'heure dans un fichier que le bouton affiche.</li>
-<li><code>trap '…' EXIT</code> prépare une commande pour <strong>la fin</strong> du script. Elle s'exécute même après une erreur, et <code>$?</code> dit si tout s'est bien passé.</li>
+<li><code>trap '…' EXIT</code> prépare une commande pour <strong>la fin</strong> du script. Elle s'exécute même après une erreur ou une coupure. <code>resultat</code> vaut <code>echec</code> dès le départ et ne passe à <code>reussi</code> qu'à la toute fin : en cas de doute, on annonce un échec.</li>
 </ul>
-<h3 id="c2-lignes-34-à-41--y-a-t-il-du-travail-">Lignes 34 à 41 : y a-t-il du travail ?</h3>
-<p><em>scripts/infra-sync.sh, lignes 34 à 41</em></p>
+<h3 id="c2-lignes-35-à-43--y-a-t-il-du-travail-">Lignes 35 à 43 : y a-t-il du travail ?</h3>
+<p><em>scripts/infra-sync.sh, lignes 35 à 43</em></p>
 <div class="sourceCode" id="c2-cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="c2-cb4-1"><a href="#c2-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">git_</span> fetch <span class="at">--quiet</span> origin main</span>
 <span id="c2-cb4-2"><a href="#c2-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">local_rev</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="ex">git_</span> rev-parse HEAD<span class="va">)</span><span class="st">&quot;</span></span>
 <span id="c2-cb4-3"><a href="#c2-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="va">distant_rev</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="ex">git_</span> rev-parse origin/main<span class="va">)</span><span class="st">&quot;</span></span>
 <span id="c2-cb4-4"><a href="#c2-cb4-4" aria-hidden="true" tabindex="-1"></a><span class="va">applique</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$ETAT</span><span class="st">&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="fu">true</span><span class="va">)</span><span class="st">&quot;</span></span>
 <span id="c2-cb4-5"><a href="#c2-cb4-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c2-cb4-6"><a href="#c2-cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$applique</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;</span><span class="va">$distant_rev</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="st">&quot;</span><span class="va">$local_rev</span><span class="st">&quot;</span> <span class="ot">==</span> <span class="st">&quot;</span><span class="va">$distant_rev</span><span class="st">&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="c2-cb4-7"><a href="#c2-cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 0   <span class="co"># rien de nouveau, et la dernière application a réussi</span></span>
-<span id="c2-cb4-8"><a href="#c2-cb4-8" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<span id="c2-cb4-7"><a href="#c2-cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="va">resultat</span><span class="op">=</span>reussi</span>
+<span id="c2-cb4-8"><a href="#c2-cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 0   <span class="co"># rien de nouveau, et la dernière application a réussi</span></span>
+<span id="c2-cb4-9"><a href="#c2-cb4-9" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
 <ul>
 <li><code>|| true</code> : si <code>ETAT</code> n'existe pas encore, on continue avec une valeur vide.</li>
 <li><code>fetch</code> <strong>télécharge</strong> sans rien modifier dans tes fichiers.</li>
 <li><code>rev-parse</code> donne l'identifiant (SHA) d'un commit. <code>HEAD</code> = ici, <code>origin/main</code> = GitHub.</li>
 <li>Les trois identiques : <code>exit 0</code>. Il n'y a rien à installer.</li>
 </ul>
-<h3 id="c2-lignes-43-à-51--récupérer-la-nouvelle-version">Lignes 43 à 51 : récupérer la nouvelle version</h3>
-<p><em>scripts/infra-sync.sh, lignes 43 à 51</em></p>
+<h3 id="c2-lignes-45-à-53--récupérer-la-nouvelle-version">Lignes 45 à 53 : récupérer la nouvelle version</h3>
+<p><em>scripts/infra-sync.sh, lignes 45 à 53</em></p>
 <div class="sourceCode" id="c2-cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="c2-cb5-1"><a href="#c2-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$local_rev</span><span class="st">&quot;</span> <span class="ot">!=</span> <span class="st">&quot;</span><span class="va">$distant_rev</span><span class="st">&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
 <span id="c2-cb5-2"><a href="#c2-cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;Nouveau commit sur main : </span><span class="va">${local_rev</span><span class="op">:</span><span class="dv">0</span><span class="op">:</span><span class="dv">7</span><span class="va">}</span><span class="st"> -&gt; </span><span class="va">${distant_rev</span><span class="op">:</span><span class="dv">0</span><span class="op">:</span><span class="dv">7</span><span class="va">}</span><span class="st">&quot;</span></span>
 <span id="c2-cb5-3"><a href="#c2-cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># --ff-only : refuse si quelqu&#39;un a modifié des fichiers à la main sur le serveur</span></span>
@@ -852,13 +854,14 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li><code>--ff-only</code> (<em>fast-forward only</em>) : avancer en ligne droite ou refuser. Si tu as fait un commit sur le serveur, la synchro s'arrête au lieu d'inventer une fusion.</li>
 <li>Le <code>else</code> sert après un échec : le code est déjà à jour, mais il n'a pas encore été appliqué.</li>
 </ul>
-<h3 id="c2-lignes-53-à-57--appliquer-puis-noter-la-réussite">Lignes 53 à 57 : appliquer, puis noter la réussite</h3>
-<p><em>scripts/infra-sync.sh, lignes 53 à 57</em></p>
+<h3 id="c2-lignes-55-à-60--appliquer-puis-noter-la-réussite">Lignes 55 à 60 : appliquer, puis noter la réussite</h3>
+<p><em>scripts/infra-sync.sh, lignes 55 à 60</em></p>
 <div class="sourceCode" id="c2-cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="c2-cb6-1"><a href="#c2-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Applique la version (sans poser de questions). En cas d&#39;échec, &quot;set -e&quot; arrête le</span></span>
 <span id="c2-cb6-2"><a href="#c2-cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># script ici : la version n&#39;est pas notée, donc un nouveau clic réessaie.</span></span>
 <span id="c2-cb6-3"><a href="#c2-cb6-3" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$REPO_DIR</span><span class="st">/install.sh&quot;</span> <span class="at">--apply</span></span>
 <span id="c2-cb6-4"><a href="#c2-cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c2-cb6-5"><a href="#c2-cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">git_</span> rev-parse HEAD <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$ETAT</span><span class="st">&quot;</span></span></code></pre></div>
+<span id="c2-cb6-5"><a href="#c2-cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">git_</span> rev-parse HEAD <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$ETAT</span><span class="st">&quot;</span></span>
+<span id="c2-cb6-6"><a href="#c2-cb6-6" aria-hidden="true" tabindex="-1"></a><span class="va">resultat</span><span class="op">=</span>reussi</span></code></pre></div>
 <ul>
 <li>L'<strong>ordre</strong> est toute l'astuce : on n'écrit le SHA qu'après la réussite de <code>install.sh</code>. En cas d'échec, <code>set -e</code> arrête le script avant, et le clic suivant réessaie.</li>
 <li>Avant la PR 10, le script comparait seulement <code>HEAD</code> à GitHub. Un déploiement raté n'était alors jamais réessayé.</li>
@@ -1110,8 +1113,8 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c3-cb7-14"><a href="#c3-cb7-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c3-cb7-15"><a href="#c3-cb7-15" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Mode d&#39;installation ---</span></span>
 <span id="c3-cb7-16"><a href="#c3-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ci    : le pipeline GitHub (deploy.yml) se connecte au serveur en SSH via Tailscale.</span></span>
-<span id="c3-cb7-17"><a href="#c3-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"># local : install.sh a été lancé SUR le serveur, qui se met à jour tout seul</span></span>
-<span id="c3-cb7-18"><a href="#c3-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#         (service infra-sync). install.sh écrase cette valeur dans /etc/infra/local-vars.yml.</span></span>
+<span id="c3-cb7-17"><a href="#c3-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"># local : install.sh a été lancé SUR le serveur, mis à jour par le bouton</span></span>
+<span id="c3-cb7-18"><a href="#c3-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#         « Synchroniser » (service infra-sync). install.sh écrase cette valeur dans /etc/infra/local-vars.yml.</span></span>
 <span id="c3-cb7-19"><a href="#c3-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="fu">infra_mode</span><span class="kw">:</span><span class="at"> ci</span></span>
 <span id="c3-cb7-20"><a href="#c3-cb7-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c3-cb7-21"><a href="#c3-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Utilisateur utilisé par le pipeline pour se connecter ---</span></span>
@@ -1766,22 +1769,25 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li>Les trois dernières tâches retirent l'ancien minuteur, qui installait tout seul toutes les 5 minutes.</li>
 </ul>
 <h3 id="c5-templatesinfra-syncservicej2">templates/infra-sync.service.j2</h3>
-<p><em>ansible/roles/synchro/templates/infra-sync.service.j2, lignes 1 à 11</em></p>
+<p><em>ansible/roles/synchro/templates/infra-sync.service.j2, lignes 1 à 13</em></p>
 <div class="sourceCode" id="c5-cb10"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="c5-cb10-1"><a href="#c5-cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Géré par Ansible (rôle synchro). Ne pas modifier à la main.</span></span>
 <span id="c5-cb10-2"><a href="#c5-cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[Unit]</span></span>
 <span id="c5-cb10-3"><a href="#c5-cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">Applique la branche main du dépôt infra</span></span>
 <span id="c5-cb10-4"><a href="#c5-cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network-online.target docker.service</span></span>
 <span id="c5-cb10-5"><a href="#c5-cb10-5" aria-hidden="true" tabindex="-1"></a><span class="dt">Wants</span><span class="ot">=</span><span class="st">network-online.target</span></span>
-<span id="c5-cb10-6"><a href="#c5-cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c5-cb10-7"><a href="#c5-cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
-<span id="c5-cb10-8"><a href="#c5-cb10-8" aria-hidden="true" tabindex="-1"></a><span class="dt">Type</span><span class="ot">=</span><span class="st">oneshot</span></span>
-<span id="c5-cb10-9"><a href="#c5-cb10-9" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">{{ infra_repo_dir }}/scripts/infra-sync.sh {{ infra_repo_dir }}</span></span>
-<span id="c5-cb10-10"><a href="#c5-cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Une mise à jour ne doit jamais tourner plus de 30 minutes</span></span>
-<span id="c5-cb10-11"><a href="#c5-cb10-11" aria-hidden="true" tabindex="-1"></a><span class="dt">TimeoutStartSec</span><span class="ot">=</span><span class="st">30min</span></span></code></pre></div>
+<span id="c5-cb10-6"><a href="#c5-cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Sans cette ligne, plus de 5 clics en 10 secondes couperaient la sonnette pour de bon</span></span>
+<span id="c5-cb10-7"><a href="#c5-cb10-7" aria-hidden="true" tabindex="-1"></a><span class="dt">StartLimitIntervalSec</span><span class="ot">=</span><span class="dv">0</span></span>
+<span id="c5-cb10-8"><a href="#c5-cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c5-cb10-9"><a href="#c5-cb10-9" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="c5-cb10-10"><a href="#c5-cb10-10" aria-hidden="true" tabindex="-1"></a><span class="dt">Type</span><span class="ot">=</span><span class="st">oneshot</span></span>
+<span id="c5-cb10-11"><a href="#c5-cb10-11" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">{{ infra_repo_dir }}/scripts/infra-sync.sh {{ infra_repo_dir }}</span></span>
+<span id="c5-cb10-12"><a href="#c5-cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Une mise à jour ne doit jamais tourner plus de 30 minutes</span></span>
+<span id="c5-cb10-13"><a href="#c5-cb10-13" aria-hidden="true" tabindex="-1"></a><span class="dt">TimeoutStartSec</span><span class="ot">=</span><span class="st">30min</span></span></code></pre></div>
 <ul>
 <li><code>Type=oneshot</code> : le programme fait son travail et se termine. Ce n'est pas un service permanent.</li>
 <li><code>After</code> règle l'<strong>ordre</strong>, <code>Wants</code> demande que l'autre unité soit lancée. L'un sans l'autre ne suffit pas.</li>
 <li><code>{{ infra_repo_dir }}</code> apparaît deux fois : le chemin du script, puis son argument <code>$1</code>.</li>
+<li><code>StartLimitIntervalSec=0</code> : systemd bloque un service relancé trop souvent. On l'autorise ici, sinon des clics répétés casseraient le bouton.</li>
 <li>Pas de <code>User=</code> : le service tourne en root, nécessaire pour Ansible.</li>
 </ul>
 </section>
@@ -2009,7 +2015,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li>Le script écrit d'abord un fichier <code>.new</code>, le compare (<code>cmp -s</code>), et ne remplace que s'il diffère. Il affiche alors <code>changed</code>, que <code>changed_when</code> recherche. C'est ainsi qu'on rend un script idempotent <strong>et</strong> honnête dans le journal.</li>
 <li><code>size &gt; 1</code> : un fichier vide ou ne contenant qu'un retour à la ligne ne compte pas comme une clé.</li>
 <li><code>set_fact</code> crée des variables pendant l'exécution. <code>difference(['tsdproxy'])</code> retire un élément de la liste.</li>
-<li>Chez toi : pas de clé, donc <code>stack_services_on</code> vaut <code>[dashboard, hermes]</code>.</li>
+<li>Chez toi : pas de clé, donc <code>stack_services_on</code> vaut <code>[dashboard, bouton, hermes]</code>.</li>
 </ul>
 <h3 id="c6-lignes-171-à-187--les-variables-communes">Lignes 171 à 187 : les variables communes</h3>
 <p><em>ansible/roles/stack/tasks/main.yml, lignes 171 à 187</em></p>
@@ -3828,17 +3834,17 @@ TSDPROXY_AUTHKEY=</code></pre>
 <tbody>
 <tr class="odd">
 <td>README.md</td>
-<td>7 à 64</td>
+<td>7 à 65</td>
 <td>Installation et commandes utiles</td>
 </tr>
 <tr class="even">
 <td>README.md</td>
-<td>80 à 106</td>
+<td>81 à 107</td>
 <td>Table des fichiers</td>
 </tr>
 <tr class="odd">
 <td>README.md</td>
-<td>110 à 198</td>
+<td>111 à 199</td>
 <td>Méthode <code>ci</code>, étape par étape</td>
 </tr>
 <tr class="even">

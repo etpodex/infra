@@ -62,7 +62,7 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - Le script écrit d'abord un fichier `.new`, le compare (`cmp -s`), et ne remplace que s'il diffère. Il affiche alors `changed`, que `changed_when` recherche. C'est ainsi qu'on rend un script idempotent **et** honnête dans le journal.
 - `size > 1` : un fichier vide ou ne contenant qu'un retour à la ligne ne compte pas comme une clé.
 - `set_fact` crée des variables pendant l'exécution. `difference(['tsdproxy'])` retire un élément de la liste.
-- Chez toi : pas de clé, donc `stack_services_on` vaut `[dashboard, hermes]`.
+- Chez toi : pas de clé, donc `stack_services_on` vaut `[dashboard, bouton, hermes]`.
 
 ### Lignes 171 à 187 : les variables communes
 

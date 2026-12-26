@@ -23,36 +23,36 @@ Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur 
 - `git_()` est une fonction qui remplace `git`. `runuser -u ethan --` exécute la commande sous ton identité.
 - Pourquoi : si root créait des fichiers dans `~/infra`, tu ne pourrais plus les modifier. Git refuse aussi, par sécurité, de travailler en root dans un dépôt appartenant à quelqu'un d'autre.
 
-### Lignes 21 à 32 : retenir où on en est
+### Lignes 21 à 33 : retenir où on en est
 
-**Nature du bloc : deux variables, deux définitions de fonctions (`noter`, `fin`), puis un appel et un `trap`.**
+**Nature du bloc : des variables, la définition de la fonction `noter`, un appel, puis un `trap`.**
 
-@@ scripts/infra-sync.sh 21 32
+@@ scripts/infra-sync.sh 21 33
 
 - `ETAT` est un petit fichier qui retient le dernier commit appliqué **avec succès**.
 - `noter en-cours` est un **appel** : il écrit l'état et l'heure dans un fichier que le bouton affiche.
-- `trap '…' EXIT` prépare une commande pour **la fin** du script. Elle s'exécute même après une erreur, et `$?` dit si tout s'est bien passé.
+- `trap '…' EXIT` prépare une commande pour **la fin** du script. Elle s'exécute même après une erreur ou une coupure. `resultat` vaut `echec` dès le départ et ne passe à `reussi` qu'à la toute fin : en cas de doute, on annonce un échec.
 
-### Lignes 34 à 41 : y a-t-il du travail ?
+### Lignes 35 à 43 : y a-t-il du travail ?
 
-@@ scripts/infra-sync.sh 34 41
+@@ scripts/infra-sync.sh 35 43
 
 - `|| true` : si `ETAT` n'existe pas encore, on continue avec une valeur vide.
 - `fetch` **télécharge** sans rien modifier dans tes fichiers.
 - `rev-parse` donne l'identifiant (SHA) d'un commit. `HEAD` = ici, `origin/main` = GitHub.
 - Les trois identiques : `exit 0`. Il n'y a rien à installer.
 
-### Lignes 43 à 51 : récupérer la nouvelle version
+### Lignes 45 à 53 : récupérer la nouvelle version
 
-@@ scripts/infra-sync.sh 43 51
+@@ scripts/infra-sync.sh 45 53
 
 - `${local_rev:0:7}` garde les 7 premiers caractères du SHA.
 - `--ff-only` (*fast-forward only*) : avancer en ligne droite ou refuser. Si tu as fait un commit sur le serveur, la synchro s'arrête au lieu d'inventer une fusion.
 - Le `else` sert après un échec : le code est déjà à jour, mais il n'a pas encore été appliqué.
 
-### Lignes 53 à 57 : appliquer, puis noter la réussite
+### Lignes 55 à 60 : appliquer, puis noter la réussite
 
-@@ scripts/infra-sync.sh 53 57
+@@ scripts/infra-sync.sh 55 60
 
 - L'**ordre** est toute l'astuce : on n'écrit le SHA qu'après la réussite de `install.sh`. En cas d'échec, `set -e` arrête le script avant, et le clic suivant réessaie.
 - Avant la PR 10, le script comparait seulement `HEAD` à GitHub. Un déploiement raté n'était alors jamais réessayé.

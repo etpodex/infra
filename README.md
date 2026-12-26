@@ -2,7 +2,7 @@
 
 Ce dépôt décrit **tout** le serveur : système, sécurité, conteneurs, agent Hermes,
 applications. On ne se connecte jamais au serveur pour le modifier : on modifie
-ce dépôt, et le serveur applique les changements tout seul (principe **GitOps**).
+ce dépôt, et un bouton du tableau de bord applique les changements (principe **GitOps**).
 
 ## Installation en une commande
 
@@ -20,7 +20,7 @@ sudo ./install.sh                                # installe et configure TOUT
 
 Le script pose quelques questions (toutes facultatives, Entrée pour passer), puis
 installe : pare-feu, Docker, Tailscale, **Hermes + Claude Code** (avec **ECC**),
-le tableau de bord **Homepage**, les logs **Dozzle**, et la mise à jour automatique.
+le tableau de bord **Homepage**, les logs **Dozzle**, et le bouton de synchronisation.
 À la fin, il affiche un lien pour connecter ton abonnement Claude, et les adresses
 du tableau de bord.
 
@@ -45,6 +45,7 @@ Commandes utiles sur le serveur :
 | Commande | Rôle |
 | --- | --- |
 | `sudo ./install.sh --reconfigure` | Changer un jeton ou une réponse |
+| `sudo systemctl start infra-sync` | Synchroniser sans le bouton (s'il est en panne, par exemple) |
 | `sudo ./install.sh --apply` | Réappliquer la version déjà téléchargée |
 | `sudo ./scripts/connecter-claude.sh` | Reconnecter Claude si la connexion a expiré |
 | `sudo ./scripts/desinstaller.sh` | Arrêter les conteneurs (données et secrets conservés) |
@@ -53,7 +54,7 @@ Où sont les choses sur le serveur : secrets et réponses dans `/etc/infra/` (ro
 **jamais dans Git**), données des conteneurs dans `/srv/data/`, copie déployée dans `/opt/infra/`.
 
 **Sécurité de ce mode** : rien n'est ouvert sur Internet (sauf SSH si tu choisis de le
-garder), aucun secret dans GitHub. Le serveur applique tout ce qui arrive sur `main` :
+garder), aucun secret dans GitHub. Ton clic applique tout ce qui est dans `main` :
 active la **protection de branche** sur `main` (*Settings > Branches* : PR obligatoire,
 1 approbation) pour que le compte robot d'Hermes ne puisse jamais y pousser directement.
 

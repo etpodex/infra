@@ -27,9 +27,10 @@ mkdir -p "$SUIVI"
 # Écrit l'état et l'heure, lus par la page du bouton.
 noter() { echo "$1 $(date +%s)" > "$SUIVI/etat"; }
 noter en-cours
-fin() { if [[ "$1" -eq 0 ]]; then noter reussi; else noter echec; fi; }
-# "trap ... EXIT" : exécuté à la fin du script, même après une erreur ($? = 0 si tout va bien)
-trap 'fin $?' EXIT
+# "trap ... EXIT" : exécuté à la fin du script, même coupé ou en erreur. On part du principe
+# que c'est un échec : seul un script arrivé au bout écrit "reussi".
+resultat=echec
+trap 'noter "$resultat"' EXIT
 
 git_ fetch --quiet origin main
 local_rev="$(git_ rev-parse HEAD)"
@@ -37,6 +38,7 @@ distant_rev="$(git_ rev-parse origin/main)"
 applique="$(cat "$ETAT" 2>/dev/null || true)"
 
 if [[ "$applique" == "$distant_rev" && "$local_rev" == "$distant_rev" ]]; then
+  resultat=reussi
   exit 0   # rien de nouveau, et la dernière application a réussi
 fi
 
@@ -55,3 +57,4 @@ fi
 "$REPO_DIR/install.sh" --apply
 
 git_ rev-parse HEAD > "$ETAT"
+resultat=reussi

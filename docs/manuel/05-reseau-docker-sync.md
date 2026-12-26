@@ -86,9 +86,10 @@ Comme une sonnette : elle prévient, mais ne dit pas quoi faire. Un bouton pirat
 
 ### templates/infra-sync.service.j2
 
-@@ ansible/roles/synchro/templates/infra-sync.service.j2 1 11
+@@ ansible/roles/synchro/templates/infra-sync.service.j2 1 13
 
 - `Type=oneshot` : le programme fait son travail et se termine. Ce n'est pas un service permanent.
 - `After` règle l'**ordre**, `Wants` demande que l'autre unité soit lancée. L'un sans l'autre ne suffit pas.
 - `{{ infra_repo_dir }}` apparaît deux fois : le chemin du script, puis son argument `$1`.
+- `StartLimitIntervalSec=0` : systemd bloque un service relancé trop souvent. On l'autorise ici, sinon des clics répétés casseraient le bouton.
 - Pas de `User=` : le service tourne en root, nécessaire pour Ansible.
