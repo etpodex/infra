@@ -23,6 +23,9 @@ services:
     # réseau privé (tailscale serve, port 8443). Rien n'est ouvert sur Internet.
     ports: ["127.0.0.1:9120:9120"]
     networks: [hermes]                   # isolé des applis
+    # Annuaire DNS fixe. Sinon Docker garde celui du réseau présent au démarrage :
+    # après un changement de Wi-Fi, Hermes ne trouvait plus Claude.
+    dns: [1.1.1.1, 9.9.9.9]              # Cloudflare, puis Quad9 en secours
     # Limites : un agent qui s'emballe ne fait pas tomber le serveur
     mem_limit: 3g
     cpus: 2
