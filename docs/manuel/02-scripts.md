@@ -4,47 +4,57 @@ Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur 
 
 ## scripts/infra-sync.sh
 
-**Rôle global** : comparer le serveur à la branche `main` et appliquer les nouveautés. C'est le cœur du GitOps. **Quand** : environ toutes les 5 minutes, par `infra-sync.timer`. **Lancé par** : root, via systemd.
+**Rôle global** : comparer le serveur à la branche `main` et appliquer les nouveautés. C'est le cœur du GitOps. **Quand** : à chaque clic sur « Synchroniser » dans le tableau de bord, par `infra-sync.path`. **Lancé par** : root, via systemd.
 
-### Lignes 1 à 12 : arguments et dossier
+### Lignes 1 à 13 : arguments et dossier
 
-@@ scripts/infra-sync.sh 1 12
+@@ scripts/infra-sync.sh 1 13
 
 - `${1:?message}` : le 1er argument est **obligatoire**. S'il manque, Bash affiche le message et s'arrête.
-- C'est le service systemd qui fournit cet argument (voir le chapitre sur le rôle `autosync`).
+- C'est le service systemd qui fournit cet argument (voir le chapitre sur le rôle `synchro`).
 
-### Lignes 14 à 18 : git sous ton nom
+### Lignes 15 à 19 : git sous ton nom
 
 **Nature du bloc : une variable, puis la définition d'une fonction.** `git_` ne fait rien ici. Elle est appelée plus bas à la place de `git`.
 
-@@ scripts/infra-sync.sh 14 18
+@@ scripts/infra-sync.sh 15 19
 
 - `stat -c %U` donne le propriétaire du dossier, `ethan`.
 - `git_()` est une fonction qui remplace `git`. `runuser -u ethan --` exécute la commande sous ton identité.
 - Pourquoi : si root créait des fichiers dans `~/infra`, tu ne pourrais plus les modifier. Git refuse aussi, par sécurité, de travailler en root dans un dépôt appartenant à quelqu'un d'autre.
 
-### Lignes 20 à 31 : y a-t-il du travail ?
+### Lignes 21 à 32 : retenir où on en est
 
-@@ scripts/infra-sync.sh 20 31
+**Nature du bloc : deux variables, deux définitions de fonctions (`noter`, `fin`), puis un appel et un `trap`.**
 
-- `ETAT` est un petit fichier qui retient le dernier commit appliqué **avec succès**. `|| true` : s'il n'existe pas encore, on continue avec une valeur vide.
+@@ scripts/infra-sync.sh 21 32
+
+- `ETAT` est un petit fichier qui retient le dernier commit appliqué **avec succès**.
+- `noter en-cours` est un **appel** : il écrit l'état et l'heure dans un fichier que le bouton affiche.
+- `trap '…' EXIT` prépare une commande pour **la fin** du script. Elle s'exécute même après une erreur, et `$?` dit si tout s'est bien passé.
+
+### Lignes 34 à 41 : y a-t-il du travail ?
+
+@@ scripts/infra-sync.sh 34 41
+
+- `|| true` : si `ETAT` n'existe pas encore, on continue avec une valeur vide.
 - `fetch` **télécharge** sans rien modifier dans tes fichiers.
 - `rev-parse` donne l'identifiant (SHA) d'un commit. `HEAD` = ici, `origin/main` = GitHub.
-- Les trois identiques : `exit 0`. C'est le cas presque à chaque passage, et cela prend une seconde.
+- Les trois identiques : `exit 0`. Il n'y a rien à installer.
 
-### Lignes 33 à 41 : récupérer la nouvelle version
+### Lignes 43 à 51 : récupérer la nouvelle version
 
-@@ scripts/infra-sync.sh 33 41
+@@ scripts/infra-sync.sh 43 51
 
 - `${local_rev:0:7}` garde les 7 premiers caractères du SHA.
 - `--ff-only` (*fast-forward only*) : avancer en ligne droite ou refuser. Si tu as fait un commit sur le serveur, la synchro s'arrête au lieu d'inventer une fusion.
 - Le `else` sert après un échec : le code est déjà à jour, mais il n'a pas encore été appliqué.
 
-### Lignes 43 à 48 : appliquer, puis noter la réussite
+### Lignes 53 à 57 : appliquer, puis noter la réussite
 
-@@ scripts/infra-sync.sh 43 48
+@@ scripts/infra-sync.sh 53 57
 
-- L'**ordre** est toute l'astuce : on n'écrit le SHA qu'après la réussite de `install.sh`. En cas d'échec, `set -e` arrête le script avant, et le passage suivant réessaie.
+- L'**ordre** est toute l'astuce : on n'écrit le SHA qu'après la réussite de `install.sh`. En cas d'échec, `set -e` arrête le script avant, et le clic suivant réessaie.
 - Avant la PR 10, le script comparait seulement `HEAD` à GitHub. Un déploiement raté n'était alors jamais réessayé.
 
 ## scripts/connecter-claude.sh
@@ -66,8 +76,8 @@ Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur 
 @@ scripts/desinstaller.sh 1 17
 
 - La réponse doit être exactement `oui`. Toute autre réponse quitte sans rien faire.
-- Le minuteur est coupé **en premier**. Sinon, `infra-sync` pourrait relancer ce que tu viens d'arrêter.
-- `2>/dev/null || true` : ignore l'erreur si le minuteur n'existe pas. Sans `|| true`, `set -e` arrêterait le script.
+- La sonnette est coupée **en premier**. Sinon, `infra-sync` pourrait relancer ce que tu viens d'arrêter.
+- `2>/dev/null || true` : ignore l'erreur si la sonnette n'existe pas. Sans `|| true`, `set -e` arrêterait le script.
 - La boucle `for dossier in /opt/infra/apps/* …` parcourt chaque projet. `docker compose down` supprime conteneurs et réseaux du projet, pas les dossiers de `/srv/data`.
 - `tailscale serve reset` retire les adresses HTTPS. Le serveur reste dans ton réseau Tailscale, donc SSH continue de marcher.
 

@@ -6,13 +6,13 @@ Lire ne suffit pas : on maîtrise un code quand on sait prédire ce qu'il va fai
 
 Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.yaml` :
 
-1. `infra-sync.timer` lance `infra-sync.service`, donc `infra-sync.sh`.
+1. Tu cliques sur « Synchroniser ». Le bouton écrit un fichier, `infra-sync.path` le voit et lance `infra-sync.service`, donc `infra-sync.sh`.
 2. `git fetch` trouve un nouveau SHA, puis `git merge --ff-only` met `~/infra` à jour.
 3. `install.sh --apply` vérifie le système, puis lance `ansible-playbook`.
 4. `base`, `homelab`, `tailscale` et `docker` répondent presque partout `ok` : rien à changer.
 5. `stack` trouve `notes` dans le dépôt, copie le dossier, puis lance `docker compose up`.
 6. Homepage lit les labels du nouveau conteneur, et la carte apparaît.
-7. `autosync` vérifie le minuteur. Fin.
+7. `synchro` vérifie la sonnette, puis `infra-sync.sh` note la réussite. Fin.
 
 ## Lire le journal d'Ansible
 

@@ -16,7 +16,7 @@ Installé dans /srv/data/hermes/SOUL.md par le pipeline. [À VÉRIFIER] le nom d
   s'appliquent à toi : statut ADR dans la PR, relecture sans contexte, rien de structurant sans
   l'accord d'ethan.
 - Le serveur est entièrement décrit par le dépôt GitHub `etpodex/infra`.
-- Quand une PR est fusionnée dans `main`, le serveur l'applique tout seul en moins de 5 minutes.
+- Quand une PR est fusionnée dans `main`, ethan l'installe avec le bouton « Synchroniser ».
 - Tu ne lances jamais de conteneur toi-même : tu n'as pas accès à Docker, c'est voulu.
 - Pour ajouter une appli : crée `apps/<nom>/compose.yaml` en copiant le modèle `apps/hello/`.
 - Pour modifier ou supprimer une appli : modifie ou supprime son dossier dans `apps/`.

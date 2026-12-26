@@ -164,8 +164,9 @@
   ansible.builtin.set_fact:
     stack_tsdproxy_on: "{{ stack_tsd_authkey.stat.exists and stack_tsd_authkey.stat.size > 1 }}"
     stack_services_on: >-
-      {{ stack_services if (stack_tsd_authkey.stat.exists and stack_tsd_authkey.stat.size > 1)
-         else stack_services | difference(['tsdproxy']) }}
+      {{ stack_services
+         | difference([] if (stack_tsd_authkey.stat.exists and stack_tsd_authkey.stat.size > 1) else ['tsdproxy'])
+         | difference([] if infra_mode == 'local' else ['bouton']) }}
 
 # ---------- Variables communes (non secrètes) ----------
 # Lues par Docker Compose pour remplacer ${TAILNET_DOMAIN} dans les compose.yaml.
@@ -241,6 +242,23 @@
     mode: "0700"
 
 # ---------- Lancement ----------
+# Deux dossiers séparés, pour que le bouton ne puisse écrire que dans le sien.
+- name: Dossier de suivi de la synchronisation (écrit par root, lu par le bouton)
+  ansible.builtin.file:
+    path: /var/lib/infra-sync
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Dossier de la sonnette (écrit par le bouton, surveillé par systemd)
+  ansible.builtin.file:
+    path: "{{ data_dir }}/bouton"
+    state: directory
+    owner: "65534"
+    group: "65534"
+    mode: "0700"
+
 - name: Lancer les services du socle
   community.docker.docker_compose_v2:
     project_src: "{{ infra_dir }}/stack/{{ item }}"
@@ -372,12 +390,13 @@
 # Tailscale publie, dans TON réseau seulement, les services écoutant sur 127.0.0.1,
 # avec un vrai certificat HTTPS.
 # timeout : si HTTPS n'est pas activé dans la console Tailscale, la commande attendrait.
-- name: Publier le tableau de bord, Hermes, les logs, la doc et les tâches dans le réseau Tailscale
+- name: Publier le tableau de bord, le bouton, Hermes, les logs, la doc et les tâches dans le réseau Tailscale
   ansible.builtin.command: >-
     timeout 30 tailscale serve --bg --https={{ item.https }} --set-path={{ item.path | default('/') }}
     http://127.0.0.1:{{ item.port }}
   loop:
     - { https: 443, port: 3000 }     # Homepage
+    - { https: 443, port: 8083, path: /sync }   # Bouton : même adresse que Homepage
     - { https: 8443, port: 9120 }    # Hermes (interface web)
     - { https: 10000, port: 8080 }   # Dozzle
     - { https: 8444, port: 8081 }    # Doc du code (apps/doc)

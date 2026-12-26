@@ -41,6 +41,7 @@ data_dir: /srv/data            # données persistantes des conteneurs (sauvegard
 # --- Services du socle, déployés dans cet ordre ---
 stack_services:
   - dashboard   # socket-proxy + Homepage + Dozzle
+  - bouton      # le bouton « Synchroniser » du tableau de bord
   - tsdproxy    # adresses privées *.ts.net pour chaque appli
   - hermes      # l'agent
 

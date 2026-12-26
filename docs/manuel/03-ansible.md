@@ -78,16 +78,16 @@ Ces fichiers disent à Ansible **où** travailler, **avec quels réglages** et *
 - `server_type` et `infra_mode` valent `vps` et `ci` ici, mais `homelab` et `local` chez toi, car `/etc/infra/local-vars.yml` passe avant.
 - C'est un choix sain : le dépôt garde une valeur générique, chaque serveur garde ses particularités.
 
-### Lignes 24 à 46 : SSH, swap, applis publiques, dossiers, services
+### Lignes 24 à 47 : SSH, swap, applis publiques, dossiers, services
 
-@@ ansible/group_vars/all.yml 24 46
+@@ ansible/group_vars/all.yml 24 47
 
 - `ssh_password_auth: false` : le défaut est la valeur **sûre**. On doit faire un effort pour ouvrir, pas pour fermer (*secure by default*).
 - `stack_services` est une **liste**. Le rôle `stack` boucle dessus, dans cet ordre.
 
-### Lignes 47 à 65 : réseau, ECC, gardien et dev
+### Lignes 48 à 66 : réseau, ECC, gardien et dev
 
-@@ ansible/group_vars/all.yml 47 65
+@@ ansible/group_vars/all.yml 48 66
 
 - `server_fqdn` est construit à partir de deux autres variables. Les guillemets sont obligatoires : en YAML, une valeur qui commence par `{` serait prise pour un dictionnaire.
 - `hermes_gardien` et `hermes_dev` sont des interrupteurs : `false` retire la compétence du serveur au déploiement suivant.
