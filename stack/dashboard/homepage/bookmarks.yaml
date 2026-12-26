@@ -1,6 +1,14 @@
-# Raccourcis affichés sur la page d'accueil.
-- Pilotage:
-    - Dépôt infra:
+# Raccourcis vers GitHub, affichés sur la page "Code" (voir settings.yaml).
+- GitHub:
+    - Le code:
         - href: https://github.com/etpodex/infra
-    - Pull requests d'Hermes:
+          icon: mdi-github
+          description: Tous les fichiers du dépôt
+    - Changements proposés:
         - href: https://github.com/etpodex/infra/pulls
+          icon: mdi-source-pull
+          description: Les PR à relire
+    - Contrôles automatiques:
+        - href: https://github.com/etpodex/infra/actions
+          icon: mdi-check-decagram-outline
+          description: Les vérifications de chaque PR

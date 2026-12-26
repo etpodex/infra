@@ -35,7 +35,7 @@
 
 ### compose.yaml
 
-@@ stack/bouton/compose.yaml 1 35
+@@ stack/bouton/compose.yaml 1 36
 
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
 - `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord.
@@ -57,9 +57,9 @@
 
 **Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `homepage`.
 
-`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels.
+`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page.
 
-@@ stack/dashboard/homepage/settings.yaml 1 13
+@@ stack/dashboard/homepage/settings.yaml 1 24
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 
@@ -75,7 +75,7 @@
 
 `bookmarks.yaml` : des liens simples. L'imbrication est groupe, puis nom, puis adresse.
 
-@@ stack/dashboard/homepage/bookmarks.yaml 1 6
+@@ stack/dashboard/homepage/bookmarks.yaml 1 14
 
 ## apps/hello/compose.yaml
 

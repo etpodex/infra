@@ -16,7 +16,7 @@ services:
     ports: ["127.0.0.1:8081:8080"]     # invisible du Wi-Fi, seul Tailscale la publie
     networks: [apps]
     labels:
-      homepage.group: Mes applis
+      homepage.group: Administration
       homepage.name: Doc du code
       homepage.icon: mdi-book-open-variant
       homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8444

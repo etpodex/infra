@@ -58,7 +58,7 @@ infra/
 | Service | À quoi il sert | Adresse privée sans TSDProxy |
 | --- | --- | --- |
 | Bouton | Installer ce qui attend dans `main` | `https://<serveur>/sync/` |
-| Homepage | Tableau de bord qui liste les applis | `https://<serveur>` |
+| Homepage | Tableau de bord en deux pages : les applis, et le code | `https://<serveur>` |
 | Hermes | L'agent (interface web) | `https://<serveur>:8443` |
 | Dozzle | Journaux des conteneurs | `https://<serveur>:10000` |
 | socket-proxy | Accès à Docker en lecture seule | aucune |

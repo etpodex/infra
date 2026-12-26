@@ -24,6 +24,7 @@ services:
     labels:
       homepage.group: Administration
       homepage.name: Synchroniser
+      homepage.weight: "-1"            # en premier : les autres cartes ont le poids 0
       homepage.icon: mdi-sync
       homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}/sync/
       homepage.target: _self           # même onglet : la page a son lien de retour

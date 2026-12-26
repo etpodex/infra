@@ -2432,7 +2432,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c7-cb4-15"><a href="#c7-cb4-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
 <span id="c7-cb4-16"><a href="#c7-cb4-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_add</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">CHOWN</span><span class="kw">,</span><span class="at"> SETUID</span><span class="kw">,</span><span class="at"> SETGID</span><span class="kw">,</span><span class="at"> DAC_OVERRIDE</span><span class="kw">,</span><span class="at"> FOWNER</span><span class="kw">]</span></span>
 <span id="c7-cb4-17"><a href="#c7-cb4-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c7-cb4-18"><a href="#c7-cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
+<span id="c7-cb4-18"><a href="#c7-cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
 <span id="c7-cb4-19"><a href="#c7-cb4-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Hermes</span></span>
 <span id="c7-cb4-20"><a href="#c7-cb4-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-robot</span></span>
 <span id="c7-cb4-21"><a href="#c7-cb4-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> ${URL_HERMES:-https://hermes.example.ts.net}</span></span>
@@ -2849,7 +2849,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <h2 id="c8-stackbouton">stack/bouton/</h2>
 <p><strong>Rôle global</strong> : le bouton « Synchroniser » et la page qui montre ce qui attend dans <code>main</code>. <strong>Quand</strong> : le conteneur tourne en permanence, juste après le tableau de bord.</p>
 <h3 id="c8-composeyaml">compose.yaml</h3>
-<p><em>stack/bouton/compose.yaml, lignes 1 à 35</em></p>
+<p><em>stack/bouton/compose.yaml, lignes 1 à 36</em></p>
 <div class="sourceCode" id="c8-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb4-1"><a href="#c8-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Le bouton « Synchroniser » du tableau de bord. Lancé par le rôle Ansible &quot;stack&quot;.</span></span>
 <span id="c8-cb4-2"><a href="#c8-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;/sync/, publiée par &quot;tailscale serve&quot;.</span></span>
 <span id="c8-cb4-3"><a href="#c8-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
@@ -2876,15 +2876,16 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c8-cb4-24"><a href="#c8-cb4-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
 <span id="c8-cb4-25"><a href="#c8-cb4-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
 <span id="c8-cb4-26"><a href="#c8-cb4-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Synchroniser</span></span>
-<span id="c8-cb4-27"><a href="#c8-cb4-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-sync</span></span>
-<span id="c8-cb4-28"><a href="#c8-cb4-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
-<span id="c8-cb4-29"><a href="#c8-cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.target</span><span class="kw">:</span><span class="at"> _self</span><span class="co">           # même onglet : la page a son lien de retour</span></span>
-<span id="c8-cb4-30"><a href="#c8-cb4-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Installer les changements de GitHub</span></span>
-<span id="c8-cb4-31"><a href="#c8-cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co">      # Affiche la page, donc le bouton, directement dans la carte</span></span>
-<span id="c8-cb4-32"><a href="#c8-cb4-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.type</span><span class="kw">:</span><span class="at"> iframe</span></span>
-<span id="c8-cb4-33"><a href="#c8-cb4-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.name</span><span class="kw">:</span><span class="at"> synchroniser</span></span>
-<span id="c8-cb4-34"><a href="#c8-cb4-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.src</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
-<span id="c8-cb4-35"><a href="#c8-cb4-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.classes</span><span class="kw">:</span><span class="at"> h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72</span></span></code></pre></div>
+<span id="c8-cb4-27"><a href="#c8-cb4-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.weight</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;-1&quot;</span><span class="co">            # en premier : les autres cartes ont le poids 0</span></span>
+<span id="c8-cb4-28"><a href="#c8-cb4-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-sync</span></span>
+<span id="c8-cb4-29"><a href="#c8-cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
+<span id="c8-cb4-30"><a href="#c8-cb4-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.target</span><span class="kw">:</span><span class="at"> _self</span><span class="co">           # même onglet : la page a son lien de retour</span></span>
+<span id="c8-cb4-31"><a href="#c8-cb4-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Installer les changements de GitHub</span></span>
+<span id="c8-cb4-32"><a href="#c8-cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co">      # Affiche la page, donc le bouton, directement dans la carte</span></span>
+<span id="c8-cb4-33"><a href="#c8-cb4-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.type</span><span class="kw">:</span><span class="at"> iframe</span></span>
+<span id="c8-cb4-34"><a href="#c8-cb4-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.name</span><span class="kw">:</span><span class="at"> synchroniser</span></span>
+<span id="c8-cb4-35"><a href="#c8-cb4-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.src</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
+<span id="c8-cb4-36"><a href="#c8-cb4-36" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.classes</span><span class="kw">:</span><span class="at"> h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72</span></span></code></pre></div>
 <ul>
 <li>Deux volumes, deux sens : <code>/sonnette</code> est écrit par le bouton, <code>/suivi</code> est seulement lu (<code>:ro</code>). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.</li>
 <li><code>homepage.widget.type: iframe</code> affiche la page du bouton <strong>dans</strong> la carte du tableau de bord.</li>
@@ -2978,21 +2979,32 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 </ul>
 <h2 id="c8-stackdashboardhomepage">stack/dashboard/homepage/</h2>
 <p><strong>Rôle global</strong> : l'apparence et les sources du tableau de bord. <strong>Quand</strong> : lus par le conteneur <code>homepage</code>.</p>
-<p><code>settings.yaml</code> : titre, langue, thème et disposition. Les noms sous <code>layout</code> doivent correspondre aux <code>homepage.group</code> des labels.</p>
-<p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 13</em></p>
-<div class="sourceCode" id="c8-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb7-1"><a href="#c8-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Réglages généraux de Homepage (lu au démarrage du conteneur homepage).</span></span>
-<span id="c8-cb7-2"><a href="#c8-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mon serveur</span></span>
-<span id="c8-cb7-3"><a href="#c8-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
-<span id="c8-cb7-4"><a href="#c8-cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
-<span id="c8-cb7-5"><a href="#c8-cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
-<span id="c8-cb7-6"><a href="#c8-cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
-<span id="c8-cb7-7"><a href="#c8-cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span><span class="kw">:</span></span>
-<span id="c8-cb7-8"><a href="#c8-cb7-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
-<span id="c8-cb7-9"><a href="#c8-cb7-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c8-cb7-10"><a href="#c8-cb7-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c8-cb7-11"><a href="#c8-cb7-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
-<span id="c8-cb7-12"><a href="#c8-cb7-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c8-cb7-13"><a href="#c8-cb7-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
+<p><code>settings.yaml</code> : titre, langue, thème et disposition. Les noms sous <code>layout</code> doivent correspondre aux <code>homepage.group</code> des labels, et <code>tab</code> range chaque groupe sur une page.</p>
+<p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 24</em></p>
+<div class="sourceCode" id="c8-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb7-1"><a href="#c8-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Réglages généraux de Homepage. Quand : relu à l&#39;ouverture du tableau de bord, si un fichier a changé.</span></span>
+<span id="c8-cb7-2"><a href="#c8-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.</span></span>
+<span id="c8-cb7-3"><a href="#c8-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mon serveur</span></span>
+<span id="c8-cb7-4"><a href="#c8-cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
+<span id="c8-cb7-5"><a href="#c8-cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
+<span id="c8-cb7-6"><a href="#c8-cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
+<span id="c8-cb7-7"><a href="#c8-cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
+<span id="c8-cb7-8"><a href="#c8-cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb7-9"><a href="#c8-cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
+<span id="c8-cb7-10"><a href="#c8-cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
+<span id="c8-cb7-11"><a href="#c8-cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Un groupe absent d&#39;ici s&#39;afficherait sur les deux pages.</span></span>
+<span id="c8-cb7-12"><a href="#c8-cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span><span class="kw">:</span></span>
+<span id="c8-cb7-13"><a href="#c8-cb7-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
+<span id="c8-cb7-14"><a href="#c8-cb7-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
+<span id="c8-cb7-15"><a href="#c8-cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c8-cb7-16"><a href="#c8-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c8-cb7-17"><a href="#c8-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
+<span id="c8-cb7-18"><a href="#c8-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="c8-cb7-19"><a href="#c8-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c8-cb7-20"><a href="#c8-cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c8-cb7-21"><a href="#c8-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
+<span id="c8-cb7-22"><a href="#c8-cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="c8-cb7-23"><a href="#c8-cb7-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c8-cb7-24"><a href="#c8-cb7-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
 <p><code>docker.yaml</code> : où trouver la liste des conteneurs. <code>local</code> est un nom libre.</p>
 <p><em>stack/dashboard/homepage/docker.yaml, lignes 1 à 5</em></p>
 <div class="sourceCode" id="c8-cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb8-1"><a href="#c8-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Où Homepage lit la liste des conteneurs : via socket-proxy (lecture seule),</span></span>
@@ -3013,13 +3025,21 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c8-cb10-4"><a href="#c8-cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="c8-cb10-5"><a href="#c8-cb10-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">disk</span><span class="kw">:</span><span class="at"> /</span></span></code></pre></div>
 <p><code>bookmarks.yaml</code> : des liens simples. L'imbrication est groupe, puis nom, puis adresse.</p>
-<p><em>stack/dashboard/homepage/bookmarks.yaml, lignes 1 à 6</em></p>
-<div class="sourceCode" id="c8-cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb11-1"><a href="#c8-cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raccourcis affichés sur la page d&#39;accueil.</span></span>
-<span id="c8-cb11-2"><a href="#c8-cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">Pilotage</span><span class="kw">:</span></span>
-<span id="c8-cb11-3"><a href="#c8-cb11-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Dépôt infra</span><span class="kw">:</span></span>
+<p><em>stack/dashboard/homepage/bookmarks.yaml, lignes 1 à 14</em></p>
+<div class="sourceCode" id="c8-cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb11-1"><a href="#c8-cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raccourcis vers GitHub, affichés sur la page &quot;Code&quot; (voir settings.yaml).</span></span>
+<span id="c8-cb11-2"><a href="#c8-cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">GitHub</span><span class="kw">:</span></span>
+<span id="c8-cb11-3"><a href="#c8-cb11-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Le code</span><span class="kw">:</span></span>
 <span id="c8-cb11-4"><a href="#c8-cb11-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra</span></span>
-<span id="c8-cb11-5"><a href="#c8-cb11-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Pull requests d&#39;Hermes</span><span class="kw">:</span></span>
-<span id="c8-cb11-6"><a href="#c8-cb11-6" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/pulls</span></span></code></pre></div>
+<span id="c8-cb11-5"><a href="#c8-cb11-5" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-github</span></span>
+<span id="c8-cb11-6"><a href="#c8-cb11-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Tous les fichiers du dépôt</span></span>
+<span id="c8-cb11-7"><a href="#c8-cb11-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Changements proposés</span><span class="kw">:</span></span>
+<span id="c8-cb11-8"><a href="#c8-cb11-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/pulls</span></span>
+<span id="c8-cb11-9"><a href="#c8-cb11-9" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-source-pull</span></span>
+<span id="c8-cb11-10"><a href="#c8-cb11-10" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les PR à relire</span></span>
+<span id="c8-cb11-11"><a href="#c8-cb11-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Contrôles automatiques</span><span class="kw">:</span></span>
+<span id="c8-cb11-12"><a href="#c8-cb11-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/actions</span></span>
+<span id="c8-cb11-13"><a href="#c8-cb11-13" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-check-decagram-outline</span></span>
+<span id="c8-cb11-14"><a href="#c8-cb11-14" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les vérifications de chaque PR</span></span></code></pre></div>
 <h2 id="c8-appshellocomposeyaml">apps/hello/compose.yaml</h2>
 <p><strong>Rôle global</strong> : l'appli de test, et le modèle à copier. <strong>Quand</strong> : lancée par le rôle <code>stack</code>, après le socle.</p>
 <p><em>apps/hello/compose.yaml, lignes 1 à 28</em></p>
@@ -3078,7 +3098,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c8-cb13-16"><a href="#c8-cb13-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8081:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
 <span id="c8-cb13-17"><a href="#c8-cb13-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
 <span id="c8-cb13-18"><a href="#c8-cb13-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c8-cb13-19"><a href="#c8-cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
+<span id="c8-cb13-19"><a href="#c8-cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
 <span id="c8-cb13-20"><a href="#c8-cb13-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Doc du code</span></span>
 <span id="c8-cb13-21"><a href="#c8-cb13-21" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-book-open-variant</span></span>
 <span id="c8-cb13-22"><a href="#c8-cb13-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8444</span></span>
@@ -4088,7 +4108,7 @@ TSDPROXY_AUTHKEY=</code></pre>
 </tr>
 <tr class="even">
 <td>Homepage</td>
-<td>Tableau de bord qui liste les applis</td>
+<td>Tableau de bord en deux pages : les applis, et le code</td>
 <td><code>https://&lt;serveur&gt;</code></td>
 </tr>
 <tr class="odd">
