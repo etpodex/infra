@@ -31,7 +31,7 @@
 | --- | --- |
 | Ajouter une appli | `apps/<nom>/compose.yaml`, rien à faire dans Ansible |
 | Lui donner une adresse | `09-adresses-web.yml`, une ligne dans la liste |
-| Retirer le gardien ou ECC | `reglages.yml` |
+| Retirer le gardien, ne pas installer ECC | `reglages.yml` |
 | Installer un outil sur le serveur | `01-systeme.yml`, une ligne dans la liste |
 | Ouvrir un port | `02-ssh-et-pare-feu.yml`, à éviter : Tailscale suffit |
 
@@ -87,7 +87,7 @@ Les autres mots que tu croiseras :
 
 ## 02-ssh-et-pare-feu.yml
 
-@@ ansible/02-ssh-et-pare-feu.yml 1 50
+@@ ansible/02-ssh-et-pare-feu.yml 1 52
 
 - `AllowUsers` : une liste d'invités. Seul ton compte peut se connecter en SSH.
 - `validate` teste le fichier avant de le poser. S'il est faux, l'ancien reste en place.
@@ -140,6 +140,7 @@ Les autres mots que tu croiseras :
 @@ ansible/09-adresses-web.yml 1 30
 
 - Une ligne = une adresse. `{ appli: Doc du code, adresse: 8444, conteneur: 8081 }` veut dire : `https://<serveur>:8444` mène au port 8081 du serveur.
+- `chemin` ajoute un bout à la fin de l'adresse, comme `/sync`. Sans lui, c'est `/`.
 
 ## 10-bouton-synchroniser.yml
 

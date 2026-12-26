@@ -11,9 +11,9 @@ swap_en_mo: 2048
 # Dossiers de stack/ à lancer, dans cet ordre
 services_de_base: [dashboard, bouton, hermes]
 
-# Dossiers de stack/hermes/skills/ à donner à Hermes. Enlever un nom le retire du serveur.
+# Compétences d'Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.
 hermes_competences: [dev, gardien]
-# Agents et commandes en plus pour Claude Code (code tiers)
+# Installer ECC : des agents et commandes en plus pour Claude Code (code tiers)
 hermes_ecc: true
 
 # Dossier du dépôt sur le serveur : celui qui contient ansible/

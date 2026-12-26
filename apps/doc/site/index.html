@@ -1157,7 +1157,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td><code>09-adresses-web.yml</code>, une ligne dans la liste</td>
 </tr>
 <tr class="odd">
-<td>Retirer le gardien ou ECC</td>
+<td>Retirer le gardien, ne pas installer ECC</td>
 <td><code>reglages.yml</code></td>
 </tr>
 <tr class="even">
@@ -1281,9 +1281,9 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb3-11"><a href="#c4-cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Dossiers de stack/ à lancer, dans cet ordre</span></span>
 <span id="c4-cb3-12"><a href="#c4-cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">services_de_base</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">dashboard</span><span class="kw">,</span><span class="at"> bouton</span><span class="kw">,</span><span class="at"> hermes</span><span class="kw">]</span></span>
 <span id="c4-cb3-13"><a href="#c4-cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb3-14"><a href="#c4-cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Dossiers de stack/hermes/skills/ à donner à Hermes. Enlever un nom le retire du serveur.</span></span>
+<span id="c4-cb3-14"><a href="#c4-cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Compétences d&#39;Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.</span></span>
 <span id="c4-cb3-15"><a href="#c4-cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_competences</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">dev</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">]</span></span>
-<span id="c4-cb3-16"><a href="#c4-cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Agents et commandes en plus pour Claude Code (code tiers)</span></span>
+<span id="c4-cb3-16"><a href="#c4-cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Installer ECC : des agents et commandes en plus pour Claude Code (code tiers)</span></span>
 <span id="c4-cb3-17"><a href="#c4-cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_ecc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="c4-cb3-18"><a href="#c4-cb3-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-19"><a href="#c4-cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Dossier du dépôt sur le serveur : celui qui contient ansible/</span></span>
@@ -1378,7 +1378,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>creates: /swapfile</code> : le fichier existe déjà, donc la tâche est sautée. Changer <code>swap_en_mo</code> après coup n'a pas d'effet.</li>
 </ul>
 <h2 id="c4-02-ssh-et-pare-feuyml">02-ssh-et-pare-feu.yml</h2>
-<p><em>ansible/02-ssh-et-pare-feu.yml, lignes 1 à 50</em></p>
+<p><em>ansible/02-ssh-et-pare-feu.yml, lignes 1 à 52</em></p>
 <div class="sourceCode" id="c4-cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb5-1"><a href="#c4-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 2 : qui a le droit d&#39;entrer sur le serveur.</span></span>
 <span id="c4-cb5-2"><a href="#c4-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Protéger SSH</span></span>
 <span id="c4-cb5-3"><a href="#c4-cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
@@ -1399,36 +1399,38 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb5-18"><a href="#c4-cb5-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
 <span id="c4-cb5-19"><a href="#c4-cb5-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /etc/sudoers.d/deploy</span></span>
 <span id="c4-cb5-20"><a href="#c4-cb5-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> absent</span></span>
-<span id="c4-cb5-21"><a href="#c4-cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-22"><a href="#c4-cb5-22" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Supprimer l&#39;ancien compte « deploy »</span></span>
-<span id="c4-cb5-23"><a href="#c4-cb5-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.user</span><span class="kw">:</span></span>
-<span id="c4-cb5-24"><a href="#c4-cb5-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> deploy</span></span>
-<span id="c4-cb5-25"><a href="#c4-cb5-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> absent</span></span>
-<span id="c4-cb5-26"><a href="#c4-cb5-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-27"><a href="#c4-cb5-27" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Laisser entrer ce qui vient de Tailscale</span></span>
-<span id="c4-cb5-28"><a href="#c4-cb5-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
-<span id="c4-cb5-29"><a href="#c4-cb5-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
-<span id="c4-cb5-30"><a href="#c4-cb5-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">interface</span><span class="kw">:</span><span class="at"> tailscale0</span></span>
-<span id="c4-cb5-31"><a href="#c4-cb5-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">direction</span><span class="kw">:</span><span class="at"> in</span></span>
-<span id="c4-cb5-32"><a href="#c4-cb5-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-33"><a href="#c4-cb5-33" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Laisser tes appareils joindre Tailscale en direct</span></span>
-<span id="c4-cb5-34"><a href="#c4-cb5-34" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
-<span id="c4-cb5-35"><a href="#c4-cb5-35" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
-<span id="c4-cb5-36"><a href="#c4-cb5-36" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;41641&quot;</span></span>
-<span id="c4-cb5-37"><a href="#c4-cb5-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">proto</span><span class="kw">:</span><span class="at"> udp</span></span>
-<span id="c4-cb5-38"><a href="#c4-cb5-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-39"><a href="#c4-cb5-39" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Ouvrir ou fermer SSH hors de Tailscale, selon ta réponse à install.sh</span></span>
-<span id="c4-cb5-40"><a href="#c4-cb5-40" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
-<span id="c4-cb5-41"><a href="#c4-cb5-41" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
-<span id="c4-cb5-42"><a href="#c4-cb5-42" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;22&quot;</span></span>
-<span id="c4-cb5-43"><a href="#c4-cb5-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">proto</span><span class="kw">:</span><span class="at"> tcp</span></span>
-<span id="c4-cb5-44"><a href="#c4-cb5-44" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">delete</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ not base_ssh_public_open }}&quot;</span></span>
-<span id="c4-cb5-45"><a href="#c4-cb5-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-46"><a href="#c4-cb5-46" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refuser tout le reste</span></span>
-<span id="c4-cb5-47"><a href="#c4-cb5-47" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
-<span id="c4-cb5-48"><a href="#c4-cb5-48" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> enabled</span></span>
-<span id="c4-cb5-49"><a href="#c4-cb5-49" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">policy</span><span class="kw">:</span><span class="at"> deny</span></span>
-<span id="c4-cb5-50"><a href="#c4-cb5-50" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">direction</span><span class="kw">:</span><span class="at"> incoming</span></span></code></pre></div>
+<span id="c4-cb5-21"><a href="#c4-cb5-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> infra_admin_user != &#39;deploy&#39;</span></span>
+<span id="c4-cb5-22"><a href="#c4-cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-23"><a href="#c4-cb5-23" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Supprimer l&#39;ancien compte « deploy »</span></span>
+<span id="c4-cb5-24"><a href="#c4-cb5-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.user</span><span class="kw">:</span></span>
+<span id="c4-cb5-25"><a href="#c4-cb5-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> deploy</span></span>
+<span id="c4-cb5-26"><a href="#c4-cb5-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> absent</span></span>
+<span id="c4-cb5-27"><a href="#c4-cb5-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> infra_admin_user != &#39;deploy&#39;</span></span>
+<span id="c4-cb5-28"><a href="#c4-cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-29"><a href="#c4-cb5-29" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Laisser entrer ce qui vient de Tailscale</span></span>
+<span id="c4-cb5-30"><a href="#c4-cb5-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
+<span id="c4-cb5-31"><a href="#c4-cb5-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
+<span id="c4-cb5-32"><a href="#c4-cb5-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">interface</span><span class="kw">:</span><span class="at"> tailscale0</span></span>
+<span id="c4-cb5-33"><a href="#c4-cb5-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">direction</span><span class="kw">:</span><span class="at"> in</span></span>
+<span id="c4-cb5-34"><a href="#c4-cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-35"><a href="#c4-cb5-35" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Laisser tes appareils joindre Tailscale en direct</span></span>
+<span id="c4-cb5-36"><a href="#c4-cb5-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
+<span id="c4-cb5-37"><a href="#c4-cb5-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
+<span id="c4-cb5-38"><a href="#c4-cb5-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;41641&quot;</span></span>
+<span id="c4-cb5-39"><a href="#c4-cb5-39" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">proto</span><span class="kw">:</span><span class="at"> udp</span></span>
+<span id="c4-cb5-40"><a href="#c4-cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-41"><a href="#c4-cb5-41" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Ouvrir ou fermer SSH hors de Tailscale, selon ta réponse à install.sh</span></span>
+<span id="c4-cb5-42"><a href="#c4-cb5-42" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
+<span id="c4-cb5-43"><a href="#c4-cb5-43" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
+<span id="c4-cb5-44"><a href="#c4-cb5-44" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;22&quot;</span></span>
+<span id="c4-cb5-45"><a href="#c4-cb5-45" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">proto</span><span class="kw">:</span><span class="at"> tcp</span></span>
+<span id="c4-cb5-46"><a href="#c4-cb5-46" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">delete</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ not base_ssh_public_open }}&quot;</span></span>
+<span id="c4-cb5-47"><a href="#c4-cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-48"><a href="#c4-cb5-48" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refuser tout le reste</span></span>
+<span id="c4-cb5-49"><a href="#c4-cb5-49" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
+<span id="c4-cb5-50"><a href="#c4-cb5-50" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> enabled</span></span>
+<span id="c4-cb5-51"><a href="#c4-cb5-51" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">policy</span><span class="kw">:</span><span class="at"> deny</span></span>
+<span id="c4-cb5-52"><a href="#c4-cb5-52" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">direction</span><span class="kw">:</span><span class="at"> incoming</span></span></code></pre></div>
 <ul>
 <li><code>AllowUsers</code> : une liste d'invités. Seul ton compte peut se connecter en SSH.</li>
 <li><code>validate</code> teste le fichier avant de le poser. S'il est faux, l'ancien reste en place.</li>
@@ -1761,15 +1763,15 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb12-7"><a href="#c4-cb12-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb12-8"><a href="#c4-cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relier chaque adresse à son conteneur</span></span>
 <span id="c4-cb12-9"><a href="#c4-cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
-<span id="c4-cb12-10"><a href="#c4-cb12-10" aria-hidden="true" tabindex="-1"></a>    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin }}</span>
+<span id="c4-cb12-10"><a href="#c4-cb12-10" aria-hidden="true" tabindex="-1"></a>    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin | default(&#39;/&#39;) }}</span>
 <span id="c4-cb12-11"><a href="#c4-cb12-11" aria-hidden="true" tabindex="-1"></a>    http://127.0.0.1:{{ item.conteneur }}</span>
 <span id="c4-cb12-12"><a href="#c4-cb12-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
-<span id="c4-cb12-13"><a href="#c4-cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tableau de bord</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb12-13"><a href="#c4-cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tableau de bord</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="c4-cb12-14"><a href="#c4-cb12-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Bouton Synchroniser</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /sync</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8083</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb12-15"><a href="#c4-cb12-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Hermes</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">9120</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb12-15"><a href="#c4-cb12-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Hermes</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">9120</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="c4-cb12-16"><a href="#c4-cb12-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tâches</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /taches</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8082</span><span class="at"> </span><span class="kw">}</span><span class="co">   # même adresse qu&#39;Hermes : même connexion</span></span>
-<span id="c4-cb12-17"><a href="#c4-cb12-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Doc du code</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8444</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb12-18"><a href="#c4-cb12-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Logs</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb12-17"><a href="#c4-cb12-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Doc du code</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8444</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb12-18"><a href="#c4-cb12-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Logs</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="c4-cb12-19"><a href="#c4-cb12-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
 <span id="c4-cb12-20"><a href="#c4-cb12-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.appli }}&quot;</span></span>
 <span id="c4-cb12-21"><a href="#c4-cb12-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> adresses</span></span>
@@ -1784,6 +1786,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb12-30"><a href="#c4-cb12-30" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> adresses.results | rejectattr(&#39;rc&#39;, &#39;equalto&#39;, 0) | length &gt; 0</span></span></code></pre></div>
 <ul>
 <li>Une ligne = une adresse. <code>{ appli: Doc du code, adresse: 8444, conteneur: 8081 }</code> veut dire : <code>https://&lt;serveur&gt;:8444</code> mène au port 8081 du serveur.</li>
+<li><code>chemin</code> ajoute un bout à la fin de l'adresse, comme <code>/sync</code>. Sans lui, c'est <code>/</code>.</li>
 </ul>
 <h2 id="c4-10-bouton-synchroniseryml">10-bouton-synchroniser.yml</h2>
 <p><em>ansible/10-bouton-synchroniser.yml, lignes 1 à 43</em></p>
@@ -2909,14 +2912,14 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c7-cb7-16"><a href="#c7-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
 <span id="c7-cb7-17"><a href="#c7-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">acl</span><span class="kw">:</span></span>
 <span id="c7-cb7-18"><a href="#c7-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">    # Désactivé tant que la variable TAILSCALE_GITOPS n&#39;est pas &quot;true&quot;</span></span>
-<span id="c7-cb7-19"><a href="#c7-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">    # (il faut d&#39;abord créer le client OAuth &quot;policy_file&quot;, voir README)</span></span>
+<span id="c7-cb7-19"><a href="#c7-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">    # (il faut d&#39;abord créer, dans Tailscale, un client OAuth avec le droit &quot;policy_file&quot;)</span></span>
 <span id="c7-cb7-20"><a href="#c7-cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.actor == &#39;etpodex&#39; &amp;&amp; vars.TAILSCALE_GITOPS == &#39;true&#39;</span></span>
 <span id="c7-cb7-21"><a href="#c7-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-24.04</span></span>
 <span id="c7-cb7-22"><a href="#c7-cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
 <span id="c7-cb7-23"><a href="#c7-cb7-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
 <span id="c7-cb7-24"><a href="#c7-cb7-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> tailscale/gitops-acl-action@v1</span><span class="co">   # [À VÉRIFIER] version</span></span>
 <span id="c7-cb7-25"><a href="#c7-cb7-25" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="c7-cb7-26"><a href="#c7-cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co">          # Client OAuth distinct de celui du déploiement, avec le droit &quot;policy_file&quot;</span></span>
+<span id="c7-cb7-26"><a href="#c7-cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co">          # Client OAuth avec le seul droit &quot;policy_file&quot;</span></span>
 <span id="c7-cb7-27"><a href="#c7-cb7-27" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">oauth-client-id</span><span class="kw">:</span><span class="at"> ${{ secrets.TS_ACL_OAUTH_CLIENT_ID }}</span></span>
 <span id="c7-cb7-28"><a href="#c7-cb7-28" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">oauth-secret</span><span class="kw">:</span><span class="at"> ${{ secrets.TS_ACL_OAUTH_SECRET }}</span></span>
 <span id="c7-cb7-29"><a href="#c7-cb7-29" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">tailnet</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;-&quot;</span><span class="co">                          # &quot;-&quot; = ton réseau par défaut</span></span>
@@ -3048,38 +3051,27 @@ rules:
   line-length: disable   # les commentaires pédagogiques sont parfois longs</code></pre>
 <h2 id="c8-tailscalepolicyhujson">tailscale/policy.hujson</h2>
 <p><strong>Rôle global</strong> : qui peut joindre quoi dans le réseau privé. <strong>Quand</strong> : par <code>tailscale-acl.yml</code>, donc <strong>pas appliqué aujourd'hui</strong>.</p>
-<p><em>tailscale/policy.hujson, lignes 1 à 26</em></p>
+<p><em>tailscale/policy.hujson, lignes 1 à 16</em></p>
 <div class="sourceCode" id="c8-cb5"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c8-cb5-1"><a href="#c8-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Règles d&#39;accès du réseau privé Tailscale (Zero Trust : tout est refusé</span></span>
 <span id="c8-cb5-2"><a href="#c8-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">// sauf ce qui est écrit ici). Appliquées par .github/workflows/tailscale-acl.yml.</span></span>
 <span id="c8-cb5-3"><a href="#c8-cb5-3" aria-hidden="true" tabindex="-1"></a>{</span>
 <span id="c8-cb5-4"><a href="#c8-cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Qui a le droit d&#39;attribuer chaque étiquette à une machine</span></span>
 <span id="c8-cb5-5"><a href="#c8-cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;tagOwners&quot;</span><span class="op">:</span> {</span>
-<span id="c8-cb5-6"><a href="#c8-cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;tag:vps&quot;</span><span class="op">:</span>  [<span class="st">&quot;autogroup:admin&quot;</span>]<span class="op">,</span> <span class="co">// le serveur</span></span>
-<span id="c8-cb5-7"><a href="#c8-cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;tag:ci&quot;</span><span class="op">:</span>   [<span class="st">&quot;autogroup:admin&quot;</span>]<span class="op">,</span> <span class="co">// les machines GitHub Actions, éphémères</span></span>
-<span id="c8-cb5-8"><a href="#c8-cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;tag:apps&quot;</span><span class="op">:</span> [<span class="st">&quot;autogroup:admin&quot;</span>]  <span class="co">// les adresses créées par TSDProxy</span></span>
-<span id="c8-cb5-9"><a href="#c8-cb5-9" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
-<span id="c8-cb5-10"><a href="#c8-cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb5-11"><a href="#c8-cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;acls&quot;</span><span class="op">:</span> [</span>
-<span id="c8-cb5-12"><a href="#c8-cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Tes appareils (PC, téléphone) accèdent à tout : SSH du VPS, applis, tableaux de bord</span></span>
-<span id="c8-cb5-13"><a href="#c8-cb5-13" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;action&quot;</span><span class="op">:</span> <span class="st">&quot;accept&quot;</span><span class="op">,</span> <span class="st">&quot;src&quot;</span><span class="op">:</span> [<span class="st">&quot;autogroup:member&quot;</span>]<span class="op">,</span> <span class="st">&quot;dst&quot;</span><span class="op">:</span> [<span class="st">&quot;*:*&quot;</span>]}<span class="op">,</span></span>
-<span id="c8-cb5-14"><a href="#c8-cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb5-15"><a href="#c8-cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// GitHub Actions n&#39;a droit qu&#39;au SSH du VPS, rien d&#39;autre</span></span>
-<span id="c8-cb5-16"><a href="#c8-cb5-16" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;action&quot;</span><span class="op">:</span> <span class="st">&quot;accept&quot;</span><span class="op">,</span> <span class="st">&quot;src&quot;</span><span class="op">:</span> [<span class="st">&quot;tag:ci&quot;</span>]<span class="op">,</span> <span class="st">&quot;dst&quot;</span><span class="op">:</span> [<span class="st">&quot;tag:vps:22&quot;</span>]}</span>
-<span id="c8-cb5-17"><a href="#c8-cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb5-18"><a href="#c8-cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Remarque : aucune règle ne part de tag:vps ni de tag:apps.</span></span>
-<span id="c8-cb5-19"><a href="#c8-cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Un serveur compromis ne peut donc pas atteindre tes appareils.</span></span>
-<span id="c8-cb5-20"><a href="#c8-cb5-20" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">,</span></span>
-<span id="c8-cb5-21"><a href="#c8-cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb5-22"><a href="#c8-cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Tests exécutés avant chaque application des règles</span></span>
-<span id="c8-cb5-23"><a href="#c8-cb5-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;tests&quot;</span><span class="op">:</span> [</span>
-<span id="c8-cb5-24"><a href="#c8-cb5-24" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;src&quot;</span><span class="op">:</span> <span class="st">&quot;tag:ci&quot;</span><span class="op">,</span> <span class="st">&quot;accept&quot;</span><span class="op">:</span> [<span class="st">&quot;tag:vps:22&quot;</span>]<span class="op">,</span> <span class="st">&quot;deny&quot;</span><span class="op">:</span> [<span class="st">&quot;tag:vps:443&quot;</span><span class="op">,</span> <span class="st">&quot;tag:apps:443&quot;</span>]}</span>
-<span id="c8-cb5-25"><a href="#c8-cb5-25" aria-hidden="true" tabindex="-1"></a>  ]</span>
-<span id="c8-cb5-26"><a href="#c8-cb5-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<span id="c8-cb5-6"><a href="#c8-cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;tag:vps&quot;</span><span class="op">:</span> [<span class="st">&quot;autogroup:admin&quot;</span>] <span class="co">// le serveur</span></span>
+<span id="c8-cb5-7"><a href="#c8-cb5-7" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="c8-cb5-8"><a href="#c8-cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb5-9"><a href="#c8-cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;acls&quot;</span><span class="op">:</span> [</span>
+<span id="c8-cb5-10"><a href="#c8-cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Tes appareils (PC, téléphone) accèdent à tout : SSH du serveur, applis, tableaux de bord</span></span>
+<span id="c8-cb5-11"><a href="#c8-cb5-11" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;action&quot;</span><span class="op">:</span> <span class="st">&quot;accept&quot;</span><span class="op">,</span> <span class="st">&quot;src&quot;</span><span class="op">:</span> [<span class="st">&quot;autogroup:member&quot;</span>]<span class="op">,</span> <span class="st">&quot;dst&quot;</span><span class="op">:</span> [<span class="st">&quot;*:*&quot;</span>]}</span>
+<span id="c8-cb5-12"><a href="#c8-cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb5-13"><a href="#c8-cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Remarque : aucune règle ne part de tag:vps.</span></span>
+<span id="c8-cb5-14"><a href="#c8-cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Un serveur compromis ne peut donc pas atteindre tes appareils.</span></span>
+<span id="c8-cb5-15"><a href="#c8-cb5-15" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="c8-cb5-16"><a href="#c8-cb5-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <ul>
 <li>HuJSON est du JSON qui accepte les commentaires.</li>
-<li><code>"dst": ["tag:vps:22"]</code> se lit « machine étiquetée vps, port 22 ». <code>*:*</code> signifie toutes les machines, tous les ports.</li>
+<li><code>"dst": ["*:*"]</code> se lit « toutes les machines, tous les ports ».</li>
 <li>Il n'existe pas de règle « refuser » : ce qui n'est pas écrit est interdit.</li>
-<li><code>tests</code> est un test unitaire de sécurité. Si une modification donnait trop de droits à <code>tag:ci</code>, elle serait refusée.</li>
 </ul>
 <h2 id="c8-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</h2>
 <p><strong>Rôle global</strong> : la documentation. <strong>Quand</strong> : lue par des humains, jamais exécutée. Je ne les reprends pas ligne par ligne, ce sont déjà des explications.</p>

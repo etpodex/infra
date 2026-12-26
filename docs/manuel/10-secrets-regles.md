@@ -39,12 +39,11 @@
 
 **Rôle global** : qui peut joindre quoi dans le réseau privé. **Quand** : par `tailscale-acl.yml`, donc **pas appliqué aujourd'hui**.
 
-@@ tailscale/policy.hujson 1 26
+@@ tailscale/policy.hujson 1 16
 
 - HuJSON est du JSON qui accepte les commentaires.
-- `"dst": ["tag:vps:22"]` se lit « machine étiquetée vps, port 22 ». `*:*` signifie toutes les machines, tous les ports.
+- `"dst": ["*:*"]` se lit « toutes les machines, tous les ports ».
 - Il n'existe pas de règle « refuser » : ce qui n'est pas écrit est interdit.
-- `tests` est un test unitaire de sécurité. Si une modification donnait trop de droits à `tag:ci`, elle serait refusée.
 
 ## README.md et docs/serveur-maison.md
 
