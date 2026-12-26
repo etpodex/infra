@@ -1,4 +1,5 @@
-# Réglages généraux de Homepage (relu quand on ouvre le tableau de bord).
+# Réglages généraux de Homepage. Quand : relu à l'ouverture du tableau de bord, si un fichier a changé.
+# Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.
 title: Mon serveur
 language: fr
 theme: dark

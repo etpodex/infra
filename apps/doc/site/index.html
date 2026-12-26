@@ -2980,30 +2980,31 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <h2 id="c8-stackdashboardhomepage">stack/dashboard/homepage/</h2>
 <p><strong>Rôle global</strong> : l'apparence et les sources du tableau de bord. <strong>Quand</strong> : lus par le conteneur <code>homepage</code>.</p>
 <p><code>settings.yaml</code> : titre, langue, thème et disposition. Les noms sous <code>layout</code> doivent correspondre aux <code>homepage.group</code> des labels, et <code>tab</code> range chaque groupe sur une page.</p>
-<p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 23</em></p>
-<div class="sourceCode" id="c8-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb7-1"><a href="#c8-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Réglages généraux de Homepage (relu quand on ouvre le tableau de bord).</span></span>
-<span id="c8-cb7-2"><a href="#c8-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mon serveur</span></span>
-<span id="c8-cb7-3"><a href="#c8-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
-<span id="c8-cb7-4"><a href="#c8-cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
-<span id="c8-cb7-5"><a href="#c8-cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
-<span id="c8-cb7-6"><a href="#c8-cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
-<span id="c8-cb7-7"><a href="#c8-cb7-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb7-8"><a href="#c8-cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
-<span id="c8-cb7-9"><a href="#c8-cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
-<span id="c8-cb7-10"><a href="#c8-cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Un groupe absent d&#39;ici s&#39;afficherait sur les deux pages.</span></span>
-<span id="c8-cb7-11"><a href="#c8-cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span><span class="kw">:</span></span>
-<span id="c8-cb7-12"><a href="#c8-cb7-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
-<span id="c8-cb7-13"><a href="#c8-cb7-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
-<span id="c8-cb7-14"><a href="#c8-cb7-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c8-cb7-15"><a href="#c8-cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c8-cb7-16"><a href="#c8-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
-<span id="c8-cb7-17"><a href="#c8-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
-<span id="c8-cb7-18"><a href="#c8-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c8-cb7-19"><a href="#c8-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c8-cb7-20"><a href="#c8-cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
-<span id="c8-cb7-21"><a href="#c8-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
-<span id="c8-cb7-22"><a href="#c8-cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c8-cb7-23"><a href="#c8-cb7-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
+<p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 24</em></p>
+<div class="sourceCode" id="c8-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb7-1"><a href="#c8-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Réglages généraux de Homepage. Quand : relu à l&#39;ouverture du tableau de bord, si un fichier a changé.</span></span>
+<span id="c8-cb7-2"><a href="#c8-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.</span></span>
+<span id="c8-cb7-3"><a href="#c8-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mon serveur</span></span>
+<span id="c8-cb7-4"><a href="#c8-cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
+<span id="c8-cb7-5"><a href="#c8-cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
+<span id="c8-cb7-6"><a href="#c8-cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
+<span id="c8-cb7-7"><a href="#c8-cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
+<span id="c8-cb7-8"><a href="#c8-cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb7-9"><a href="#c8-cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
+<span id="c8-cb7-10"><a href="#c8-cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
+<span id="c8-cb7-11"><a href="#c8-cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Un groupe absent d&#39;ici s&#39;afficherait sur les deux pages.</span></span>
+<span id="c8-cb7-12"><a href="#c8-cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span><span class="kw">:</span></span>
+<span id="c8-cb7-13"><a href="#c8-cb7-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
+<span id="c8-cb7-14"><a href="#c8-cb7-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
+<span id="c8-cb7-15"><a href="#c8-cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c8-cb7-16"><a href="#c8-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c8-cb7-17"><a href="#c8-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
+<span id="c8-cb7-18"><a href="#c8-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="c8-cb7-19"><a href="#c8-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c8-cb7-20"><a href="#c8-cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c8-cb7-21"><a href="#c8-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
+<span id="c8-cb7-22"><a href="#c8-cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="c8-cb7-23"><a href="#c8-cb7-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c8-cb7-24"><a href="#c8-cb7-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
 <p><code>docker.yaml</code> : où trouver la liste des conteneurs. <code>local</code> est un nom libre.</p>
 <p><em>stack/dashboard/homepage/docker.yaml, lignes 1 à 5</em></p>
 <div class="sourceCode" id="c8-cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb8-1"><a href="#c8-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Où Homepage lit la liste des conteneurs : via socket-proxy (lecture seule),</span></span>
@@ -4107,7 +4108,7 @@ TSDPROXY_AUTHKEY=</code></pre>
 </tr>
 <tr class="even">
 <td>Homepage</td>
-<td>Tableau de bord qui liste les applis</td>
+<td>Tableau de bord en deux pages : les applis, et le code</td>
 <td><code>https://&lt;serveur&gt;</code></td>
 </tr>
 <tr class="odd">

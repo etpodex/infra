@@ -59,7 +59,7 @@
 
 `settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page.
 
-@@ stack/dashboard/homepage/settings.yaml 1 23
+@@ stack/dashboard/homepage/settings.yaml 1 24
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 
