@@ -81,6 +81,8 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 
 | Fichier | Rôle | Quand il est utilisé |
 | --- | --- | --- |
+| `AGENTS.md` | **Les règles** de tout agent qui modifie ce dépôt (`CLAUDE.md` les reprend pour Claude) | Lu avant chaque modification |
+| `docs/adr/` | Les décisions d'architecture et leurs raisons | Lu avant un changement, complété quand une décision change |
 | `install.sh` | **Installation en une commande** sur le serveur | Une fois, à la main ; puis par `infra-sync` (`--apply`) |
 | `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | Toutes les 5 minutes (minuteur systemd) |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
@@ -90,7 +92,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `ansible/roles/autosync/` | Installe le minuteur `infra-sync` | Par `install.sh` (mode `local`) |
 | `.github/workflows/bootstrap.yml` | Première installation du VPS (passe par l'IP publique, puis la ferme) | Une fois, à la main (bouton *Run workflow*) |
 | `.github/workflows/deploy.yml` | Autre méthode : GitHub applique le dépôt sur le serveur via Tailscale | À chaque fusion dans `main`, **si** la variable `DEPLOY_MODE=ci` existe |
-| `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées) | À chaque pull request |
+| `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées, statut ADR) | À chaque pull request |
 | `.github/workflows/tailscale-acl.yml` | Applique les règles d'accès du réseau privé | Quand `tailscale/policy.hujson` change |
 | `ansible/site.yml` | L'état voulu du serveur (rôles base, tailscale, docker, stack) | Lancé par `deploy.yml` |
 | `ansible/bootstrap.yml` | Création de l'utilisateur `deploy` et entrée dans Tailscale | Lancé par `bootstrap.yml` |

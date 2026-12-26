@@ -35,7 +35,7 @@ La dernière ligne, `PLAY RECAP`, donne les totaux. Un `changed` qui revient à 
 | Docker contourne ufw | Un port sans `127.0.0.1` est visible sur le Wi-Fi | Vérifier `ports:` dans chaque PR |
 | `config.yaml` ou `SOUL.md` modifié | Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite | Fusionner quand aucune carte ne tourne |
 | `latest` et cache Docker | Claude Code ne se met pas à jour seul | Fixer une version dans le `Dockerfile` |
-| `check.yml` ne protège pas `stack/` | Hermes peut proposer d'y toucher | Relire, et ajouter `stack/` à la liste |
+| `check.yml` ne juge pas le contenu de `apps/` | Une appli peut demander `privileged` | Relire avec les 5 questions ci-dessous |
 | `main` non protégée | Un check rouge n'empêche rien | Activer la protection de branche |
 
 ## Relire une PR d'Hermes en 5 questions
@@ -65,7 +65,7 @@ Un seul « oui » inquiétant suffit pour refuser. Un conteneur avec le socket D
 **Niveau 3 : agir**
 
 7. Écris `apps/demo/compose.yaml` à partir de `hello`, avec 32 Mo de RAM et un autre nom sur le tableau de bord.
-8. Ajoute `stack/` aux zones réservées de `check.yml`.
+8. Une PR annonce `[NOUVEL ADR-0006]` sans ajouter de fichier dans `docs/adr/`. Que fait `check.yml` ?
 9. Dans `infra-sync.sh`, que se passerait-il si on écrivait le fichier `ETAT` **avant** de lancer `install.sh` ?
 
 Pour t'entraîner sans rien casser, ces commandes ne modifient rien :
@@ -89,5 +89,5 @@ systemctl cat infra-sync.service          # le service généré par le modèle 
 5. « Lister les applis présentes », « Chercher les applis du dépôt », « Arrêter les applis qui ne sont plus dans le dépôt », puis la copie avec `delete: true` efface le dossier.
 6. Rien : `creates: /swapfile` fait sauter la tâche, car le fichier existe déjà.
 7. Copier le dossier, puis changer le nom du service, `mem_limit: 32m`, `homepage.name`, `homepage.href` et `tsdproxy.name`.
-8. Ajouter `stack/|` dans le motif de `grep -E`, par exemple juste après `ansible/|`.
+8. L'étape « Statut ADR » échoue : elle cherche un fichier `docs/adr/0006-…` parmi ceux que la PR modifie.
 9. Un déploiement raté serait noté comme réussi, donc jamais réessayé. C'était le défaut corrigé par la PR 10.

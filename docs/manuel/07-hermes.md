@@ -73,7 +73,7 @@
 
 **Rôle global** : les consignes permanentes données à l'agent. **Quand** : copié avec `config.yaml`, lu par Hermes.
 
-@@ stack/hermes/SOUL.md 1 35
+@@ stack/hermes/SOUL.md 1 47
 
 - Ce n'est pas du code, mais un texte lu par un modèle. Il **oriente**, il ne **bloque** pas.
 - Compare chaque règle à sa vraie barrière technique :
@@ -81,7 +81,8 @@
 | Consigne | Ce qui l'impose vraiment |
 | --- | --- |
 | Ne lance pas de conteneur | Aucun socket Docker dans son conteneur |
-| Ne modifie pas `ansible/`, `scripts/`, etc. | `check.yml` met la PR en échec |
+| Ne modifie pas `ansible/`, `stack/`, `AGENTS.md`, etc. | `check.yml` met la PR en échec |
+| Annonce un statut ADR | `check.yml` met la PR en échec s'il manque |
 | Ne pousse pas sur `main` | **Rien aujourd'hui** : il faut la protection de branche |
 | Pas de version `latest`, pas de port ouvert | **Rien** : c'est ta relecture |
 
@@ -91,7 +92,7 @@
 
 **Rôle global** : la méthode imposée à Hermes pour développer une carte du tableau de tâches. **Quand** : chargée au début de chaque session, appliquée seulement aux cartes de développement.
 
-@@ stack/hermes/skills/dev/SKILL.md 1 72
+@@ stack/hermes/skills/dev/SKILL.md 1 86
 
 - `OBJECTIF.md` garde le but final **dans un fichier** : chaque nouvel agent le relit, même s'il n'a aucun souvenir des cartes précédentes.
 - Celui qui réalise ne valide pas lui-même son travail. C'est la **séparation des rôles**, comme une PR relue par quelqu'un d'autre.

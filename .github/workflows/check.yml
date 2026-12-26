@@ -4,6 +4,8 @@ name: check
 
 on:
   pull_request:
+    # "edited" : relancer si seule la description change (elle contient le statut ADR)
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -17,41 +19,68 @@ jobs:
         with:
           fetch-depth: 0   # tout l'historique, pour comparer avec main
 
-      # 1. Zones réservées : seul ton compte peut modifier le pipeline, Ansible et les secrets
+      # 1. Zones réservées : seul ton compte peut modifier le pipeline, Ansible, les secrets,
+      #    les services du socle et les règles données aux agents
       - name: Zones réservées
         if: github.event.pull_request.user.login != 'etpodex'
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          interdits=$(git diff --name-only "$BASE"...HEAD | grep -E '^(\.github/|ansible/|secrets/|scripts/|install\.sh|\.sops\.yaml)' || true)
+          # GitHub teste la fusion de la PR avec main : HEAD^1 est main, HEAD le résultat.
+          # --no-renames : un fichier déplacé hors d'une zone reste visible sous son ancien nom.
+          # quotePath=off : sinon un nom accentué commence par un guillemet et échappe au motif.
+          interdits=$(git -c core.quotePath=off diff --no-renames --name-only HEAD^1 HEAD | grep -E '^(\.github/|ansible/|secrets/|scripts/|stack/|tailscale/|install\.sh|\.sops\.yaml|AGENTS\.md|CLAUDE\.md)' || true)
           if [ -n "$interdits" ]; then
             echo "::error::Cette PR modifie des fichiers réservés à etpodex :"
             echo "$interdits"
             exit 1
           fi
 
-      # 2. Les secrets doivent être chiffrés (SOPS ajoute des lignes "sops_...")
+      # 2. Impact sur l'architecture : un statut dans la description (voir AGENTS.md)
+      - name: Statut ADR
+        env:
+          DESCRIPTION: ${{ github.event.pull_request.body }}
+        run: |
+          # Sans les commentaires <!-- --> du modèle. Seules comptent les lignes qui ne
+          # contiennent que le statut : une phrase peut en citer un autre.
+          statuts=$(perl -0pe 's/<!--.*?-->//gs; s/\r//g' <<< "$DESCRIPTION" \
+            | tr -d '`' | grep -E "^ *\[(PAS D('|’)IMPACT ADR|(MISE À JOUR|NOUVEL) ADR-[0-9]{4})\] *$" | tr -d '[]' | sort -u || true)
+          if [ "$(grep -c . <<< "$statuts")" -ne 1 ]; then
+            echo "::error::Écris un seul statut ADR, seul sur sa ligne, dans la description de la PR (voir AGENTS.md, section 2)"
+            exit 1
+          fi
+          echo "Statut : $statuts"
+          numero=$(grep -oE '[0-9]{4}' <<< "$statuts" || true)
+          fiches=$(git diff --name-only HEAD^1 HEAD | grep -E '^docs/adr/[0-9]{4}-' || true)
+          if [ -n "$numero" ] && ! grep -q "^docs/adr/$numero-" <<< "$fiches"; then
+            echo "::error::La PR annonce l'ADR $numero mais ne modifie pas docs/adr/$numero-*.md"
+            exit 1
+          fi
+          if [ -z "$numero" ] && [ -n "$fiches" ]; then
+            echo "::error::La PR annonce « pas d'impact » mais modifie une ADR : $fiches"
+            exit 1
+          fi
+
+      # 3. Les secrets doivent être chiffrés (SOPS ajoute des lignes "sops_...")
       - name: Secrets chiffrés
         run: |
           for f in $(find secrets -name '*.env'); do
             grep -q '^sops_' "$f" || { echo "::error::$f n'est pas chiffré"; exit 1; }
           done
 
-      # 3. Aucun mot de passe ou jeton en clair ailleurs dans le dépôt
+      # 4. Aucun mot de passe ou jeton en clair ailleurs dans le dépôt
       - name: Recherche de secrets en clair (gitleaks)
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.2 \
             detect --source /repo --no-banner --redact
 
-      # 4. Scripts shell (install.sh, scripts/) : erreurs classiques de bash
+      # 5. Scripts shell (install.sh, scripts/) : erreurs classiques de bash
       - name: shellcheck
         run: shellcheck install.sh scripts/*.sh
 
-      # 5. Syntaxe des fichiers YAML
+      # 6. Syntaxe des fichiers YAML
       - name: yamllint
         run: pipx run yamllint .
 
-      # 6. Bonnes pratiques Ansible
+      # 7. Bonnes pratiques Ansible
       - name: ansible-lint
         run: |
           pipx install ansible-core
@@ -59,7 +88,7 @@ jobs:
           ansible-galaxy collection install -r ansible/requirements.yml
           cd ansible && ansible-lint site.yml bootstrap.yml
 
-      # 7. Chaque compose.yaml doit être valide
+      # 8. Chaque compose.yaml doit être valide
       - name: docker compose config
         env:
           TAILNET_DOMAIN: exemple.ts.net

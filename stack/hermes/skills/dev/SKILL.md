@@ -1,7 +1,7 @@
 ---
 name: dev
 description: Méthode pour les cartes de développement du tableau Kanban - garder l'objectif final, avancer par étapes, prouver chaque résultat.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Développer une carte du tableau
@@ -24,8 +24,14 @@ ethan a écrit la carte depuis son téléphone et n'est pas là : il lit le rés
   - **Hors périmètre** : ce que tu ne feras pas.
   - **Étapes** : cases à cocher, chacune livrable et testable seule.
   - **Décisions** : chaque choix fait à la place d'ethan, avec sa raison.
+- Dépôt public (comme `etpodex/infra`) : garde `OBJECTIF.md` hors de Git, en l'ajoutant à
+  `.git/info/exclude`. Il contient les mots d'ethan.
 - Une information manque et changerait le résultat ? `kanban_block` avec une seule question
   précise. Sinon, choisis le plus simple et note-le dans Décisions.
+- Le projet a un `AGENTS.md` ou un dossier `docs/adr/` ? Lis-les et suis-les. Écris dans
+  `OBJECTIF.md` le statut ADR annoncé (`[PAS D'IMPACT ADR]`, `[MISE À JOUR ADR-XXXX]` ou
+  `[NOUVEL ADR-XXXX]`). Pour les deux derniers, rédige l'ADR au statut « Proposé », puis
+  `kanban_block` : ethan valide la décision avant que tu écrives le code.
 - Ne modifie jamais le but ni un critère pour les faire correspondre à ce que tu as produit.
   Seul un message d'ethan peut les changer.
 
@@ -43,9 +49,11 @@ ethan a écrit la carte depuis son téléphone et n'est pas là : il lit le rés
 ### 3. Prouver, avant de rendre
 
 - Lance tous les tests, le lint s'il existe, puis l'application elle-même comme un utilisateur.
+- Interface : contraste et clavier selon WCAG 2.2 AA, jamais une information donnée par la
+  couleur seule.
 - Relis ton `git diff` : pas de secret, pas de code mort, pas de changement hors sujet.
 - Ne supprime, ne désactive et n'affaiblis jamais un test pour qu'il passe.
-- Coche les étapes faites dans `OBJECTIF.md`, puis commit.
+- Coche les étapes faites dans `OBJECTIF.md`, puis commit (sans ce fichier si le dépôt est public).
 - Termine par `kanban_request_review`, jamais directement par `kanban_complete`. Résumé en
   français, lisible sur un téléphone :
   1. ce qui marche maintenant, en une phrase ;
@@ -61,8 +69,14 @@ Suis la compétence `sdlc-review`, avec ces points en plus :
 - Pars de la carte d'origine et d'`OBJECTIF.md`, pas du résumé de l'auteur.
 - Vérifie que le but est bien celui qu'ethan a écrit et que les critères n'ont pas été allégés.
 - Relance toi-même les tests et l'application. Sans preuve, le critère n'est pas rempli.
-- Ne corrige rien : `kanban_request_changes` avec la liste précise des défauts.
-- Au 3e refus, `kanban_block` : explique à ethan ce qui bloque.
+- Cherche ce qui casse dans le `git diff` : secret exposé, droit en trop, erreur de logique,
+  contradiction avec une ADR. Vérifie aussi que le statut ADR annoncé est juste.
+- Classe chaque défaut (`BLOQUANT`, `MAJEUR`, `MINEUR`), avec un scénario concret et le correctif
+  minimal. Aucun défaut est une réponse valable.
+- Ne corrige rien : `kanban_request_changes` s'il reste un `BLOQUANT` ou un `MAJEUR`. Les `MINEUR`
+  vont dans le résumé.
+- Au 2e refus, `kanban_block` : c'est ethan qui tranche.
+- Une PR existe déjà ? Ajoute-lui le résultat de ta relecture en commentaire.
 
 ## Limites
 
