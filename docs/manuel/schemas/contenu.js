@@ -160,7 +160,7 @@ const TRAJETS = {
           { ou: 'appareil', titre: 'Tu tapes ssh ethan@vps', texte: 'Même départ : un appareil de ton réseau Tailscale.' },
           { ou: 'tailscale', titre: 'Le même tunnel', texte: 'Une fois le SSH public fermé (réponse `oui` dans `install.sh`), c\'est le seul chemin.' },
           { ou: 'ufw', titre: 'Le pare-feu laisse passer', texte: 'Pour la même raison : ça vient de `tailscale0`.' },
-          { ou: 'ssh', titre: 'SSH demande ta clé', texte: 'Une fois ta clé installée, le mot de passe est refusé : il faut le fichier de clé rangé sur ton PC. Deux barrières valent mieux qu\'une : c\'est la défense en profondeur.' },
+          { ou: 'ssh', titre: 'SSH demande ta clé', texte: 'Une fois ta clé ajoutée et `sudo ./install.sh` relancé (le bouton ne suffit pas), le mot de passe est refusé : il faut le fichier de clé rangé sur ton PC. Deux barrières valent mieux qu\'une : c\'est la défense en profondeur.' },
         ] },
       { nom: 'Quelqu\'un sur ton Wi-Fi',
         etapes: [
@@ -236,7 +236,7 @@ const CARTE = [
   { zone: 'La Surface, sous Debian', elements: {
     ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['tailscale', 'ssh', 'ansible'] },
     tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/roles/tailscale/`', quand: 'En permanence', parle: ['pc', 'tel', 'ufw', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
-    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé, une fois la tienne installée.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
+    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé seulement, une fois la tienne ajoutée et `sudo ./install.sh` relancé.', ou: '`ansible/roles/base/`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
     sonnette: { nom: 'Sonnette', role: 'Surveille le fichier écrit par le bouton, et lance la synchronisation.', ou: '`ansible/roles/synchro/`', quand: 'En permanence', parle: ['bouton', 'sync'] },
     sync: { nom: 'infra-sync.sh', role: 'Télécharge `main`, puis lance `install.sh --apply` s\'il y a du nouveau.', ou: '`scripts/infra-sync.sh`', quand: 'À ton clic', parle: ['sonnette', 'github', 'ansible'] },
     ansible: { nom: 'Ansible', role: 'Compare le serveur au code, et corrige les différences.', ou: '`ansible/site.yml`', quand: 'Lancé par `install.sh`', parle: ['sync', 'ufw', 'ssh', 'docker'] },
@@ -275,7 +275,7 @@ const ETAPES = [
   { nom: 'Vérifier le système', modes: ['Es-tu root ? Est-ce bien Debian ou Ubuntu ?', 'Même vérification, en une seconde.', 'Même vérification.'] },
   { nom: 'Installer les outils', modes: ['Installe git, Python et Ansible.', 'Ils sont déjà là : il vérifie seulement les modules d\'Ansible.', 'Ils sont déjà là.'] },
   { nom: 'Connecter Tailscale', modes: ['Affiche un lien pour relier la machine à ton compte.', 'non : le bloc `if [[ "$MODE" == install ]]` est sauté.', 'Déjà connecté : rien à faire.'] },
-  { nom: 'Poser les questions', modes: ['Range tes réponses dans `/etc/infra/`.', 'non : même bloc `if`. Il relit les réponses déjà rangées.', 'Repose tout. Attention : appuyer sur Entrée efface le jeton GitHub ou Telegram déjà donné.'] },
+  { nom: 'Poser les questions', modes: ['Range tes réponses dans `/etc/infra/`.', 'non : même bloc `if`. Il relit les réponses déjà rangées.', 'Repose tout. Attention : appuyer sur Entrée efface le jeton GitHub ou Telegram déjà donné, et rouvre le SSH public. Réponds `oui` à sa fermeture.'] },
   { nom: 'Lancer Ansible', modes: ['Installe tout : 5 à 10 minutes.', 'Compare, puis corrige les différences. C\'est le but du clic.', 'Applique tes nouvelles réponses.'] },
   { nom: 'Connecter Claude', modes: ['Affiche un lien pour relier ton abonnement.', 'non : `exit 0` a déjà terminé le script.', 'Déjà connecté : rien à faire.'] },
   { nom: 'Afficher le résumé', modes: ['Tes adresses, et où trouver le mot de passe.', 'non : le script est déjà terminé.', 'Tes adresses, à nouveau.'] },
