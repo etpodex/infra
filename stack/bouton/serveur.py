@@ -12,7 +12,8 @@ from pathlib import Path
 SITE = Path("/app/site")
 SUIVI = Path("/suivi")              # écrit par infra-sync.sh, lu ici
 SONNETTE = Path("/sonnette/clic")   # écrit ici, surveillé par systemd
-PAGES = {"/": ("index.html", "text/html"), "/page.js": ("page.js", "text/javascript")}
+PAGES = {"/": ("index.html", "text/html"), "/page.js": ("page.js", "text/javascript"),
+         "/style.css": ("style.css", "text/css")}
 
 
 def lire(nom):
@@ -39,7 +40,7 @@ class Bouton(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         # La page ne parle qu'à ce serveur et à GitHub, et seul le tableau de bord peut l'afficher
         self.send_header("Content-Security-Policy",
-                         "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; "
+                         "default-src 'none'; script-src 'self'; style-src 'self'; "
                          "connect-src 'self' https://api.github.com; frame-ancestors 'self'; "
                          "base-uri 'none'; form-action 'none'")
         self.end_headers()

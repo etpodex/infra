@@ -2849,7 +2849,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <h2 id="c8-stackbouton">stack/bouton/</h2>
 <p><strong>Rôle global</strong> : le bouton « Synchroniser » et la page qui montre ce qui attend dans <code>main</code>. <strong>Quand</strong> : le conteneur tourne en permanence, juste après le tableau de bord.</p>
 <h3 id="c8-composeyaml">compose.yaml</h3>
-<p><em>stack/bouton/compose.yaml, lignes 1 à 34</em></p>
+<p><em>stack/bouton/compose.yaml, lignes 1 à 35</em></p>
 <div class="sourceCode" id="c8-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c8-cb4-1"><a href="#c8-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Le bouton « Synchroniser » du tableau de bord. Lancé par le rôle Ansible &quot;stack&quot;.</span></span>
 <span id="c8-cb4-2"><a href="#c8-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;/sync/, publiée par &quot;tailscale serve&quot;.</span></span>
 <span id="c8-cb4-3"><a href="#c8-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
@@ -2878,19 +2878,20 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c8-cb4-26"><a href="#c8-cb4-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Synchroniser</span></span>
 <span id="c8-cb4-27"><a href="#c8-cb4-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-sync</span></span>
 <span id="c8-cb4-28"><a href="#c8-cb4-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
-<span id="c8-cb4-29"><a href="#c8-cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Installer les changements de GitHub</span></span>
-<span id="c8-cb4-30"><a href="#c8-cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">      # Affiche la page, donc le bouton, directement dans la carte</span></span>
-<span id="c8-cb4-31"><a href="#c8-cb4-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.type</span><span class="kw">:</span><span class="at"> iframe</span></span>
-<span id="c8-cb4-32"><a href="#c8-cb4-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.name</span><span class="kw">:</span><span class="at"> synchroniser</span></span>
-<span id="c8-cb4-33"><a href="#c8-cb4-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.src</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
-<span id="c8-cb4-34"><a href="#c8-cb4-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.classes</span><span class="kw">:</span><span class="at"> h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72</span></span></code></pre></div>
+<span id="c8-cb4-29"><a href="#c8-cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.target</span><span class="kw">:</span><span class="at"> _self</span><span class="co">           # même onglet : la page a son lien de retour</span></span>
+<span id="c8-cb4-30"><a href="#c8-cb4-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Installer les changements de GitHub</span></span>
+<span id="c8-cb4-31"><a href="#c8-cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co">      # Affiche la page, donc le bouton, directement dans la carte</span></span>
+<span id="c8-cb4-32"><a href="#c8-cb4-32" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.type</span><span class="kw">:</span><span class="at"> iframe</span></span>
+<span id="c8-cb4-33"><a href="#c8-cb4-33" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.name</span><span class="kw">:</span><span class="at"> synchroniser</span></span>
+<span id="c8-cb4-34"><a href="#c8-cb4-34" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.src</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
+<span id="c8-cb4-35"><a href="#c8-cb4-35" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.classes</span><span class="kw">:</span><span class="at"> h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72</span></span></code></pre></div>
 <ul>
 <li>Deux volumes, deux sens : <code>/sonnette</code> est écrit par le bouton, <code>/suivi</code> est seulement lu (<code>:ro</code>). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.</li>
 <li><code>homepage.widget.type: iframe</code> affiche la page du bouton <strong>dans</strong> la carte du tableau de bord.</li>
 </ul>
 <h3 id="c8-dockerfile">Dockerfile</h3>
 <p><em>stack/bouton/Dockerfile, lignes 1 à 7</em></p>
-<div class="sourceCode" id="c8-cb5"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="c8-cb5-1"><a href="#c8-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Image du bouton de synchronisation : Python et trois fichiers, rien d&#39;autre à installer.</span></span>
+<div class="sourceCode" id="c8-cb5"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="c8-cb5-1"><a href="#c8-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Image du bouton de synchronisation : Python et quatre fichiers, rien d&#39;autre à installer.</span></span>
 <span id="c8-cb5-2"><a href="#c8-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Construite sur le serveur par le rôle &quot;stack&quot;. Les fichiers sont copiés dans l&#39;image :</span></span>
 <span id="c8-cb5-3"><a href="#c8-cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># s&#39;ils changent, l&#39;image change, donc le conteneur est recréé.</span></span>
 <span id="c8-cb5-4"><a href="#c8-cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> python:3.13.18-alpine</span>
@@ -2898,7 +2899,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c8-cb5-6"><a href="#c8-cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">COPY</span> site/ /app/site/</span>
 <span id="c8-cb5-7"><a href="#c8-cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">CMD</span> [<span class="st">&quot;python&quot;</span>, <span class="st">&quot;-u&quot;</span>, <span class="st">&quot;/app/serveur.py&quot;</span>]</span></code></pre></div>
 <h3 id="c8-serveurpy">serveur.py</h3>
-<p><em>stack/bouton/serveur.py, lignes 1 à 69</em></p>
+<p><em>stack/bouton/serveur.py, lignes 1 à 70</em></p>
 <div class="sourceCode" id="c8-cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="c8-cb6-1"><a href="#c8-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;Bouton de synchronisation : un tout petit serveur web.</span></span>
 <span id="c8-cb6-2"><a href="#c8-cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c8-cb6-3"><a href="#c8-cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">Quand : tourne en permanence dans le conteneur &quot;bouton&quot;.</span></span>
@@ -2913,66 +2914,67 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c8-cb6-12"><a href="#c8-cb6-12" aria-hidden="true" tabindex="-1"></a>SITE <span class="op">=</span> Path(<span class="st">&quot;/app/site&quot;</span>)</span>
 <span id="c8-cb6-13"><a href="#c8-cb6-13" aria-hidden="true" tabindex="-1"></a>SUIVI <span class="op">=</span> Path(<span class="st">&quot;/suivi&quot;</span>)              <span class="co"># écrit par infra-sync.sh, lu ici</span></span>
 <span id="c8-cb6-14"><a href="#c8-cb6-14" aria-hidden="true" tabindex="-1"></a>SONNETTE <span class="op">=</span> Path(<span class="st">&quot;/sonnette/clic&quot;</span>)   <span class="co"># écrit ici, surveillé par systemd</span></span>
-<span id="c8-cb6-15"><a href="#c8-cb6-15" aria-hidden="true" tabindex="-1"></a>PAGES <span class="op">=</span> {<span class="st">&quot;/&quot;</span>: (<span class="st">&quot;index.html&quot;</span>, <span class="st">&quot;text/html&quot;</span>), <span class="st">&quot;/page.js&quot;</span>: (<span class="st">&quot;page.js&quot;</span>, <span class="st">&quot;text/javascript&quot;</span>)}</span>
-<span id="c8-cb6-16"><a href="#c8-cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-15"><a href="#c8-cb6-15" aria-hidden="true" tabindex="-1"></a>PAGES <span class="op">=</span> {<span class="st">&quot;/&quot;</span>: (<span class="st">&quot;index.html&quot;</span>, <span class="st">&quot;text/html&quot;</span>), <span class="st">&quot;/page.js&quot;</span>: (<span class="st">&quot;page.js&quot;</span>, <span class="st">&quot;text/javascript&quot;</span>),</span>
+<span id="c8-cb6-16"><a href="#c8-cb6-16" aria-hidden="true" tabindex="-1"></a>         <span class="st">&quot;/style.css&quot;</span>: (<span class="st">&quot;style.css&quot;</span>, <span class="st">&quot;text/css&quot;</span>)}</span>
 <span id="c8-cb6-17"><a href="#c8-cb6-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-18"><a href="#c8-cb6-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lire(nom):</span>
-<span id="c8-cb6-19"><a href="#c8-cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Contenu d&#39;un fichier de suivi, ou un texte vide s&#39;il n&#39;existe pas encore.&quot;&quot;&quot;</span></span>
-<span id="c8-cb6-20"><a href="#c8-cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="c8-cb6-21"><a href="#c8-cb6-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (SUIVI <span class="op">/</span> nom).read_text().strip()</span>
-<span id="c8-cb6-22"><a href="#c8-cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span>:</span>
-<span id="c8-cb6-23"><a href="#c8-cb6-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;&quot;</span></span>
-<span id="c8-cb6-24"><a href="#c8-cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-18"><a href="#c8-cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-19"><a href="#c8-cb6-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lire(nom):</span>
+<span id="c8-cb6-20"><a href="#c8-cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Contenu d&#39;un fichier de suivi, ou un texte vide s&#39;il n&#39;existe pas encore.&quot;&quot;&quot;</span></span>
+<span id="c8-cb6-21"><a href="#c8-cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="c8-cb6-22"><a href="#c8-cb6-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (SUIVI <span class="op">/</span> nom).read_text().strip()</span>
+<span id="c8-cb6-23"><a href="#c8-cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span>:</span>
+<span id="c8-cb6-24"><a href="#c8-cb6-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;&quot;</span></span>
 <span id="c8-cb6-25"><a href="#c8-cb6-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-26"><a href="#c8-cb6-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> etat():</span>
-<span id="c8-cb6-27"><a href="#c8-cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Version installée, puis état (&quot;en-cours&quot;, &quot;reussi&quot;, &quot;echec&quot;) et sa date.&quot;&quot;&quot;</span></span>
-<span id="c8-cb6-28"><a href="#c8-cb6-28" aria-hidden="true" tabindex="-1"></a>    mot, _, date <span class="op">=</span> lire(<span class="st">&quot;etat&quot;</span>).partition(<span class="st">&quot; &quot;</span>)</span>
-<span id="c8-cb6-29"><a href="#c8-cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;version&quot;</span>: lire(<span class="st">&quot;applique&quot;</span>), <span class="st">&quot;etat&quot;</span>: mot, <span class="st">&quot;date&quot;</span>: <span class="bu">int</span>(date) <span class="cf">if</span> date.isdigit() <span class="cf">else</span> <span class="dv">0</span>}</span>
-<span id="c8-cb6-30"><a href="#c8-cb6-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-26"><a href="#c8-cb6-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-27"><a href="#c8-cb6-27" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> etat():</span>
+<span id="c8-cb6-28"><a href="#c8-cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Version installée, puis état (&quot;en-cours&quot;, &quot;reussi&quot;, &quot;echec&quot;) et sa date.&quot;&quot;&quot;</span></span>
+<span id="c8-cb6-29"><a href="#c8-cb6-29" aria-hidden="true" tabindex="-1"></a>    mot, _, date <span class="op">=</span> lire(<span class="st">&quot;etat&quot;</span>).partition(<span class="st">&quot; &quot;</span>)</span>
+<span id="c8-cb6-30"><a href="#c8-cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;version&quot;</span>: lire(<span class="st">&quot;applique&quot;</span>), <span class="st">&quot;etat&quot;</span>: mot, <span class="st">&quot;date&quot;</span>: <span class="bu">int</span>(date) <span class="cf">if</span> date.isdigit() <span class="cf">else</span> <span class="dv">0</span>}</span>
 <span id="c8-cb6-31"><a href="#c8-cb6-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-32"><a href="#c8-cb6-32" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Bouton(BaseHTTPRequestHandler):</span>
-<span id="c8-cb6-33"><a href="#c8-cb6-33" aria-hidden="true" tabindex="-1"></a>    timeout <span class="op">=</span> <span class="dv">10</span>    <span class="co"># une connexion muette est coupée après 10 secondes</span></span>
-<span id="c8-cb6-34"><a href="#c8-cb6-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-35"><a href="#c8-cb6-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> repondre(<span class="va">self</span>, code, contenu, genre<span class="op">=</span><span class="st">&quot;application/json&quot;</span>):</span>
-<span id="c8-cb6-36"><a href="#c8-cb6-36" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_response(code)</span>
-<span id="c8-cb6-37"><a href="#c8-cb6-37" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Type&quot;</span>, <span class="ss">f&quot;</span><span class="sc">{</span>genre<span class="sc">}</span><span class="ss">; charset=utf-8&quot;</span>)</span>
-<span id="c8-cb6-38"><a href="#c8-cb6-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Length&quot;</span>, <span class="bu">str</span>(<span class="bu">len</span>(contenu)))</span>
-<span id="c8-cb6-39"><a href="#c8-cb6-39" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Cache-Control&quot;</span>, <span class="st">&quot;no-store&quot;</span>)</span>
-<span id="c8-cb6-40"><a href="#c8-cb6-40" aria-hidden="true" tabindex="-1"></a>        <span class="co"># La page ne parle qu&#39;à ce serveur et à GitHub, et seul le tableau de bord peut l&#39;afficher</span></span>
-<span id="c8-cb6-41"><a href="#c8-cb6-41" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Security-Policy&quot;</span>,</span>
-<span id="c8-cb6-42"><a href="#c8-cb6-42" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;unsafe-inline&#39;; &quot;</span></span>
-<span id="c8-cb6-43"><a href="#c8-cb6-43" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;connect-src &#39;self&#39; https://api.github.com; frame-ancestors &#39;self&#39;; &quot;</span></span>
-<span id="c8-cb6-44"><a href="#c8-cb6-44" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;</span>)</span>
-<span id="c8-cb6-45"><a href="#c8-cb6-45" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.end_headers()</span>
-<span id="c8-cb6-46"><a href="#c8-cb6-46" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.wfile.write(contenu)</span>
-<span id="c8-cb6-47"><a href="#c8-cb6-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-48"><a href="#c8-cb6-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> do_GET(<span class="va">self</span>):</span>
-<span id="c8-cb6-49"><a href="#c8-cb6-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">==</span> <span class="st">&quot;/etat&quot;</span>:</span>
-<span id="c8-cb6-50"><a href="#c8-cb6-50" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">200</span>, json.dumps(etat()).encode())</span>
-<span id="c8-cb6-51"><a href="#c8-cb6-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> <span class="va">self</span>.path <span class="kw">in</span> PAGES:</span>
-<span id="c8-cb6-52"><a href="#c8-cb6-52" aria-hidden="true" tabindex="-1"></a>            fichier, genre <span class="op">=</span> PAGES[<span class="va">self</span>.path]</span>
-<span id="c8-cb6-53"><a href="#c8-cb6-53" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">200</span>, (SITE <span class="op">/</span> fichier).read_bytes(), genre)</span>
-<span id="c8-cb6-54"><a href="#c8-cb6-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="c8-cb6-55"><a href="#c8-cb6-55" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">404</span>, <span class="st">b&quot;{}&quot;</span>)</span>
-<span id="c8-cb6-56"><a href="#c8-cb6-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-57"><a href="#c8-cb6-57" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> do_POST(<span class="va">self</span>):</span>
-<span id="c8-cb6-58"><a href="#c8-cb6-58" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Le navigateur indique d&#39;où vient le clic. Un autre site ne peut donc pas</span></span>
-<span id="c8-cb6-59"><a href="#c8-cb6-59" aria-hidden="true" tabindex="-1"></a>        <span class="co"># appuyer sur le bouton à ta place (attaque CSRF).</span></span>
-<span id="c8-cb6-60"><a href="#c8-cb6-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">!=</span> <span class="st">&quot;/lancer&quot;</span> <span class="kw">or</span> <span class="va">self</span>.headers.get(<span class="st">&quot;Sec-Fetch-Site&quot;</span>) <span class="op">!=</span> <span class="st">&quot;same-origin&quot;</span>:</span>
-<span id="c8-cb6-61"><a href="#c8-cb6-61" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">403</span>, <span class="st">b&quot;{}&quot;</span>)</span>
-<span id="c8-cb6-62"><a href="#c8-cb6-62" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span></span>
-<span id="c8-cb6-63"><a href="#c8-cb6-63" aria-hidden="true" tabindex="-1"></a>        SONNETTE.write_text(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">int</span>(time.time())<span class="sc">}</span><span class="ch">\n</span><span class="ss">&quot;</span>)</span>
-<span id="c8-cb6-64"><a href="#c8-cb6-64" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Synchronisation demandée&quot;</span>)</span>
-<span id="c8-cb6-65"><a href="#c8-cb6-65" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.repondre(<span class="dv">202</span>, <span class="st">b&quot;{}&quot;</span>)</span>
-<span id="c8-cb6-66"><a href="#c8-cb6-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-32"><a href="#c8-cb6-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-33"><a href="#c8-cb6-33" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Bouton(BaseHTTPRequestHandler):</span>
+<span id="c8-cb6-34"><a href="#c8-cb6-34" aria-hidden="true" tabindex="-1"></a>    timeout <span class="op">=</span> <span class="dv">10</span>    <span class="co"># une connexion muette est coupée après 10 secondes</span></span>
+<span id="c8-cb6-35"><a href="#c8-cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-36"><a href="#c8-cb6-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> repondre(<span class="va">self</span>, code, contenu, genre<span class="op">=</span><span class="st">&quot;application/json&quot;</span>):</span>
+<span id="c8-cb6-37"><a href="#c8-cb6-37" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_response(code)</span>
+<span id="c8-cb6-38"><a href="#c8-cb6-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Type&quot;</span>, <span class="ss">f&quot;</span><span class="sc">{</span>genre<span class="sc">}</span><span class="ss">; charset=utf-8&quot;</span>)</span>
+<span id="c8-cb6-39"><a href="#c8-cb6-39" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Length&quot;</span>, <span class="bu">str</span>(<span class="bu">len</span>(contenu)))</span>
+<span id="c8-cb6-40"><a href="#c8-cb6-40" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Cache-Control&quot;</span>, <span class="st">&quot;no-store&quot;</span>)</span>
+<span id="c8-cb6-41"><a href="#c8-cb6-41" aria-hidden="true" tabindex="-1"></a>        <span class="co"># La page ne parle qu&#39;à ce serveur et à GitHub, et seul le tableau de bord peut l&#39;afficher</span></span>
+<span id="c8-cb6-42"><a href="#c8-cb6-42" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Security-Policy&quot;</span>,</span>
+<span id="c8-cb6-43"><a href="#c8-cb6-43" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; &quot;</span></span>
+<span id="c8-cb6-44"><a href="#c8-cb6-44" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;connect-src &#39;self&#39; https://api.github.com; frame-ancestors &#39;self&#39;; &quot;</span></span>
+<span id="c8-cb6-45"><a href="#c8-cb6-45" aria-hidden="true" tabindex="-1"></a>                         <span class="st">&quot;base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;</span>)</span>
+<span id="c8-cb6-46"><a href="#c8-cb6-46" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.end_headers()</span>
+<span id="c8-cb6-47"><a href="#c8-cb6-47" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.wfile.write(contenu)</span>
+<span id="c8-cb6-48"><a href="#c8-cb6-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-49"><a href="#c8-cb6-49" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> do_GET(<span class="va">self</span>):</span>
+<span id="c8-cb6-50"><a href="#c8-cb6-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">==</span> <span class="st">&quot;/etat&quot;</span>:</span>
+<span id="c8-cb6-51"><a href="#c8-cb6-51" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">200</span>, json.dumps(etat()).encode())</span>
+<span id="c8-cb6-52"><a href="#c8-cb6-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> <span class="va">self</span>.path <span class="kw">in</span> PAGES:</span>
+<span id="c8-cb6-53"><a href="#c8-cb6-53" aria-hidden="true" tabindex="-1"></a>            fichier, genre <span class="op">=</span> PAGES[<span class="va">self</span>.path]</span>
+<span id="c8-cb6-54"><a href="#c8-cb6-54" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">200</span>, (SITE <span class="op">/</span> fichier).read_bytes(), genre)</span>
+<span id="c8-cb6-55"><a href="#c8-cb6-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="c8-cb6-56"><a href="#c8-cb6-56" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">404</span>, <span class="st">b&quot;{}&quot;</span>)</span>
+<span id="c8-cb6-57"><a href="#c8-cb6-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-58"><a href="#c8-cb6-58" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> do_POST(<span class="va">self</span>):</span>
+<span id="c8-cb6-59"><a href="#c8-cb6-59" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Le navigateur indique d&#39;où vient le clic. Un autre site ne peut donc pas</span></span>
+<span id="c8-cb6-60"><a href="#c8-cb6-60" aria-hidden="true" tabindex="-1"></a>        <span class="co"># appuyer sur le bouton à ta place (attaque CSRF).</span></span>
+<span id="c8-cb6-61"><a href="#c8-cb6-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">!=</span> <span class="st">&quot;/lancer&quot;</span> <span class="kw">or</span> <span class="va">self</span>.headers.get(<span class="st">&quot;Sec-Fetch-Site&quot;</span>) <span class="op">!=</span> <span class="st">&quot;same-origin&quot;</span>:</span>
+<span id="c8-cb6-62"><a href="#c8-cb6-62" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.repondre(<span class="dv">403</span>, <span class="st">b&quot;{}&quot;</span>)</span>
+<span id="c8-cb6-63"><a href="#c8-cb6-63" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span></span>
+<span id="c8-cb6-64"><a href="#c8-cb6-64" aria-hidden="true" tabindex="-1"></a>        SONNETTE.write_text(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">int</span>(time.time())<span class="sc">}</span><span class="ch">\n</span><span class="ss">&quot;</span>)</span>
+<span id="c8-cb6-65"><a href="#c8-cb6-65" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Synchronisation demandée&quot;</span>)</span>
+<span id="c8-cb6-66"><a href="#c8-cb6-66" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.repondre(<span class="dv">202</span>, <span class="st">b&quot;{}&quot;</span>)</span>
 <span id="c8-cb6-67"><a href="#c8-cb6-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb6-68"><a href="#c8-cb6-68" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
-<span id="c8-cb6-69"><a href="#c8-cb6-69" aria-hidden="true" tabindex="-1"></a>    ThreadingHTTPServer((<span class="st">&quot;0.0.0.0&quot;</span>, <span class="dv">8080</span>), Bouton).serve_forever()</span></code></pre></div>
+<span id="c8-cb6-68"><a href="#c8-cb6-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb6-69"><a href="#c8-cb6-69" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="c8-cb6-70"><a href="#c8-cb6-70" aria-hidden="true" tabindex="-1"></a>    ThreadingHTTPServer((<span class="st">&quot;0.0.0.0&quot;</span>, <span class="dv">8080</span>), Bouton).serve_forever()</span></code></pre></div>
 <ul>
 <li><code>lire</code> et <code>etat</code> sont des <strong>définitions de fonctions</strong>, <code>Bouton</code> une <strong>définition de classe</strong>. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.</li>
 <li><code>do_GET</code> est appelée quand le navigateur <strong>demande</strong> quelque chose, <code>do_POST</code> quand il <strong>envoie</strong> une action, donc le clic.</li>
 <li><code>Sec-Fetch-Site</code> est ajouté par le navigateur, et une page web ne peut pas le falsifier.</li>
-<li><code>site/page.js</code>, non repris ici, compare ta version à <code>main</code> sur GitHub et règle le texte du bouton.</li>
+<li>Les trois fichiers de <code>site/</code>, non repris ici, sont exécutés par ton navigateur : <code>index.html</code> contient les éléments, <code>style.css</code> leur apparence, et <code>page.js</code> compare ta version à <code>main</code> sur GitHub puis choisit quoi afficher.</li>
 </ul>
 <h2 id="c8-stackdashboardhomepage">stack/dashboard/homepage/</h2>
 <p><strong>Rôle global</strong> : l'apparence et les sources du tableau de bord. <strong>Quand</strong> : lus par le conteneur <code>homepage</code>.</p>

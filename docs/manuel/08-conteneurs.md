@@ -35,7 +35,7 @@
 
 ### compose.yaml
 
-@@ stack/bouton/compose.yaml 1 34
+@@ stack/bouton/compose.yaml 1 35
 
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
 - `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord.
@@ -46,12 +46,12 @@
 
 ### serveur.py
 
-@@ stack/bouton/serveur.py 1 69
+@@ stack/bouton/serveur.py 1 70
 
 - `lire` et `etat` sont des **définitions de fonctions**, `Bouton` une **définition de classe**. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.
 - `do_GET` est appelée quand le navigateur **demande** quelque chose, `do_POST` quand il **envoie** une action, donc le clic.
 - `Sec-Fetch-Site` est ajouté par le navigateur, et une page web ne peut pas le falsifier.
-- `site/page.js`, non repris ici, compare ta version à `main` sur GitHub et règle le texte du bouton.
+- Les trois fichiers de `site/`, non repris ici, sont exécutés par ton navigateur : `index.html` contient les éléments, `style.css` leur apparence, et `page.js` compare ta version à `main` sur GitHub puis choisit quoi afficher.
 
 ## stack/dashboard/homepage/
 

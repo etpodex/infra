@@ -1,0 +1,75 @@
+/* Apparence de la page du bouton. Quand : chargé par index.html à chaque ouverture.
+   Couleurs du tableau de bord (Homepage, thème sombre "slate"). Textes : contraste d'au moins 4,5. */
+:root {
+  --fond: #1e293b; --panneau: #28344a; --trait: #475569;
+  --texte: #f1f5f9; --doux: #b6c2d2; --lien: #93c5fd;
+  --bouton: #2563eb; --survol: #1d4ed8;
+  --ok: #6ee7b7; --nouveau: #93c5fd; --alerte: #fdba74;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--fond); }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--texte); }
+header, main { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2.5rem; }
+main { padding-bottom: 3rem; }
+h1 { margin: .25rem 0 1.5rem; font-size: 2rem; line-height: 1.15; }
+h2 { margin: 0 0 .5rem; font-size: 1.125rem; }
+p { margin: 0; }
+a { color: var(--lien); text-underline-offset: 3px; }
+code { font: .875em/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; border-radius: 4px; }
+
+/* L'état : une icône, un titre, un détail, puis l'action */
+#panneau { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; align-items: center;
+  padding: 1.25rem; border-radius: 12px; background: var(--panneau); }
+#titre { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+#detail { color: var(--doux); }
+#etat { outline: 0; min-width: 0; }
+#commande, #barre, #lancer { grid-column: 1 / -1; }
+#commande { padding: .5rem .75rem; border-radius: 8px; background: #0f172a; user-select: all; }
+
+svg { fill: none; stroke: var(--doux); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+svg circle { fill: currentColor; fill-opacity: .14; stroke: none; }
+svg path { display: none; }
+[data-genre=ok] svg { stroke: var(--ok); color: var(--ok); }
+[data-genre=nouveau] svg { stroke: var(--nouveau); color: var(--nouveau); }
+[data-genre=alerte] svg { stroke: var(--alerte); color: var(--alerte); }
+[data-genre=ok] .ok, [data-genre=nouveau] .nouveau,
+[data-genre=alerte] .alerte, [data-genre=attente] .attente { display: inline; }
+
+button { min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 8px;
+  font: inherit; font-weight: 600; color: #fff; background: var(--bouton); cursor: pointer; }
+button:hover { background: var(--survol); }
+
+/* Barre qui défile : on sait que ça travaille, pas combien il reste */
+#barre { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--trait) 35%, var(--nouveau) 50%, var(--trait) 65%) 0 0 / 300% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  #barre { animation: defile 1.8s linear infinite; }
+  @keyframes defile { from { background-position: 100% 0; } to { background-position: 0 0; } }
+}
+
+#changements { margin-top: 2rem; }
+#liste { margin: 0; padding: 0; list-style: none; }
+#liste li { display: flex; justify-content: space-between; gap: 1rem; padding: .625rem 0; border-top: 1px solid var(--trait); }
+#liste li span { min-width: 0; overflow-wrap: anywhere; }
+#liste time { flex: none; color: var(--doux); font-size: .875rem; line-height: 1.7; }
+#liens { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-top: .75rem; border-top: 1px solid var(--trait); }
+
+details { margin-top: 2rem; color: var(--doux); }
+summary { padding: .5rem 0; cursor: pointer; color: var(--texte); }
+ol { margin: .25rem 0 0; padding-left: 1.25rem; }
+li + li { margin-top: .25rem; }
+
+/* Dans la carte du tableau de bord : plus serré, et fond transparent pour s'y fondre */
+.carte, .carte body { background: transparent; }
+.carte body { font-size: 14px; }
+.carte header, .carte details, .carte h2, .carte time { display: none; }
+.carte main { padding: .5rem; }
+.carte #panneau { grid-template-columns: 2rem 1fr; gap: .625rem .75rem; padding: .25rem; background: none; }
+.carte #titre { font-size: 15px; }
+.carte #detail { font-size: 13px; }
+.carte #lancer { min-height: 40px; }
+.carte #changements { margin-top: .5rem; padding: 0 .25rem; }
+.carte #liste li { padding: .375rem 0; margin: 0; }
+.carte #liens { padding-top: .5rem; font-size: 13px; }
