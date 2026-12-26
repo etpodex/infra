@@ -1,6 +1,6 @@
 # ADR 0005 : mêmes règles pour tous les agents
 
-- **Statut** : Proposé
+- **Statut** : Approuvé
 - **Date** : 2026-12-26
 - **Fichiers concernés** : `AGENTS.md`, `CLAUDE.md`, `docs/adr/`, `stack/hermes/SOUL.md`, `stack/hermes/skills/dev/SKILL.md`, `.github/`
 
