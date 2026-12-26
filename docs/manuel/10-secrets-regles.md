@@ -1,4 +1,22 @@
-# Secrets, règles Tailscale et fichiers de réglage
+# Secrets, règles et fichiers de réglage
+
+## AGENTS.md
+
+**Rôle global** : les règles communes à tout agent qui modifie le dépôt. **Quand** : lu par Hermes et par Claude avant de travailler. Jamais exécuté.
+
+@@ AGENTS.md 1 70
+
+- Un seul fichier pour tous : deux copies finiraient par se contredire.
+- Une **ADR** est une fiche qui garde une décision et sa raison, comme un compte rendu de chantier. Elles sont dans `docs/adr/`.
+- La relecture se fait « sans contexte » car l'auteur relit ce qu'il **voulait** écrire, pas ce qu'il a écrit.
+
+## CLAUDE.md
+
+**Rôle global** : ce que Claude lit en ouvrant le dépôt. **Quand** : au début de chaque session de Claude Code.
+
+@@ CLAUDE.md 1 9
+
+- `@AGENTS.md` insère le contenu de l'autre fichier. Seules les différences propres à Claude sont écrites ici.
 
 ## .gitignore
 
@@ -61,8 +79,8 @@ creation_rules:
 
 | Fichier | Lignes utiles | Contenu |
 | --- | --- | --- |
-| README.md | 7 à 59 | Installation et commandes utiles |
-| README.md | 79 à 102 | Table des fichiers |
-| README.md | 106 à 192 | Méthode `ci`, étape par étape |
+| README.md | 7 à 65 | Installation et commandes utiles |
+| README.md | 80 à 105 | Table des fichiers |
+| README.md | 109 à 197 | Méthode `ci`, étape par étape |
 | docs/serveur-maison.md | 87 à 137 | Double démarrage et installation de Debian |
 | docs/serveur-maison.md | 194 à 208 | Revenir à Windows |

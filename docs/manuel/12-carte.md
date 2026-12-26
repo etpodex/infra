@@ -8,6 +8,9 @@ Le plan d'ensemble : où est rangé chaque fichier, et ce qui tourne sur le serv
 infra/
 ├── install.sh           installation du serveur
 ├── README.md
+├── AGENTS.md            règles communes à tous les agents
+├── CLAUDE.md            les mêmes, plus celles propres à Claude
+├── .github/pull_request_template.md
 ├── .github/workflows/   vérifications et déploiement
 │   ├── bootstrap.yml
 │   ├── check.yml
@@ -37,6 +40,8 @@ infra/
 ├── secrets/             exemples et secrets chiffrés
 ├── tailscale/           règles d'accès au réseau privé
 └── docs/                les textes de cette doc
+    ├── adr/             décisions d'architecture
+    └── manuel/
 ```
 
 ## Tes applis (dossier apps)

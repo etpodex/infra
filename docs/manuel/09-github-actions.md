@@ -6,44 +6,62 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 
 **Rôle global** : contrôler une pull request. **Quand** : à chaque PR et à chaque nouveau commit dessus. C'est le seul workflow qui travaille vraiment chez toi.
 
-### Lignes 1 à 18 : déclencheur et droits
+### Lignes 1 à 20 : déclencheur et droits
 
-@@ .github/workflows/check.yml 1 18
+@@ .github/workflows/check.yml 1 20
 
-- `on: pull_request` est l'événement déclencheur.
+- `on: pull_request` est l'événement déclencheur. `types` ajoute `edited` : corriger la description de la PR relance le contrôle.
 - `permissions: contents: read` : le jeton automatique de GitHub ne peut que lire.
 - `actions/checkout@v4` télécharge le dépôt. `fetch-depth: 0` prend tout l'historique, nécessaire pour comparer avec `main`.
 
-### Lignes 20 à 31 : les zones réservées
+### Lignes 22 à 35 : les zones réservées
 
-@@ .github/workflows/check.yml 20 31
+@@ .github/workflows/check.yml 22 35
 
 - `if:` au niveau d'une étape : sautée si l'auteur de la PR est `etpodex`.
-- `${{ … }}` est remplacé par GitHub **avant** l'exécution. Passer la valeur par `env:` au lieu de l'écrire dans le script évite l'injection de commandes.
-- `"$BASE"...HEAD` (trois points) : les changements depuis le point de séparation des deux branches.
+- `HEAD^1 HEAD` : GitHub teste la **fusion** de la PR avec `main`. `HEAD^1` est `main`, `HEAD` est le résultat, donc la différence contient seulement la PR.
+- `--no-renames` montre aussi l'ancien nom d'un fichier déplacé. Sinon, sortir un fichier de `stack/` passerait inaperçu.
 - `^` ancre le motif au début du chemin, `\.` désigne un vrai point.
 - `|| true` : `grep` renvoie 1 quand il ne trouve rien, ce qui est ici le cas normal.
 - `::error::` affiche une annotation rouge dans l'interface de GitHub.
-- **Ce qui n'est pas dans la liste** : `apps/`, mais aussi `stack/`, `tailscale/`, `docs/` et `README.md`. Une PR d'Hermes sur `stack/` passerait donc ce contrôle. Ta relecture reste la vraie barrière.
+- **Ce qui n'est pas dans la liste** : `apps/`, `docs/` et `README.md`. Hermes peut donc proposer une appli, et rien ne vérifie qu'elle est sans danger. Ta relecture reste la vraie barrière.
 
-### Lignes 33 à 48 : secrets et scripts
+### Lignes 37 à 60 : le statut ADR
 
-@@ .github/workflows/check.yml 33 48
+@@ .github/workflows/check.yml 37 60
+
+- Cette étape s'applique à **toutes** les PR, y compris les tiennes.
+- `perl -0pe` lit tout le texte d'un coup et retire les commentaires `<!-- … -->` du modèle de PR.
+- `${{ … }}` est remplacé par GitHub **avant** l'exécution. Passer la description par `env:` au lieu de l'écrire dans le script évite l'injection de commandes.
+- `<<<` envoie le contenu d'une variable à une commande, comme si on le tapait au clavier.
+- `sort -u` retire les doublons. Il doit rester exactement un statut.
+- Les deux dernières conditions comparent l'annonce et les fichiers : la fiche annoncée doit être modifiée, et « pas d'impact » interdit d'en toucher une.
+- Le contrôle voit que le statut est **présent**, pas qu'il est **juste**.
+
+### Lignes 62 à 77 : secrets et scripts
+
+@@ .github/workflows/check.yml 62 77
 
 - La boucle ne regarde que `*.env`. Les fichiers `.env.example` se terminent autrement, ils sont donc ignorés.
 - `{ …; exit 1; }` après `||` : message, puis échec du job.
 - `gitleaks` cherche des formes connues de jetons. `--redact` les masque dans le journal, sinon le contrôle créerait lui-même une fuite.
 - `shellcheck` repère par exemple une variable sans guillemets.
 
-### Lignes 50 à 70 : YAML, Ansible, Compose
+### Lignes 79 à 99 : YAML, Ansible, Compose
 
-@@ .github/workflows/check.yml 50 70
+@@ .github/workflows/check.yml 79 99
 
 - `pipx` installe un outil Python dans son propre environnement. `inject` ajoute `ansible-lint` à côté d'Ansible.
 - `docker compose config --quiet` lit et valide sans rien démarrer.
 - Ce qui n'est **pas** vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.
 
 **Un check rouge empêche-t-il de fusionner ?** Non, pas aujourd'hui. Il faut protéger `main` et cocher « Require status checks » en choisissant `check`.
+
+## .github/pull_request_template.md
+
+**Rôle global** : le texte qui remplit d'avance la description d'une PR. **Quand** : à l'ouverture d'une PR sur le site de GitHub. Un agent qui passe par l'API doit le recopier lui-même.
+
+@@ .github/pull_request_template.md 1 20
 
 ## .github/workflows/deploy.yml
 
