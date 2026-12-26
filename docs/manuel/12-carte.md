@@ -25,9 +25,10 @@ infra/
 │       ├── homelab/
 │       ├── tailscale/
 │       ├── docker/
-│       ├── autosync/
+│       ├── synchro/     service de synchronisation
 │       └── stack/       lance les conteneurs
 ├── stack/               services de base
+│   ├── bouton/          le bouton « Synchroniser »
 │   ├── dashboard/
 │   ├── hermes/
 │   ├── traefik/
@@ -56,6 +57,7 @@ infra/
 
 | Service | À quoi il sert | Adresse privée sans TSDProxy |
 | --- | --- | --- |
+| Bouton | Installer ce qui attend dans `main` | `https://<serveur>/sync/` |
 | Homepage | Tableau de bord qui liste les applis | `https://<serveur>` |
 | Hermes | L'agent (interface web) | `https://<serveur>:8443` |
 | Dozzle | Journaux des conteneurs | `https://<serveur>:10000` |

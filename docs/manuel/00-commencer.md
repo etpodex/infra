@@ -5,10 +5,10 @@ Cette doc montre le vrai code du dépôt, bloc par bloc, avec l'explication just
 | Chapitre | Ce que tu sauras faire après |
 | --- | --- |
 | install.sh | Suivre l'installation du début à la fin, et lire du Bash sérieux |
-| Scripts | Expliquer comment le serveur se met à jour seul |
+| Scripts | Expliquer comment le serveur se met à jour |
 | Ansible, les bases | Savoir où une variable est définie, et laquelle gagne |
 | Rôles base et homelab | Expliquer le durcissement SSH et le pare-feu |
-| Rôles tailscale, docker, autosync | Lire un service et un minuteur systemd |
+| Rôles tailscale, docker, synchro | Lire un service systemd et ce qui le déclenche |
 | Rôle stack | Prédire ce qu'une PR va changer sur le serveur |
 | Hermes | Lire un Dockerfile et un conteneur durci |
 | Autres conteneurs | Ajouter une appli toi-même |

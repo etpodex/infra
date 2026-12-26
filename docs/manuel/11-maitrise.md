@@ -6,13 +6,13 @@ Lire ne suffit pas : on maîtrise un code quand on sait prédire ce qu'il va fai
 
 Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.yaml` :
 
-1. `infra-sync.timer` lance `infra-sync.service`, donc `infra-sync.sh`.
+1. Tu cliques sur « Synchroniser ». Le bouton écrit un fichier, `infra-sync.path` le voit et lance `infra-sync.service`, donc `infra-sync.sh`.
 2. `git fetch` trouve un nouveau SHA, puis `git merge --ff-only` met `~/infra` à jour.
 3. `install.sh --apply` vérifie le système, puis lance `ansible-playbook`.
 4. `base`, `homelab`, `tailscale` et `docker` répondent presque partout `ok` : rien à changer.
 5. `stack` trouve `notes` dans le dépôt, copie le dossier, puis lance `docker compose up`.
 6. Homepage lit les labels du nouveau conteneur, et la carte apparaît.
-7. `autosync` vérifie le minuteur. Fin.
+7. `synchro` vérifie la sonnette, puis `infra-sync.sh` note la réussite. Fin.
 
 ## Lire le journal d'Ansible
 
@@ -33,7 +33,7 @@ La dernière ligne, `PLAY RECAP`, donne les totaux. Un `changed` qui revient à 
 | `--reconfigure` puis Entrée | Efface les jetons déjà donnés | `sudo ./install.sh` sans option pour ajouter un jeton |
 | Réponse autre que `oui` au port SSH | Le port 22 se rouvre sur le Wi-Fi | Taper exactement `oui` |
 | Docker contourne ufw | Un port sans `127.0.0.1` est visible sur le Wi-Fi | Vérifier `ports:` dans chaque PR |
-| `config.yaml` ou `SOUL.md` modifié | Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite | Fusionner quand aucune carte ne tourne |
+| `config.yaml` ou `SOUL.md` modifié | Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite | Synchroniser quand aucune carte ne tourne |
 | `latest` et cache Docker | Claude Code ne se met pas à jour seul | Fixer une version dans le `Dockerfile` |
 | `check.yml` ne juge pas le contenu de `apps/` | Une appli peut demander `privileged` | Relire avec les 5 questions ci-dessous |
 | `main` non protégée | Un check rouge n'empêche rien | Activer la protection de branche |

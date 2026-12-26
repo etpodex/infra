@@ -54,36 +54,37 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - `loop_control: label` choisit ce qui s'affiche à chaque tour. Sans lui, Ansible afficherait tout l'objet.
 - En mode `ci`, le secret est déchiffré **en mémoire** par `lookup(…sops…)` et `no_log` cache la tâche.
 
-### Lignes 121 à 168 : TSDProxy, avec ou sans clé
+### Lignes 121 à 169 : TSDProxy, avec ou sans clé
 
-@@ ansible/roles/stack/tasks/main.yml 121 168
+@@ ansible/roles/stack/tasks/main.yml 121 169
 
 - `shell` au lieu de `command` : on a besoin de `|`, de `>` et de `if`.
 - Le script écrit d'abord un fichier `.new`, le compare (`cmp -s`), et ne remplace que s'il diffère. Il affiche alors `changed`, que `changed_when` recherche. C'est ainsi qu'on rend un script idempotent **et** honnête dans le journal.
 - `size > 1` : un fichier vide ou ne contenant qu'un retour à la ligne ne compte pas comme une clé.
 - `set_fact` crée des variables pendant l'exécution. `difference(['tsdproxy'])` retire un élément de la liste.
-- Chez toi : pas de clé, donc `stack_services_on` vaut `[dashboard, hermes]`.
+- Chez toi : pas de clé, donc `stack_services_on` vaut `[dashboard, bouton, hermes]`.
 
-### Lignes 170 à 186 : les variables communes
+### Lignes 171 à 187 : les variables communes
 
-@@ ansible/roles/stack/tasks/main.yml 170 186
+@@ ansible/roles/stack/tasks/main.yml 171 187
 
 - `common.env` nourrit les `${…}` de tous les `compose.yaml`. Il n'y a aucun secret, d'où le mode 0644.
 - `~` colle deux textes en Jinja. `stack_urls` est un dictionnaire choisi selon la présence de TSDProxy.
 
-### Lignes 188 à 241 : la configuration d'Hermes
+### Lignes 189 à 242 : la configuration d'Hermes
 
-@@ ansible/roles/stack/tasks/main.yml 188 241
+@@ ansible/roles/stack/tasks/main.yml 189 242
 
 - `template` remplace les `{{ }}` de `config.yaml`. Avec `copy`, Hermes recevrait les accolades telles quelles.
 - Le propriétaire est l'UID 10000 : Hermes doit pouvoir lire et écrire dans son dossier.
 - `notify` demande le redémarrage d'Hermes si l'un des fichiers a changé, car il lit `config.yaml` à son démarrage. Le redémarrage lui-même est décrit dans `handlers/main.yml`, plus bas.
 - `hermes_dev` est un interrupteur : il installe ou retire la compétence `dev`. Le dossier `projets/`, où Hermes range son code, n'est jamais supprimé.
 
-### Lignes 243 à 277 : le lancement
+### Lignes 244 à 295 : le lancement
 
-@@ ansible/roles/stack/tasks/main.yml 243 277
+@@ ansible/roles/stack/tasks/main.yml 244 295
 
+- Les deux premiers dossiers servent au bouton « Synchroniser » : root écrit dans l'un, le bouton dans l'autre. Chacun reste chez soi.
 - `docker_compose_v2` avec `state: present` équivaut à `docker compose up -d`. Compose ne recrée que les conteneurs dont la définition, l'image ou le `.env` a changé.
 - `build: always` relance la construction à chaque fois, mais le cache la rend rapide si rien n'a bougé.
 - `meta: flush_handlers` exécute tout de suite les redémarrages demandés, au lieu d'attendre la fin du playbook.
@@ -91,16 +92,16 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - `state: "{{ 'present' if public_apps else 'absent' }}"` : le même interrupteur que pour les ports 80 et 443 du pare-feu.
 - `pull: missing` : télécharger l'image seulement si elle manque.
 
-### Lignes 279 à 296 : le plugin Claude d'Hermes
+### Lignes 297 à 314 : le plugin Claude d'Hermes
 
-@@ ansible/roles/stack/tasks/main.yml 279 296
+@@ ansible/roles/stack/tasks/main.yml 297 314
 
 - `find` cherche le dossier du plugin, et `matched` compte les résultats. Zéro : on installe.
 - `rc` est le code de retour. `failed_when` : échec seulement si le code est mauvais **et** que le message n'est pas « already exists ».
 
-### Lignes 298 à 349 : l'agent gardien
+### Lignes 316 à 367 : l'agent gardien
 
-@@ ansible/roles/stack/tasks/main.yml 298 349
+@@ ansible/roles/stack/tasks/main.yml 316 367
 
 - Deux moitiés opposées : `when: hermes_gardien` installe, `when: not hermes_gardien` retire.
 - `argv` donne la commande mot par mot. C'est plus sûr pour les espaces et les étoiles de `0 8 * * *`.
@@ -108,17 +109,17 @@ C'est le rôle le plus long, et celui qui réalise la promesse du dépôt : **ce
 - `'gardien' not in …stdout` : on ne crée la tâche que si elle n'existe pas déjà. C'est l'idempotence.
 - `failed_when: false`, puis un message `debug` : un agent facultatif prévient, mais ne bloque pas le déploiement.
 
-### Lignes 351 à 369 : ECC
+### Lignes 369 à 387 : ECC
 
-@@ ansible/roles/stack/tasks/main.yml 351 369
+@@ ansible/roles/stack/tasks/main.yml 369 387
 
 - Lister, puis installer si le nom est absent. `(… | default(''))` évite une erreur si la tâche précédente a été sautée.
 - Avec `failed_when: false`, un échec serait **silencieux**. Pour vérifier : `sudo docker exec -u 10000 -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes claude plugin list`.
 - ECC ne sert que si on lance `claude` directement : le plugin DirectSDK coupe les plugins de Claude Code quand Hermes répond.
 
-### Lignes 371 à 395 : publier les adresses
+### Lignes 389 à 414 : publier les adresses
 
-@@ ansible/roles/stack/tasks/main.yml 371 395
+@@ ansible/roles/stack/tasks/main.yml 389 414
 
 - `tailscale serve` est un *reverse proxy* : il reçoit en HTTPS et transmet à un port local.
 - `--set-path=/taches` range l'appli Tâches sous la même adresse qu'Hermes. Pour le navigateur, c'est donc le même site : elle profite de ta connexion.

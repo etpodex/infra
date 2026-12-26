@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # infra-sync : le serveur va chercher lui-même les changements sur GitHub (GitOps "pull").
-# Quand : lancé toutes les 5 minutes par le timer systemd infra-sync.timer
-#         (installé par le rôle Ansible "autosync").
+# Quand : à chaque clic sur « Synchroniser » dans le tableau de bord. Le bouton écrit un
+#         fichier, surveillé par infra-sync.path (rôle Ansible "synchro").
+#         À la main : sudo systemctl start infra-sync
 #
 # Pourquoi "pull" plutôt que "push" depuis GitHub Actions :
 #   - aucun accès entrant au serveur, aucune clé SSH ni secret dans GitHub ;
@@ -18,8 +19,18 @@ proprietaire="$(stat -c %U "$REPO_DIR")"
 git_() { runuser -u "$proprietaire" -- git "$@"; }
 
 # Dernière version appliquée AVEC SUCCÈS. Sans cette mémoire, un déploiement raté
-# (réseau coupé, par exemple) ne serait jamais réessayé avant le commit suivant.
-ETAT=/var/lib/infra-sync/applique
+# (réseau coupé, par exemple) passerait pour installé, et recliquer ne ferait rien.
+SUIVI=/var/lib/infra-sync
+ETAT=$SUIVI/applique
+mkdir -p "$SUIVI"
+
+# Écrit l'état et l'heure, lus par la page du bouton.
+noter() { echo "$1 $(date +%s)" > "$SUIVI/etat"; }
+noter en-cours
+# "trap ... EXIT" : exécuté à la fin du script, même coupé ou en erreur. On part du principe
+# que c'est un échec : seul un script arrivé au bout écrit "reussi".
+resultat=echec
+trap 'noter "$resultat"' EXIT
 
 git_ fetch --quiet origin main
 local_rev="$(git_ rev-parse HEAD)"
@@ -27,6 +38,7 @@ distant_rev="$(git_ rev-parse origin/main)"
 applique="$(cat "$ETAT" 2>/dev/null || true)"
 
 if [[ "$applique" == "$distant_rev" && "$local_rev" == "$distant_rev" ]]; then
+  resultat=reussi
   exit 0   # rien de nouveau, et la dernière application a réussi
 fi
 
@@ -41,8 +53,8 @@ else
 fi
 
 # Applique la version (sans poser de questions). En cas d'échec, "set -e" arrête le
-# script ici : l'état n'est pas noté, donc on réessaie dans 5 minutes.
+# script ici : la version n'est pas notée, donc un nouveau clic réessaie.
 "$REPO_DIR/install.sh" --apply
 
-mkdir -p "$(dirname "$ETAT")"
 git_ rev-parse HEAD > "$ETAT"
+resultat=reussi

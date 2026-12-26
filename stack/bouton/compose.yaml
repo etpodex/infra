@@ -1,0 +1,34 @@
+# Le bouton « Synchroniser » du tableau de bord. Lancé par le rôle Ansible "stack".
+# Adresse privée : https://<serveur>/sync/, publiée par "tailscale serve".
+#
+# Sécurité : ce conteneur ne sait que « sonner ». Il écrit un fichier, et c'est systemd,
+# sur le serveur, qui lance la synchronisation. Il n'a ni Docker, ni root, ni secret.
+
+services:
+  bouton:
+    build: .
+    image: local/bouton:latest
+    container_name: bouton
+    restart: unless-stopped
+    user: "65534:65534"                # "nobody" : aucun droit particulier
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 64m
+    pids_limit: 64
+    volumes:
+      - /srv/data/bouton:/sonnette           # le seul dossier où il peut écrire
+      - /var/lib/infra-sync:/suivi:ro        # version installée et état, en lecture seule
+    ports: ["127.0.0.1:8083:8080"]     # invisible du Wi-Fi, seul Tailscale le publie
+    # Pas de "networks" : Docker lui donne un réseau à lui, séparé des autres conteneurs
+    labels:
+      homepage.group: Administration
+      homepage.name: Synchroniser
+      homepage.icon: mdi-sync
+      homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}/sync/
+      homepage.description: Installer les changements de GitHub
+      # Affiche la page, donc le bouton, directement dans la carte
+      homepage.widget.type: iframe
+      homepage.widget.name: synchroniser
+      homepage.widget.src: https://${SERVER_FQDN:-vps.example.ts.net}/sync/
+      homepage.widget.classes: h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72

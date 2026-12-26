@@ -29,6 +29,30 @@
 - `tcp://socket-proxy:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage et TSDProxy viennent lire.
 
+## stack/bouton/
+
+**Rôle global** : le bouton « Synchroniser » et la page qui montre ce qui attend dans `main`. **Quand** : le conteneur tourne en permanence, juste après le tableau de bord.
+
+### compose.yaml
+
+@@ stack/bouton/compose.yaml 1 34
+
+- Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
+- `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord.
+
+### Dockerfile
+
+@@ stack/bouton/Dockerfile 1 7
+
+### serveur.py
+
+@@ stack/bouton/serveur.py 1 69
+
+- `lire` et `etat` sont des **définitions de fonctions**, `Bouton` une **définition de classe**. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.
+- `do_GET` est appelée quand le navigateur **demande** quelque chose, `do_POST` quand il **envoie** une action, donc le clic.
+- `Sec-Fetch-Site` est ajouté par le navigateur, et une page web ne peut pas le falsifier.
+- `site/page.js`, non repris ici, compare ta version à `main` sur GitHub et règle le texte du bouton.
+
 ## stack/dashboard/homepage/
 
 **Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `homepage`.

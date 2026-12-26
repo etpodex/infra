@@ -9,8 +9,8 @@
 # Quand le lancer :
 #   - une fois, sur un VPS ou un PC (voir docs/serveur-maison.md) sous Debian 12/13
 #     ou Ubuntu 22.04/24.04 tout neuf ;
-#   - ensuite, plus besoin : le service "infra-sync" relit le dépôt GitHub toutes
-#     les 5 minutes et applique tout seul ce qui a été fusionné dans main.
+#   - ensuite, plus besoin : le bouton « Synchroniser » du tableau de bord va chercher
+#     sur GitHub ce qui a été fusionné dans main, et l'applique (service "infra-sync").
 #   - le relancer à la main ne casse rien (tout est idempotent).
 #
 # Ce que fait le script, dans l'ordre :
@@ -294,7 +294,7 @@ cat <<EOF
     Identifiant de l'interface d'Hermes : admin
     Mot de passe : sudo grep PASSWORD $SECRETS_DIR/stack/hermes.env
 
-    Mises à jour : fusionne une PR dans main sur GitHub, le serveur l'applique
-    tout seul en moins de 5 minutes (journal : journalctl -u infra-sync).
+    Mises à jour : fusionne une PR dans main sur GitHub, puis clique sur « Synchroniser »
+    dans le tableau de bord (journal : journalctl -u infra-sync).
 
 EOF

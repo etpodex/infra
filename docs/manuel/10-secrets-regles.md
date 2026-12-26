@@ -80,7 +80,7 @@ creation_rules:
 | Fichier | Lignes utiles | Contenu |
 | --- | --- | --- |
 | README.md | 7 à 65 | Installation et commandes utiles |
-| README.md | 80 à 105 | Table des fichiers |
-| README.md | 109 à 197 | Méthode `ci`, étape par étape |
+| README.md | 81 à 107 | Table des fichiers |
+| README.md | 111 à 199 | Méthode `ci`, étape par étape |
 | docs/serveur-maison.md | 87 à 137 | Double démarrage et installation de Debian |
 | docs/serveur-maison.md | 194 à 208 | Revenir à Windows |

@@ -1,8 +1,8 @@
 # Règles pour modifier ce dépôt
 
 Lu par tout agent qui travaille ici (Hermes, Claude ou un autre), avant toute modification.
-Ce dépôt décrit un vrai serveur : ce qui arrive dans `main` y est appliqué en root, en
-5 minutes environ. Le dépôt est public.
+Ce dépôt décrit un vrai serveur : ce qui arrive dans `main` y est appliqué en root, quand ethan
+clique sur « Synchroniser ». Le dépôt est public.
 
 ## 1. Ne rien supposer
 
@@ -66,5 +66,5 @@ dans la PR, avec ce qui n'a pas pu être vérifié.
 ## 6. Publier
 
 - Une branche par sujet, une PR, jamais de push direct sur `main`.
-- Aucune modification à la main sur le serveur : elle bloquerait la mise à jour automatique.
+- Aucune modification à la main sur le serveur : elle bloquerait la synchronisation.
 - Hermes ne fusionne jamais et ne modifie pas les zones réservées (liste dans `check.yml`).

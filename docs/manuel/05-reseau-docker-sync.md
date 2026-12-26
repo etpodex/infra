@@ -1,4 +1,4 @@
-# Rôles tailscale, docker et autosync
+# Rôles tailscale, docker et synchro
 
 ## ansible/roles/tailscale/defaults/main.yml
 
@@ -55,33 +55,41 @@
 
 @@ ansible/roles/docker/handlers/main.yml 1 4
 
-## ansible/roles/autosync/
+## ansible/roles/synchro/
 
-**Rôle global** : installer le minuteur qui rend le serveur autonome. **Quand** : dernier rôle, seulement si `infra_mode == 'local'`.
+**Rôle global** : installer ce qui lance la synchronisation quand tu cliques. **Quand** : dernier rôle, seulement si `infra_mode == 'local'`.
 
-### defaults/main.yml et handlers/main.yml
+Le trajet d'un clic :
 
-@@ ansible/roles/autosync/defaults/main.yml 1 2
-@@ ansible/roles/autosync/handlers/main.yml 1 3
+```text
+bouton → écrit /srv/data/bouton/clic → infra-sync.path le voit → infra-sync.service → infra-sync.sh
+(conteneur, sans droit)                (systemd, root)
+```
+
+Comme une sonnette : elle prévient, mais ne dit pas quoi faire. Un bouton piraté pourrait seulement sonner.
+
+### handlers/main.yml
+
+@@ ansible/roles/synchro/handlers/main.yml 1 3
 
 - `daemon_reload` : systemd garde ses fichiers en mémoire, il faut lui demander de les relire.
-- **Attention** si tu mets `autosync_enabled: false` par une PR : le serveur l'applique, puis **n'écoute plus GitHub**. Pour réactiver, il faudra faire `git pull` et `sudo ./install.sh --apply` à la main.
 
 ### tasks/main.yml
 
-@@ ansible/roles/autosync/tasks/main.yml 1 36
+@@ ansible/roles/synchro/tasks/main.yml 1 55
 
 - `template` remplace les `{{ }}` du modèle, `copy` écrit le texte de la tâche.
-- `OnBootSec=2min` : 2 minutes après l'allumage. `OnUnitActiveSec=5min` : 5 minutes après le dernier lancement.
-- `RandomizedDelaySec=30` ajoute un délai au hasard, de 0 à 30 secondes. Utile quand beaucoup de serveurs visent le même service.
-- `flush_handlers` fait tourner les handlers **maintenant** : il faut que systemd connaisse le minuteur avant de l'activer.
-- `state: "{{ 'started' if … }}"` : une seule variable pilote les deux paramètres.
+- `PathChanged` réagit quand un programme a fini d'écrire dans le fichier. systemd n'en lit pas le contenu.
+- Le fichier `.path` et le fichier `.service` ont le même nom : c'est ce qui les relie.
+- `flush_handlers` fait tourner les handlers **maintenant** : systemd doit connaître la sonnette avant de l'activer.
+- Les trois dernières tâches retirent l'ancien minuteur, qui installait tout seul toutes les 5 minutes.
 
 ### templates/infra-sync.service.j2
 
-@@ ansible/roles/autosync/templates/infra-sync.service.j2 1 11
+@@ ansible/roles/synchro/templates/infra-sync.service.j2 1 13
 
 - `Type=oneshot` : le programme fait son travail et se termine. Ce n'est pas un service permanent.
 - `After` règle l'**ordre**, `Wants` demande que l'autre unité soit lancée. L'un sans l'autre ne suffit pas.
 - `{{ infra_repo_dir }}` apparaît deux fois : le chemin du script, puis son argument `$1`.
+- `StartLimitIntervalSec=0` : systemd bloque un service relancé trop souvent. On l'autorise ici, sinon des clics répétés casseraient le bouton.
 - Pas de `User=` : le service tourne en root, nécessaire pour Ansible.

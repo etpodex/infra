@@ -2,7 +2,7 @@
 
 Ce dépôt décrit **tout** le serveur : système, sécurité, conteneurs, agent Hermes,
 applications. On ne se connecte jamais au serveur pour le modifier : on modifie
-ce dépôt, et le serveur applique les changements tout seul (principe **GitOps**).
+ce dépôt, et un bouton du tableau de bord applique les changements (principe **GitOps**).
 
 ## Installation en une commande
 
@@ -20,7 +20,7 @@ sudo ./install.sh                                # installe et configure TOUT
 
 Le script pose quelques questions (toutes facultatives, Entrée pour passer), puis
 installe : pare-feu, Docker, Tailscale, **Hermes + Claude Code** (avec **ECC**),
-le tableau de bord **Homepage**, les logs **Dozzle**, et la mise à jour automatique.
+le tableau de bord **Homepage**, les logs **Dozzle**, et le bouton de synchronisation.
 À la fin, il affiche un lien pour connecter ton abonnement Claude, et les adresses
 du tableau de bord.
 
@@ -34,19 +34,19 @@ du tableau de bord.
 | Jeton GitHub du compte robot d'Hermes | étape 5 plus bas | Non (pour qu'Hermes ouvre des PR) |
 | Clé Tailscale `tag:apps` réutilisable | étape 3 plus bas | Non (une adresse par appli) |
 
-**Ensuite, plus rien à faire sur le serveur** : toutes les 5 minutes, le service
-`infra-sync` regarde la branche `main` sur GitHub. Dès qu'une PR est fusionnée, il
-l'applique (`journalctl -u infra-sync` pour voir ce qu'il a fait).
+**Ensuite, tout se passe dans le tableau de bord** : la carte « Synchroniser » montre ce
+qui a été fusionné dans `main` et pas encore installé. Rien ne s'installe sans ton clic
+(`journalctl -u infra-sync` pour voir le détail).
 
-> Analogie : le serveur est abonné au plan de la maison. Quand tu valides une
-> modification du plan, il fait les travaux lui-même.
+> Analogie : GitHub garde le plan de la maison. Le bouton donne le feu vert à l'artisan.
 
 Commandes utiles sur le serveur :
 
 | Commande | Rôle |
 | --- | --- |
 | `sudo ./install.sh --reconfigure` | Changer un jeton ou une réponse |
-| `sudo ./install.sh --apply` | Réappliquer tout de suite, sans attendre les 5 minutes |
+| `sudo systemctl start infra-sync` | Synchroniser sans le bouton (s'il est en panne, par exemple) |
+| `sudo ./install.sh --apply` | Réappliquer la version déjà téléchargée |
 | `sudo ./scripts/connecter-claude.sh` | Reconnecter Claude si la connexion a expiré |
 | `sudo ./scripts/desinstaller.sh` | Arrêter les conteneurs (données et secrets conservés) |
 
@@ -54,7 +54,7 @@ Où sont les choses sur le serveur : secrets et réponses dans `/etc/infra/` (ro
 **jamais dans Git**), données des conteneurs dans `/srv/data/`, copie déployée dans `/opt/infra/`.
 
 **Sécurité de ce mode** : rien n'est ouvert sur Internet (sauf SSH si tu choisis de le
-garder), aucun secret dans GitHub. Le serveur applique tout ce qui arrive sur `main` :
+garder), aucun secret dans GitHub. Ton clic applique tout ce qui est dans `main` :
 active la **protection de branche** sur `main` (*Settings > Branches* : PR obligatoire,
 1 approbation) pour que le compte robot d'Hermes ne puisse jamais y pousser directement.
 
@@ -71,6 +71,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | --- | --- | --- |
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord de toutes les applis | `https://vps.<ton-réseau>.ts.net` |
+| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | `https://vps.<ton-réseau>.ts.net/sync/` |
 | **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **TSDProxy** | Si tu as donné la clé `tag:apps` : une adresse par appli (`https://hermes.…`, `https://home.…`, `https://hello.…`) | (interne) |
@@ -84,12 +85,13 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `AGENTS.md` | **Les règles** de tout agent qui modifie ce dépôt (`CLAUDE.md` les reprend pour Claude) | Lu avant chaque modification |
 | `docs/adr/` | Les décisions d'architecture et leurs raisons | Lu avant un changement, complété quand une décision change |
 | `install.sh` | **Installation en une commande** sur le serveur | Une fois, à la main ; puis par `infra-sync` (`--apply`) |
-| `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | Toutes les 5 minutes (minuteur systemd) |
+| `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | À chaque clic sur « Synchroniser » |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
 | `ansible/inventory-local.yml` | Dit à Ansible de configurer la machine sur laquelle il tourne | Par `install.sh` |
 | `ansible/roles/homelab/` | Réglages d'un vrai PC (pas de veille, santé des disques, TRIM) | Si `server_type: homelab` (détecté par `install.sh`) |
 | `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
-| `ansible/roles/autosync/` | Installe le minuteur `infra-sync` | Par `install.sh` (mode `local`) |
+| `stack/bouton/` | Le bouton « Synchroniser » du tableau de bord | En permanence, à `https://<serveur>/sync/` |
+| `ansible/roles/synchro/` | Installe le service `infra-sync` et la sonnette qui le lance | Par `install.sh` (mode `local`) |
 | `.github/workflows/bootstrap.yml` | Première installation du VPS (passe par l'IP publique, puis la ferme) | Une fois, à la main (bouton *Run workflow*) |
 | `.github/workflows/deploy.yml` | Autre méthode : GitHub applique le dépôt sur le serveur via Tailscale | À chaque fusion dans `main`, **si** la variable `DEPLOY_MODE=ci` existe |
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées, statut ADR) | À chaque pull request |
@@ -202,7 +204,7 @@ git commit -m "Secrets et réglages initiaux" && git push
 1. Tu demandes à Hermes (Telegram) : « installe-moi un Vaultwarden ».
 2. Hermes crée `apps/vaultwarden/compose.yaml` sur une branche et ouvre une PR.
 3. `check.yml` vérifie la PR.
-4. Tu relis, tu fusionnes : en moins de 5 minutes le serveur la déploie (`infra-sync`), l'appli apparaît dans Homepage.
+4. Tu relis, tu fusionnes : tu cliques sur « Synchroniser », l'appli apparaît dans Homepage.
 
 ## Donner des tâches depuis le téléphone
 

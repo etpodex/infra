@@ -13,7 +13,7 @@ Tu rédiges un court rapport sur les images Docker du serveur. Tu observes, tu n
 1. Lis le dépôt public dans un dossier temporaire :
    `git clone --depth 1 https://github.com/etpodex/infra.git "$(mktemp -d)/infra"`
 2. Relève chaque ligne `image:` des fichiers `apps/*/compose.yaml` et `stack/*/compose.yaml`,
-   sauf `local/hermes` (construite sur le serveur).
+   sauf celles en `local/` (construites sur le serveur).
 3. Pour chaque image, cherche sur la page officielle du projet la dernière version stable,
    et les failles de sécurité publiées qui touchent la version utilisée.
 4. Écris le rapport.

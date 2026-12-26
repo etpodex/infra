@@ -8,7 +8,7 @@ de défaire dans six mois une décision dont on a oublié la raison.
 
 | ID | Décision | Statut |
 | --- | --- | --- |
-| [0001](0001-gitops-pull.md) | Le serveur vient chercher ses changements sur GitHub | Approuvé |
+| [0001](0001-gitops-pull.md) | Le serveur vient chercher ses changements sur GitHub, quand ethan clique | Approuvé |
 | [0002](0002-secrets-hors-git.md) | Les secrets restent sur le serveur, hors de Git | Approuvé |
 | [0003](0003-acces-tailscale.md) | Aucun accès public : tout passe par Tailscale | Approuvé |
 | [0004](0004-hermes-sans-docker.md) | Hermes propose, il ne déploie pas | Approuvé |
