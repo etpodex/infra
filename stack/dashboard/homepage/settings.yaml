@@ -1,13 +1,23 @@
-# Réglages généraux de Homepage (lu au démarrage du conteneur homepage).
+# Réglages généraux de Homepage (relu quand on ouvre le tableau de bord).
 title: Mon serveur
 language: fr
 theme: dark
 color: slate
 headerStyle: clean
+
+# Deux pages, choisies en haut de l'écran. "tab" dit sur quelle page va chaque groupe.
+# Chaque page a son adresse, à mettre en favori : /#applis et /#code
+# Un groupe absent d'ici s'afficherait sur les deux pages.
 layout:
-  Administration:
+  Mes applis:
+    tab: Applis
     style: row
     columns: 3
-  Mes applis:
+  Administration:
+    tab: Code
+    style: row
+    columns: 3
+  GitHub:
+    tab: Code
     style: row
     columns: 3

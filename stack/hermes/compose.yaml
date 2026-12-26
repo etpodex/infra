@@ -37,7 +37,7 @@ services:
     cap_drop: [ALL]
     cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]
     labels:
-      homepage.group: Administration
+      homepage.group: Mes applis
       homepage.name: Hermes
       homepage.icon: mdi-robot
       homepage.href: ${URL_HERMES:-https://hermes.example.ts.net}

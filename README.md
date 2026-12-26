@@ -70,7 +70,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | Service | Rôle | Adresse (privée, via Tailscale) |
 | --- | --- | --- |
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
-| **Homepage** | Tableau de bord de toutes les applis | `https://vps.<ton-réseau>.ts.net` |
+| **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
 | **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | `https://vps.<ton-réseau>.ts.net/sync/` |
 | **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
