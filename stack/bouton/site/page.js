@@ -4,7 +4,6 @@
 'use strict';
 
 const DEPOT = 'etpodex/infra';
-const CHANGE = 'La liste vient de changer : relis-la avant de cliquer.';
 const LIMITE = 30 * 60;      // au-delà de 30 minutes, systemd a arrêté la synchronisation
 const DANS_CARTE = window.self !== window.top;   // affichée dans le tableau de bord ?
 const $ = id => document.getElementById(id);
@@ -76,6 +75,7 @@ function afficherListe() {
   const reste = commits.length - place;
   ecrire('reste', reste > 0 ? `et ${reste} de plus` : '');
   $('diff').href = `https://github.com/${DEPOT}/compare/${versionComparee}...main`;
+  if (!DANS_CARTE) $('reste').href = $('diff').href;   // déjà en plein écran : la suite est sur GitHub
 }
 
 async function rafraichir(relireGithub) {
@@ -100,7 +100,7 @@ async function rafraichir(relireGithub) {
       { commande: 'systemctl status infra-sync.path', bouton: 'Réessayer' });
   }
   if (s.etat === 'echec' || s.etat === 'en-cours') {
-    const avis = !nouveautes ? 'GitHub ne répond pas : liste des changements indisponible. ' : aBouge ? CHANGE + ' ' : '';
+    const avis = !nouveautes ? 'GitHub ne répond pas : liste des changements indisponible. ' : aBouge ? 'La liste vient de changer, relis-la. ' : '';
     return afficher('alerte', 'La dernière installation a échoué', avis + 'Pour voir pourquoi, en SSH :',
       { commande: 'sudo journalctl -u infra-sync -n 50', bouton: 'Réessayer' });
   }
@@ -112,9 +112,10 @@ async function rafraichir(relireGithub) {
     return afficher('attente', 'GitHub ne répond pas', `${installee}. Impossible de voir ce qui a changé.`, { bouton: 'Synchroniser quand même' });
   }
   if (!nouveautes.ahead_by) {
-    return afficher('ok', 'Tout est à jour', s.date ? `${installee}, vérifiée ${ilYA(s.date)}` : installee);
+    return afficher('ok', 'Tout est à jour', s.date ? `${installee}, synchronisée ${ilYA(s.date)}` : installee);
   }
-  afficher('nouveau', 'Des changements sont prêts', aBouge ? CHANGE : 'Rien ne s\'installe sans ton clic.', { bouton: 'Installer' });
+  if (aBouge) return afficher('nouveau', 'La liste vient de changer', 'Relis-la avant de cliquer.', { bouton: 'Installer' });
+  afficher('nouveau', 'Des changements sont prêts', "Rien ne s'installe sans ton clic.", { bouton: 'Installer' });
 }
 
 $('lancer').addEventListener('click', async () => {

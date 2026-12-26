@@ -23,8 +23,9 @@
       <path class="alerte" d="M12 7v6m0 3.4v.1"/>
       <path class="attente" d="M12 7v5l3 2"/>
     </svg>
-    <div id="etat" role="status" tabindex="-1">
-      <p id="titre">Chargement…</p>
+    <div id="etat" tabindex="-1">
+      <!-- role="status" : un lecteur d'écran annonce le titre dès qu'il change -->
+      <p id="titre" role="status">Chargement…</p>
       <p id="detail"></p>
     </div>
     <code id="commande" hidden></code>
