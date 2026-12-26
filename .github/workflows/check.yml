@@ -59,12 +59,13 @@ jobs:
             exit 1
           fi
 
-      # 3. Les secrets doivent être chiffrés (SOPS ajoute des lignes "sops_...")
-      - name: Secrets chiffrés
+      # 3. Les secrets restent sur le serveur (ADR 0002) : aucun fichier .env dans Git
+      - name: Aucun fichier de secrets
         run: |
-          for f in $(find secrets -name '*.env'); do
-            grep -q '^sops_' "$f" || { echo "::error::$f n'est pas chiffré"; exit 1; }
-          done
+          if git ls-files | grep -E '\.env$'; then
+            echo "::error::Un fichier .env ne va jamais dans Git, mais dans /etc/infra/secrets sur le serveur"
+            exit 1
+          fi
 
       # 4. Aucun mot de passe ou jeton en clair ailleurs dans le dépôt
       - name: Recherche de secrets en clair (gitleaks)
@@ -85,13 +86,13 @@ jobs:
         run: |
           pipx install ansible-core
           pipx inject ansible-core ansible-lint --include-apps
-          ansible-galaxy collection install -r ansible/requirements.yml
-          cd ansible && ansible-lint site.yml bootstrap.yml
+          ansible-galaxy collection install -r ansible/modules.yml
+          cd ansible && ansible-lint installer.yml
 
       # 8. Chaque compose.yaml doit être valide
       - name: docker compose config
         env:
-          TAILNET_DOMAIN: exemple.ts.net
+          SERVER_FQDN: vps.exemple.ts.net
         run: |
           for f in $(find stack apps -name compose.yaml); do
             echo "--- $f"

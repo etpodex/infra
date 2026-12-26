@@ -1,8 +1,8 @@
 # ADR 0001 : le serveur vient chercher ses changements sur GitHub
 
-- **Statut** : Approuvé (mise à jour du 26 décembre 2026 : un bouton remplace le minuteur)
-- **Date** : 2026-12-23, modifiée le 2026-12-26
-- **Fichiers concernés** : `install.sh`, `scripts/infra-sync.sh`, `ansible/roles/synchro/`, `stack/bouton/`
+- **Statut** : Approuvé (26 décembre 2026 : un bouton remplace le minuteur ; 27 décembre : l'option 1 est retirée du dépôt)
+- **Date** : 2026-12-23, modifiée le 2026-12-27
+- **Fichiers concernés** : `install.sh`, `scripts/infra-sync.sh`, `ansible/10-bouton-synchroniser.yml`, `stack/bouton/`
 
 ## Contexte
 
@@ -28,7 +28,8 @@ conteneur `bouton` écrit un fichier ; `infra-sync.path` (systemd) le voit et la
 applique `main` avec `install.sh --apply`. Le conteneur n'a ni root, ni Docker, ni secret : il peut
 sonner, pas choisir ce qui s'installe.
 
-L'option 1 reste dans le dépôt, désactivée tant que `DEPLOY_MODE` ne vaut pas `ci`.
+L'option 1 n'a jamais servi et compliquait tout Ansible. Elle est supprimée (`bootstrap.yml`, `deploy.yml`,
+compte `deploy`, secrets chiffrés). L'historique Git la garde.
 
 ## Conséquences
 

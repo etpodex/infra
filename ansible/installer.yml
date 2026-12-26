@@ -1,0 +1,43 @@
+# Le point de départ d'Ansible : la liste des étapes, dans l'ordre.
+# Lancé par install.sh, donc à la première installation puis à chaque clic sur « Installer ».
+- name: Installer le serveur
+  hosts: localhost
+  connection: local
+  become: true   # en root
+  vars_files: reglages.yml
+
+  tasks:
+    - name: Régler le système
+      ansible.builtin.import_tasks: 01-systeme.yml
+
+    - name: Protéger l'accès au serveur
+      ansible.builtin.import_tasks: 02-ssh-et-pare-feu.yml
+
+    - name: Garder le PC allumé
+      ansible.builtin.import_tasks: 03-pc-toujours-allume.yml
+      when: server_type == 'homelab'   # un vrai PC, pas un serveur loué
+
+    - name: Installer Docker
+      ansible.builtin.import_tasks: 04-docker.yml
+
+    - name: Copier les fichiers du dépôt
+      ansible.builtin.import_tasks: 05-copier-les-fichiers.yml
+
+    - name: Régler Hermes
+      ansible.builtin.import_tasks: 06-regler-hermes.yml
+
+    - name: Lancer les conteneurs
+      ansible.builtin.import_tasks: 07-lancer-les-conteneurs.yml
+
+    - name: Ajouter les extensions d'Hermes
+      ansible.builtin.import_tasks: 08-extensions-hermes.yml
+
+    - name: Donner une adresse web à chaque appli
+      ansible.builtin.import_tasks: 09-adresses-web.yml
+
+    - name: Brancher le bouton « Synchroniser »
+      ansible.builtin.import_tasks: 10-bouton-synchroniser.yml
+
+  handlers:
+    - name: Redémarrer ce qui a changé
+      ansible.builtin.import_tasks: redemarrages.yml

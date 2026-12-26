@@ -4,7 +4,7 @@
 
 ## stack/hermes/Dockerfile
 
-**Rôle global** : la recette de l'image `local/hermes:latest`, soit Hermes plus Claude Code. **Quand** : lue par `docker compose build`, à chaque passage du rôle `stack`.
+**Rôle global** : la recette de l'image `local/hermes:latest`, soit Hermes plus Claude Code. **Quand** : lue par `docker compose build`, à chaque passage d'Ansible.
 
 ### Lignes 1 à 18 : partir d'une base
 
@@ -29,7 +29,7 @@
 
 ## stack/hermes/compose.yaml
 
-**Rôle global** : comment faire tourner cette image. **Quand** : à chaque passage du rôle `stack`.
+**Rôle global** : comment faire tourner cette image. **Quand** : à chaque passage d'Ansible.
 
 ### Lignes 1 à 22 : image, secrets, données
 
@@ -40,9 +40,9 @@
 - `environment` ajoute des variables non secrètes, visibles dans Git.
 - `volumes` : `dossier du serveur:dossier du conteneur`. Le conteneur est jetable, `/srv/data/hermes` ne l'est pas.
 
-### Lignes 23 à 51 : réseau, limites, privilèges
+### Lignes 23 à 48 : réseau, limites, privilèges
 
-@@ stack/hermes/compose.yaml 23 51
+@@ stack/hermes/compose.yaml 23 48
 
 - `ports: "adresse:port serveur:port conteneur"`. Sans `127.0.0.1`, le port serait ouvert sur ton Wi-Fi, malgré ufw.
 - `dns` fixe les serveurs qui transforment un nom (`api.anthropic.com`) en adresse IP. Sans cette ligne, Docker recopie ceux du Wi-Fi au démarrage du conteneur et les garde, même si tu changes de réseau. Contrepartie : un réseau qui interdit les DNS extérieurs bloquerait Hermes.
@@ -64,7 +64,7 @@
 - `stale_timeout_seconds: 900` : d'après son nom, le délai avant de considérer une réponse comme bloquée, soit 15 minutes.
 - `auxiliary` prépare l'étape multi-IA : les tâches internes pourraient passer par un modèle moins cher.
 - `host: 0.0.0.0` écoute partout **dans** le conteneur. Le filtrage se fait au niveau de `ports:`.
-- `public_url` choisit l'adresse selon la présence de TSDProxy.
+- `public_url` est l'adresse d'Hermes dans ton réseau privé. Ansible remplace `{{ server_fqdn }}`.
 - `trusted_proxies: 172.16.0.0/12` est la plage d'adresses habituelle des réseaux Docker.
 - `terminal: local` : les commandes d'Hermes s'exécutent dans son conteneur, donc sans accès à Docker.
 - `kanban` règle le tableau de tâches : une carte à la fois, relecture automatique, et rien ne part de la colonne « triage » sans toi.
@@ -75,7 +75,7 @@
 
 **Rôle global** : les consignes permanentes données à l'agent. **Quand** : copié avec `config.yaml`, lu par Hermes.
 
-@@ stack/hermes/SOUL.md 1 47
+@@ stack/hermes/SOUL.md 1 48
 
 - Ce n'est pas du code, mais un texte lu par un modèle. Il **oriente**, il ne **bloque** pas.
 - Compare chaque règle à sa vraie barrière technique :

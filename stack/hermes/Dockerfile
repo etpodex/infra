@@ -1,5 +1,5 @@
 # Image d'Hermes + Claude Code.
-# Construite SUR le serveur par le rôle Ansible "stack" (docker compose build).
+# Construite SUR le serveur par Ansible (docker compose build).
 # Pourquoi une image maison : le plugin "Claude Subscription DirectSDK" pilote le
 # vrai CLI Claude Code, qui doit donc être installé à côté d'Hermes.
 #

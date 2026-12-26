@@ -1,107 +1,160 @@
-# Ansible : les fichiers de base
+# Ansible, en clair
+
+**Ansible, c'est quoi ?** Tu décris le serveur que tu veux, et il corrige ce qui est différent. Comme un état des lieux : il compare chaque pièce à la fiche, répare ce qui ne correspond pas, et ne touche pas au reste.
+
+**Quand ça tourne ?** À la première installation, puis à chaque clic sur « Installer ». C'est `install.sh` qui le lance.
 
 **En schéma** : [comparer puis corriger](#schema-ansible), [ce qui bouge et ce qui reste](#schema-effets).
 
-Ces fichiers disent à Ansible **où** travailler, **avec quels réglages** et **dans quel ordre**. Le travail lui-même est dans les rôles, aux chapitres suivants.
+## Le dossier ansible/
 
-## ansible/ansible.cfg
+| Fichier | Ce qu'il fait |
+| --- | --- |
+| `installer.yml` | **Commence ici.** La liste des étapes, dans l'ordre |
+| `reglages.yml` | Les réglages que tu peux changer |
+| `01-systeme.yml` | Mises à jour, outils, heure, journaux |
+| `02-ssh-et-pare-feu.yml` | Qui a le droit d'entrer |
+| `03-pc-toujours-allume.yml` | Pas de veille, même écran fermé |
+| `04-docker.yml` | Installe Docker et crée les réseaux |
+| `05-copier-les-fichiers.yml` | Copie le dépôt et les secrets à leur place |
+| `06-regler-hermes.yml` | Configuration et compétences d'Hermes |
+| `07-lancer-les-conteneurs.yml` | Lance ce qui a changé |
+| `08-extensions-hermes.yml` | Ce qui s'installe dans Hermes une fois lancé |
+| `09-adresses-web.yml` | Une adresse HTTPS par appli |
+| `10-bouton-synchroniser.yml` | Relie le bouton au serveur |
+| `redemarrages.yml` | Les redémarrages, seulement si nécessaire |
+| `modules.yml` | Les modules à télécharger |
 
-**Rôle global** : les réglages du programme Ansible. **Quand** : lu à chaque lancement (`install.sh` indique son chemin avec `ANSIBLE_CONFIG`).
+## Je veux changer quelque chose
 
-@@ ansible/ansible.cfg 1 17
+| Je veux… | J'ouvre |
+| --- | --- |
+| Ajouter une appli | `apps/<nom>/compose.yaml`, rien à faire dans Ansible |
+| Lui donner une adresse | `09-adresses-web.yml`, une ligne dans la liste |
+| Retirer le gardien ou ECC | `reglages.yml` |
+| Installer un outil sur le serveur | `01-systeme.yml`, une ligne dans la liste |
+| Ouvrir un port | `02-ssh-et-pare-feu.yml`, à éviter : Tailscale suffit |
 
-- Format INI : des `[sections]` et des `clé = valeur`.
-- `inventory` est la valeur par défaut. Chez toi, `install.sh` la remplace avec `-i inventory-local.yml`.
-- `result_format = yaml` rend les erreurs lisibles, au lieu d'un gros bloc JSON.
-- `host_key_checking = false` : accepte un serveur inconnu sans demander. C'est un compromis pour le mode `ci`. Sans effet chez toi, puisqu'il n'y a pas de SSH.
-- `[ssh_connection]` ne sert qu'en mode `ci` : `ControlMaster` garde une seule connexion SSH ouverte pour toutes les tâches.
+## Lire une tâche
 
-## ansible/inventory-local.yml
+Tout Ansible est fait de blocs comme celui-ci. On les appelle des **tâches**.
 
-**Rôle global** : dire « la machine à configurer, c'est celle-ci ». **Quand** : à chaque exécution chez toi.
+```yaml
+- name: Limiter les journaux à 500 Mo        # la phrase affichée pendant l'installation
+  ansible.builtin.copy:                      # l'outil utilisé : ici, écrire un fichier
+    dest: /etc/systemd/journald.conf.d/10-taille.conf   # où
+    content: |                               # quoi
+      [Journal]
+      SystemMaxUse=500M
+    mode: "0644"                             # qui peut le lire
+  notify: Redémarrer les journaux            # si le fichier a changé, prévenir ce redémarrage
+```
 
-@@ ansible/inventory-local.yml 1 10
+Le premier clic écrit le fichier et redémarre les journaux. Au clic suivant, le fichier est déjà bon : Ansible affiche `ok` et passe à la suite.
 
-- `all:` est le groupe qui contient toutes les machines, `hosts:` les liste, `vps:` est notre seule machine.
-- `ansible_connection: local` : exécuter directement, sans SSH.
-- `ansible_user` ne sert pas à se connecter ici, mais le rôle `base` le lit pour écrire `AllowUsers`. S'il était faux, tu perdrais ton accès SSH.
-- `| default('root')` est un **filtre Jinja** : valeur de secours si la variable n'existe pas.
+Les autres mots que tu croiseras :
 
-## ansible/inventory.yml
+| Mot | Sens |
+| --- | --- |
+| `state: present` | Doit être là. `absent` : ne doit pas être là |
+| `loop` | Refaire la tâche pour chaque élément d'une liste, appelé `item` |
+| `when` | Seulement si c'est vrai |
+| `register` | Garder le résultat sous un nom, pour s'en servir juste après |
+| `{{ nom }}` | Remplacé par la valeur du réglage |
+| `ignore_errors` | Si ça rate, continuer quand même |
 
-**Rôle global** : le même serveur, joint à distance. **Quand** : mode `ci` seulement.
+## installer.yml, le point de départ
 
-@@ ansible/inventory.yml 1 11
+@@ ansible/installer.yml 1 43
 
-- `lookup('ansible.builtin.env', 'VPS_HOST')` lit une variable d'environnement de la machine qui **lance** Ansible.
-- `default('deploy', true)` : le `true` applique aussi la valeur de secours quand le texte est **vide**, pas seulement absent.
+- **Nature** : une liste. Chaque `import_tasks` insère le contenu d'un fichier.
+- `hosts: localhost` : le serveur s'installe lui-même.
+- L'ordre compte : sans Docker, impossible de lancer les conteneurs.
 
-## ansible/requirements.yml
+## reglages.yml
 
-**Rôle global** : la liste des modules à télécharger. **Quand** : étape 2 de `install.sh`, avant tout playbook.
+@@ ansible/reglages.yml 1 22
 
-@@ ansible/requirements.yml 1 7
+- **Nature** : des noms et leurs valeurs, rien ne s'exécute.
+- Si un réglage est aussi dans `/etc/infra/local-vars.yml`, c'est la valeur du serveur qui gagne.
 
-- Une **collection** est un paquet de modules. `ansible.builtin` est fourni d'office, le reste se déclare ici.
-- Aucune version n'est figée. C'est simple, mais une mise à jour majeure pourrait un jour changer un comportement.
+## 01-systeme.yml
 
-## ansible/site.yml
+@@ ansible/01-systeme.yml 1 77
 
-**Rôle global** : le playbook principal, la recette complète. **Quand** : étape 5 de `install.sh`.
+- Le swap est un morceau de disque qui sert de mémoire quand la RAM est pleine.
+- `creates: /swapfile` : le fichier existe déjà, donc la tâche est sautée. Changer `swap_en_mo` après coup n'a pas d'effet.
 
-@@ ansible/site.yml 1 17
+## 02-ssh-et-pare-feu.yml
 
-- Le `-` commence un élément de liste. Ce fichier contient **un seul** *play*, c'est-à-dire « telles machines reçoivent tels rôles ».
-- `hosts: vps` désigne la machine de l'inventaire, `become: true` passe root.
-- Un rôle s'écrit `- base`, ou `- role: homelab` quand on ajoute une condition `when:`.
-- Dans un `when:`, on écrit la variable **sans** `{{ }}` : Ansible attend déjà une expression.
-- L'ordre est une dépendance : sans `docker`, le rôle `stack` ne peut rien lancer.
+@@ ansible/02-ssh-et-pare-feu.yml 1 50
 
-## ansible/bootstrap.yml
+- `AllowUsers` : une liste d'invités. Seul ton compte peut se connecter en SSH.
+- `validate` teste le fichier avant de le poser. S'il est faux, l'ancien reste en place.
+- Le pare-feu refuse tout, sauf ce qui arrive par Tailscale.
+- **À savoir** : Docker contourne ce pare-feu. C'est pour cela que chaque port d'appli commence par `127.0.0.1:`.
 
-**Rôle global** : la toute première installation d'un VPS loué. **Quand** : mode `ci`, une seule fois. Jamais chez toi.
+## 03-pc-toujours-allume.yml
 
-@@ ansible/bootstrap.yml 1 31
+@@ ansible/03-pc-toujours-allume.yml 1 54
 
-- `vars:` définit des variables pour ce play. Elles passent avant les `defaults` des rôles.
-- `post_tasks:` s'exécute **après** les rôles. L'ordre est vital : on vérifie Tailscale, puis on ferme le port 22.
-- `register: ts_status` garde le résultat de la commande dans une variable.
-- `changed_when: false` : lire un état ne modifie rien, donc on ne le compte pas comme un changement.
-- `(ts_status.stdout | from_json).BackendState` transforme le texte JSON en objet et lit un champ.
+- `masked: true` : plus personne ne peut lancer la veille, même par erreur.
 
-## ansible/group_vars/all.yml
+## 04-docker.yml
 
-**Rôle global** : le tableau de bord des réglages. **Quand** : lu automatiquement à chaque exécution, grâce à son nom : `group_vars/<groupe>.yml`, ici le groupe `all`.
+@@ ansible/04-docker.yml 1 53
 
-### Lignes 1 à 23 : identité, type, mode
+- `signed_by` : le serveur refuse un paquet qui n'est pas signé par Docker.
+- Un réseau par usage : si une appli est piratée, elle ne voit pas Hermes.
 
-@@ ansible/group_vars/all.yml 1 23
+## 05-copier-les-fichiers.yml
 
-- `server_type` et `infra_mode` valent `vps` et `ci` ici, mais `homelab` et `local` chez toi, car `/etc/infra/local-vars.yml` passe avant.
-- C'est un choix sain : le dépôt garde une valeur générique, chaque serveur garde ses particularités.
+@@ ansible/05-copier-les-fichiers.yml 1 71
 
-### Lignes 24 à 47 : SSH, swap, applis publiques, dossiers, services
+- Le premier bloc est un tableau : un dossier, son propriétaire (`a`) et ses droits. `0700` veut dire « lui seul ».
+- Une appli supprimée est arrêtée **avant** la copie. Après, son fichier n'existe plus et Docker ne saurait plus quoi arrêter.
+- Les secrets viennent de `/etc/infra/secrets/`, jamais de Git.
 
-@@ ansible/group_vars/all.yml 24 47
+## 06-regler-hermes.yml
 
-- `ssh_password_auth: false` : le défaut est la valeur **sûre**. On doit faire un effort pour ouvrir, pas pour fermer (*secure by default*).
-- `stack_services` est une **liste**. Le rôle `stack` boucle dessus, dans cet ordre.
+@@ ansible/06-regler-hermes.yml 1 26
 
-### Lignes 48 à 66 : réseau, ECC, gardien et dev
+- Hermes lit sa configuration au démarrage : si elle change, il redémarre.
 
-@@ ansible/group_vars/all.yml 48 66
+## 07-lancer-les-conteneurs.yml
 
-- `server_fqdn` est construit à partir de deux autres variables. Les guillemets sont obligatoires : en YAML, une valeur qui commence par `{` serait prise pour un dictionnaire.
-- `hermes_gardien` et `hermes_dev` sont des interrupteurs : `false` retire la compétence du serveur au déploiement suivant.
+@@ ansible/07-lancer-les-conteneurs.yml 1 29
 
-## Qui gagne quand une variable est définie deux fois ?
+- `docker_compose_v2` fait la même chose que `docker compose up -d`.
+- Les redémarrages attendent normalement la fin. `flush_handlers` les fait tout de suite, car l'étape 8 a besoin d'un Hermes à jour.
 
-Du plus faible au plus fort, pour ce dépôt :
+## 08-extensions-hermes.yml
 
-1. `roles/<rôle>/defaults/main.yml`
-2. `group_vars/all.yml`
-3. `vars:` dans le playbook (`bootstrap.yml`)
-4. `set_fact` et `register`, pendant l'exécution
-5. `-e @/etc/infra/local-vars.yml` : gagne toujours
+@@ ansible/08-extensions-hermes.yml 1 47
 
-Exemple : `base_ssh_public_open` vaut `false` dans les `defaults`. Si tu réponds « non » à la fermeture du port, `local-vars.yml` contient `true`, et c'est `true` qui s'applique.
+- `docker exec hermes …` : lancer une commande **dans** le conteneur d'Hermes.
+- Le gardien et ECC suivent le même schéma : lire ce qui est déjà là, puis ajouter seulement s'il manque.
+
+## 09-adresses-web.yml
+
+@@ ansible/09-adresses-web.yml 1 30
+
+- Une ligne = une adresse. `{ appli: Doc du code, adresse: 8444, conteneur: 8081 }` veut dire : `https://<serveur>:8444` mène au port 8081 du serveur.
+
+## 10-bouton-synchroniser.yml
+
+@@ ansible/10-bouton-synchroniser.yml 1 43
+
+- Comme une sonnette : le bouton sonne, le serveur ouvre. Le bouton ne choisit pas ce qui est installé.
+- Le `.path` surveille le fichier, le `.service` fait le travail. Ils vont ensemble car ils portent le même nom.
+
+## redemarrages.yml
+
+@@ ansible/redemarrages.yml 1 33
+
+- **Nature** : des tâches en attente. Ansible les appelle des *handlers*.
+- Demandé trois fois, un redémarrage n'est fait qu'une fois.
+
+## modules.yml
+
+@@ ansible/modules.yml 1 5

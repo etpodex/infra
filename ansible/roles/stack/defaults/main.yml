@@ -1,6 +1,0 @@
-# Identifiant (UID) de l'utilisateur "hermes" dans l'image officielle.
-# Source : doc Docker d'Hermes (déc. 2026) : utilisateur hermes, UID 10000.
-stack_hermes_uid: 10000
-
-# Mode local : dossier où install.sh range les secrets (root seul, hors Git)
-stack_local_secrets: /etc/infra/secrets

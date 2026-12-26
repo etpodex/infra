@@ -1,0 +1,43 @@
+# Étape 10 : quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit
+# et lance scripts/infra-sync.sh.
+- name: Créer le service qui installe les nouveautés
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/infra-sync.service
+    content: |
+      [Unit]
+      Description=Installe la branche main du dépôt infra
+      After=network-online.target docker.service
+      Wants=network-online.target
+      # Sans cette ligne, cliquer trop vite bloquerait le bouton
+      StartLimitIntervalSec=0
+
+      [Service]
+      Type=oneshot
+      ExecStart={{ depot }}/scripts/infra-sync.sh {{ depot }}
+      TimeoutStartSec=30min
+    mode: "0644"
+  notify: Relire les services systemd
+
+- name: Le lancer à chaque clic
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/infra-sync.path
+    content: |
+      [Unit]
+      Description=Attend un clic sur le bouton Synchroniser
+
+      [Path]
+      PathChanged=/srv/data/bouton/clic
+
+      [Install]
+      WantedBy=paths.target
+    mode: "0644"
+  notify: Relire les services systemd
+
+- name: Faire maintenant les redémarrages demandés
+  ansible.builtin.meta: flush_handlers
+
+- name: Commencer à surveiller le bouton
+  ansible.builtin.systemd_service:
+    name: infra-sync.path
+    state: started
+    enabled: true

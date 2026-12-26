@@ -1,0 +1,77 @@
+# Étape 1 : mises à jour, outils, heure, journaux et mémoire de secours.
+- name: Mettre à jour les paquets
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600   # au plus une recherche par heure
+    upgrade: safe
+
+- name: Installer les outils de base
+  ansible.builtin.apt:
+    name:
+      - dbus                  # permet de changer le nom et l'heure du serveur
+      - ufw                   # pare-feu
+      - fail2ban              # bloque ceux qui ratent trop de connexions
+      - unattended-upgrades   # correctifs de sécurité automatiques
+      - auditd                # journal des actions sensibles
+      - systemd-timesyncd     # mise à l'heure par Internet
+      - ca-certificates
+      - curl
+      - gnupg
+      - rsync
+      - python3-debian        # demandé par Ansible pour ajouter le dépôt de Docker
+
+- name: Démarrer dbus et la mise à l'heure
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop: [dbus, systemd-timesyncd]
+
+- name: Donner son nom au serveur
+  ansible.builtin.hostname:
+    name: "{{ nom_du_serveur }}"
+
+- name: Régler le fuseau horaire
+  community.general.timezone:
+    name: "{{ fuseau_horaire }}"
+
+- name: Installer les correctifs de sécurité chaque jour
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
+
+- name: Créer le dossier de réglages des journaux
+  ansible.builtin.file:
+    path: /etc/systemd/journald.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Limiter les journaux à 500 Mo
+  ansible.builtin.copy:
+    dest: /etc/systemd/journald.conf.d/10-taille.conf
+    content: |
+      [Journal]
+      SystemMaxUse=500M
+    mode: "0644"
+  notify: Redémarrer les journaux
+
+- name: Créer la mémoire de secours (swap)
+  ansible.builtin.shell: |
+    set -e
+    fallocate -l {{ swap_en_mo }}M /swapfile
+    chmod 600 /swapfile
+    mkswap /swapfile
+    swapon /swapfile
+  args:
+    creates: /swapfile   # rien à faire si le fichier existe déjà
+
+- name: Garder le swap après un redémarrage
+  ansible.posix.mount:
+    path: none
+    src: /swapfile
+    fstype: swap
+    opts: sw
+    state: present

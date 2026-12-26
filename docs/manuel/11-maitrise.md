@@ -9,10 +9,10 @@ Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.y
 1. Tu cliques sur « Synchroniser ». Le bouton écrit un fichier, `infra-sync.path` le voit et lance `infra-sync.service`, donc `infra-sync.sh`.
 2. `git fetch` trouve un nouveau SHA, puis `git merge --ff-only` met `~/infra` à jour.
 3. `install.sh --apply` vérifie le système, puis lance `ansible-playbook`.
-4. `base`, `homelab`, `tailscale` et `docker` répondent presque partout `ok` : rien à changer.
-5. `stack` trouve `notes` dans le dépôt, copie le dossier, puis lance `docker compose up`.
+4. Les étapes 1 à 4 répondent presque partout `ok` : rien à changer.
+5. L'étape 5 copie le dossier `notes`, puis l'étape 7 lance son conteneur.
 6. Homepage lit les labels du nouveau conteneur, et la carte apparaît.
-7. `synchro` vérifie la sonnette, puis `infra-sync.sh` note la réussite. Fin.
+7. L'étape 10 vérifie le bouton, puis `infra-sync.sh` note la réussite. Fin.
 
 ## Lire le journal d'Ansible
 
@@ -53,14 +53,14 @@ Un seul « oui » inquiétant suffit pour refuser. Un conteneur avec le socket D
 **Niveau 1 : lire**
 
 1. Quelles étapes de `install.sh` sont sautées avec `--apply` ?
-2. Pourquoi `server_type` vaut-il `homelab` chez toi alors que `all.yml` dit `vps` ?
+2. Où est écrit `server_type`, et pourquoi pas dans `ansible/reglages.yml` ?
 3. Où est rangée la connexion Claude, vue du serveur et vue du conteneur ?
 
 **Niveau 2 : prédire**
 
 4. Tu ajoutes un commentaire dans `stack/hermes/SOUL.md`. Le conteneur Hermes est-il recréé ?
 5. Tu supprimes `apps/hello/` dans une PR. Quelles tâches agissent, et dans quel ordre ?
-6. Tu passes `swap_size_mb` à 4096. Que se passe-t-il ?
+6. Tu passes `swap_en_mo` à 4096. Que se passe-t-il ?
 
 **Niveau 3 : agir**
 
@@ -77,17 +77,17 @@ git log --stat --no-merges -3             # les fichiers touchés par les 3 dern
 bash -n install.sh                        # vérifie la syntaxe sans exécuter
 sudo docker compose --env-file /opt/infra/common.env \
   -f /opt/infra/apps/hello/compose.yaml config   # le fichier après remplacement des ${...}
-systemctl cat infra-sync.service          # le service généré par le modèle .j2
+systemctl cat infra-sync.service          # le service écrit par Ansible
 ```
 
 ## Réponses
 
 1. Les étapes 3, 4, 6 et 7. Restent la 1, la 2 et la 5.
-2. `install.sh` écrit `homelab` dans `/etc/infra/local-vars.yml`, chargé avec `-e`, la priorité la plus forte.
+2. Dans `/etc/infra/local-vars.yml`. `install.sh` le détecte sur la machine : c'est propre à ton serveur, pas au dépôt.
 3. `/srv/data/hermes/claude` sur le serveur, `/opt/data/claude` dans le conteneur. C'est le même dossier, grâce au volume.
 4. Non. Le fichier est copié dans `/srv/data/hermes/`, mais ni l'image ni le `compose.yaml` ne changent.
-5. « Lister les applis présentes », « Chercher les applis du dépôt », « Arrêter les applis qui ne sont plus dans le dépôt », puis la copie avec `delete: true` efface le dossier.
+5. Dans `05-copier-les-fichiers.yml` : « Lister les applis installées », « Arrêter les applis supprimées du dépôt », puis la copie avec `delete: true` efface le dossier.
 6. Rien : `creates: /swapfile` fait sauter la tâche, car le fichier existe déjà.
-7. Copier le dossier, puis changer le nom du service, `mem_limit: 32m`, `homepage.name`, `homepage.href` et `tsdproxy.name`.
+7. Copier le dossier, puis changer le nom du service, `mem_limit: 32m` et `homepage.name`.
 8. L'étape « Statut ADR » échoue : elle cherche un fichier `docs/adr/0006-…` parmi ceux que la PR modifie.
 9. Un déploiement raté serait noté comme réussi, donc jamais réessayé. C'était le défaut corrigé par la PR 10.

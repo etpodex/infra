@@ -7,10 +7,7 @@ Cette doc montre le vrai code du dépôt, bloc par bloc, avec l'explication just
 | Comprendre en schémas | Raconter ce qui se passe quand tu cliques sur « Installer » |
 | install.sh | Suivre l'installation du début à la fin, et lire du Bash sérieux |
 | Scripts | Expliquer comment le serveur se met à jour |
-| Ansible, les bases | Savoir où une variable est définie, et laquelle gagne |
-| Rôles base et homelab | Expliquer le durcissement SSH et le pare-feu |
-| Rôles tailscale, docker, synchro | Lire un service systemd et ce qui le déclenche |
-| Rôle stack | Prédire ce qu'une PR va changer sur le serveur |
+| Ansible, en clair | Dire ce que fait chaque étape de l'installation, et où la modifier |
 | Hermes | Lire un Dockerfile et un conteneur durci |
 | Autres conteneurs | Ajouter une appli toi-même |
 | GitHub Actions | Comprendre le check vert ou rouge |
@@ -71,22 +68,6 @@ Pour repérer une définition, cherche `nom() {`. Un appel n'a ni parenthèses n
 3. `[a, b]` et `{ clé: valeur }` sont les mêmes choses sur une seule ligne.
 4. `|` garde les retours à la ligne, `>` les remplace par des espaces.
 5. Une valeur ambiguë se met entre guillemets : `"0644"`, `"{{ x }}"`, `"true"`.
-
-## Une tâche Ansible type
-
-```yaml
-- name: Ce que tu verras dans le journal
-  ansible.builtin.copy:            # le module : l'outil utilisé
-    dest: /etc/exemple.conf        # ses paramètres : l'état voulu
-    content: "bonjour"
-    mode: "0644"
-  when: server_type == 'homelab'   # condition : sinon la tâche est sautée
-  loop: [a, b]                     # répéter, la valeur est dans "item"
-  register: resultat               # garder le résultat dans une variable
-  changed_when: false              # corriger ce qu'Ansible déclare comme changement
-  failed_when: false               # corriger ce qu'Ansible considère comme un échec
-  notify: Nom du handler           # à lancer plus tard, seulement si changement
-```
 
 ## Image, conteneur, volume
 

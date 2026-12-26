@@ -1,4 +1,4 @@
-# Le bouton « Synchroniser » du tableau de bord. Lancé par le rôle Ansible "stack".
+# Le bouton « Synchroniser » du tableau de bord. Lancé par Ansible (07-lancer-les-conteneurs.yml).
 # Adresse privée : https://<serveur>/sync/, publiée par "tailscale serve".
 #
 # Sécurité : ce conteneur ne sait que « sonner ». Il écrit un fichier, et c'est systemd,

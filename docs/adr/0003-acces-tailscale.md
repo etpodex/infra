@@ -2,7 +2,7 @@
 
 - **Statut** : Approuvé
 - **Date** : 2026-12-24
-- **Fichiers concernés** : `ansible/roles/base/`, `ansible/roles/tailscale/`, `ansible/roles/stack/`, `tailscale/policy.hujson`
+- **Fichiers concernés** : `ansible/02-ssh-et-pare-feu.yml`, `ansible/09-adresses-web.yml`, `tailscale/policy.hujson`
 
 ## Contexte
 
@@ -17,8 +17,8 @@ exposer le serveur à Internet.
 ## Décision
 
 Option 2. Le pare-feu refuse tout sauf Tailscale, SSH n'accepte que des clés, et tout port
-de conteneur publié l'est sur `127.0.0.1`. `tailscale serve` lui donne une adresse HTTPS privée. Traefik reste
-éteint (`public_apps: false`) : l'allumer demande une nouvelle ADR.
+de conteneur publié l'est sur `127.0.0.1`. `tailscale serve` lui donne une adresse HTTPS privée. Rendre
+une appli publique demande une nouvelle ADR.
 
 Deux exceptions, le temps de l'installation : `install.sh` laisse le port 22 ouvert tant qu'on ne répond
 pas `oui` à sa fermeture, et garde le mot de passe SSH tant qu'on ne le relance pas après avoir ajouté

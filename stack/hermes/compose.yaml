@@ -1,4 +1,4 @@
-# Hermes : l'agent permanent. Lancé par le rôle Ansible "stack".
+# Hermes : l'agent permanent. Lancé par Ansible (07-lancer-les-conteneurs.yml).
 #
 # Sécurité : PAS de socket Docker ici. Hermes ne pilote pas les conteneurs
 # directement : il modifie le dépôt infra et ouvre une pull request.
@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
     command: gateway run                 # passerelle : Telegram + API + interface web
     # Secrets (jetons Telegram, GitHub, mot de passe de l'interface) : écrits par
-    # install.sh ou déchiffrés par le pipeline, lisibles par root seulement sur l'hôte
+    # install.sh, lisibles par root seulement sur l'hôte
     env_file: [{ path: .env, required: false }]
     environment:
       # Connexion Claude rangée dans le volume : survit aux redémarrages, sauvegardée
@@ -40,11 +40,8 @@ services:
       homepage.group: Mes applis
       homepage.name: Hermes
       homepage.icon: mdi-robot
-      homepage.href: ${URL_HERMES:-https://hermes.example.ts.net}
+      homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8443
       homepage.description: Agent IA (interface web)
-      tsdproxy.enable: "true"
-      tsdproxy.name: hermes
-      tsdproxy.port.1: "443/https:9120/http"
 
 networks:
   hermes:

@@ -5,4 +5,4 @@ age.txt
 # Fichiers de secrets déchiffrés par erreur
 *.dec
 *.decrypted
-.env
+*.env

@@ -1,0 +1,5 @@
+# Les modules à télécharger en plus de ceux fournis avec Ansible. Lu par install.sh.
+collections:
+  - name: community.general   # pare-feu, fuseau horaire
+  - name: community.docker    # conteneurs et réseaux
+  - name: ansible.posix       # copie de dossiers, swap

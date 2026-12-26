@@ -1,0 +1,26 @@
+# Étape 6 : la configuration, les règles et les compétences d'Hermes.
+- name: Installer la configuration et les règles d'Hermes
+  ansible.builtin.template:   # comme copy, mais remplace les {{ variables }}
+    src: "{{ depot }}/stack/hermes/{{ item }}"
+    dest: "/srv/data/hermes/{{ item }}"
+    owner: "{{ hermes_uid }}"
+    group: "{{ hermes_uid }}"
+    mode: "0600"
+  loop: [config.yaml, SOUL.md]
+  notify: Redémarrer Hermes
+
+- name: Installer les compétences choisies
+  ansible.builtin.copy:
+    src: "{{ depot }}/stack/hermes/skills/{{ item }}"
+    dest: /srv/data/hermes/skills/
+    owner: "{{ hermes_uid }}"
+    group: "{{ hermes_uid }}"
+    mode: "0600"
+    directory_mode: "0700"
+  loop: "{{ hermes_competences }}"
+
+- name: Retirer les compétences enlevées des réglages
+  ansible.builtin.file:
+    path: "/srv/data/hermes/skills/{{ item }}"
+    state: absent
+  loop: "{{ ['dev', 'gardien'] | difference(hermes_competences) }}"

@@ -1,6 +1,6 @@
 # Appli de démonstration : affiche les infos de la requête reçue.
 # Modèle à copier pour toute nouvelle appli : un dossier apps/<nom>/ avec ce fichier.
-# Déployée par le rôle Ansible "stack" à chaque fusion dans main.
+# Lancée par Ansible (07-lancer-les-conteneurs.yml).
 
 services:
   hello:
@@ -16,12 +16,9 @@ services:
       homepage.group: Mes applis
       homepage.name: Hello
       homepage.icon: mdi-hand-wave
-      homepage.href: https://hello.${TAILNET_DOMAIN}
       homepage.description: Appli de test
-      # --- Adresse privée https://hello.<ton-réseau>.ts.net ---
-      tsdproxy.enable: "true"
-      tsdproxy.name: hello
-      tsdproxy.port.1: "443/https:80/http"
+      # Pour une adresse privée : publier le port (voir apps/doc/), l'ajouter dans
+      # ansible/09-adresses-web.yml, puis indiquer cette adresse dans homepage.href.
 
 networks:
   apps:

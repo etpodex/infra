@@ -1,5 +1,5 @@
 # Tableaux de bord : socket-proxy + Homepage + Dozzle.
-# Lancé par le rôle Ansible "stack" à chaque déploiement.
+# Lancé par Ansible (07-lancer-les-conteneurs.yml).
 
 services:
   # Filtre devant le socket Docker : n'autorise QUE la lecture (GET).
@@ -11,7 +11,7 @@ services:
     privileged: true            # exigé par l'image pour lire le socket (cf. sa doc)
     environment:
       CONTAINERS: 1             # lire la liste et les logs des conteneurs
-      NETWORKS: 1               # lire les réseaux (TSDProxy en a besoin)
+      NETWORKS: 1               # lire les réseaux
       INFO: 1
       POST: 0                   # aucune écriture : impossible de lancer ou arrêter un conteneur
     volumes:
@@ -27,8 +27,7 @@ services:
     depends_on: [socket-proxy]
     environment:
       # Noms d'hôte autorisés à afficher la page (adresse Tailscale)
-      # Noms d'hôte autorisés : par TSDProxy (home.) ou par le nom du serveur
-      HOMEPAGE_ALLOWED_HOSTS: home.${TAILNET_DOMAIN:-example.ts.net},${SERVER_FQDN:-vps.example.ts.net},127.0.0.1:3000
+      HOMEPAGE_ALLOWED_HOSTS: ${SERVER_FQDN:-vps.example.ts.net},127.0.0.1:3000
     env_file: [{ path: .env, required: false }]
     volumes:
       - ./homepage:/app/config      # configuration versionnée dans le dépôt (Homepage y écrit ses logs)
@@ -36,10 +35,6 @@ services:
     ports: ["127.0.0.1:3000:3000"]
     networks: [socket, admin]
     mem_limit: 256m
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: home
-      tsdproxy.port.1: "443/https:3000/http"
 
   # Logs en direct de tous les conteneurs, dans le navigateur
   dozzle:
@@ -55,13 +50,10 @@ services:
     networks: [socket, admin]
     mem_limit: 128m
     labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: logs
-      tsdproxy.port.1: "443/https:8080/http"
       homepage.group: Administration
       homepage.name: Logs (Dozzle)
       homepage.icon: dozzle.png
-      homepage.href: ${URL_LOGS:-https://logs.example.ts.net}
+      homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:10000
       homepage.description: Logs en direct des conteneurs
 
 networks:

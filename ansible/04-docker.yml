@@ -1,5 +1,4 @@
-# Rôle docker : installe Docker Engine et le plugin Compose depuis le dépôt officiel.
-
+# Étape 4 : Docker, qui fait tourner les conteneurs, et leurs réseaux.
 - name: Ajouter le dépôt officiel de Docker
   ansible.builtin.deb822_repository:
     name: docker
@@ -9,19 +8,18 @@
     components: stable
     signed_by: "https://download.docker.com/linux/{{ ansible_facts['distribution'] | lower }}/gpg"
 
-- name: Installer Docker et Compose
+- name: Installer Docker
   ansible.builtin.apt:
     name:
       - docker-ce
       - docker-ce-cli
       - containerd.io
       - docker-compose-plugin
-      - python3-requests   # requis par les modules Ansible community.docker
-      - python3-yaml       # idem (lecture des fichiers compose)
-    state: present
+      - python3-requests   # les deux derniers servent à Ansible
+      - python3-yaml
     update_cache: true
 
-- name: Configurer le démon Docker (rotation des logs, pas de privilèges en plus)
+- name: Régler Docker (journaux limités, aucun droit en plus)
   ansible.builtin.copy:
     dest: /etc/docker/daemon.json
     content: |
@@ -34,11 +32,22 @@
     mode: "0644"
   notify: Redémarrer Docker
 
-- name: Démarrer Docker au boot
+- name: Démarrer Docker
   ansible.builtin.service:
     name: docker
     state: started
     enabled: true
 
-# Remarque sécurité : l'utilisateur deploy n'est PAS ajouté au groupe docker.
-# Être dans ce groupe équivaut à être root. Ansible passe par sudo (become).
+# Deux conteneurs ne se voient que s'ils partagent un réseau.
+- name: Créer un réseau par usage
+  community.docker.docker_network:
+    name: "{{ item }}"
+  loop:
+    - admin    # tableaux de bord
+    - apps     # tes applis
+    - hermes   # l'agent, isolé des applis
+
+- name: Créer le réseau qui mène à Docker, coupé d'Internet
+  community.docker.docker_network:
+    name: socket
+    internal: true

@@ -1,0 +1,47 @@
+# Étape 8 : ce qui s'installe dans Hermes une fois son conteneur lancé.
+# « ignore_errors » : une extension en panne ne bloque pas le reste.
+- name: Installer le plugin qui relie Hermes à ton abonnement Claude
+  ansible.builtin.command: docker exec hermes hermes plugins install claude-subscription-directsdk
+  args:
+    creates: /srv/data/hermes/plugins/claude-subscription-directsdk*
+  register: plugin
+  failed_when: plugin.rc != 0 and 'already exists' not in plugin.stdout
+
+- name: Lire les tâches planifiées d'Hermes
+  ansible.builtin.command: docker exec -u {{ hermes_uid }} hermes hermes cron list
+  register: planning
+  changed_when: false
+  ignore_errors: true
+
+- name: Planifier le rapport du gardien, tous les jours à 8 h
+  ansible.builtin.command:
+    argv: [docker, exec, -u, "{{ hermes_uid }}", hermes, hermes, cron, create, "0 8 * * *",
+           "Fais le rapport du gardien.", --name, gardien, --skill, gardien,
+           --deliver, local, --timezone, Europe/Paris]
+  when: planning.rc == 0 and 'gardien' in hermes_competences and 'gardien' not in planning.stdout
+  register: planification
+  changed_when: planification.rc == 0
+  ignore_errors: true
+
+- name: Retirer le rapport du gardien
+  ansible.builtin.command: docker exec -u {{ hermes_uid }} hermes hermes cron remove gardien
+  when: "'gardien' not in hermes_competences and 'gardien' in planning.stdout"
+  changed_when: true
+
+- name: Lire les plugins de Claude Code
+  ansible.builtin.command: >
+    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data
+    hermes claude plugin list
+  when: hermes_ecc
+  register: plugins_claude
+  changed_when: false
+  ignore_errors: true
+
+- name: Installer ECC
+  ansible.builtin.command: >
+    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes
+    sh -c 'claude plugin marketplace add affaan-m/ECC && claude plugin install ecc@ecc'
+  when: hermes_ecc and 'ecc' not in plugins_claude.stdout
+  register: ecc
+  changed_when: ecc.rc == 0
+  ignore_errors: true

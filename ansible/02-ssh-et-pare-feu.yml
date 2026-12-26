@@ -1,0 +1,50 @@
+# Étape 2 : qui a le droit d'entrer sur le serveur.
+- name: Protéger SSH
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/10-durcissement.conf
+    content: |
+      PasswordAuthentication {{ 'yes' if ssh_password_auth else 'no' }}
+      KbdInteractiveAuthentication no
+      PermitRootLogin {{ 'prohibit-password' if infra_admin_user == 'root' else 'no' }}
+      AllowUsers {{ infra_admin_user }}
+      MaxAuthTries 3
+      X11Forwarding no
+    mode: "0644"
+    validate: sshd -t -f %s   # une erreur ici t'enfermerait dehors
+  notify: Recharger SSH
+
+# À enlever une fois ce ménage passé sur le serveur.
+- name: Retirer les droits de l'ancien compte « deploy », qui servait à GitHub
+  ansible.builtin.file:
+    path: /etc/sudoers.d/deploy
+    state: absent
+
+- name: Supprimer l'ancien compte « deploy »
+  ansible.builtin.user:
+    name: deploy
+    state: absent
+
+- name: Laisser entrer ce qui vient de Tailscale
+  community.general.ufw:
+    rule: allow
+    interface: tailscale0
+    direction: in
+
+- name: Laisser tes appareils joindre Tailscale en direct
+  community.general.ufw:
+    rule: allow
+    port: "41641"
+    proto: udp
+
+- name: Ouvrir ou fermer SSH hors de Tailscale, selon ta réponse à install.sh
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+    delete: "{{ not base_ssh_public_open }}"
+
+- name: Refuser tout le reste
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming

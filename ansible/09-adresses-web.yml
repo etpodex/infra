@@ -1,0 +1,30 @@
+# Étape 9 : une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.
+- name: Démarrer Tailscale
+  ansible.builtin.service:
+    name: tailscaled
+    state: started
+    enabled: true
+
+- name: Relier chaque adresse à son conteneur
+  ansible.builtin.command: >
+    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin }}
+    http://127.0.0.1:{{ item.conteneur }}
+  loop:
+    - { appli: Tableau de bord, adresse: 443, chemin: /, conteneur: 3000 }
+    - { appli: Bouton Synchroniser, adresse: 443, chemin: /sync, conteneur: 8083 }
+    - { appli: Hermes, adresse: 8443, chemin: /, conteneur: 9120 }
+    - { appli: Tâches, adresse: 8443, chemin: /taches, conteneur: 8082 }   # même adresse qu'Hermes : même connexion
+    - { appli: Doc du code, adresse: 8444, chemin: /, conteneur: 8081 }
+    - { appli: Logs, adresse: 10000, chemin: /, conteneur: 8080 }
+  loop_control:
+    label: "{{ item.appli }}"
+  register: adresses
+  changed_when: false
+  failed_when: false
+
+- name: Dire quoi faire si une adresse n'a pas pu être créée
+  ansible.builtin.debug:
+    msg: >-
+      Dans la console Tailscale, onglet DNS, active MagicDNS et « HTTPS Certificates »,
+      puis relance sudo ./install.sh --apply.
+  when: adresses.results | rejectattr('rc', 'equalto', 0) | length > 0

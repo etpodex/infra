@@ -19,7 +19,7 @@
 #   3. connecte le serveur au réseau privé Tailscale ;
 #   4. te pose quelques questions (jetons Telegram, GitHub...) et les range
 #      dans /etc/infra/ (lisible par root seulement, JAMAIS dans Git) ;
-#   5. lance Ansible (ansible/site.yml) : sécurité, Docker, Hermes, tableau de bord ;
+#   5. lance Ansible (ansible/installer.yml) : sécurité, Docker, Hermes, tableau de bord ;
 #   6. connecte Claude Code (ton abonnement) à Hermes ;
 #   7. affiche les adresses de ton tableau de bord.
 #
@@ -29,7 +29,7 @@
 #   --reconfigure   repose les questions même si elles ont déjà des réponses
 #
 # Mode sans questions : on peut fournir les réponses par variables d'environnement
-# (TS_AUTHKEY, TSDPROXY_AUTHKEY, TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS,
+# (TS_AUTHKEY, TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS,
 #  GITHUB_TOKEN, CLOSE_PUBLIC_SSH=oui|non), utile pour un test automatisé.
 # =============================================================================
 set -euo pipefail
@@ -121,8 +121,8 @@ if [[ ! -x "$VENV/bin/ansible-playbook" ]]; then
     "$VENV/bin/pip" install -q "ansible-core==2.17.*"
   fi
 fi
-# Collections Ansible (ufw, docker, ...) : installées ou mises à jour si requirements.yml change
-"$VENV/bin/ansible-galaxy" collection install -r "$REPO_DIR/ansible/requirements.yml" >/dev/null
+# Collections Ansible (ufw, docker, ...) : installées ou mises à jour si modules.yml change
+"$VENV/bin/ansible-galaxy" collection install -r "$REPO_DIR/ansible/modules.yml" >/dev/null
 info "Ansible prêt : $("$VENV/bin/ansible" --version | head -n1)"
 
 mkdir -p "$SECRETS_DIR/stack" "$SECRETS_DIR/apps"
@@ -162,14 +162,12 @@ if [[ "$MODE" == install ]]; then
   # ===========================================================================
   etape "4/7 Réglages et secrets"
   HERMES_ENV="$SECRETS_DIR/stack/hermes.env"
-  TSD_ENV="$SECRETS_DIR/stack/tsdproxy.env"
 
   # On garde les réponses précédentes, sauf si --reconfigure
   if [[ "$RECONFIGURE" == false ]]; then
     : "${TELEGRAM_BOT_TOKEN:=$(lire_env "$HERMES_ENV" TELEGRAM_BOT_TOKEN)}"
     : "${TELEGRAM_ALLOWED_USERS:=$(lire_env "$HERMES_ENV" TELEGRAM_ALLOWED_USERS)}"
     : "${GITHUB_TOKEN:=$(lire_env "$HERMES_ENV" GITHUB_TOKEN)}"
-    : "${TSDPROXY_AUTHKEY:=$(lire_env "$TSD_ENV" TSDPROXY_AUTHKEY)}"
   fi
   DASH_PASSWORD="$(lire_env "$HERMES_ENV" HERMES_DASHBOARD_BASIC_AUTH_PASSWORD)"
   DASH_SECRET="$(lire_env "$HERMES_ENV" HERMES_DASHBOARD_BASIC_AUTH_SECRET)"
@@ -180,9 +178,6 @@ if [[ "$MODE" == install ]]; then
   demander TELEGRAM_ALLOWED_USERS "Ton identifiant Telegram (chiffres)"
   info "GitHub : jeton du compte robot d'Hermes, scope « repo » seulement (voir README)."
   demander GITHUB_TOKEN "Jeton GitHub du robot" secret
-  info "TSDProxy : clé Tailscale réutilisable, étiquette tag:apps. Donne une adresse"
-  info "https://<appli>.$TAILNET_DOMAIN à chaque appli. Sans elle, seul le serveur a une adresse."
-  demander TSDPROXY_AUTHKEY "Clé Tailscale pour les applis (vide = plus tard)" secret
 
   # Mot de passe du tableau de bord d'Hermes : généré une fois, aléatoire
   [[ -n "$DASH_PASSWORD" ]] || DASH_PASSWORD="$(openssl rand -base64 18 | tr -d '/+=')"
@@ -200,9 +195,6 @@ HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin
 HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=$DASH_PASSWORD
 HERMES_DASHBOARD_BASIC_AUTH_SECRET=$DASH_SECRET
 EOF
-    if [[ -n "${TSDPROXY_AUTHKEY:-}" ]]; then
-      printf 'TSDPROXY_AUTHKEY=%s\n' "$TSDPROXY_AUTHKEY" > "$TSD_ENV"
-    fi
   )
 
   # --- Accès SSH : ne jamais s'enfermer dehors ---
@@ -230,14 +222,11 @@ EOF
   fi
   [[ "$CLOSE_PUBLIC_SSH" == oui ]] && SSH_OPEN=false || SSH_OPEN=true
 
-  # Réglages locaux, lus par Ansible avec -e @fichier (ils écrasent group_vars)
+  # Réglages locaux, lus par Ansible avec -e @fichier (en plus de ansible/reglages.yml)
   cat > "$VARS_FILE" <<EOF
 # Écrit par install.sh le $(date '+%F %T'). Réglages propres à CE serveur.
-infra_mode: local
 server_type: $SERVER_TYPE
-infra_repo_dir: $REPO_DIR
 infra_admin_user: $ADMIN_USER
-tailnet_domain: $TAILNET_DOMAIN
 server_fqdn: $SERVER_FQDN
 base_ssh_public_open: $SSH_OPEN
 ssh_password_auth: $SSH_PASSWORD_AUTH
@@ -248,12 +237,13 @@ fi
 [[ -f "$VARS_FILE" ]] || erreur "pas encore installé : lance d'abord sudo ./install.sh"
 
 # =============================================================================
-# 5. Ansible : l'état voulu du serveur (le même playbook que le pipeline GitHub)
+# 5. Ansible : l'état voulu du serveur
 # =============================================================================
 etape "5/7 Application de la configuration (Ansible, 5 à 10 minutes la 1re fois)"
 cd "$REPO_DIR/ansible"
-ANSIBLE_CONFIG="$REPO_DIR/ansible/ansible.cfg" \
-  "$VENV/bin/ansible-playbook" -i inventory-local.yml site.yml -e "@$VARS_FILE"
+# Erreurs affichées en YAML (plus lisible), et Python du système plutôt que celui d'Ansible
+ANSIBLE_CALLBACK_RESULT_FORMAT=yaml ANSIBLE_PYTHON_INTERPRETER=/usr/bin/python3 \
+  "$VENV/bin/ansible-playbook" --inventory localhost, installer.yml --extra-vars "@$VARS_FILE"
 
 [[ "$MODE" == apply ]] && exit 0
 

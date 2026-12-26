@@ -1,0 +1,33 @@
+# Les redémarrages. Chacun n'est lancé que si une étape a changé quelque chose
+# et le demande par son nom, avec « notify ».
+- name: Recharger SSH
+  ansible.builtin.service:
+    name: ssh
+    state: reloaded   # sans couper les connexions en cours
+
+- name: Redémarrer les journaux
+  ansible.builtin.service:
+    name: systemd-journald
+    state: restarted
+
+- name: Redémarrer la gestion de l'écran et de la veille
+  ansible.builtin.service:
+    name: systemd-logind
+    state: restarted
+
+- name: Refaire le menu de démarrage
+  ansible.builtin.command: update-grub
+  changed_when: true
+
+- name: Redémarrer Docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+
+- name: Redémarrer Hermes
+  ansible.builtin.command: docker restart hermes
+  changed_when: true
+
+- name: Relire les services systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: true

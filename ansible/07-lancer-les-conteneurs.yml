@@ -1,0 +1,29 @@
+# Étape 7 : lancer les conteneurs. Seuls ceux qui ont changé sont recréés.
+- name: Lancer les services de base
+  community.docker.docker_compose_v2:
+    project_src: "/opt/infra/stack/{{ item }}"
+    env_files: [/opt/infra/common.env]
+    build: always   # refait l'image si son Dockerfile a changé
+    remove_orphans: true
+  loop: "{{ services_de_base }}"
+
+- name: Faire maintenant les redémarrages demandés
+  ansible.builtin.meta: flush_handlers
+
+- name: Lister les applis
+  ansible.builtin.find:
+    paths: /opt/infra/apps
+    patterns: compose.yaml
+    recurse: true
+    depth: 2
+  register: applis
+
+- name: Lancer les applis
+  community.docker.docker_compose_v2:
+    project_src: "{{ item.path | dirname }}"
+    env_files: [/opt/infra/common.env]
+    pull: missing
+    remove_orphans: true
+  loop: "{{ applis.files }}"
+  loop_control:
+    label: "{{ item.path }}"
