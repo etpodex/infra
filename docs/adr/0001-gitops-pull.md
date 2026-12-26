@@ -1,6 +1,6 @@
 # ADR 0001 : le serveur vient chercher ses changements sur GitHub
 
-- **Statut** : Proposé (mise à jour du 26 décembre 2026 : un bouton remplace le minuteur)
+- **Statut** : Approuvé (mise à jour du 26 décembre 2026 : un bouton remplace le minuteur)
 - **Date** : 2026-12-23, modifiée le 2026-12-26
 - **Fichiers concernés** : `install.sh`, `scripts/infra-sync.sh`, `ansible/roles/synchro/`, `stack/bouton/`
 
