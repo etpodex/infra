@@ -38,11 +38,12 @@
 - `environment` ajoute des variables non secrètes, visibles dans Git.
 - `volumes` : `dossier du serveur:dossier du conteneur`. Le conteneur est jetable, `/srv/data/hermes` ne l'est pas.
 
-### Lignes 23 à 48 : réseau, limites, privilèges
+### Lignes 23 à 51 : réseau, limites, privilèges
 
-@@ stack/hermes/compose.yaml 23 48
+@@ stack/hermes/compose.yaml 23 51
 
 - `ports: "adresse:port serveur:port conteneur"`. Sans `127.0.0.1`, le port serait ouvert sur ton Wi-Fi, malgré ufw.
+- `dns` fixe les serveurs qui transforment un nom (`api.anthropic.com`) en adresse IP. Sans cette ligne, Docker recopie ceux du Wi-Fi au démarrage du conteneur et les garde, même si tu changes de réseau. Contrepartie : un réseau qui interdit les DNS extérieurs bloquerait Hermes.
 - `pids_limit` protège d'un programme qui se multiplie sans fin (*fork bomb*).
 - Les **capabilities** découpent le pouvoir de root en morceaux. On les retire toutes, puis on en rend cinq :
     - `CHOWN` : changer le propriétaire d'un fichier ;
