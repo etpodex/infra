@@ -69,9 +69,11 @@ async function rafraichir(relireGithub) {
   if (demande && maintenant() - demande < 60) return afficher('Demande envoyée…', 'En cours…', false);
   if (demande) return afficher("Le serveur n'a pas réagi. En SSH : systemctl status infra-sync.path", 'Réessayer', true);
   if (s.etat === 'echec' || s.etat === 'en-cours') {
-    return afficher('Échec de la dernière synchronisation. En SSH : sudo journalctl -u infra-sync -n 50', 'Réessayer', true);
+    const avis = !nouveautes ? ' Comparaison avec GitHub impossible pour le moment.'
+      : liste.startsWith('La liste') ? ' ' + liste : '';
+    return afficher('Échec de la dernière synchronisation. En SSH : sudo journalctl -u infra-sync -n 50.' + avis, 'Réessayer', true);
   }
-  if (!s.version) return afficher('Première synchronisation : elle réapplique tout, sans effacer tes données.', 'Synchroniser', true);
+  if (!s.version) return afficher('Première synchronisation : elle installe la dernière version de main, sans effacer tes données.', 'Synchroniser', true);
   if (!nouveautes) return afficher('Impossible de comparer avec GitHub pour le moment.', 'Synchroniser', true);
   const n = nouveautes.ahead_by;
   if (!n) return afficher(`À jour (version ${s.version.slice(0, 7)}).`, 'Rien à installer', false);

@@ -2731,7 +2731,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c7-cb8-13"><a href="#c7-cb8-13" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Lis le dépôt public dans un dossier temporaire :</span>
 <span id="c7-cb8-14"><a href="#c7-cb8-14" aria-hidden="true" tabindex="-1"></a>   <span class="in">`git clone --depth 1 https://github.com/etpodex/infra.git &quot;$(mktemp -d)/infra&quot;`</span></span>
 <span id="c7-cb8-15"><a href="#c7-cb8-15" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Relève chaque ligne <span class="in">`image:`</span> des fichiers <span class="in">`apps/*/compose.yaml`</span> et <span class="in">`stack/*/compose.yaml`</span>,</span>
-<span id="c7-cb8-16"><a href="#c7-cb8-16" aria-hidden="true" tabindex="-1"></a>   sauf <span class="in">`local/hermes`</span> (construite sur le serveur).</span>
+<span id="c7-cb8-16"><a href="#c7-cb8-16" aria-hidden="true" tabindex="-1"></a>   sauf celles en <span class="in">`local/`</span> (construites sur le serveur).</span>
 <span id="c7-cb8-17"><a href="#c7-cb8-17" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Pour chaque image, cherche sur la page officielle du projet la dernière version stable,</span>
 <span id="c7-cb8-18"><a href="#c7-cb8-18" aria-hidden="true" tabindex="-1"></a>   et les failles de sécurité publiées qui touchent la version utilisée.</span>
 <span id="c7-cb8-19"><a href="#c7-cb8-19" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Écris le rapport.</span>
@@ -3933,7 +3933,7 @@ TSDPROXY_AUTHKEY=</code></pre>
 <tr class="even">
 <td><code>config.yaml</code> ou <code>SOUL.md</code> modifié</td>
 <td>Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite</td>
-<td>Fusionner quand aucune carte ne tourne</td>
+<td>Synchroniser quand aucune carte ne tourne</td>
 </tr>
 <tr class="odd">
 <td><code>latest</code> et cache Docker</td>
