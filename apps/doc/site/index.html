@@ -1154,7 +1154,7 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <section id="chap4" data-titre="Rôles base et homelab"><h1 id="c4-rôles-base-et-homelab">Rôles base et homelab</h1>
 <h2 id="c4-ansiblerolesbasedefaultsmainyml">ansible/roles/base/defaults/main.yml</h2>
 <p><strong>Rôle global</strong> : les réglages par défaut du rôle <code>base</code>. <strong>Quand</strong> : lus avant ses tâches.</p>
-<p><em>ansible/roles/base/defaults/main.yml, lignes 1 à 13</em></p>
+<p><em>ansible/roles/base/defaults/main.yml, lignes 1 à 14</em></p>
 <div class="sourceCode" id="c4-cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb1-1"><a href="#c4-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Valeurs par défaut du rôle base (écrasables dans group_vars/all.yml).</span></span>
 <span id="c4-cb1-2"><a href="#c4-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">base_ssh_public_open</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">   # true uniquement pendant le bootstrap</span></span>
 <span id="c4-cb1-3"><a href="#c4-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">base_packages</span><span class="kw">:</span></span>
@@ -1163,11 +1163,12 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c4-cb1-6"><a href="#c4-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> fail2ban</span><span class="co">             # bannit les IP qui ratent trop de connexions</span></span>
 <span id="c4-cb1-7"><a href="#c4-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> unattended-upgrades</span><span class="co">  # correctifs de sécurité automatiques</span></span>
 <span id="c4-cb1-8"><a href="#c4-cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> auditd</span><span class="co">               # journal d&#39;audit du noyau (sudo, fichiers sensibles)</span></span>
-<span id="c4-cb1-9"><a href="#c4-cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> ca-certificates</span></span>
-<span id="c4-cb1-10"><a href="#c4-cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> curl</span></span>
-<span id="c4-cb1-11"><a href="#c4-cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> gnupg</span></span>
-<span id="c4-cb1-12"><a href="#c4-cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> rsync</span><span class="co">                # utilisé par le rôle stack pour copier les fichiers</span></span>
-<span id="c4-cb1-13"><a href="#c4-cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> python3-debian</span><span class="co">       # requis par le module deb822_repository</span></span></code></pre></div>
+<span id="c4-cb1-9"><a href="#c4-cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> systemd-timesyncd</span><span class="co">    # met l&#39;horloge à l&#39;heure par Internet (NTP)</span></span>
+<span id="c4-cb1-10"><a href="#c4-cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> ca-certificates</span></span>
+<span id="c4-cb1-11"><a href="#c4-cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> curl</span></span>
+<span id="c4-cb1-12"><a href="#c4-cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> gnupg</span></span>
+<span id="c4-cb1-13"><a href="#c4-cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> rsync</span><span class="co">                # utilisé par le rôle stack pour copier les fichiers</span></span>
+<span id="c4-cb1-14"><a href="#c4-cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> python3-debian</span><span class="co">       # requis par le module deb822_repository</span></span></code></pre></div>
 <ul>
 <li><code>base_packages</code> est une liste, passée d'un coup au module <code>apt</code>.</li>
 <li>Préfixer les variables par le nom du rôle (<code>base_…</code>) évite que deux rôles se marchent dessus.</li>
@@ -1213,8 +1214,8 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li><code>upgrade: safe</code> met à jour sans supprimer de paquets.</li>
 <li><code>state: present</code> veut dire « doit être installé », et non « installe ». Toute la philosophie d'Ansible est là.</li>
 </ul>
-<h3 id="c4-lignes-15-à-27--d-bus-nom-heure">Lignes 15 à 27 : D-Bus, nom, heure</h3>
-<p><em>ansible/roles/base/tasks/main.yml, lignes 15 à 27</em></p>
+<h3 id="c4-lignes-15-à-35--d-bus-nom-heure">Lignes 15 à 35 : D-Bus, nom, heure</h3>
+<p><em>ansible/roles/base/tasks/main.yml, lignes 15 à 35</em></p>
 <div class="sourceCode" id="c4-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb4-1"><a href="#c4-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer le bus système (D-Bus), absent des installations Debian minimales</span></span>
 <span id="c4-cb4-2"><a href="#c4-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
 <span id="c4-cb4-3"><a href="#c4-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> dbus</span></span>
@@ -1227,13 +1228,22 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <span id="c4-cb4-10"><a href="#c4-cb4-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb4-11"><a href="#c4-cb4-11" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Fuseau horaire</span></span>
 <span id="c4-cb4-12"><a href="#c4-cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.timezone</span><span class="kw">:</span></span>
-<span id="c4-cb4-13"><a href="#c4-cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ server_timezone }}&quot;</span></span></code></pre></div>
+<span id="c4-cb4-13"><a href="#c4-cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ server_timezone }}&quot;</span></span>
+<span id="c4-cb4-14"><a href="#c4-cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb4-15"><a href="#c4-cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Sans elle, le double démarrage avec Windows décale l&#39;horloge d&#39;une heure : Windows</span></span>
+<span id="c4-cb4-16"><a href="#c4-cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># règle l&#39;horloge du PC à l&#39;heure locale, alors que Linux la lit comme de l&#39;UTC.</span></span>
+<span id="c4-cb4-17"><a href="#c4-cb4-17" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Activer la mise à l&#39;heure automatique (NTP)</span></span>
+<span id="c4-cb4-18"><a href="#c4-cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
+<span id="c4-cb4-19"><a href="#c4-cb4-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> systemd-timesyncd</span></span>
+<span id="c4-cb4-20"><a href="#c4-cb4-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
+<span id="c4-cb4-21"><a href="#c4-cb4-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li>D-Bus est le bus par lequel les programmes système se parlent. <code>hostname</code> et <code>timezone</code> en ont besoin, d'où l'ordre (PR #4).</li>
+<li><code>systemd-timesyncd</code> demande l'heure exacte à Internet (protocole <strong>NTP</strong>). Une horloge juste compte aussi pour la sécurité : certificats, connexions et journaux en dépendent.</li>
 <li><code>started</code> = en marche maintenant, <code>enabled</code> = aussi au prochain démarrage. Ce sont deux choses différentes.</li>
 </ul>
-<h3 id="c4-lignes-29-à-50--mises-à-jour-et-journaux">Lignes 29 à 50 : mises à jour et journaux</h3>
-<p><em>ansible/roles/base/tasks/main.yml, lignes 29 à 50</em></p>
+<h3 id="c4-lignes-37-à-58--mises-à-jour-et-journaux">Lignes 37 à 58 : mises à jour et journaux</h3>
+<p><em>ansible/roles/base/tasks/main.yml, lignes 37 à 58</em></p>
 <div class="sourceCode" id="c4-cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb5-1"><a href="#c4-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Activer les mises à jour de sécurité automatiques</span></span>
 <span id="c4-cb5-2"><a href="#c4-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb5-3"><a href="#c4-cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/apt/apt.conf.d/20auto-upgrades</span></span>
@@ -1262,8 +1272,8 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li>Les dossiers en <code>.d</code> (<code>journald.conf.d</code>) permettent d'ajouter <strong>son</strong> fichier sans modifier celui de Debian. Le préfixe <code>10-</code> règle l'ordre de lecture.</li>
 <li><code>notify</code> doit reprendre <strong>exactement</strong> le nom du handler.</li>
 </ul>
-<h3 id="c4-lignes-52-à-72--lutilisateur-deploy">Lignes 52 à 72 : l'utilisateur <code>deploy</code></h3>
-<p><em>ansible/roles/base/tasks/main.yml, lignes 52 à 72</em></p>
+<h3 id="c4-lignes-60-à-80--lutilisateur-deploy">Lignes 60 à 80 : l'utilisateur <code>deploy</code></h3>
+<p><em>ansible/roles/base/tasks/main.yml, lignes 60 à 80</em></p>
 <div class="sourceCode" id="c4-cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb6-1"><a href="#c4-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Utilisateur de déploiement ----------</span></span>
 <span id="c4-cb6-2"><a href="#c4-cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer l&#39;utilisateur de déploiement</span></span>
 <span id="c4-cb6-3"><a href="#c4-cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.user</span><span class="kw">:</span></span>
@@ -1291,8 +1301,8 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li><code>validate: visudo -cf %s</code> teste une copie temporaire (<code>%s</code>) avant de remplacer le vrai fichier. Un sudoers cassé bloquerait <code>sudo</code> pour tout le monde.</li>
 <li><strong>À savoir</strong> : chez toi, ce compte est créé alors qu'il ne sert à rien. Sans clé ni mot de passe, personne ne peut s'y connecter, mais un compte sudo inutile reste une surface à réduire un jour (<em>Least Privilege</em>).</li>
 </ul>
-<h3 id="c4-lignes-74-à-89--durcir-ssh">Lignes 74 à 89 : durcir SSH</h3>
-<p><em>ansible/roles/base/tasks/main.yml, lignes 74 à 89</em></p>
+<h3 id="c4-lignes-82-à-97--durcir-ssh">Lignes 82 à 97 : durcir SSH</h3>
+<p><em>ansible/roles/base/tasks/main.yml, lignes 82 à 97</em></p>
 <div class="sourceCode" id="c4-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb7-1"><a href="#c4-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- SSH durci ----------</span></span>
 <span id="c4-cb7-2"><a href="#c4-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Durcir le serveur SSH</span></span>
 <span id="c4-cb7-3"><a href="#c4-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
@@ -1316,8 +1326,8 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li>Dans SSH, la <strong>première</strong> valeur lue gagne. Debian charge <code>sshd_config.d/</code> au début de son fichier principal, donc nos réglages l'emportent.</li>
 <li><code>sshd -t</code> vérifie la syntaxe avant la pose. Il ne vérifie pas que tu as une clé valide.</li>
 </ul>
-<h3 id="c4-lignes-91-à-105--le-swap">Lignes 91 à 105 : le swap</h3>
-<p><em>ansible/roles/base/tasks/main.yml, lignes 91 à 105</em></p>
+<h3 id="c4-lignes-99-à-113--le-swap">Lignes 99 à 113 : le swap</h3>
+<p><em>ansible/roles/base/tasks/main.yml, lignes 99 à 113</em></p>
 <div class="sourceCode" id="c4-cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb8-1"><a href="#c4-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Swap ----------</span></span>
 <span id="c4-cb8-2"><a href="#c4-cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le fichier d&#39;échange (swap)</span></span>
 <span id="c4-cb8-3"><a href="#c4-cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
@@ -1340,8 +1350,8 @@ mark{background:var(--surligne);color:inherit;border-radius:2px}
 <li>La 2e tâche écrit la ligne dans <code>/etc/fstab</code>, pour retrouver le swap après un redémarrage.</li>
 <li>Changer <code>swap_size_mb</code> plus tard n'aura <strong>aucun effet</strong>, justement à cause de <code>creates</code>. Il faudrait supprimer le fichier d'abord.</li>
 </ul>
-<h3 id="c4-lignes-107-à-139--le-pare-feu">Lignes 107 à 139 : le pare-feu</h3>
-<p><em>ansible/roles/base/tasks/main.yml, lignes 107 à 139</em></p>
+<h3 id="c4-lignes-115-à-147--le-pare-feu">Lignes 115 à 147 : le pare-feu</h3>
+<p><em>ansible/roles/base/tasks/main.yml, lignes 115 à 147</em></p>
 <div class="sourceCode" id="c4-cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb9-1"><a href="#c4-cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Pare-feu ----------</span></span>
 <span id="c4-cb9-2"><a href="#c4-cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Pare-feu - autoriser tout ce qui arrive par Tailscale</span></span>
 <span id="c4-cb9-3"><a href="#c4-cb9-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>

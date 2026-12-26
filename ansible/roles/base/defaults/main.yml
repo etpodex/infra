@@ -6,6 +6,7 @@ base_packages:
   - fail2ban             # bannit les IP qui ratent trop de connexions
   - unattended-upgrades  # correctifs de sécurité automatiques
   - auditd               # journal d'audit du noyau (sudo, fichiers sensibles)
+  - systemd-timesyncd    # met l'horloge à l'heure par Internet (NTP)
   - ca-certificates
   - curl
   - gnupg

@@ -26,6 +26,14 @@
   community.general.timezone:
     name: "{{ server_timezone }}"
 
+# Sans elle, le double démarrage avec Windows décale l'horloge d'une heure : Windows
+# règle l'horloge du PC à l'heure locale, alors que Linux la lit comme de l'UTC.
+- name: Activer la mise à l'heure automatique (NTP)
+  ansible.builtin.systemd_service:
+    name: systemd-timesyncd
+    state: started
+    enabled: true
+
 - name: Activer les mises à jour de sécurité automatiques
   ansible.builtin.copy:
     dest: /etc/apt/apt.conf.d/20auto-upgrades

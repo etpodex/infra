@@ -4,7 +4,7 @@
 
 **Rôle global** : les réglages par défaut du rôle `base`. **Quand** : lus avant ses tâches.
 
-@@ ansible/roles/base/defaults/main.yml 1 13
+@@ ansible/roles/base/defaults/main.yml 1 14
 
 - `base_packages` est une liste, passée d'un coup au module `apt`.
 - Préfixer les variables par le nom du rôle (`base_…`) évite que deux rôles se marchent dessus.
@@ -32,34 +32,35 @@
 - `upgrade: safe` met à jour sans supprimer de paquets.
 - `state: present` veut dire « doit être installé », et non « installe ». Toute la philosophie d'Ansible est là.
 
-### Lignes 15 à 27 : D-Bus, nom, heure
+### Lignes 15 à 35 : D-Bus, nom, heure
 
-@@ ansible/roles/base/tasks/main.yml 15 27
+@@ ansible/roles/base/tasks/main.yml 15 35
 
 - D-Bus est le bus par lequel les programmes système se parlent. `hostname` et `timezone` en ont besoin, d'où l'ordre (PR #4).
+- `systemd-timesyncd` demande l'heure exacte à Internet (protocole **NTP**). Une horloge juste compte aussi pour la sécurité : certificats, connexions et journaux en dépendent.
 - `started` = en marche maintenant, `enabled` = aussi au prochain démarrage. Ce sont deux choses différentes.
 
-### Lignes 29 à 50 : mises à jour et journaux
+### Lignes 37 à 58 : mises à jour et journaux
 
-@@ ansible/roles/base/tasks/main.yml 29 50
+@@ ansible/roles/base/tasks/main.yml 37 58
 
 - `copy` avec `content:` écrit un fichier dont le texte est dans la tâche. Le `|` garde les retours à la ligne.
 - `mode: "0644"` : lecture pour tous, écriture pour root. Les guillemets comptent, sinon YAML peut lire un nombre et se tromper.
 - Les dossiers en `.d` (`journald.conf.d`) permettent d'ajouter **son** fichier sans modifier celui de Debian. Le préfixe `10-` règle l'ordre de lecture.
 - `notify` doit reprendre **exactement** le nom du handler.
 
-### Lignes 52 à 72 : l'utilisateur `deploy`
+### Lignes 60 à 80 : l'utilisateur `deploy`
 
-@@ ansible/roles/base/tasks/main.yml 52 72
+@@ ansible/roles/base/tasks/main.yml 60 80
 
 - `append: true` **ajoute** le groupe `sudo`. Sans lui, l'utilisateur perdrait ses autres groupes.
 - La clé n'est posée que si `DEPLOY_SSH_PUBKEY` existe, donc en mode `ci`. `exclusive: true` efface toute autre clé.
 - `validate: visudo -cf %s` teste une copie temporaire (`%s`) avant de remplacer le vrai fichier. Un sudoers cassé bloquerait `sudo` pour tout le monde.
 - **À savoir** : chez toi, ce compte est créé alors qu'il ne sert à rien. Sans clé ni mot de passe, personne ne peut s'y connecter, mais un compte sudo inutile reste une surface à réduire un jour (*Least Privilege*).
 
-### Lignes 74 à 89 : durcir SSH
+### Lignes 82 à 97 : durcir SSH
 
-@@ ansible/roles/base/tasks/main.yml 74 89
+@@ ansible/roles/base/tasks/main.yml 82 97
 
 - `{{ 'yes' if ssh_password_auth else 'no' }}` est un *if* en une ligne, calculé avant l'écriture.
 - `KbdInteractiveAuthentication no` ferme l'autre chemin par lequel un mot de passe pourrait passer.
@@ -67,9 +68,9 @@
 - Dans SSH, la **première** valeur lue gagne. Debian charge `sshd_config.d/` au début de son fichier principal, donc nos réglages l'emportent.
 - `sshd -t` vérifie la syntaxe avant la pose. Il ne vérifie pas que tu as une clé valide.
 
-### Lignes 91 à 105 : le swap
+### Lignes 99 à 113 : le swap
 
-@@ ansible/roles/base/tasks/main.yml 91 105
+@@ ansible/roles/base/tasks/main.yml 99 113
 
 - Aucun module ne crée un swap, on utilise donc `command`. Le `>` replie plusieurs lignes en une seule.
 - `sh -c '…'` est nécessaire car `command` ne comprend pas `&&`.
@@ -77,9 +78,9 @@
 - La 2e tâche écrit la ligne dans `/etc/fstab`, pour retrouver le swap après un redémarrage.
 - Changer `swap_size_mb` plus tard n'aura **aucun effet**, justement à cause de `creates`. Il faudrait supprimer le fichier d'abord.
 
-### Lignes 107 à 139 : le pare-feu
+### Lignes 115 à 147 : le pare-feu
 
-@@ ansible/roles/base/tasks/main.yml 107 139
+@@ ansible/roles/base/tasks/main.yml 115 147
 
 - ufw est une surcouche simple du pare-feu du noyau.
 - Règle 1 : tout ce qui entre par la carte virtuelle `tailscale0` est accepté. Ces paquets viennent forcément d'un appareil de ton réseau.
