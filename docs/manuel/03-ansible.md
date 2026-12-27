@@ -8,7 +8,7 @@
 
 ## Le dossier ansible/
 
-Quatre fichiers à la racine, puis un dossier par sujet :
+À la racine, quatre fichiers :
 
 | Fichier | Ce qu'il fait |
 | --- | --- |
@@ -16,6 +16,8 @@ Quatre fichiers à la racine, puis un dossier par sujet :
 | `reglages.yml` | Les réglages que tu peux changer |
 | `redemarrages.yml` | Les redémarrages, seulement si nécessaire |
 | `modules.yml` | Les modules à télécharger |
+
+Puis un dossier par sujet :
 
 | Dossier | Fichier | Ce qu'il fait | Ordre |
 | --- | --- | --- | --- |
@@ -513,7 +515,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 @@ ansible/redemarrages.yml 1 33
 
-- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent aux deux `flush_handlers` (étapes 7 et 10) ou à la fin, dans l'ordre de ce fichier.
+- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent aux deux `flush_handlers` (`conteneurs/lancer.yml` et `acces/bouton-synchroniser.yml`) ou à la fin, dans l'ordre de ce fichier.
 - Trois demandes du même redémarrage n'en font qu'un.
 
 | Redémarrage | À la main | Ce que tu perds pendant ce temps |

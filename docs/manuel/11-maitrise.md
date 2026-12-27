@@ -9,7 +9,7 @@ Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.y
 1. Tu cliques sur « Synchroniser ». Le bouton écrit un fichier, `infra-sync.path` le voit et lance `infra-sync.service`, donc `infra-sync.sh`.
 2. `git fetch` trouve un nouveau SHA, puis `git merge --ff-only` met `~/infra` à jour.
 3. `install.sh --apply` vérifie le système, puis lance `ansible-playbook`.
-4. Les étapes 1 à 4 répondent presque partout `ok` : rien à changer.
+4. Les fichiers de `serveur/` et `conteneurs/installer-docker.yml` répondent presque partout `ok` : rien à changer.
 5. `conteneurs/copier-les-fichiers.yml` copie le dossier `notes`, puis `conteneurs/lancer.yml` lance son conteneur.
 6. Homepage lit les labels du nouveau conteneur, et la carte apparaît.
 7. `acces/bouton-synchroniser.yml` vérifie le bouton, puis `infra-sync.sh` note la réussite. Fin.

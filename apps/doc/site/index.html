@@ -1073,7 +1073,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><strong>Quand ça tourne ?</strong> À la première installation, puis à chaque clic sur « Installer ». C'est <code>install.sh</code> qui le lance.</p>
 <p><strong>En schéma</strong> : <a href="#schema-ansible">comparer puis corriger</a>, <a href="#schema-effets">ce qui bouge et ce qui reste</a>.</p>
 <h2 id="c4-le-dossier-ansible">Le dossier ansible/</h2>
-<p>Quatre fichiers à la racine, puis un dossier par sujet :</p>
+<p>À la racine, quatre fichiers :</p>
 <table>
 <thead>
 <tr class="header">
@@ -1100,6 +1100,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </tr>
 </tbody>
 </table>
+<p>Puis un dossier par sujet :</p>
 <table>
 <thead>
 <tr class="header">
@@ -2286,7 +2287,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb44-32"><a href="#c4-cb44-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
 <span id="c4-cb44-33"><a href="#c4-cb44-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">daemon_reload</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
-<li><strong>Effet</strong> : ces tâches s'appellent des <em>handlers</em>. Un <code>notify</code> les met en attente, elles s'exécutent aux deux <code>flush_handlers</code> (étapes 7 et 10) ou à la fin, dans l'ordre de ce fichier.</li>
+<li><strong>Effet</strong> : ces tâches s'appellent des <em>handlers</em>. Un <code>notify</code> les met en attente, elles s'exécutent aux deux <code>flush_handlers</code> (<code>conteneurs/lancer.yml</code> et <code>acces/bouton-synchroniser.yml</code>) ou à la fin, dans l'ordre de ce fichier.</li>
 <li>Trois demandes du même redémarrage n'en font qu'un.</li>
 </ul>
 <table>
@@ -3549,7 +3550,7 @@ rules:
 <li>Tu cliques sur « Synchroniser ». Le bouton écrit un fichier, <code>infra-sync.path</code> le voit et lance <code>infra-sync.service</code>, donc <code>infra-sync.sh</code>.</li>
 <li><code>git fetch</code> trouve un nouveau SHA, puis <code>git merge --ff-only</code> met <code>~/infra</code> à jour.</li>
 <li><code>install.sh --apply</code> vérifie le système, puis lance <code>ansible-playbook</code>.</li>
-<li>Les étapes 1 à 4 répondent presque partout <code>ok</code> : rien à changer.</li>
+<li>Les fichiers de <code>serveur/</code> et <code>conteneurs/installer-docker.yml</code> répondent presque partout <code>ok</code> : rien à changer.</li>
 <li><code>conteneurs/copier-les-fichiers.yml</code> copie le dossier <code>notes</code>, puis <code>conteneurs/lancer.yml</code> lance son conteneur.</li>
 <li>Homepage lit les labels du nouveau conteneur, et la carte apparaît.</li>
 <li><code>acces/bouton-synchroniser.yml</code> vérifie le bouton, puis <code>infra-sync.sh</code> note la réussite. Fin.</li>

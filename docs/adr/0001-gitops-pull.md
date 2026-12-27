@@ -1,6 +1,6 @@
 # ADR 0001 : le serveur vient chercher ses changements sur GitHub
 
-- **Statut** : Approuvé (26 décembre 2026 : un bouton remplace le minuteur ; 27 décembre : l'option 1 est retirée du dépôt, le code du bouton rejoint `stack/dashboard/`, et sa carte remplace la page plein écran)
+- **Statut** : Proposé pour un point (27 décembre : `ansible/` est rangé en quatre dossiers), approuvé pour le reste (26 décembre 2026 : un bouton remplace le minuteur ; 27 décembre : l'option 1 est retirée du dépôt, le code du bouton rejoint `stack/dashboard/`, et sa carte remplace la page plein écran)
 - **Date** : 2026-12-23, modifiée le 2026-12-27
 - **Fichiers concernés** : `install.sh`, `scripts/infra-sync.sh`, `ansible/acces/bouton-synchroniser.yml`, `stack/dashboard/bouton/`
 
