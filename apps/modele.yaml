@@ -1,10 +1,11 @@
-# Appli de démonstration : affiche les infos de la requête reçue.
-# Modèle à copier pour toute nouvelle appli : un dossier apps/<nom>/ avec ce fichier.
-# Lancée par Ansible (07-lancer-les-conteneurs.yml).
+# MODÈLE d'appli. Jamais lancé : Ansible ne lance que les fichiers apps/<nom>/compose.yaml.
+# Pour créer une appli : copie ce fichier dans apps/<nom>/compose.yaml, puis remplace
+# « mon-appli », l'image et les textes.
 
 services:
-  hello:
+  mon-appli:
     image: traefik/whoami:v1.10.4      # version figée : jamais "latest" en production
+    container_name: mon-appli          # sinon Docker invente « dossier-service-numéro »
     restart: unless-stopped
     read_only: true                    # système de fichiers en lecture seule
     security_opt: ["no-new-privileges:true"]
@@ -14,9 +15,9 @@ services:
     labels:
       # --- Affichage dans Homepage ---
       homepage.group: Mes applis
-      homepage.name: Hello
+      homepage.name: Mon appli
       homepage.icon: mdi-hand-wave
-      homepage.description: Appli de test
+      homepage.description: À quoi elle sert
       # Pour une adresse privée : publier le port (voir apps/doc/), l'ajouter dans
       # ansible/09-adresses-web.yml, puis indiquer cette adresse dans homepage.href.
 

@@ -1,6 +1,6 @@
 """Bouton de synchronisation : un tout petit serveur web.
 
-Quand : tourne en permanence dans le conteneur "bouton".
+Quand : tourne en permanence dans le conteneur "bouton-synchroniser".
 Rôle : servir la page, dire où en est la synchronisation, et « sonner » quand on clique.
 Il ne lance rien lui-même : il écrit un fichier, surveillé par infra-sync.path (systemd).
 """

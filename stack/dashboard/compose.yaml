@@ -1,12 +1,12 @@
-# Tableau de bord : socket-proxy + Homepage + Dozzle + le bouton « Synchroniser ».
+# Tableau de bord : le filtre Docker, Homepage, Dozzle et le bouton « Synchroniser ».
 # Lancé par Ansible (07-lancer-les-conteneurs.yml).
 
 services:
   # Filtre devant le socket Docker : n'autorise QUE la lecture (GET).
   # Les autres services n'ont jamais le vrai socket, qui équivaut à un accès root.
-  socket-proxy:
+  filtre-docker:
     image: ghcr.io/tecnativa/docker-socket-proxy:3.4   # [À VÉRIFIER] tag au déploiement
-    container_name: socket-proxy
+    container_name: filtre-docker
     restart: unless-stopped
     privileged: true            # exigé par l'image pour lire le socket (cf. sa doc)
     environment:
@@ -20,11 +20,11 @@ services:
     mem_limit: 64m
 
   # Page d'accueil qui liste toutes les applis grâce à leurs labels "homepage.*"
-  homepage:
+  tableau-de-bord:
     image: ghcr.io/gethomepage/homepage:v1.4.0          # [À VÉRIFIER] dernière version
-    container_name: homepage
+    container_name: tableau-de-bord
     restart: unless-stopped
-    depends_on: [socket-proxy]
+    depends_on: [filtre-docker]
     environment:
       # Noms d'hôte autorisés à afficher la page (adresse Tailscale)
       HOMEPAGE_ALLOWED_HOSTS: ${SERVER_FQDN:-vps.example.ts.net},127.0.0.1:3000
@@ -37,13 +37,13 @@ services:
     mem_limit: 256m
 
   # Logs en direct de tous les conteneurs, dans le navigateur
-  dozzle:
+  journaux:
     image: amir20/dozzle:v8.12.0                        # [À VÉRIFIER] dernière version
-    container_name: dozzle
+    container_name: journaux
     restart: unless-stopped
-    depends_on: [socket-proxy]
+    depends_on: [filtre-docker]
     environment:
-      DOCKER_HOST: tcp://socket-proxy:2375
+      DOCKER_HOST: tcp://filtre-docker:2375
       DOZZLE_NO_ANALYTICS: "true"
     # Boucle locale seulement : publié par "tailscale serve" (port 10000)
     ports: ["127.0.0.1:8080:8080"]
@@ -60,10 +60,10 @@ services:
   # Un conteneur à part, car Homepage ne sait pas lancer d'action. Celui-ci ne sait que
   # « sonner » : il écrit un fichier, et c'est systemd, sur le serveur, qui lance la
   # synchronisation. Il n'a ni Docker, ni root, ni secret.
-  bouton:
+  bouton-synchroniser:
     build: ./bouton
     image: local/bouton:latest
-    container_name: bouton
+    container_name: bouton-synchroniser
     restart: unless-stopped
     user: "65534:65534"                # "nobody" : aucun droit particulier
     read_only: true

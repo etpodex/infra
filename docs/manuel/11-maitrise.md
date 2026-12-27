@@ -59,12 +59,12 @@ Un seul « oui » inquiétant suffit pour refuser. Un conteneur avec le socket D
 **Niveau 2 : prédire**
 
 4. Tu ajoutes un commentaire dans `stack/hermes/SOUL.md`. Le conteneur Hermes est-il recréé ?
-5. Tu supprimes `apps/hello/` dans une PR. Quelles tâches agissent, et dans quel ordre ?
+5. Tu supprimes `apps/taches/` dans une PR. Quelles tâches agissent, et dans quel ordre ?
 6. Tu passes `swap_en_mo` à 4096. Que se passe-t-il ?
 
 **Niveau 3 : agir**
 
-7. Écris `apps/demo/compose.yaml` à partir de `hello`, avec 32 Mo de RAM et un autre nom sur le tableau de bord.
+7. Écris `apps/demo/compose.yaml` à partir de `apps/modele.yaml`, avec 32 Mo de RAM et un autre nom sur le tableau de bord.
 8. Une PR annonce `[NOUVEL ADR-0006]` sans ajouter de fichier dans `docs/adr/`. Que fait `check.yml` ?
 9. Dans `infra-sync.sh`, que se passerait-il si on écrivait le fichier `ETAT` **avant** de lancer `install.sh` ?
 
@@ -76,7 +76,7 @@ git log --oneline -10                     # les 10 derniers changements
 git log --stat --no-merges -3             # les fichiers touchés par les 3 derniers commits
 bash -n install.sh                        # vérifie la syntaxe sans exécuter
 sudo docker compose --env-file /opt/infra/common.env \
-  -f /opt/infra/apps/hello/compose.yaml config   # le fichier après remplacement des ${...}
+  -f /opt/infra/apps/doc/compose.yaml config   # le fichier après remplacement des ${...}
 systemctl cat infra-sync.service          # le service écrit par Ansible
 ```
 
@@ -86,8 +86,8 @@ systemctl cat infra-sync.service          # le service écrit par Ansible
 2. Dans `/etc/infra/local-vars.yml`. `install.sh` le détecte sur la machine : c'est propre à ton serveur, pas au dépôt.
 3. `/srv/data/hermes/claude` sur le serveur, `/opt/data/claude` dans le conteneur. C'est le même dossier, grâce au volume.
 4. Non. Le fichier est copié dans `/srv/data/hermes/`, mais ni l'image ni le `compose.yaml` ne changent.
-5. Dans `05-copier-les-fichiers.yml` : « Lister les applis installées », « Arrêter les applis supprimées du dépôt », puis la copie avec `delete: true` efface le dossier.
+5. Dans `05-copier-les-fichiers.yml` : « Lister les services et les applis installés », « Arrêter ce qui a été supprimé du dépôt », puis la copie avec `delete: true` efface le dossier.
 6. Rien : `creates: /swapfile` fait sauter la tâche, car le fichier existe déjà.
-7. Copier le dossier, puis changer le nom du service, `mem_limit: 32m` et `homepage.name`.
+7. Copier le fichier dans `apps/demo/compose.yaml`, puis changer le nom du service, `container_name`, `mem_limit: 32m` et `homepage.name`.
 8. L'étape « Statut ADR » échoue : elle cherche un fichier `docs/adr/0006-…` parmi ceux que la PR modifie.
 9. Un déploiement raté serait noté comme réussi, donc jamais réessayé. C'était le défaut corrigé par la PR 10.

@@ -21,7 +21,7 @@ sur sa ligne :
 
 | Statut | Quand | Ce que tu fais |
 | --- | --- | --- |
-| `[PAS D'IMPACT ADR]` | Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle `apps/hello/` | Tu avances |
+| `[PAS D'IMPACT ADR]` | Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle `apps/modele.yaml` | Tu avances |
 | `[MISE À JOUR ADR-XXXX]` | Le changement modifie ou contredit une ADR | Tu modifies l'ADR dans la même PR |
 | `[NOUVEL ADR-XXXX]` | Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets | Tu écris l'ADR dans la même PR |
 

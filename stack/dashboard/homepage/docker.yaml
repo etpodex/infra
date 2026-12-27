@@ -1,5 +1,5 @@
-# Où Homepage lit la liste des conteneurs : via socket-proxy (lecture seule),
+# Où Homepage lit la liste des conteneurs : via filtre-docker (lecture seule),
 # jamais directement sur le socket Docker.
 local:
-  host: socket-proxy
+  host: filtre-docker
   port: 2375

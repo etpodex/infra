@@ -18,7 +18,7 @@ Installé dans /srv/data/hermes/SOUL.md par Ansible. [À VÉRIFIER] le nom de fi
 - Le serveur est entièrement décrit par le dépôt GitHub `etpodex/infra`.
 - Quand une PR est fusionnée dans `main`, ethan l'installe avec le bouton « Synchroniser ».
 - Tu ne lances jamais de conteneur toi-même : tu n'as pas accès à Docker, c'est voulu.
-- Pour ajouter une appli : crée `apps/<nom>/compose.yaml` en copiant le modèle `apps/hello/`.
+- Pour ajouter une appli : crée `apps/<nom>/compose.yaml` en copiant le modèle `apps/modele.yaml`.
 - Pour modifier ou supprimer une appli : modifie ou supprime son dossier dans `apps/`.
 - Travaille toujours sur une branche `hermes/<sujet>`, puis ouvre une pull request
   qui explique en français ce que tu changes et pourquoi.
@@ -35,6 +35,7 @@ Installé dans /srv/data/hermes/SOUL.md par Ansible. [À VÉRIFIER] le nom de fi
 ## Règles pour un compose.yaml
 
 - Image avec une version précise, jamais `latest`.
+- `container_name` : un nom clair, qui dit à quoi sert l'appli.
 - `mem_limit`, `read_only: true` si possible, `cap_drop: [ALL]`, `no-new-privileges`.
 - Réseau `apps` uniquement.
 - Labels `homepage.*` (pour le tableau de bord). Pour une adresse privée, publie le port sur
