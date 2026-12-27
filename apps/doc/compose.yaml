@@ -1,5 +1,5 @@
 # Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).
-# Adresse privée : https://<serveur>:8444, publiée par "tailscale serve" (ansible/09-adresses-web.yml).
+# Adresse privée : https://<serveur>:8444, publiée par "tailscale serve" (ansible/acces/adresses-web.yml).
 
 services:
   doc-du-code:

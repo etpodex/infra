@@ -57,7 +57,7 @@ const TRAJETS = {
         ] },
       { nom: 'Une règle de pare-feu change',
         etapes: [
-          { ou: 'sync', titre: 'La nouvelle règle est téléchargée', texte: 'Elle est écrite dans `ansible/02-ssh-et-pare-feu.yml`. Le pare-feu, lui, n\'a pas bougé.' },
+          { ou: 'sync', titre: 'La nouvelle règle est téléchargée', texte: 'Elle est écrite dans `ansible/serveur/ssh-et-pare-feu.yml`. Le pare-feu, lui, n\'a pas bougé.' },
           { ou: 'install', titre: 'install.sh lance Ansible', texte: 'Le trajet est le même pour tous les changements.' },
           { ou: 'ansible', titre: 'Ansible compare avec le vrai pare-feu', texte: 'Il voit une différence et prépare la correction.' },
           { ou: 'debian', titre: 'Debian applique la règle', texte: 'Docker ne sait pas faire ça. C\'est pour cette raison qu\'il y a Ansible, et pas seulement Docker.' },
@@ -234,13 +234,13 @@ const CARTE = [
     claude: { nom: 'Claude', role: 'Le modèle d\'IA qu\'Hermes interroge.', ou: 'Ton abonnement', quand: 'Quand Hermes travaille', parle: ['hermes'] },
   } },
   { zone: 'La Surface, sous Debian', elements: {
-    ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/02-ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['tailscale', 'ssh', 'ansible'] },
-    tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/09-adresses-web.yml`', quand: 'En permanence', parle: ['pc', 'tel', 'ufw', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
-    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé seulement, une fois la tienne ajoutée et `sudo ./install.sh` relancé.', ou: '`ansible/02-ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
-    sonnette: { nom: 'Sonnette', role: 'Surveille le fichier écrit par le bouton, et lance la synchronisation.', ou: '`ansible/10-bouton-synchroniser.yml`', quand: 'En permanence', parle: ['bouton', 'sync'] },
+    ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/serveur/ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['tailscale', 'ssh', 'ansible'] },
+    tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/acces/adresses-web.yml`', quand: 'En permanence', parle: ['pc', 'tel', 'ufw', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
+    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé seulement, une fois la tienne ajoutée et `sudo ./install.sh` relancé.', ou: '`ansible/serveur/ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
+    sonnette: { nom: 'Sonnette', role: 'Surveille le fichier écrit par le bouton, et lance la synchronisation.', ou: '`ansible/acces/bouton-synchroniser.yml`', quand: 'En permanence', parle: ['bouton', 'sync'] },
     sync: { nom: 'infra-sync.sh', role: 'Télécharge `main`, puis lance `install.sh --apply` s\'il y a du nouveau.', ou: '`scripts/infra-sync.sh`', quand: 'À ton clic', parle: ['sonnette', 'github', 'ansible'] },
     ansible: { nom: 'Ansible', role: 'Compare le serveur au code, et corrige les différences.', ou: '`ansible/installer.yml`', quand: 'Lancé par `install.sh`', parle: ['sync', 'ufw', 'ssh', 'docker'] },
-    docker: { nom: 'Docker', role: 'Fait tourner chaque appli dans son conteneur.', ou: '`ansible/04-docker.yml`', quand: 'En permanence', parle: ['ansible', 'proxy'] },
+    docker: { nom: 'Docker', role: 'Fait tourner chaque appli dans son conteneur.', ou: '`ansible/conteneurs/installer-docker.yml`', quand: 'En permanence', parle: ['ansible', 'proxy'] },
     donnees: { nom: '/srv/data', role: 'Les tiroirs : ce que les conteneurs doivent garder.', ou: 'Sur le disque, hors de Git', quand: 'Lu et écrit par les conteneurs', parle: ['hermes', 'bouton'] },
   } },
   { zone: 'Dans Docker, sur la Surface', elements: {
@@ -313,7 +313,7 @@ const CHANGEMENTS = [
   { nom: 'Le compose.yaml de Tâches', effets: { taches: 'recree' }, texte: 'Docker voit que le conteneur ne correspond plus au fichier. Il recrée celui-là, et lui seul.' },
   { nom: 'Le SOUL.md d\'Hermes', effets: { hermes: 'redemarre' }, texte: 'Le fichier est copié, puis un *handler*, une tâche lancée seulement en cas de changement, redémarre Hermes. Sa mémoire reste, car elle est dans `/srv/data`.' },
   { nom: 'Un chapitre de la doc', effets: { doc: 'modifie' }, texte: 'On reconstruit la page avec `construire.py`, puis elle est remplacée sur le disque, et le petit serveur web la relit à chaque visite. Aucun redémarrage.' },
-  { nom: 'Une règle de pare-feu', effets: { debian: 'modifie' }, texte: 'L\'étape 2 corrige le pare-feu. Docker n\'est pas concerné.' },
+  { nom: 'Une règle de pare-feu', effets: { debian: 'modifie' }, texte: '`serveur/ssh-et-pare-feu.yml` corrige le pare-feu. Docker n\'est pas concerné.' },
   { nom: 'Le dossier apps/taches est supprimé', effets: { taches: 'arrete' }, texte: 'Ce qui n\'est plus dans le dépôt ne doit plus tourner. L\'appli est arrêtée, puis ses fichiers sont retirés de `/opt/infra`.' },
   { nom: 'Rien de tout ça, juste le README', effets: {}, texte: 'Ansible fait quand même le tour complet, et trouve tout conforme. Seules les mises à jour des paquets (Debian, Docker, Tailscale) peuvent s\'installer, si certaines sont disponibles.' },
 ];

@@ -1,4 +1,4 @@
-# Étape 4 : Docker, qui fait tourner les conteneurs, et leurs réseaux.
+# Docker, qui fait tourner les conteneurs, et leurs réseaux.
 - name: Ajouter le dépôt officiel de Docker
   ansible.builtin.deb822_repository:
     name: docker

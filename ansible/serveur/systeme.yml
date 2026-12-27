@@ -1,4 +1,4 @@
-# Étape 1 : mises à jour, outils, heure, journaux et mémoire de secours.
+# Mises à jour, outils, heure, journaux et mémoire de secours.
 - name: Mettre à jour les paquets
   ansible.builtin.apt:
     update_cache: true

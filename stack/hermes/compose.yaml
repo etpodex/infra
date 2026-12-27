@@ -1,4 +1,4 @@
-# Hermes : l'agent permanent. Lancé par Ansible (07-lancer-les-conteneurs.yml).
+# Hermes : l'agent permanent. Lancé par Ansible (ansible/conteneurs/lancer.yml).
 #
 # Sécurité : PAS de socket Docker ici. Hermes ne pilote pas les conteneurs
 # directement : il modifie le dépôt infra et ouvre une pull request.

@@ -167,7 +167,7 @@ sudo ./install.sh                                # installe tout (voir README)
 ```
 
 `install.sh` détecte tout seul qu'il tourne sur un **vrai PC** (`systemd-detect-virt`)
-et ajoute l'étape `ansible/03-pc-toujours-allume.yml` :
+et ajoute l'étape `ansible/serveur/pc-toujours-allume.yml` :
 
 | Réglage | Pourquoi |
 | --- | --- |

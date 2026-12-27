@@ -1,4 +1,4 @@
-# Étape 10 : quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit
+# Quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit
 # et lance scripts/infra-sync.sh.
 - name: Créer le service qui installe les nouveautés
   ansible.builtin.copy:

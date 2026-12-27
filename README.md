@@ -81,13 +81,13 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `install.sh` | **Installation en une commande** sur le serveur | Une fois, à la main ; puis par `infra-sync` (`--apply`) |
 | `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | À chaque clic sur « Synchroniser » |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
-| `ansible/installer.yml` | **La liste des étapes** de l'installation, un fichier numéroté par étape | Par `install.sh` |
+| `ansible/installer.yml` | **La liste des étapes** de l'installation, dans l'ordre. Les étapes sont rangées dans `serveur/`, `conteneurs/`, `hermes/` et `acces/` | Par `install.sh` |
 | `ansible/reglages.yml` | **Les réglages** que tu peux changer | À chaque exécution d'Ansible |
 | `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
 | `stack/dashboard/bouton/` | Le bouton « Synchroniser » du tableau de bord | En permanence |
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées, statut ADR) | À chaque pull request |
-| `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (étape 7) |
-| `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (étape 7) |
+| `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (`conteneurs/lancer.yml`) |
+| `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (`conteneurs/lancer.yml`) |
 | `stack/hermes/config.yaml` | Configuration d'Hermes (modèle Claude, préparation multi-IA) | Copié sur le serveur puis lu au démarrage d'Hermes |
 | `stack/hermes/SOUL.md` | Les règles de travail d'Hermes | Lu par Hermes |
 | `tailscale/policy.hujson` | Qui a le droit de joindre quoi dans le réseau privé | Jamais lancé : à coller à la main dans la console Tailscale |

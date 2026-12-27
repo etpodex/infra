@@ -13,7 +13,7 @@ Trois petits programmes dans `scripts/`. Ils tournent sur le serveur.
 @@ scripts/infra-sync.sh 1 13
 
 - `${1:?message}` : le 1er argument est **obligatoire**. S'il manque, Bash affiche le message et s'arrête.
-- C'est le service systemd qui fournit cet argument (`ansible/10-bouton-synchroniser.yml`).
+- C'est le service systemd qui fournit cet argument (`ansible/acces/bouton-synchroniser.yml`).
 
 ### Lignes 15 à 19 : git sous ton nom
 

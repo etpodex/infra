@@ -1,5 +1,5 @@
 # Appli « Tâches » : le tableau de tâches d'Hermes, en français, pensé pour le téléphone.
-# Adresse privée : https://<serveur>:8443/taches/, publiée par "tailscale serve" (ansible/09-adresses-web.yml).
+# Adresse privée : https://<serveur>:8443/taches/, publiée par "tailscale serve" (ansible/acces/adresses-web.yml).
 #
 # Ce conteneur ne sert que des fichiers fixes. C'est le navigateur qui parle à Hermes, avec
 # la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.

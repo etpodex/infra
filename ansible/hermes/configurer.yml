@@ -1,4 +1,4 @@
-# Étape 6 : la configuration, les règles et les compétences d'Hermes.
+# La configuration, les règles et les compétences d'Hermes.
 - name: Installer la configuration et les règles d'Hermes
   ansible.builtin.template:   # comme copy, mais remplace les {{ variables }}
     src: "{{ depot }}/stack/hermes/{{ item }}"

@@ -1,4 +1,4 @@
-# Étape 9 : une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.
+# Une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.
 - name: Démarrer Tailscale
   ansible.builtin.service:
     name: tailscaled

@@ -1,4 +1,4 @@
-# Étape 5 : rendre /opt/infra identique au dépôt, puis y ajouter les secrets.
+# Rendre /opt/infra identique au dépôt, puis y ajouter les secrets.
 - name: Créer les dossiers, chacun avec son propriétaire
   ansible.builtin.file:
     path: "{{ item.dossier }}"

@@ -8,35 +8,35 @@
 
   tasks:
     - name: Régler le système
-      ansible.builtin.import_tasks: 01-systeme.yml
+      ansible.builtin.import_tasks: serveur/systeme.yml
 
     - name: Protéger l'accès au serveur
-      ansible.builtin.import_tasks: 02-ssh-et-pare-feu.yml
+      ansible.builtin.import_tasks: serveur/ssh-et-pare-feu.yml
 
     - name: Garder le PC allumé
-      ansible.builtin.import_tasks: 03-pc-toujours-allume.yml
+      ansible.builtin.import_tasks: serveur/pc-toujours-allume.yml
       when: server_type == 'homelab'   # un vrai PC, pas un serveur loué
 
     - name: Installer Docker
-      ansible.builtin.import_tasks: 04-docker.yml
+      ansible.builtin.import_tasks: conteneurs/installer-docker.yml
 
     - name: Copier les fichiers du dépôt
-      ansible.builtin.import_tasks: 05-copier-les-fichiers.yml
+      ansible.builtin.import_tasks: conteneurs/copier-les-fichiers.yml
 
     - name: Régler Hermes
-      ansible.builtin.import_tasks: 06-regler-hermes.yml
+      ansible.builtin.import_tasks: hermes/configurer.yml
 
     - name: Lancer les conteneurs
-      ansible.builtin.import_tasks: 07-lancer-les-conteneurs.yml
+      ansible.builtin.import_tasks: conteneurs/lancer.yml
 
     - name: Ajouter les extensions d'Hermes
-      ansible.builtin.import_tasks: 08-extensions-hermes.yml
+      ansible.builtin.import_tasks: hermes/extensions.yml
 
     - name: Donner une adresse web à chaque appli
-      ansible.builtin.import_tasks: 09-adresses-web.yml
+      ansible.builtin.import_tasks: acces/adresses-web.yml
 
     - name: Brancher le bouton « Synchroniser »
-      ansible.builtin.import_tasks: 10-bouton-synchroniser.yml
+      ansible.builtin.import_tasks: acces/bouton-synchroniser.yml
 
   handlers:
     - name: Redémarrer ce qui a changé

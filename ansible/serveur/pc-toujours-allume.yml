@@ -1,4 +1,4 @@
-# Étape 3 : un PC portable qui se comporte comme un serveur.
+# Un PC portable qui se comporte comme un serveur.
 - name: Interdire la veille
   ansible.builtin.systemd_service:
     name: "{{ item }}"

@@ -1,4 +1,4 @@
-# Étape 7 : lancer les conteneurs. Seuls ceux qui ont changé sont recréés.
+# Lancer les conteneurs. Seuls ceux qui ont changé sont recréés.
 - name: Lancer les services de base
   community.docker.docker_compose_v2:
     project_src: "/opt/infra/stack/{{ item }}"
