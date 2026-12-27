@@ -75,6 +75,6 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 **Rôle global** : les consignes de travail de Claude sur ton serveur. **Quand** : lu au début de chaque tâche.
 
-@@ stack/claude/CLAUDE.md 1 43
+@@ stack/claude/CLAUDE.md 1 56
 
 - Une consigne oriente, elle ne bloque pas. Ce qui bloque, ce sont les droits du compte et le contrôle automatique.
