@@ -34,7 +34,7 @@ h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; }
 }
 .carte.attend { background: var(--fond-alerte); border-color: var(--alerte); }
 .carte.attend span { color: var(--texte); }
-.vide { color: var(--doux); padding: 2.5rem 0; }
+.vide { color: var(--doux); padding: .5rem 0; }
 
 button { -webkit-tap-highlight-color: transparent; font: inherit; min-height: 3rem; border-radius: .75rem; cursor: pointer; }
 button:disabled { opacity: .55; cursor: default; }
@@ -42,9 +42,34 @@ button:disabled { opacity: .55; cursor: default; }
 .principal { background: var(--accent); color: var(--sur-accent); border: 0; font-weight: 600; }
 .second { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .discret { background: transparent; color: var(--doux); border: 0; }
+#ajouter, #annonce {
+  position: fixed; left: 0; right: 0; max-width: 40rem; margin: 0 auto; display: flex; gap: .5rem;
+}
 #ajouter {
-  position: fixed; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
-  max-width: 38rem; margin: 0 auto;
+  bottom: 0; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+  background: var(--fond); border-top: 1px solid var(--trait);
+}
+#ajouter input { margin: 0; min-width: 0; }
+#ajouter button { padding: 0 1.125rem; }
+#annonce {
+  bottom: calc(5rem + env(safe-area-inset-bottom)); left: 1rem; right: 1rem; max-width: 38rem;
+  align-items: center; justify-content: space-between; padding: .25rem .375rem .25rem 1rem;
+  background: var(--texte); color: var(--fond); border-radius: .75rem;
+}
+#annonce span { overflow-wrap: anywhere; min-width: 0; }
+#annonce button { background: none; border: 0; color: inherit; font-weight: 600; text-decoration: underline; padding: 0 .75rem; }
+#annonce :focus-visible { outline-color: currentColor; }
+
+.ligne {
+  display: flex; background: var(--carte); border: 1px solid var(--trait); border-radius: .75rem; margin-bottom: .5rem;
+}
+.case { margin: 0; padding: 0 .25rem 0 1rem; min-width: 3rem; display: flex; align-items: center; cursor: pointer; }
+.case input { width: 1.5rem; height: 1.5rem; margin: 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.intitule { flex: 1; min-width: 0; text-align: left; color: inherit; background: none; border: 0; padding: .75rem 1rem .75rem .5rem; }
+.intitule strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.intitule span {
+  color: var(--doux); font-size: .9375rem; display: block;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 dialog {

@@ -45,12 +45,12 @@ terminal:
   backend: local
 
 # ---------- Tableau de tâches (Kanban) ----------
-# ethan ajoute une carte depuis son téléphone ; Hermes la prend dans la minute, la
+# ethan coche une ligne de sa liste (appli Tâches) ; Hermes la prend dans la minute, la
 # réalise, puis un second passage, avec une mémoire neuve, la relit avant "done".
 kanban:
   max_in_progress: 1        # une carte à la fois : l'abonnement Claude Pro est partagé
   review_dispatch: true     # relecture automatique des cartes de la colonne "review"
-  auto_decompose: false     # "triage" reste un brouillon : rien ne part sans ethan
+  auto_decompose: false     # "triage" est la todo list : rien ne part sans ethan
   default_assignee: default # une carte sans agent désigné revient à Hermes, elle n'attend pas
   failure_limit: 2          # après 2 échecs de suite, la carte passe en "blocked"
 

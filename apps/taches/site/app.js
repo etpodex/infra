@@ -1,4 +1,6 @@
-// Appli « Tâches » : affiche et pilote le tableau Kanban d'Hermes depuis un téléphone.
+// Appli « Tâches » : ta todo list, et le suivi de ce qu'Hermes en fait.
+// La liste « À faire » est la colonne « triage » du tableau Kanban d'Hermes : rien n'y démarre
+// seul. Cocher une ligne la passe en « ready », et Hermes la prend dans la minute.
 // Quand : chargée par index.html à chaque ouverture de la page.
 // Sécurité : les textes viennent d'un agent IA. Ils sont toujours placés avec textContent,
 // jamais innerHTML : un texte piégé s'affiche, il ne s'exécute pas.
@@ -10,13 +12,13 @@ const $ = (selecteur, parent = document) => parent.querySelector(selecteur);
 // Les colonnes d'Hermes, regroupées selon ce qu'elles veulent dire pour toi.
 const GROUPES = [
   { nom: 'Hermes attend ta réponse', colonnes: ['blocked'] },
+  { nom: 'À faire', colonnes: ['triage'] },
   { nom: 'En cours', colonnes: ['running', 'review'] },
   { nom: 'En attente', colonnes: ['ready', 'todo', 'scheduled'] },
-  { nom: 'Brouillons', colonnes: ['triage'] },
   { nom: 'Terminées', colonnes: ['done'] },
 ];
 const STATUTS = {
-  triage: 'Brouillon, rien ne démarre', todo: 'Attend une autre tâche', scheduled: 'Programmée',
+  triage: 'Dans ta liste, rien ne démarre', todo: 'Attend une autre tâche', scheduled: 'Programmée',
   ready: 'Prête, Hermes la prendra à son tour', running: 'Hermes y travaille',
   review: 'En relecture', blocked: 'Hermes attend ta réponse', done: 'Terminée et relue',
   archived: 'Retirée',
@@ -60,6 +62,56 @@ function ilYA(secondes) {
 }
 
 // ---------- La liste ----------
+// Une ligne à faire : la case lance Hermes, le texte ouvre la modification.
+function ligne(tache) {
+  const l = element('div', 'ligne');
+  const zone = element('label', 'case');
+  const coche = element('input');
+  coche.type = 'checkbox';
+  coche.id = 'case-' + tache.id;
+  coche.setAttribute('aria-label', `Confier à Hermes : ${tache.title}`);
+  coche.addEventListener('change', () => confier(tache, coche));
+  zone.append(coche);
+  const texte = element('button', 'intitule');
+  texte.id = 'texte-' + tache.id;
+  texte.append(element('strong', '', tache.title));
+  if (tache.body) texte.append(element('span', '', tache.body));
+  texte.addEventListener('click', () => modifier(tache.id));
+  l.append(zone, texte);
+  return l;
+}
+
+const changer = (id, corps) => appeler('/tasks/' + encodeURIComponent(id), 'PATCH', corps);
+
+async function confier(tache, coche) {
+  coche.disabled = true;
+  try {
+    // « assignee » : sans agent désigné, la tâche attendrait pour toujours.
+    await changer(tache.id, { status: 'ready', assignee: 'default' });
+    annoncer(`« ${tache.title} » est confiée à Hermes.`, () => changer(tache.id, { status: 'triage' }));
+    await rafraichir();
+  } catch (e) {
+    coche.checked = false;
+    coche.disabled = false;
+    signaler($('#etat'), e);
+  }
+}
+
+// Un message en bas de l'écran, avec un bouton pour revenir en arrière.
+let finAnnonce;
+function annoncer(texte, annuler) {
+  const a = $('#annonce');
+  const cacher = () => { clearTimeout(finAnnonce); a.hidden = true; };
+  $('span', a).textContent = texte;
+  $('button', a).onclick = async () => {
+    cacher();
+    try { await annuler(); await rafraichir(); } catch (e) { signaler($('#etat'), e); }
+  };
+  a.hidden = false;
+  clearTimeout(finAnnonce);
+  finAnnonce = setTimeout(cacher, 15000);
+}
+
 function carte(tache) {
   const c = element('button', 'carte' + (tache.status === 'blocked' ? ' attend' : ''));
   c.append(element('strong', '', tache.title));
@@ -80,17 +132,18 @@ async function rafraichir() {
     const blocs = [];
     for (const groupe of GROUPES) {
       const taches = groupe.colonnes.flatMap(c => par[c] || []);
-      if (!taches.length) continue;
+      const aFaire = groupe.colonnes[0] === 'triage';
+      if (!taches.length && !aFaire) continue;
       const bloc = element('section');
       bloc.append(element('h3', '', `${groupe.nom} (${taches.length})`));
       const visibles = groupe.nom === 'Terminées' ? taches.slice(0, MAX_TERMINEES) : taches;
-      bloc.append(...visibles.map(carte));
+      bloc.append(...visibles.map(aFaire ? ligne : carte));
+      if (!taches.length) bloc.append(element('p', 'vide', 'Rien à faire. Ajoute une ligne en bas, ou demande à Hermes de le faire.'));
       blocs.push(bloc);
     }
-    if (!blocs.length) {
-      blocs.push(element('p', 'vide', 'Aucune tâche. Ajoute la première : Hermes la prendra dans la minute.'));
-    }
+    const choisi = document.activeElement.id;   // la liste est refaite : garder la place du clavier
     $('#listes').replaceChildren(...blocs);
+    if (choisi) document.getElementById(choisi)?.focus({ preventScroll: true });
     const actives = (par.running || []).length + (par.review || []).length;
     etat.textContent = actives ? 'Hermes travaille.' : 'Hermes est libre.';
     etat.className = '';
@@ -106,10 +159,9 @@ async function rafraichir() {
 function boutonsPour(statut, enPause) {
   // [texte, statut visé, message obligatoire ?]
   return {
-    triage: [['Lancer', 'ready', false]],
     blocked: [enPause ? ['Relancer', 'ready', false] : ['Répondre et relancer', 'ready', true]],
     done: [['Demander une correction', 'ready', true]],
-    ready: [['Repasser en brouillon', 'triage', false]],
+    ready: [['Remettre dans la liste', 'triage', false]],
     running: [['Mettre en pause', 'blocked', false]],
   }[statut] || [];
 }
@@ -204,28 +256,59 @@ function signaler(zone, erreur) {
     ? 'Serveur injoignable. Vérifie que Tailscale est activé, puis réessaie.' : erreur.message;
   zone.classList.add('erreur');
   zone.hidden = false;
+  zone.scrollIntoView({ block: 'nearest' });   // sinon invisible en bas d'une longue liste
 }
 
-// ---------- Nouvelle tâche ----------
-$('#ajouter').addEventListener('click', () => $('#nouvelle').showModal());
+// ---------- Ajouter et modifier ----------
+$('#ajouter').addEventListener('submit', async evenement => {
+  evenement.preventDefault();
+  const f = evenement.currentTarget;
+  const titre = f.titre.value.trim();
+  if (!titre) return;
+  const bouton = $('button', f);
+  bouton.disabled = true;
+  try {
+    await appeler('/tasks', 'POST', { title: titre, assignee: 'default', triage: true });
+    f.reset();
+    await rafraichir();
+  } catch (e) {
+    signaler($('#etat'), e);
+  } finally {
+    bouton.disabled = false;
+  }
+});
+
+let modifiee;   // la tâche ouverte dans la fenêtre « Modifier »
+async function modifier(id) {
+  try { modifiee = (await appeler('/tasks/' + encodeURIComponent(id))).task; } catch (e) { return signaler($('#etat'), e); }
+  const f = $('#formulaire');
+  f.titre.value = modifiee.title;
+  f.details.value = modifiee.body || '';
+  $('.erreur', f).hidden = true;
+  $('#modifier').showModal();
+}
 
 $('#formulaire').addEventListener('submit', async evenement => {
   evenement.preventDefault();
   const f = evenement.currentTarget;
-  const brouillon = evenement.submitter?.value === 'brouillon';
-  const reussi = f.reussi.value.trim();
+  const { id } = modifiee;
+  const choix = evenement.submitter?.value;
   const boutons = [...f.querySelectorAll('button')];
   boutons.forEach(b => { b.disabled = true; });
   try {
-    await appeler('/tasks', 'POST', {
-      title: f.titre.value.trim(),
-      body: `But : ${f.but.value.trim()}` + (reussi ? `\n\nC'est réussi si : ${reussi}` : ''),
-      assignee: 'default',        // l'agent principal d'Hermes
-      triage: brouillon,          // true : reste en brouillon, rien ne démarre
-    });
-    f.reset();
-    $('.erreur', f).hidden = true;
-    $('#nouvelle').close();
+    if (choix === 'retirer') {
+      await changer(id, { status: 'archived' });
+      annoncer(`« ${modifiee.title} » est retirée.`, () => changer(id, { status: 'triage' }));
+    } else {
+      const title = f.titre.value.trim();
+      if (!title) throw new Error('Écris ce qu\'il y a à faire.');
+      await changer(id, { title, body: f.details.value.trim() });
+      if (choix === 'lancer') {
+        await changer(id, { status: 'ready', assignee: 'default' });
+        annoncer(`« ${title} » est confiée à Hermes.`, () => changer(id, { status: 'triage' }));
+      }
+    }
+    $('#modifier').close();
     await rafraichir();
   } catch (e) {
     signaler($('.erreur', f), e);

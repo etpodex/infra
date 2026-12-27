@@ -196,7 +196,7 @@ const TRAJETS = {
     scenarios: [
       { nom: 'Une tâche réussie',
         etapes: [
-          { ou: 'tel', titre: 'Tu écris la tâche', texte: 'Un nom, un but, et « c\'est réussi si… ». Plus le but est précis, meilleur est le résultat.' },
+          { ou: 'tel', titre: 'Tu coches une ligne de ta liste', texte: 'Avant, rien ne démarre. Ajoute des détails en touchant la ligne : plus le but est précis, meilleur est le résultat.' },
           { ou: 'taches', titre: 'L\'appli Tâches est une simple page', texte: 'Ce conteneur ne sert que des fichiers. C\'est ton navigateur qui parle à Hermes, avec ta connexion déjà ouverte.' },
           { ou: 'kanban', titre: 'La carte attend son tour', texte: 'Hermes traite une carte à la fois.' },
           { ou: 'agent', titre: 'L\'agent suit une méthode', texte: 'La compétence `dev` lui impose de noter l\'objectif, d\'avancer par étapes et de prouver chaque résultat.' },
@@ -249,7 +249,7 @@ const CARTE = [
     dozzle: { nom: 'Logs', role: 'Dozzle : les journaux des conteneurs, en direct.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['tailscale', 'proxy'] },
     proxy: { nom: 'Filtre Docker', role: 'Laisse lire l\'état de Docker, sans pouvoir lui donner d\'ordre.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['docker', 'homepage', 'dozzle'] },
     hermes: { nom: 'Hermes', role: 'Ton agent IA. Isolé des autres applis, sans accès à Docker.', ou: '`stack/hermes/`', quand: 'En permanence', parle: ['tailscale', 'claude', 'github', 'donnees'] },
-    taches: { nom: 'Tâches', role: 'La page pour donner du travail à Hermes.', ou: '`apps/taches/`', quand: 'En permanence', parle: ['tailscale'] },
+    taches: { nom: 'Tâches', role: 'Ta todo list : cocher une ligne la confie à Hermes.', ou: '`apps/taches/`', quand: 'En permanence', parle: ['tailscale'] },
     doc: { nom: 'Doc du code', role: 'Tu es ici.', ou: '`apps/doc/`', quand: 'En permanence', parle: ['tailscale'] },
   } },
 ];
