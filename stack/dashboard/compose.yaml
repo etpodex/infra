@@ -1,5 +1,5 @@
 # Tableau de bord : le filtre Docker, Homepage, Dozzle et le bouton « Synchroniser ».
-# Lancé par Ansible (07-lancer-les-conteneurs.yml).
+# Lancé par Ansible (ansible/conteneurs/lancer.yml).
 
 services:
   # Filtre devant le socket Docker : n'autorise QUE la lecture (GET).

@@ -19,7 +19,7 @@ services:
       homepage.icon: mdi-hand-wave
       homepage.description: À quoi elle sert
       # Pour une adresse privée : publier le port (voir apps/doc/), l'ajouter dans
-      # ansible/09-adresses-web.yml, puis indiquer cette adresse dans homepage.href.
+      # ansible/acces/adresses-web.yml, puis indiquer cette adresse dans homepage.href.
 
 networks:
   apps:

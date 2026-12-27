@@ -16,9 +16,12 @@ infra/
 ├── ansible/             configuration du serveur
 │   ├── installer.yml    la liste des étapes : commence ici
 │   ├── reglages.yml     ce que tu peux changer
-│   ├── 01-systeme.yml … 10-bouton-synchroniser.yml
 │   ├── redemarrages.yml
-│   └── modules.yml
+│   ├── modules.yml
+│   ├── serveur/         la machine : système, pare-feu, veille
+│   ├── conteneurs/      Docker : installer, copier, lancer
+│   ├── hermes/          l'agent : configuration, extensions
+│   └── acces/           adresses web et bouton « Synchroniser »
 ├── stack/               services de base
 │   ├── dashboard/       le tableau de bord, avec son bouton « Synchroniser »
 │   └── hermes/

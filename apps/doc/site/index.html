@@ -181,7 +181,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
  <div id="onglets" role="tablist" aria-label="Chapitres"></div>
 </header>
 <div class="page">
-<nav id="menu" aria-label="Sommaire"><ul><li><a href="#chap0">Commencer ici</a><ul><li><a href="#c0-qui-remplace-quoi-">Qui remplace quoi ?</a></li><li><a href="#c0-bash-en-8-symboles">Bash en 8 symboles</a></li><li><a href="#c0-une-fonction--la-définir-puis-lappeler">Une fonction : la définir, puis l'appeler</a></li><li><a href="#c0-yaml-en-5-règles">YAML en 5 règles</a></li><li><a href="#c0-image-conteneur-volume">Image, conteneur, volume</a></li></ul></li><li><a href="#chap1">Comprendre en schémas</a><ul><li><a href="#c1-qui-est-où-">Qui est où ?</a></li><li><a href="#c1-que-se-passe-t-il-quand-je-clique-sur--installer--">Que se passe-t-il quand je clique sur « Installer » ?</a></li><li><a href="#c1-quest-ce-qui-bouge-quest-ce-qui-reste-">Qu'est-ce qui bouge, qu'est-ce qui reste ?</a></li><li><a href="#c1-pourquoi-relancer-ansible-ne-casse-rien-">Pourquoi relancer Ansible ne casse rien ?</a></li><li><a href="#c1-quelles-étapes-dinstallsh-sexécutent-">Quelles étapes d'install.sh s'exécutent ?</a></li><li><a href="#c1-cest-quoi-une-pr-">C'est quoi, une PR ?</a></li><li><a href="#c1-que-perd-on-quand-un-conteneur-est-recréé-">Que perd-on quand un conteneur est recréé ?</a></li><li><a href="#c1-où-vont-mes-jetons-et-mes-mots-de-passe-">Où vont mes jetons et mes mots de passe ?</a></li><li><a href="#c1-qui-peut-entrer-sur-mon-serveur-">Qui peut entrer sur mon serveur ?</a></li><li><a href="#c1-que-fait-hermes-dune-tâche-">Que fait Hermes d'une tâche ?</a></li><li><a href="#c1-comment-sexécute-une-fonction-bash-">Comment s'exécute une fonction Bash ?</a></li></ul></li><li><a href="#chap2">install.sh, ligne par ligne</a><ul><li><a href="#c2-préparation">Préparation</a></li><li><a href="#c2-étape-1--vérifier-le-système">Étape 1 : vérifier le système</a></li><li><a href="#c2-étape-2--installer-ansible">Étape 2 : installer Ansible</a></li><li><a href="#c2-étape-3--tailscale-installation-seulement">Étape 3 : Tailscale (installation seulement)</a></li><li><a href="#c2-étape-4--questions-et-secrets-installation-seulement">Étape 4 : questions et secrets (installation seulement)</a></li><li><a href="#c2-étapes-5-à-7">Étapes 5 à 7</a></li></ul></li><li><a href="#chap3">Les scripts, ligne par ligne</a><ul><li><a href="#c3-scriptsinfra-syncsh">scripts/infra-sync.sh</a></li><li><a href="#c3-scriptsconnecter-claudesh">scripts/connecter-claude.sh</a></li><li><a href="#c3-scriptsdesinstallersh">scripts/desinstaller.sh</a></li></ul></li><li><a href="#chap4">Ansible, en clair</a><ul><li><a href="#c4-le-dossier-ansible">Le dossier ansible/</a></li><li><a href="#c4-je-veux-changer-quelque-chose">Je veux changer quelque chose</a></li><li><a href="#c4-lire-une-tâche">Lire une tâche</a></li><li><a href="#c4-comment-lire-la-suite">Comment lire la suite</a></li><li><a href="#c4-installeryml-le-point-de-départ">installer.yml, le point de départ</a></li><li><a href="#c4-reglagesyml">reglages.yml</a></li><li><a href="#c4-01-systemeyml">01-systeme.yml</a></li><li><a href="#c4-02-ssh-et-pare-feuyml">02-ssh-et-pare-feu.yml</a></li><li><a href="#c4-03-pc-toujours-allumeyml">03-pc-toujours-allume.yml</a></li><li><a href="#c4-04-dockeryml">04-docker.yml</a></li><li><a href="#c4-05-copier-les-fichiersyml">05-copier-les-fichiers.yml</a></li><li><a href="#c4-06-regler-hermesyml">06-regler-hermes.yml</a></li><li><a href="#c4-07-lancer-les-conteneursyml">07-lancer-les-conteneurs.yml</a></li><li><a href="#c4-08-extensions-hermesyml">08-extensions-hermes.yml</a></li><li><a href="#c4-09-adresses-webyml">09-adresses-web.yml</a></li><li><a href="#c4-10-bouton-synchroniseryml">10-bouton-synchroniser.yml</a></li><li><a href="#c4-redemarragesyml">redemarrages.yml</a></li><li><a href="#c4-modulesyml">modules.yml</a></li></ul></li><li><a href="#chap5">Hermes : image, conteneur, configuration</a><ul><li><a href="#c5-stackhermesdockerfile">stack/hermes/Dockerfile</a></li><li><a href="#c5-stackhermescomposeyaml">stack/hermes/compose.yaml</a></li><li><a href="#c5-stackhermesconfigyaml">stack/hermes/config.yaml</a></li><li><a href="#c5-stackhermessoulmd">stack/hermes/SOUL.md</a></li><li><a href="#c5-stackhermesskillsdevskillmd">stack/hermes/skills/dev/SKILL.md</a></li><li><a href="#c5-stackhermesskillsgardienskillmd">stack/hermes/skills/gardien/SKILL.md</a></li></ul></li><li><a href="#chap6">Tableau de bord, bouton et applis</a><ul><li><a href="#c6-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</a></li><li><a href="#c6-stackdashboardbouton">stack/dashboard/bouton/</a></li><li><a href="#c6-stackdashboardhomepage">stack/dashboard/homepage/</a></li><li><a href="#c6-appsmodeleyaml">apps/modele.yaml</a></li><li><a href="#c6-appsdoccomposeyaml">apps/doc/compose.yaml</a></li><li><a href="#c6-appstaches">apps/taches/</a></li></ul></li><li><a href="#chap7">GitHub Actions, ligne par ligne</a><ul><li><a href="#c7-githubworkflowscheckyml">.github/workflows/check.yml</a></li><li><a href="#c7-githubpull_request_templatemd">.github/pull_request_template.md</a></li></ul></li><li><a href="#chap8">Secrets, règles et fichiers de réglage</a><ul><li><a href="#c8-agentsmd">AGENTS.md</a></li><li><a href="#c8-claudemd">CLAUDE.md</a></li><li><a href="#c8-gitignore">.gitignore</a></li><li><a href="#c8-yamllint">.yamllint</a></li><li><a href="#c8-tailscalepolicyhujson">tailscale/policy.hujson</a></li><li><a href="#c8-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</a></li></ul></li><li><a href="#chap9">Devenir maître du code</a><ul><li><a href="#c9-suivre-une-exécution-complète">Suivre une exécution complète</a></li><li><a href="#c9-lire-le-journal-dansible">Lire le journal d'Ansible</a></li><li><a href="#c9-les-sept-pièges-du-dépôt">Les sept pièges du dépôt</a></li><li><a href="#c9-relire-une-pr-dhermes-en-5-questions">Relire une PR d'Hermes en 5 questions</a></li><li><a href="#c9-exercices">Exercices</a></li><li><a href="#c9-réponses">Réponses</a></li></ul></li><li><a href="#chap10">Carte du dépôt et des applis</a><ul><li><a href="#c10-larborescence">L'arborescence</a></li><li><a href="#c10-tes-applis-dossier-apps">Tes applis (dossier apps)</a></li><li><a href="#c10-les-services-de-base-dossier-stack">Les services de base (dossier stack)</a></li></ul></li></ul></nav>
+<nav id="menu" aria-label="Sommaire"><ul><li><a href="#chap0">Commencer ici</a><ul><li><a href="#c0-qui-remplace-quoi-">Qui remplace quoi ?</a></li><li><a href="#c0-bash-en-8-symboles">Bash en 8 symboles</a></li><li><a href="#c0-une-fonction--la-définir-puis-lappeler">Une fonction : la définir, puis l'appeler</a></li><li><a href="#c0-yaml-en-5-règles">YAML en 5 règles</a></li><li><a href="#c0-image-conteneur-volume">Image, conteneur, volume</a></li></ul></li><li><a href="#chap1">Comprendre en schémas</a><ul><li><a href="#c1-qui-est-où-">Qui est où ?</a></li><li><a href="#c1-que-se-passe-t-il-quand-je-clique-sur--installer--">Que se passe-t-il quand je clique sur « Installer » ?</a></li><li><a href="#c1-quest-ce-qui-bouge-quest-ce-qui-reste-">Qu'est-ce qui bouge, qu'est-ce qui reste ?</a></li><li><a href="#c1-pourquoi-relancer-ansible-ne-casse-rien-">Pourquoi relancer Ansible ne casse rien ?</a></li><li><a href="#c1-quelles-étapes-dinstallsh-sexécutent-">Quelles étapes d'install.sh s'exécutent ?</a></li><li><a href="#c1-cest-quoi-une-pr-">C'est quoi, une PR ?</a></li><li><a href="#c1-que-perd-on-quand-un-conteneur-est-recréé-">Que perd-on quand un conteneur est recréé ?</a></li><li><a href="#c1-où-vont-mes-jetons-et-mes-mots-de-passe-">Où vont mes jetons et mes mots de passe ?</a></li><li><a href="#c1-qui-peut-entrer-sur-mon-serveur-">Qui peut entrer sur mon serveur ?</a></li><li><a href="#c1-que-fait-hermes-dune-tâche-">Que fait Hermes d'une tâche ?</a></li><li><a href="#c1-comment-sexécute-une-fonction-bash-">Comment s'exécute une fonction Bash ?</a></li></ul></li><li><a href="#chap2">install.sh, ligne par ligne</a><ul><li><a href="#c2-préparation">Préparation</a></li><li><a href="#c2-étape-1--vérifier-le-système">Étape 1 : vérifier le système</a></li><li><a href="#c2-étape-2--installer-ansible">Étape 2 : installer Ansible</a></li><li><a href="#c2-étape-3--tailscale-installation-seulement">Étape 3 : Tailscale (installation seulement)</a></li><li><a href="#c2-étape-4--questions-et-secrets-installation-seulement">Étape 4 : questions et secrets (installation seulement)</a></li><li><a href="#c2-étapes-5-à-7">Étapes 5 à 7</a></li></ul></li><li><a href="#chap3">Les scripts, ligne par ligne</a><ul><li><a href="#c3-scriptsinfra-syncsh">scripts/infra-sync.sh</a></li><li><a href="#c3-scriptsconnecter-claudesh">scripts/connecter-claude.sh</a></li><li><a href="#c3-scriptsdesinstallersh">scripts/desinstaller.sh</a></li></ul></li><li><a href="#chap4">Ansible, en clair</a><ul><li><a href="#c4-le-dossier-ansible">Le dossier ansible/</a></li><li><a href="#c4-je-veux-changer-quelque-chose">Je veux changer quelque chose</a></li><li><a href="#c4-lire-une-tâche">Lire une tâche</a></li><li><a href="#c4-comment-lire-la-suite">Comment lire la suite</a></li><li><a href="#c4-installeryml-le-point-de-départ">installer.yml, le point de départ</a></li><li><a href="#c4-reglagesyml">reglages.yml</a></li><li><a href="#c4-serveursystemeyml">serveur/systeme.yml</a></li><li><a href="#c4-serveurssh-et-pare-feuyml">serveur/ssh-et-pare-feu.yml</a></li><li><a href="#c4-serveurpc-toujours-allumeyml">serveur/pc-toujours-allume.yml</a></li><li><a href="#c4-conteneursinstaller-dockeryml">conteneurs/installer-docker.yml</a></li><li><a href="#c4-conteneurscopier-les-fichiersyml">conteneurs/copier-les-fichiers.yml</a></li><li><a href="#c4-hermesconfigureryml">hermes/configurer.yml</a></li><li><a href="#c4-conteneurslanceryml">conteneurs/lancer.yml</a></li><li><a href="#c4-hermesextensionsyml">hermes/extensions.yml</a></li><li><a href="#c4-accesadresses-webyml">acces/adresses-web.yml</a></li><li><a href="#c4-accesbouton-synchroniseryml">acces/bouton-synchroniser.yml</a></li><li><a href="#c4-redemarragesyml">redemarrages.yml</a></li><li><a href="#c4-modulesyml">modules.yml</a></li></ul></li><li><a href="#chap5">Hermes : image, conteneur, configuration</a><ul><li><a href="#c5-stackhermesdockerfile">stack/hermes/Dockerfile</a></li><li><a href="#c5-stackhermescomposeyaml">stack/hermes/compose.yaml</a></li><li><a href="#c5-stackhermesconfigyaml">stack/hermes/config.yaml</a></li><li><a href="#c5-stackhermessoulmd">stack/hermes/SOUL.md</a></li><li><a href="#c5-stackhermesskillsdevskillmd">stack/hermes/skills/dev/SKILL.md</a></li><li><a href="#c5-stackhermesskillsgardienskillmd">stack/hermes/skills/gardien/SKILL.md</a></li></ul></li><li><a href="#chap6">Tableau de bord, bouton et applis</a><ul><li><a href="#c6-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</a></li><li><a href="#c6-stackdashboardbouton">stack/dashboard/bouton/</a></li><li><a href="#c6-stackdashboardhomepage">stack/dashboard/homepage/</a></li><li><a href="#c6-appsmodeleyaml">apps/modele.yaml</a></li><li><a href="#c6-appsdoccomposeyaml">apps/doc/compose.yaml</a></li><li><a href="#c6-appstaches">apps/taches/</a></li></ul></li><li><a href="#chap7">GitHub Actions, ligne par ligne</a><ul><li><a href="#c7-githubworkflowscheckyml">.github/workflows/check.yml</a></li><li><a href="#c7-githubpull_request_templatemd">.github/pull_request_template.md</a></li></ul></li><li><a href="#chap8">Secrets, règles et fichiers de réglage</a><ul><li><a href="#c8-agentsmd">AGENTS.md</a></li><li><a href="#c8-claudemd">CLAUDE.md</a></li><li><a href="#c8-gitignore">.gitignore</a></li><li><a href="#c8-yamllint">.yamllint</a></li><li><a href="#c8-tailscalepolicyhujson">tailscale/policy.hujson</a></li><li><a href="#c8-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</a></li></ul></li><li><a href="#chap9">Devenir maître du code</a><ul><li><a href="#c9-suivre-une-exécution-complète">Suivre une exécution complète</a></li><li><a href="#c9-lire-le-journal-dansible">Lire le journal d'Ansible</a></li><li><a href="#c9-les-sept-pièges-du-dépôt">Les sept pièges du dépôt</a></li><li><a href="#c9-relire-une-pr-dhermes-en-5-questions">Relire une PR d'Hermes en 5 questions</a></li><li><a href="#c9-exercices">Exercices</a></li><li><a href="#c9-réponses">Réponses</a></li></ul></li><li><a href="#chap10">Carte du dépôt et des applis</a><ul><li><a href="#c10-larborescence">L'arborescence</a></li><li><a href="#c10-tes-applis-dossier-apps">Tes applis (dossier apps)</a></li><li><a href="#c10-les-services-de-base-dossier-stack">Les services de base (dossier stack)</a></li></ul></li></ul></nav>
 <main>
 <div id="recherche" hidden><p id="compte" role="status"></p><ul id="resultats"></ul></div>
 <div id="doc"><section id="chap0" data-titre="Commencer ici"><h1 id="c0-commencer-ici">Commencer ici</h1>
@@ -920,7 +920,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <div class="sourceCode" id="c3-cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="c3-cb1-1"><a href="#c3-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
 <span id="c3-cb1-2"><a href="#c3-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># infra-sync : le serveur va chercher lui-même les changements sur GitHub (GitOps &quot;pull&quot;).</span></span>
 <span id="c3-cb1-3"><a href="#c3-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Quand : à chaque clic sur « Synchroniser » dans le tableau de bord. Le bouton écrit un</span></span>
-<span id="c3-cb1-4"><a href="#c3-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#         fichier, surveillé par infra-sync.path (ansible/10-bouton-synchroniser.yml).</span></span>
+<span id="c3-cb1-4"><a href="#c3-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#         fichier, surveillé par infra-sync.path (ansible/acces/bouton-synchroniser.yml).</span></span>
 <span id="c3-cb1-5"><a href="#c3-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#         À la main : sudo systemctl start infra-sync</span></span>
 <span id="c3-cb1-6"><a href="#c3-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
 <span id="c3-cb1-7"><a href="#c3-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Pourquoi &quot;pull&quot; plutôt que &quot;push&quot; depuis GitHub Actions :</span></span>
@@ -932,7 +932,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c3-cb1-13"><a href="#c3-cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$REPO_DIR</span><span class="st">&quot;</span></span></code></pre></div>
 <ul>
 <li><code>${1:?message}</code> : le 1er argument est <strong>obligatoire</strong>. S'il manque, Bash affiche le message et s'arrête.</li>
-<li>C'est le service systemd qui fournit cet argument (<code>ansible/10-bouton-synchroniser.yml</code>).</li>
+<li>C'est le service systemd qui fournit cet argument (<code>ansible/acces/bouton-synchroniser.yml</code>).</li>
 </ul>
 <h3 id="c3-lignes-15-à-19--git-sous-ton-nom">Lignes 15 à 19 : git sous ton nom</h3>
 <p><strong>Nature du bloc : une variable, puis la définition d'une fonction.</strong> <code>git_</code> ne fait rien ici. Elle est appelée plus bas à la place de <code>git</code>.</p>
@@ -1073,6 +1073,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><strong>Quand ça tourne ?</strong> À la première installation, puis à chaque clic sur « Installer ». C'est <code>install.sh</code> qui le lance.</p>
 <p><strong>En schéma</strong> : <a href="#schema-ansible">comparer puis corriger</a>, <a href="#schema-effets">ce qui bouge et ce qui reste</a>.</p>
 <h2 id="c4-le-dossier-ansible">Le dossier ansible/</h2>
+<p>Quatre fichiers à la racine, puis un dossier par sujet :</p>
 <table>
 <thead>
 <tr class="header">
@@ -1090,46 +1091,6 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td>Les réglages que tu peux changer</td>
 </tr>
 <tr class="odd">
-<td><code>01-systeme.yml</code></td>
-<td>Mises à jour, outils, heure, journaux</td>
-</tr>
-<tr class="even">
-<td><code>02-ssh-et-pare-feu.yml</code></td>
-<td>Qui a le droit d'entrer</td>
-</tr>
-<tr class="odd">
-<td><code>03-pc-toujours-allume.yml</code></td>
-<td>Pas de veille, même écran fermé</td>
-</tr>
-<tr class="even">
-<td><code>04-docker.yml</code></td>
-<td>Installe Docker et crée les réseaux</td>
-</tr>
-<tr class="odd">
-<td><code>05-copier-les-fichiers.yml</code></td>
-<td>Copie le dépôt et les secrets à leur place</td>
-</tr>
-<tr class="even">
-<td><code>06-regler-hermes.yml</code></td>
-<td>Configuration et compétences d'Hermes</td>
-</tr>
-<tr class="odd">
-<td><code>07-lancer-les-conteneurs.yml</code></td>
-<td>Lance ce qui a changé</td>
-</tr>
-<tr class="even">
-<td><code>08-extensions-hermes.yml</code></td>
-<td>Ce qui s'installe dans Hermes une fois lancé</td>
-</tr>
-<tr class="odd">
-<td><code>09-adresses-web.yml</code></td>
-<td>Une adresse HTTPS par appli</td>
-</tr>
-<tr class="even">
-<td><code>10-bouton-synchroniser.yml</code></td>
-<td>Relie le bouton au serveur</td>
-</tr>
-<tr class="odd">
 <td><code>redemarrages.yml</code></td>
 <td>Les redémarrages, seulement si nécessaire</td>
 </tr>
@@ -1139,6 +1100,79 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr class="header">
+<th>Dossier</th>
+<th>Fichier</th>
+<th>Ce qu'il fait</th>
+<th>Ordre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>serveur/</code></strong> la machine</td>
+<td><code>systeme.yml</code></td>
+<td>Mises à jour, outils, heure, journaux</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>ssh-et-pare-feu.yml</code></td>
+<td>Qui a le droit d'entrer</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><code>pc-toujours-allume.yml</code></td>
+<td>Pas de veille, même écran fermé</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><strong><code>conteneurs/</code></strong> Docker et tes applis</td>
+<td><code>installer-docker.yml</code></td>
+<td>Installe Docker et crée les réseaux</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><code>copier-les-fichiers.yml</code></td>
+<td>Copie le dépôt et les secrets à leur place</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>lancer.yml</code></td>
+<td>Lance ce qui a changé</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td><strong><code>hermes/</code></strong> l'agent IA</td>
+<td><code>configurer.yml</code></td>
+<td>Configuration et compétences d'Hermes</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>extensions.yml</code></td>
+<td>Ce qui s'installe dans Hermes une fois lancé</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td><strong><code>acces/</code></strong> comment tu y accèdes</td>
+<td><code>adresses-web.yml</code></td>
+<td>Une adresse HTTPS par appli</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>bouton-synchroniser.yml</code></td>
+<td>Relie le bouton au serveur</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Pourquoi <code>hermes/</code> passe entre deux fichiers de <code>conteneurs/</code> ? Hermes lit sa configuration au démarrage : elle doit être en place avant de lancer son conteneur, et ses extensions s'installent après. La suite de ce chapitre suit l'ordre d'exécution.</p>
 <h2 id="c4-je-veux-changer-quelque-chose">Je veux changer quelque chose</h2>
 <table>
 <thead>
@@ -1154,7 +1188,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </tr>
 <tr class="even">
 <td>Lui donner une adresse</td>
-<td><code>09-adresses-web.yml</code>, une ligne dans la liste</td>
+<td><code>acces/adresses-web.yml</code>, une ligne dans la liste</td>
 </tr>
 <tr class="odd">
 <td>Retirer le gardien, ne pas installer ECC</td>
@@ -1162,11 +1196,11 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </tr>
 <tr class="even">
 <td>Installer un outil sur le serveur</td>
-<td><code>01-systeme.yml</code>, une ligne dans la liste</td>
+<td><code>serveur/systeme.yml</code>, une ligne dans la liste</td>
 </tr>
 <tr class="odd">
 <td>Ouvrir un port</td>
-<td><code>02-ssh-et-pare-feu.yml</code>, à éviter : Tailscale suffit</td>
+<td><code>serveur/ssh-et-pare-feu.yml</code>, à éviter : Tailscale suffit</td>
 </tr>
 </tbody>
 </table>
@@ -1237,44 +1271,44 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <ul>
 <li><strong>Effet</strong> : ouvre un <em>play</em>, c'est-à-dire « telles tâches sur telle machine ». <code>connection: local</code> exécute tout directement, sans passer par SSH. <code>become: true</code> fait exécuter chaque tâche par root, avec <code>sudo</code>.</li>
 <li><strong>À la main</strong> : <code>sudo ./install.sh --apply</code>, qui lance <code>ansible-playbook</code> sur ce fichier.</li>
-<li><strong>À savoir</strong> : avant la première tâche, Ansible inspecte la machine (<em>Gathering Facts</em>). C'est là qu'il apprend que c'est une Debian 13, ce que l'étape 4 utilise pour choisir le bon dépôt Docker.</li>
+<li><strong>À savoir</strong> : avant la première tâche, Ansible inspecte la machine (<em>Gathering Facts</em>). C'est là qu'il apprend que c'est une Debian 13, ce que <code>conteneurs/installer-docker.yml</code> utilise pour choisir le bon dépôt Docker.</li>
 </ul>
 <h3 id="c4-la-liste-des-étapes">La liste des étapes</h3>
 <p><em>ansible/installer.yml, lignes 9 à 40</em></p>
 <div class="sourceCode" id="c4-cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb3-1"><a href="#c4-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tasks</span><span class="kw">:</span></span>
 <span id="c4-cb3-2"><a href="#c4-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Régler le système</span></span>
-<span id="c4-cb3-3"><a href="#c4-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 01-systeme.yml</span></span>
+<span id="c4-cb3-3"><a href="#c4-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> serveur/systeme.yml</span></span>
 <span id="c4-cb3-4"><a href="#c4-cb3-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-5"><a href="#c4-cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Protéger l&#39;accès au serveur</span></span>
-<span id="c4-cb3-6"><a href="#c4-cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 02-ssh-et-pare-feu.yml</span></span>
+<span id="c4-cb3-6"><a href="#c4-cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> serveur/ssh-et-pare-feu.yml</span></span>
 <span id="c4-cb3-7"><a href="#c4-cb3-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-8"><a href="#c4-cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Garder le PC allumé</span></span>
-<span id="c4-cb3-9"><a href="#c4-cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 03-pc-toujours-allume.yml</span></span>
+<span id="c4-cb3-9"><a href="#c4-cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> serveur/pc-toujours-allume.yml</span></span>
 <span id="c4-cb3-10"><a href="#c4-cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">when</span><span class="kw">:</span><span class="at"> server_type == &#39;homelab&#39;</span><span class="co">   # un vrai PC, pas un serveur loué</span></span>
 <span id="c4-cb3-11"><a href="#c4-cb3-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-12"><a href="#c4-cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer Docker</span></span>
-<span id="c4-cb3-13"><a href="#c4-cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 04-docker.yml</span></span>
+<span id="c4-cb3-13"><a href="#c4-cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> conteneurs/installer-docker.yml</span></span>
 <span id="c4-cb3-14"><a href="#c4-cb3-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-15"><a href="#c4-cb3-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Copier les fichiers du dépôt</span></span>
-<span id="c4-cb3-16"><a href="#c4-cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 05-copier-les-fichiers.yml</span></span>
+<span id="c4-cb3-16"><a href="#c4-cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> conteneurs/copier-les-fichiers.yml</span></span>
 <span id="c4-cb3-17"><a href="#c4-cb3-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-18"><a href="#c4-cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Régler Hermes</span></span>
-<span id="c4-cb3-19"><a href="#c4-cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 06-regler-hermes.yml</span></span>
+<span id="c4-cb3-19"><a href="#c4-cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> hermes/configurer.yml</span></span>
 <span id="c4-cb3-20"><a href="#c4-cb3-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-21"><a href="#c4-cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lancer les conteneurs</span></span>
-<span id="c4-cb3-22"><a href="#c4-cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 07-lancer-les-conteneurs.yml</span></span>
+<span id="c4-cb3-22"><a href="#c4-cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> conteneurs/lancer.yml</span></span>
 <span id="c4-cb3-23"><a href="#c4-cb3-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-24"><a href="#c4-cb3-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Ajouter les extensions d&#39;Hermes</span></span>
-<span id="c4-cb3-25"><a href="#c4-cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 08-extensions-hermes.yml</span></span>
+<span id="c4-cb3-25"><a href="#c4-cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> hermes/extensions.yml</span></span>
 <span id="c4-cb3-26"><a href="#c4-cb3-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-27"><a href="#c4-cb3-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Donner une adresse web à chaque appli</span></span>
-<span id="c4-cb3-28"><a href="#c4-cb3-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 09-adresses-web.yml</span></span>
+<span id="c4-cb3-28"><a href="#c4-cb3-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> acces/adresses-web.yml</span></span>
 <span id="c4-cb3-29"><a href="#c4-cb3-29" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-30"><a href="#c4-cb3-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Brancher le bouton « Synchroniser »</span></span>
-<span id="c4-cb3-31"><a href="#c4-cb3-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> 10-bouton-synchroniser.yml</span></span></code></pre></div>
+<span id="c4-cb3-31"><a href="#c4-cb3-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> acces/bouton-synchroniser.yml</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : <code>import_tasks</code> insère les tâches de chaque fichier à cet endroit, au chargement. Ansible voit donc une seule longue liste, exécutée de haut en bas.</li>
-<li>L'étape 3 dépend de <code>server_type</code>. <code>install.sh</code> l'a trouvé avec <code>systemd-detect-virt</code> : <code>homelab</code> sur un vrai PC, <code>vps</code> dans une machine virtuelle.</li>
+<li><code>serveur/pc-toujours-allume.yml</code> dépend de <code>server_type</code>. <code>install.sh</code> l'a trouvé avec <code>systemd-detect-virt</code> : <code>homelab</code> sur un vrai PC, <code>vps</code> dans une machine virtuelle.</li>
 <li><strong>À savoir</strong> : à la première tâche en échec, tout s'arrête et les étapes suivantes ne sont pas faites. La version n'est pas notée comme installée, donc un nouveau clic repart du début.</li>
 <li><strong>Vérifier</strong> : <code>sudo journalctl -u infra-sync -n 40 --no-pager</code> montre le déroulé du dernier clic.</li>
 </ul>
@@ -1324,32 +1358,32 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <tbody>
 <tr class="odd">
 <td><code>nom_du_serveur</code></td>
-<td>étape 1</td>
+<td><code>serveur/systeme.yml</code></td>
 <td>Le nom Linux change, mais pas l'adresse Tailscale, fixée par <code>install.sh</code></td>
 </tr>
 <tr class="even">
 <td><code>fuseau_horaire</code></td>
-<td>étape 1</td>
+<td><code>serveur/systeme.yml</code></td>
 <td>L'heure affichée dans les journaux change</td>
 </tr>
 <tr class="odd">
 <td><code>swap_en_mo</code></td>
-<td>étape 1</td>
+<td><code>serveur/systeme.yml</code></td>
 <td>Aucun effet si <code>/swapfile</code> existe déjà</td>
 </tr>
 <tr class="even">
 <td><code>services_de_base</code></td>
-<td>étape 7</td>
+<td><code>conteneurs/lancer.yml</code></td>
 <td>Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner tant que son dossier est dans <code>stack/</code></td>
 </tr>
 <tr class="odd">
 <td><code>hermes_competences</code></td>
-<td>étapes 6 et 8</td>
+<td>les deux fichiers de <code>hermes/</code></td>
 <td>La compétence est ajoutée ou retirée, avec son rapport planifié pour le gardien</td>
 </tr>
 <tr class="even">
 <td><code>hermes_ecc</code></td>
-<td>étape 8</td>
+<td><code>hermes/extensions.yml</code></td>
 <td><code>false</code> empêche l'installation, sans désinstaller</td>
 </tr>
 </tbody>
@@ -1358,10 +1392,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>playbook_dir</code> est fourni par Ansible : le dossier de <code>installer.yml</code>. <code>dirname</code> remonte d'un cran, donc <code>depot</code> vaut <code>/home/ethan/infra</code>.</li>
 <li><code>hermes_uid</code> : Linux compare des <strong>numéros</strong> d'utilisateur, pas des noms. Un dossier du serveur qui appartient à 10000 est accessible à l'utilisateur 10000 du conteneur.</li>
 </ul>
-<h2 id="c4-01-systemeyml">01-systeme.yml</h2>
+<h2 id="c4-serveursystemeyml">serveur/systeme.yml</h2>
 <h3 id="c4-mises-à-jour">Mises à jour</h3>
-<p><em>ansible/01-systeme.yml, lignes 1 à 6</em></p>
-<div class="sourceCode" id="c4-cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb6-1"><a href="#c4-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 1 : mises à jour, outils, heure, journaux et mémoire de secours.</span></span>
+<p><em>ansible/serveur/systeme.yml, lignes 1 à 6</em></p>
+<div class="sourceCode" id="c4-cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb6-1"><a href="#c4-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mises à jour, outils, heure, journaux et mémoire de secours.</span></span>
 <span id="c4-cb6-2"><a href="#c4-cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Mettre à jour les paquets</span></span>
 <span id="c4-cb6-3"><a href="#c4-cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
 <span id="c4-cb6-4"><a href="#c4-cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
@@ -1374,7 +1408,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : un nouveau noyau Linux est installé, mais il ne sert qu'après un redémarrage du PC. Personne ne le fait à ta place.</li>
 </ul>
 <h3 id="c4-outils">Outils</h3>
-<p><em>ansible/01-systeme.yml, lignes 8 à 21</em></p>
+<p><em>ansible/serveur/systeme.yml, lignes 8 à 21</em></p>
 <div class="sourceCode" id="c4-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb7-1"><a href="#c4-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer les outils de base</span></span>
 <span id="c4-cb7-2"><a href="#c4-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
 <span id="c4-cb7-3"><a href="#c4-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
@@ -1397,7 +1431,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo fail2ban-client status sshd</code></li>
 </ul>
 <h3 id="c4-d-bus-et-lheure">D-Bus et l'heure</h3>
-<p><em>ansible/01-systeme.yml, lignes 23 à 28</em></p>
+<p><em>ansible/serveur/systeme.yml, lignes 23 à 28</em></p>
 <div class="sourceCode" id="c4-cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb8-1"><a href="#c4-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer dbus et la mise à l&#39;heure</span></span>
 <span id="c4-cb8-2"><a href="#c4-cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
 <span id="c4-cb8-3"><a href="#c4-cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item }}&quot;</span></span>
@@ -1412,7 +1446,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>timedatectl</code>, ligne « System clock synchronized: yes »</li>
 </ul>
 <h3 id="c4-nom-et-fuseau-horaire">Nom et fuseau horaire</h3>
-<p><em>ansible/01-systeme.yml, lignes 30 à 36</em></p>
+<p><em>ansible/serveur/systeme.yml, lignes 30 à 36</em></p>
 <div class="sourceCode" id="c4-cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb9-1"><a href="#c4-cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Donner son nom au serveur</span></span>
 <span id="c4-cb9-2"><a href="#c4-cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.hostname</span><span class="kw">:</span></span>
 <span id="c4-cb9-3"><a href="#c4-cb9-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ nom_du_serveur }}&quot;</span></span>
@@ -1426,7 +1460,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : le noyau compte toujours en UTC. Le fuseau change l'affichage et l'heure des tâches planifiées du système.</li>
 </ul>
 <h3 id="c4-correctifs-automatiques">Correctifs automatiques</h3>
-<p><em>ansible/01-systeme.yml, lignes 38 à 44</em></p>
+<p><em>ansible/serveur/systeme.yml, lignes 38 à 44</em></p>
 <div class="sourceCode" id="c4-cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb10-1"><a href="#c4-cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer les correctifs de sécurité chaque jour</span></span>
 <span id="c4-cb10-2"><a href="#c4-cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb10-3"><a href="#c4-cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/apt/apt.conf.d/20auto-upgrades</span></span>
@@ -1441,7 +1475,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo tail /var/log/unattended-upgrades/unattended-upgrades.log</code></li>
 </ul>
 <h3 id="c4-taille-des-journaux">Taille des journaux</h3>
-<p><em>ansible/01-systeme.yml, lignes 46 à 59</em></p>
+<p><em>ansible/serveur/systeme.yml, lignes 46 à 59</em></p>
 <div class="sourceCode" id="c4-cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb11-1"><a href="#c4-cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le dossier de réglages des journaux</span></span>
 <span id="c4-cb11-2"><a href="#c4-cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
 <span id="c4-cb11-3"><a href="#c4-cb11-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /etc/systemd/journald.conf.d</span></span>
@@ -1459,11 +1493,11 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <ul>
 <li><strong>Effet</strong> : ajoute un petit fichier que <code>journald</code> lit en plus de sa configuration. Au-delà de 500 Mo dans <code>/var/log/journal</code>, les entrées les plus anciennes sont effacées.</li>
 <li>Le dossier en <code>.d</code> évite de modifier le fichier de Debian, qui pourrait être remplacé par une mise à jour. Le préfixe <code>10-</code> fixe l'ordre de lecture.</li>
-<li><strong>À savoir</strong> : sans limite, <code>journald</code> peut prendre 10 % du disque, plafonnés à 4 Go. Les journaux des conteneurs sont à part, voir l'étape 4.</li>
+<li><strong>À savoir</strong> : sans limite, <code>journald</code> peut prendre 10 % du disque, plafonnés à 4 Go. Les journaux des conteneurs sont à part, voir <code>conteneurs/installer-docker.yml</code>.</li>
 <li><strong>Vérifier</strong> : <code>journalctl --disk-usage</code></li>
 </ul>
 <h3 id="c4-mémoire-de-secours">Mémoire de secours</h3>
-<p><em>ansible/01-systeme.yml, lignes 61 à 77</em></p>
+<p><em>ansible/serveur/systeme.yml, lignes 61 à 77</em></p>
 <div class="sourceCode" id="c4-cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb12-1"><a href="#c4-cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer la mémoire de secours (swap)</span></span>
 <span id="c4-cb12-2"><a href="#c4-cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.shell</span><span class="kw">: </span><span class="ch">|</span></span>
 <span id="c4-cb12-3"><a href="#c4-cb12-3" aria-hidden="true" tabindex="-1"></a>    set -e</span>
@@ -1488,10 +1522,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>La seconde tâche ajoute une ligne dans <code>/etc/fstab</code>, le fichier lu au démarrage pour monter les disques. Elle n'active rien elle-même.</li>
 <li><strong>Vérifier</strong> : <code>sudo swapon --show</code></li>
 </ul>
-<h2 id="c4-02-ssh-et-pare-feuyml">02-ssh-et-pare-feu.yml</h2>
+<h2 id="c4-serveurssh-et-pare-feuyml">serveur/ssh-et-pare-feu.yml</h2>
 <h3 id="c4-ssh">SSH</h3>
-<p><em>ansible/02-ssh-et-pare-feu.yml, lignes 1 à 14</em></p>
-<div class="sourceCode" id="c4-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb13-1"><a href="#c4-cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 2 : qui a le droit d&#39;entrer sur le serveur.</span></span>
+<p><em>ansible/serveur/ssh-et-pare-feu.yml, lignes 1 à 14</em></p>
+<div class="sourceCode" id="c4-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb13-1"><a href="#c4-cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Qui a le droit d&#39;entrer sur le serveur.</span></span>
 <span id="c4-cb13-2"><a href="#c4-cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Protéger SSH</span></span>
 <span id="c4-cb13-3"><a href="#c4-cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb13-4"><a href="#c4-cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/ssh/sshd_config.d/10-durcissement.conf</span></span>
@@ -1547,7 +1581,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo sshd -T | grep -Ei 'passwordauth|allowusers|permitroot'</code> affiche la configuration réellement appliquée.</li>
 </ul>
 <h3 id="c4-lancien-compte-deploy">L'ancien compte deploy</h3>
-<p><em>ansible/02-ssh-et-pare-feu.yml, lignes 16 à 27</em></p>
+<p><em>ansible/serveur/ssh-et-pare-feu.yml, lignes 16 à 27</em></p>
 <div class="sourceCode" id="c4-cb14"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb14-1"><a href="#c4-cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># À enlever une fois ce ménage passé sur le serveur.</span></span>
 <span id="c4-cb14-2"><a href="#c4-cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Retirer les droits de l&#39;ancien compte « deploy », qui servait à GitHub</span></span>
 <span id="c4-cb14-3"><a href="#c4-cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
@@ -1567,7 +1601,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>id deploy</code> répond « no such user »</li>
 </ul>
 <h3 id="c4-pare-feu--ce-qui-a-le-droit-dentrer">Pare-feu : ce qui a le droit d'entrer</h3>
-<p><em>ansible/02-ssh-et-pare-feu.yml, lignes 29 à 46</em></p>
+<p><em>ansible/serveur/ssh-et-pare-feu.yml, lignes 29 à 46</em></p>
 <div class="sourceCode" id="c4-cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb15-1"><a href="#c4-cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Laisser entrer ce qui vient de Tailscale</span></span>
 <span id="c4-cb15-2"><a href="#c4-cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
 <span id="c4-cb15-3"><a href="#c4-cb15-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rule</span><span class="kw">:</span><span class="at"> allow</span></span>
@@ -1593,7 +1627,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À la main</strong> : <code>sudo ufw allow in on tailscale0</code>, <code>sudo ufw allow 41641/udp</code>. Pour fermer SSH hors de Tailscale : <code>sudo ufw delete allow 22/tcp</code>, seulement après avoir vérifié que SSH marche par Tailscale</li>
 </ul>
 <h3 id="c4-pare-feu--le-reste-est-refusé">Pare-feu : le reste est refusé</h3>
-<p><em>ansible/02-ssh-et-pare-feu.yml, lignes 48 à 52</em></p>
+<p><em>ansible/serveur/ssh-et-pare-feu.yml, lignes 48 à 52</em></p>
 <div class="sourceCode" id="c4-cb16"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb16-1"><a href="#c4-cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refuser tout le reste</span></span>
 <span id="c4-cb16-2"><a href="#c4-cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.general.ufw</span><span class="kw">:</span></span>
 <span id="c4-cb16-3"><a href="#c4-cb16-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> enabled</span></span>
@@ -1606,10 +1640,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : Docker redirige le trafic de ses ports publiés <strong>avant</strong> les règles d'ufw. Un <code>ports: ["8080:80"]</code> serait donc visible depuis ton Wi-Fi, malgré le <code>deny</code>. Avec <code>127.0.0.1:8080:80</code>, seul le serveur lui-même peut le joindre.</li>
 <li><strong>Vérifier</strong> : <code>sudo ufw status verbose</code></li>
 </ul>
-<h2 id="c4-03-pc-toujours-allumeyml">03-pc-toujours-allume.yml</h2>
+<h2 id="c4-serveurpc-toujours-allumeyml">serveur/pc-toujours-allume.yml</h2>
 <h3 id="c4-veille">Veille</h3>
-<p><em>ansible/03-pc-toujours-allume.yml, lignes 1 à 6</em></p>
-<div class="sourceCode" id="c4-cb17"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb17-1"><a href="#c4-cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 3 : un PC portable qui se comporte comme un serveur.</span></span>
+<p><em>ansible/serveur/pc-toujours-allume.yml, lignes 1 à 6</em></p>
+<div class="sourceCode" id="c4-cb17"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb17-1"><a href="#c4-cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Un PC portable qui se comporte comme un serveur.</span></span>
 <span id="c4-cb17-2"><a href="#c4-cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Interdire la veille</span></span>
 <span id="c4-cb17-3"><a href="#c4-cb17-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
 <span id="c4-cb17-4"><a href="#c4-cb17-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item }}&quot;</span></span>
@@ -1622,7 +1656,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>systemctl is-enabled sleep.target</code> répond « masked »</li>
 </ul>
 <h3 id="c4-écran-fermé-écran-éteint">Écran fermé, écran éteint</h3>
-<p><em>ansible/03-pc-toujours-allume.yml, lignes 8 à 34</em></p>
+<p><em>ansible/serveur/pc-toujours-allume.yml, lignes 8 à 34</em></p>
 <div class="sourceCode" id="c4-cb18"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb18-1"><a href="#c4-cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer les dossiers de réglages</span></span>
 <span id="c4-cb18-2"><a href="#c4-cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
 <span id="c4-cb18-3"><a href="#c4-cb18-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item }}&quot;</span></span>
@@ -1659,7 +1693,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>cat /sys/module/kernel/parameters/consoleblank</code> affiche 60</li>
 </ul>
 <h3 id="c4-santé-du-matériel">Santé du matériel</h3>
-<p><em>ansible/03-pc-toujours-allume.yml, lignes 36 à 54</em></p>
+<p><em>ansible/serveur/pc-toujours-allume.yml, lignes 36 à 54</em></p>
 <div class="sourceCode" id="c4-cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb19-1"><a href="#c4-cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer les outils de surveillance du matériel</span></span>
 <span id="c4-cb19-2"><a href="#c4-cb19-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
 <span id="c4-cb19-3"><a href="#c4-cb19-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
@@ -1685,10 +1719,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>fstrim.timer</code> indique au SSD, une fois par semaine, les blocs libérés par les fichiers effacés. Le SSD garde ainsi sa vitesse d'écriture.</li>
 <li><strong>Vérifier</strong> : <code>sudo smartctl -H /dev/nvme0</code> pour le disque, <code>sensors</code> pour les températures, <code>systemctl list-timers fstrim.timer</code> pour le prochain passage</li>
 </ul>
-<h2 id="c4-04-dockeryml">04-docker.yml</h2>
+<h2 id="c4-conteneursinstaller-dockeryml">conteneurs/installer-docker.yml</h2>
 <h3 id="c4-le-dépôt-de-docker">Le dépôt de Docker</h3>
-<p><em>ansible/04-docker.yml, lignes 1 à 9</em></p>
-<div class="sourceCode" id="c4-cb20"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb20-1"><a href="#c4-cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 4 : Docker, qui fait tourner les conteneurs, et leurs réseaux.</span></span>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 1 à 9</em></p>
+<div class="sourceCode" id="c4-cb20"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb20-1"><a href="#c4-cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Docker, qui fait tourner les conteneurs, et leurs réseaux.</span></span>
 <span id="c4-cb20-2"><a href="#c4-cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Ajouter le dépôt officiel de Docker</span></span>
 <span id="c4-cb20-3"><a href="#c4-cb20-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.deb822_repository</span><span class="kw">:</span></span>
 <span id="c4-cb20-4"><a href="#c4-cb20-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> docker</span></span>
@@ -1704,7 +1738,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>cat /etc/apt/sources.list.d/docker.sources</code></li>
 </ul>
 <h3 id="c4-linstallation">L'installation</h3>
-<p><em>ansible/04-docker.yml, lignes 11 à 20</em></p>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 11 à 20</em></p>
 <div class="sourceCode" id="c4-cb21"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb21-1"><a href="#c4-cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer Docker</span></span>
 <span id="c4-cb21-2"><a href="#c4-cb21-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
 <span id="c4-cb21-3"><a href="#c4-cb21-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
@@ -1721,7 +1755,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>docker --version</code> et <code>docker compose version</code></li>
 </ul>
 <h3 id="c4-les-réglages-de-docker">Les réglages de Docker</h3>
-<p><em>ansible/04-docker.yml, lignes 22 à 39</em></p>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 22 à 39</em></p>
 <div class="sourceCode" id="c4-cb22"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb22-1"><a href="#c4-cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Régler Docker (journaux limités, aucun droit en plus)</span></span>
 <span id="c4-cb22-2"><a href="#c4-cb22-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb22-3"><a href="#c4-cb22-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/docker/daemon.json</span></span>
@@ -1767,7 +1801,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo docker info</code></li>
 </ul>
 <h3 id="c4-les-réseaux">Les réseaux</h3>
-<p><em>ansible/04-docker.yml, lignes 41 à 53</em></p>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 41 à 53</em></p>
 <div class="sourceCode" id="c4-cb23"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb23-1"><a href="#c4-cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux conteneurs ne se voient que s&#39;ils partagent un réseau.</span></span>
 <span id="c4-cb23-2"><a href="#c4-cb23-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer un réseau par usage</span></span>
 <span id="c4-cb23-3"><a href="#c4-cb23-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.docker.docker_network</span><span class="kw">:</span></span>
@@ -1788,10 +1822,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À la main</strong> : <code>sudo docker network create apps</code>, et <code>sudo docker network create --internal socket</code></li>
 <li><strong>Vérifier</strong> : <code>sudo docker network inspect apps</code> montre les conteneurs qui y sont branchés</li>
 </ul>
-<h2 id="c4-05-copier-les-fichiersyml">05-copier-les-fichiers.yml</h2>
+<h2 id="c4-conteneurscopier-les-fichiersyml">conteneurs/copier-les-fichiers.yml</h2>
 <h3 id="c4-les-dossiers">Les dossiers</h3>
-<p><em>ansible/05-copier-les-fichiers.yml, lignes 1 à 19</em></p>
-<div class="sourceCode" id="c4-cb24"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb24-1"><a href="#c4-cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 5 : rendre /opt/infra identique au dépôt, puis y ajouter les secrets.</span></span>
+<p><em>ansible/conteneurs/copier-les-fichiers.yml, lignes 1 à 19</em></p>
+<div class="sourceCode" id="c4-cb24"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb24-1"><a href="#c4-cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rendre /opt/infra identique au dépôt, puis y ajouter les secrets.</span></span>
 <span id="c4-cb24-2"><a href="#c4-cb24-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer les dossiers, chacun avec son propriétaire</span></span>
 <span id="c4-cb24-3"><a href="#c4-cb24-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
 <span id="c4-cb24-4"><a href="#c4-cb24-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.dossier }}&quot;</span></span>
@@ -1819,7 +1853,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo ls -ln /srv/data</code></li>
 </ul>
 <h3 id="c4-arrêter-ce-qui-a-été-supprimé">Arrêter ce qui a été supprimé</h3>
-<p><em>ansible/05-copier-les-fichiers.yml, lignes 21 à 36</em></p>
+<p><em>ansible/conteneurs/copier-les-fichiers.yml, lignes 21 à 36</em></p>
 <div class="sourceCode" id="c4-cb25"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb25-1"><a href="#c4-cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lister les services et les applis installés</span></span>
 <span id="c4-cb25-2"><a href="#c4-cb25-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.find</span><span class="kw">:</span></span>
 <span id="c4-cb25-3"><a href="#c4-cb25-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/opt/infra/stack</span><span class="kw">,</span><span class="at"> /opt/infra/apps</span><span class="kw">]</span></span>
@@ -1843,7 +1877,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : ses données dans <code>/srv/data</code> et son secret restent. C'est voulu : on ne détruit pas tes données sur une erreur de fusion.</li>
 </ul>
 <h3 id="c4-copier-le-dépôt">Copier le dépôt</h3>
-<p><em>ansible/05-copier-les-fichiers.yml, lignes 38 à 44</em></p>
+<p><em>ansible/conteneurs/copier-les-fichiers.yml, lignes 38 à 44</em></p>
 <div class="sourceCode" id="c4-cb26"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb26-1"><a href="#c4-cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Copier stack/ et apps/, et effacer ce qui n&#39;est plus dans le dépôt</span></span>
 <span id="c4-cb26-2"><a href="#c4-cb26-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.posix.synchronize</span><span class="kw">:</span></span>
 <span id="c4-cb26-3"><a href="#c4-cb26-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/{{ item }}/&quot;</span></span>
@@ -1858,7 +1892,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : le <code>/</code> final de la source veut dire « le contenu du dossier ». Une modification faite à la main dans <code>/opt/infra</code> est écrasée au prochain passage.</li>
 </ul>
 <h3 id="c4-les-secrets">Les secrets</h3>
-<p><em>ansible/05-copier-les-fichiers.yml, lignes 46 à 64</em></p>
+<p><em>ansible/conteneurs/copier-les-fichiers.yml, lignes 46 à 64</em></p>
 <div class="sourceCode" id="c4-cb27"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb27-1"><a href="#c4-cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lister les secrets</span></span>
 <span id="c4-cb27-2"><a href="#c4-cb27-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.find</span><span class="kw">:</span></span>
 <span id="c4-cb27-3"><a href="#c4-cb27-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/etc/infra/secrets/stack</span><span class="kw">,</span><span class="at"> /etc/infra/secrets/apps</span><span class="kw">]</span></span>
@@ -1886,7 +1920,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo ls -l /opt/infra/stack/hermes/.env</code> montre les droits sans afficher le contenu</li>
 </ul>
 <h3 id="c4-ladresse-du-serveur">L'adresse du serveur</h3>
-<p><em>ansible/05-copier-les-fichiers.yml, lignes 66 à 71</em></p>
+<p><em>ansible/conteneurs/copier-les-fichiers.yml, lignes 66 à 71</em></p>
 <div class="sourceCode" id="c4-cb28"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb28-1"><a href="#c4-cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Écrire l&#39;adresse du serveur, utilisée par les compose.yaml</span></span>
 <span id="c4-cb28-2"><a href="#c4-cb28-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb28-3"><a href="#c4-cb28-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /opt/infra/common.env</span></span>
@@ -1897,10 +1931,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Effet</strong> : écrit une ligne, par exemple <code>SERVER_FQDN=vps.&lt;ton-réseau&gt;.ts.net</code>. Compose l'utilise pour remplacer <code>${SERVER_FQDN}</code> dans les fichiers, comme les liens du tableau de bord.</li>
 <li><strong>Utilité</strong> : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.</li>
 </ul>
-<h2 id="c4-06-regler-hermesyml">06-regler-hermes.yml</h2>
+<h2 id="c4-hermesconfigureryml">hermes/configurer.yml</h2>
 <h3 id="c4-configuration-et-règles">Configuration et règles</h3>
-<p><em>ansible/06-regler-hermes.yml, lignes 1 à 10</em></p>
-<div class="sourceCode" id="c4-cb29"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb29-1"><a href="#c4-cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 6 : la configuration, les règles et les compétences d&#39;Hermes.</span></span>
+<p><em>ansible/hermes/configurer.yml, lignes 1 à 10</em></p>
+<div class="sourceCode" id="c4-cb29"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb29-1"><a href="#c4-cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># La configuration, les règles et les compétences d&#39;Hermes.</span></span>
 <span id="c4-cb29-2"><a href="#c4-cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer la configuration et les règles d&#39;Hermes</span></span>
 <span id="c4-cb29-3"><a href="#c4-cb29-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.template</span><span class="kw">:</span><span class="co">   # comme copy, mais remplace les {{ variables }}</span></span>
 <span id="c4-cb29-4"><a href="#c4-cb29-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/stack/hermes/{{ item }}&quot;</span></span>
@@ -1917,7 +1951,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo grep public_url /srv/data/hermes/config.yaml</code></li>
 </ul>
 <h3 id="c4-compétences">Compétences</h3>
-<p><em>ansible/06-regler-hermes.yml, lignes 12 à 26</em></p>
+<p><em>ansible/hermes/configurer.yml, lignes 12 à 26</em></p>
 <div class="sourceCode" id="c4-cb30"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb30-1"><a href="#c4-cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer les compétences choisies</span></span>
 <span id="c4-cb30-2"><a href="#c4-cb30-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb30-3"><a href="#c4-cb30-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/stack/hermes/skills/{{ item }}&quot;</span></span>
@@ -1940,10 +1974,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : les autres compétences, créées par Hermes lui-même, ne sont pas touchées.</li>
 <li><strong>Vérifier</strong> : <code>sudo ls /srv/data/hermes/skills</code></li>
 </ul>
-<h2 id="c4-07-lancer-les-conteneursyml">07-lancer-les-conteneurs.yml</h2>
+<h2 id="c4-conteneurslanceryml">conteneurs/lancer.yml</h2>
 <h3 id="c4-les-services-de-base">Les services de base</h3>
-<p><em>ansible/07-lancer-les-conteneurs.yml, lignes 1 à 8</em></p>
-<div class="sourceCode" id="c4-cb31"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb31-1"><a href="#c4-cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 7 : lancer les conteneurs. Seuls ceux qui ont changé sont recréés.</span></span>
+<p><em>ansible/conteneurs/lancer.yml, lignes 1 à 8</em></p>
+<div class="sourceCode" id="c4-cb31"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb31-1"><a href="#c4-cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lancer les conteneurs. Seuls ceux qui ont changé sont recréés.</span></span>
 <span id="c4-cb31-2"><a href="#c4-cb31-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lancer les services de base</span></span>
 <span id="c4-cb31-3"><a href="#c4-cb31-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.docker.docker_compose_v2</span><span class="kw">:</span></span>
 <span id="c4-cb31-4"><a href="#c4-cb31-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">project_src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;/opt/infra/stack/{{ item }}&quot;</span></span>
@@ -1959,15 +1993,15 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo docker ps</code>, colonne « CREATED » pour voir ce qui a été recréé</li>
 </ul>
 <h3 id="c4-les-redémarrages-en-attente">Les redémarrages en attente</h3>
-<p><em>ansible/07-lancer-les-conteneurs.yml, lignes 10 à 11</em></p>
+<p><em>ansible/conteneurs/lancer.yml, lignes 10 à 11</em></p>
 <div class="sourceCode" id="c4-cb32"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb32-1"><a href="#c4-cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
 <span id="c4-cb32-2"><a href="#c4-cb32-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : exécute tout de suite les redémarrages demandés depuis le début, au lieu d'attendre la fin.</li>
-<li><strong>Utilité</strong> : l'étape 8 parle à Hermes. Il doit avoir relu sa configuration avant.</li>
+<li><strong>Utilité</strong> : <code>hermes/extensions.yml</code> parle à Hermes. Il doit avoir relu sa configuration avant.</li>
 </ul>
 <h3 id="c4-tes-applis">Tes applis</h3>
-<p><em>ansible/07-lancer-les-conteneurs.yml, lignes 13 à 29</em></p>
+<p><em>ansible/conteneurs/lancer.yml, lignes 13 à 29</em></p>
 <div class="sourceCode" id="c4-cb33"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb33-1"><a href="#c4-cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lister les applis</span></span>
 <span id="c4-cb33-2"><a href="#c4-cb33-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.find</span><span class="kw">:</span></span>
 <span id="c4-cb33-3"><a href="#c4-cb33-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span><span class="at"> /opt/infra/apps</span></span>
@@ -1990,10 +2024,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>pull: missing</code> télécharge l'image seulement si le serveur ne l'a pas. Pour mettre à jour une appli, il faut donc changer le numéro de version dans son <code>compose.yaml</code>.</li>
 <li><strong>À savoir</strong> : si une seule appli échoue, les autres sont quand même lancées, puis l'installation s'arrête en erreur.</li>
 </ul>
-<h2 id="c4-08-extensions-hermesyml">08-extensions-hermes.yml</h2>
+<h2 id="c4-hermesextensionsyml">hermes/extensions.yml</h2>
 <h3 id="c4-le-plugin-claude">Le plugin Claude</h3>
-<p><em>ansible/08-extensions-hermes.yml, lignes 1 à 8</em></p>
-<div class="sourceCode" id="c4-cb34"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb34-1"><a href="#c4-cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 8 : ce qui s&#39;installe dans Hermes une fois son conteneur lancé.</span></span>
+<p><em>ansible/hermes/extensions.yml, lignes 1 à 8</em></p>
+<div class="sourceCode" id="c4-cb34"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb34-1"><a href="#c4-cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ce qui s&#39;installe dans Hermes une fois son conteneur lancé.</span></span>
 <span id="c4-cb34-2"><a href="#c4-cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># « ignore_errors » : une extension en panne ne bloque pas le reste.</span></span>
 <span id="c4-cb34-3"><a href="#c4-cb34-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer le plugin qui relie Hermes à ton abonnement Claude</span></span>
 <span id="c4-cb34-4"><a href="#c4-cb34-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec hermes hermes plugins install claude-subscription-directsdk</span></span>
@@ -2009,7 +2043,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À savoir</strong> : ici, un échec arrête l'installation. C'est voulu : sans ce plugin, Hermes ne peut pas répondre.</li>
 </ul>
 <h3 id="c4-le-rapport-du-gardien">Le rapport du gardien</h3>
-<p><em>ansible/08-extensions-hermes.yml, lignes 10 à 29</em></p>
+<p><em>ansible/hermes/extensions.yml, lignes 10 à 29</em></p>
 <div class="sourceCode" id="c4-cb35"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb35-1"><a href="#c4-cb35-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lire les tâches planifiées d&#39;Hermes</span></span>
 <span id="c4-cb35-2"><a href="#c4-cb35-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec -u {{ hermes_uid }} hermes hermes cron list</span></span>
 <span id="c4-cb35-3"><a href="#c4-cb35-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> planning</span></span>
@@ -2040,7 +2074,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo docker exec -u 10000 hermes hermes cron list</code></li>
 </ul>
 <h3 id="c4-ecc">ECC</h3>
-<p><em>ansible/08-extensions-hermes.yml, lignes 31 à 47</em></p>
+<p><em>ansible/hermes/extensions.yml, lignes 31 à 47</em></p>
 <div class="sourceCode" id="c4-cb36"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb36-1"><a href="#c4-cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lire les plugins de Claude Code</span></span>
 <span id="c4-cb36-2"><a href="#c4-cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
 <span id="c4-cb36-3"><a href="#c4-cb36-3" aria-hidden="true" tabindex="-1"></a>    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data</span>
@@ -2064,10 +2098,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>sh -c '… &amp;&amp; …'</code> : la seconde commande ne part que si la première a réussi.</li>
 <li><strong>À savoir</strong> : ECC ne sert que si tu lances <code>claude</code> toi-même. Quand Hermes répond, son plugin lance Claude Code sans ses propres plugins.</li>
 </ul>
-<h2 id="c4-09-adresses-webyml">09-adresses-web.yml</h2>
+<h2 id="c4-accesadresses-webyml">acces/adresses-web.yml</h2>
 <h3 id="c4-démarrer-tailscale">Démarrer Tailscale</h3>
-<p><em>ansible/09-adresses-web.yml, lignes 1 à 6</em></p>
-<div class="sourceCode" id="c4-cb37"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb37-1"><a href="#c4-cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 9 : une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.</span></span>
+<p><em>ansible/acces/adresses-web.yml, lignes 1 à 6</em></p>
+<div class="sourceCode" id="c4-cb37"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb37-1"><a href="#c4-cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.</span></span>
 <span id="c4-cb37-2"><a href="#c4-cb37-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer Tailscale</span></span>
 <span id="c4-cb37-3"><a href="#c4-cb37-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
 <span id="c4-cb37-4"><a href="#c4-cb37-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> tailscaled</span></span>
@@ -2078,7 +2112,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>tailscale status</code></li>
 </ul>
 <h3 id="c4-les-adresses">Les adresses</h3>
-<p><em>ansible/09-adresses-web.yml, lignes 8 à 23</em></p>
+<p><em>ansible/acces/adresses-web.yml, lignes 8 à 23</em></p>
 <div class="sourceCode" id="c4-cb38"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb38-1"><a href="#c4-cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relier chaque adresse à son conteneur</span></span>
 <span id="c4-cb38-2"><a href="#c4-cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
 <span id="c4-cb38-3"><a href="#c4-cb38-3" aria-hidden="true" tabindex="-1"></a>    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin | default(&#39;/&#39;) }}</span>
@@ -2109,7 +2143,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>tailscale serve status</code></li>
 </ul>
 <h3 id="c4-le-message-daide">Le message d'aide</h3>
-<p><em>ansible/09-adresses-web.yml, lignes 25 à 30</em></p>
+<p><em>ansible/acces/adresses-web.yml, lignes 25 à 30</em></p>
 <div class="sourceCode" id="c4-cb40"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb40-1"><a href="#c4-cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Dire quoi faire si une adresse n&#39;a pas pu être créée</span></span>
 <span id="c4-cb40-2"><a href="#c4-cb40-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.debug</span><span class="kw">:</span></span>
 <span id="c4-cb40-3"><a href="#c4-cb40-3" aria-hidden="true" tabindex="-1"></a><span class="fu">    msg</span><span class="kw">: </span><span class="ch">&gt;-</span></span>
@@ -2120,10 +2154,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Effet</strong> : affiche un conseil dans le journal si au moins une adresse a échoué. <code>rc</code> est le code de retour de chaque commande, et <code>rejectattr</code> écarte celles qui valent 0.</li>
 <li><strong>À savoir</strong> : la tâche d'avant ne s'arrête jamais en erreur (<code>failed_when: false</code>). Tes conteneurs tournent donc même si une adresse manque.</li>
 </ul>
-<h2 id="c4-10-bouton-synchroniseryml">10-bouton-synchroniser.yml</h2>
+<h2 id="c4-accesbouton-synchroniseryml">acces/bouton-synchroniser.yml</h2>
 <h3 id="c4-le-service">Le service</h3>
-<p><em>ansible/10-bouton-synchroniser.yml, lignes 1 à 19</em></p>
-<div class="sourceCode" id="c4-cb41"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb41-1"><a href="#c4-cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Étape 10 : quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit</span></span>
+<p><em>ansible/acces/bouton-synchroniser.yml, lignes 1 à 19</em></p>
+<div class="sourceCode" id="c4-cb41"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb41-1"><a href="#c4-cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit</span></span>
 <span id="c4-cb41-2"><a href="#c4-cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># et lance scripts/infra-sync.sh.</span></span>
 <span id="c4-cb41-3"><a href="#c4-cb41-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le service qui installe les nouveautés</span></span>
 <span id="c4-cb41-4"><a href="#c4-cb41-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
@@ -2181,7 +2215,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>systemctl status infra-sync</code></li>
 </ul>
 <h3 id="c4-le-déclencheur">Le déclencheur</h3>
-<p><em>ansible/10-bouton-synchroniser.yml, lignes 21 à 34</em></p>
+<p><em>ansible/acces/bouton-synchroniser.yml, lignes 21 à 34</em></p>
 <div class="sourceCode" id="c4-cb42"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb42-1"><a href="#c4-cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Le lancer à chaque clic</span></span>
 <span id="c4-cb42-2"><a href="#c4-cb42-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb42-3"><a href="#c4-cb42-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/infra-sync.path</span></span>
@@ -2202,7 +2236,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>WantedBy=paths.target</code> : la surveillance reprend à chaque démarrage du PC.</li>
 </ul>
 <h3 id="c4-lactivation">L'activation</h3>
-<p><em>ansible/10-bouton-synchroniser.yml, lignes 36 à 43</em></p>
+<p><em>ansible/acces/bouton-synchroniser.yml, lignes 36 à 43</em></p>
 <div class="sourceCode" id="c4-cb43"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb43-1"><a href="#c4-cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
 <span id="c4-cb43-2"><a href="#c4-cb43-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
 <span id="c4-cb43-3"><a href="#c4-cb43-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2380,7 +2414,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><strong>Rôle global</strong> : comment faire tourner cette image. <strong>Quand</strong> : à chaque passage d'Ansible.</p>
 <h3 id="c5-lignes-1-à-22--image-secrets-données">Lignes 1 à 22 : image, secrets, données</h3>
 <p><em>stack/hermes/compose.yaml, lignes 1 à 22</em></p>
-<div class="sourceCode" id="c5-cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c5-cb3-1"><a href="#c5-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hermes : l&#39;agent permanent. Lancé par Ansible (07-lancer-les-conteneurs.yml).</span></span>
+<div class="sourceCode" id="c5-cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c5-cb3-1"><a href="#c5-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hermes : l&#39;agent permanent. Lancé par Ansible (ansible/conteneurs/lancer.yml).</span></span>
 <span id="c5-cb3-2"><a href="#c5-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
 <span id="c5-cb3-3"><a href="#c5-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Sécurité : PAS de socket Docker ici. Hermes ne pilote pas les conteneurs</span></span>
 <span id="c5-cb3-4"><a href="#c5-cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># directement : il modifie le dépôt infra et ouvre une pull request.</span></span>
@@ -2568,7 +2602,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c5-cb6-39"><a href="#c5-cb6-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`mem_limit`</span>, <span class="in">`read_only: true`</span> si possible, <span class="in">`cap_drop: [ALL]`</span>, <span class="in">`no-new-privileges`</span>.</span>
 <span id="c5-cb6-40"><a href="#c5-cb6-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Réseau <span class="in">`apps`</span> uniquement.</span>
 <span id="c5-cb6-41"><a href="#c5-cb6-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Labels <span class="in">`homepage.*`</span> (pour le tableau de bord). Pour une adresse privée, publie le port sur</span>
-<span id="c5-cb6-42"><a href="#c5-cb6-42" aria-hidden="true" tabindex="-1"></a>  <span class="in">`127.0.0.1`</span> et demande à ethan de l&#39;ajouter dans <span class="in">`ansible/09-adresses-web.yml`</span>.</span>
+<span id="c5-cb6-42"><a href="#c5-cb6-42" aria-hidden="true" tabindex="-1"></a>  <span class="in">`127.0.0.1`</span> et demande à ethan de l&#39;ajouter dans <span class="in">`ansible/acces/adresses-web.yml`</span>.</span>
 <span id="c5-cb6-43"><a href="#c5-cb6-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Jamais de mot de passe en clair : demande à ethan de l&#39;ajouter sur le serveur,</span>
 <span id="c5-cb6-44"><a href="#c5-cb6-44" aria-hidden="true" tabindex="-1"></a>  dans <span class="in">`/etc/infra/secrets/apps/&lt;nom&gt;.env`</span> (droits 600), **avant** de fusionner la PR.</span>
 <span id="c5-cb6-45"><a href="#c5-cb6-45" aria-hidden="true" tabindex="-1"></a></span>
@@ -2756,7 +2790,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h3 id="c6-lignes-1-à-20--filtre-docker">Lignes 1 à 20 : filtre-docker</h3>
 <p><em>stack/dashboard/compose.yaml, lignes 1 à 20</em></p>
 <div class="sourceCode" id="c6-cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c6-cb1-1"><a href="#c6-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tableau de bord : le filtre Docker, Homepage, Dozzle et le bouton « Synchroniser ».</span></span>
-<span id="c6-cb1-2"><a href="#c6-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Lancé par Ansible (07-lancer-les-conteneurs.yml).</span></span>
+<span id="c6-cb1-2"><a href="#c6-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Lancé par Ansible (ansible/conteneurs/lancer.yml).</span></span>
 <span id="c6-cb1-3"><a href="#c6-cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb1-4"><a href="#c6-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
 <span id="c6-cb1-5"><a href="#c6-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  # Filtre devant le socket Docker : n&#39;autorise QUE la lecture (GET).</span></span>
@@ -3052,7 +3086,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c6-cb12-19"><a href="#c6-cb12-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-hand-wave</span></span>
 <span id="c6-cb12-20"><a href="#c6-cb12-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> À quoi elle sert</span></span>
 <span id="c6-cb12-21"><a href="#c6-cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co">      # Pour une adresse privée : publier le port (voir apps/doc/), l&#39;ajouter dans</span></span>
-<span id="c6-cb12-22"><a href="#c6-cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co">      # ansible/09-adresses-web.yml, puis indiquer cette adresse dans homepage.href.</span></span>
+<span id="c6-cb12-22"><a href="#c6-cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co">      # ansible/acces/adresses-web.yml, puis indiquer cette adresse dans homepage.href.</span></span>
 <span id="c6-cb12-23"><a href="#c6-cb12-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb12-24"><a href="#c6-cb12-24" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
 <span id="c6-cb12-25"><a href="#c6-cb12-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
@@ -3065,7 +3099,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><strong>Rôle global</strong> : la doc que tu es en train de lire. <strong>Quand</strong> : lancée par Ansible, comme toutes les applis.</p>
 <p><em>apps/doc/compose.yaml, lignes 1 à 28</em></p>
 <div class="sourceCode" id="c6-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c6-cb13-1"><a href="#c6-cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).</span></span>
-<span id="c6-cb13-2"><a href="#c6-cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8444, publiée par &quot;tailscale serve&quot; (ansible/09-adresses-web.yml).</span></span>
+<span id="c6-cb13-2"><a href="#c6-cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8444, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
 <span id="c6-cb13-3"><a href="#c6-cb13-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb13-4"><a href="#c6-cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
 <span id="c6-cb13-5"><a href="#c6-cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">doc-du-code</span><span class="kw">:</span></span>
@@ -3101,7 +3135,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><strong>Rôle global</strong> : l'appli de téléphone qui affiche le tableau de tâches d'Hermes. <strong>Quand</strong> : le conteneur est lancé par Ansible ; les fichiers de <code>site/</code> sont exécutés par le navigateur du téléphone à chaque ouverture.</p>
 <p><em>apps/taches/compose.yaml, lignes 1 à 31</em></p>
 <div class="sourceCode" id="c6-cb14"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c6-cb14-1"><a href="#c6-cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Appli « Tâches » : le tableau de tâches d&#39;Hermes, en français, pensé pour le téléphone.</span></span>
-<span id="c6-cb14-2"><a href="#c6-cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/09-adresses-web.yml).</span></span>
+<span id="c6-cb14-2"><a href="#c6-cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
 <span id="c6-cb14-3"><a href="#c6-cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
 <span id="c6-cb14-4"><a href="#c6-cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Hermes, avec</span></span>
 <span id="c6-cb14-5"><a href="#c6-cb14-5" aria-hidden="true" tabindex="-1"></a><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
@@ -3333,7 +3367,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><strong>En schéma</strong> : <a href="#schema-secrets">le chemin d'un jeton</a>.</p>
 <h2 id="c8-agentsmd">AGENTS.md</h2>
 <p><strong>Rôle global</strong> : les règles communes à tout agent qui modifie le dépôt. <strong>Quand</strong> : lu par Hermes et par Claude avant de travailler. Jamais exécuté.</p>
-<p><em>AGENTS.md, lignes 1 à 72</em></p>
+<p><em>AGENTS.md, lignes 1 à 73</em></p>
 <div class="sourceCode" id="c8-cb1"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="c8-cb1-1"><a href="#c8-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Règles pour modifier ce dépôt</span></span>
 <span id="c8-cb1-2"><a href="#c8-cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c8-cb1-3"><a href="#c8-cb1-3" aria-hidden="true" tabindex="-1"></a>Lu par tout agent qui travaille ici (Hermes, Claude ou un autre), avant toute modification.</span>
@@ -3378,34 +3412,35 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c8-cb1-42"><a href="#c8-cb1-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c8-cb1-43"><a href="#c8-cb1-43" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Cherche ce qui existe déjà avant d&#39;ajouter. Le plus petit changement qui répond au besoin.</span>
 <span id="c8-cb1-44"><a href="#c8-cb1-44" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Commentaires et textes en français simple. Chaque fichier dit son rôle et quand il est lancé.</span>
-<span id="c8-cb1-45"><a href="#c8-cb1-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`ansible/`</span> se lit sans aide : un seul dossier, un fichier par étape, un nom de tâche qui dit ce</span>
-<span id="c8-cb1-46"><a href="#c8-cb1-46" aria-hidden="true" tabindex="-1"></a>  qu&#39;elle fait. Commente seulement un « pourquoi » qui ne se devine pas.</span>
-<span id="c8-cb1-47"><a href="#c8-cb1-47" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Interface : contraste et clavier selon WCAG 2.2 AA. Jamais une information donnée par la</span>
-<span id="c8-cb1-48"><a href="#c8-cb1-48" aria-hidden="true" tabindex="-1"></a>  couleur seule, à cause du daltonisme : ajoute un texte ou une icône.</span>
-<span id="c8-cb1-49"><a href="#c8-cb1-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Code expliqué dans <span class="in">`docs/manuel/`</span> : mets à jour le chapitre et ses numéros de lignes, puis</span>
-<span id="c8-cb1-50"><a href="#c8-cb1-50" aria-hidden="true" tabindex="-1"></a>  lance <span class="in">`python3 docs/manuel/construire.py`</span>. Sans <span class="in">`pandoc`</span> (cas d&#39;Hermes), signale-le dans la PR.</span>
-<span id="c8-cb1-51"><a href="#c8-cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb1-52"><a href="#c8-cb1-52" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Faire relire avant de publier</span></span>
-<span id="c8-cb1-53"><a href="#c8-cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb1-54"><a href="#c8-cb1-54" aria-hidden="true" tabindex="-1"></a>Pour tout changement non trivial (tout sauf une faute de frappe ou un texte) :</span>
-<span id="c8-cb1-55"><a href="#c8-cb1-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb1-56"><a href="#c8-cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Lance les contrôles de <span class="in">`check.yml`</span> qui te sont accessibles.</span>
-<span id="c8-cb1-57"><a href="#c8-cb1-57" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Fais relire le <span class="in">`git diff`</span> par un agent **sans le contexte de l&#39;auteur**, en lecture seule. Il</span>
-<span id="c8-cb1-58"><a href="#c8-cb1-58" aria-hidden="true" tabindex="-1"></a>   reçoit l&#39;objectif en deux phrases, le diff, la liste des nouveaux fichiers et ce fichier.</span>
-<span id="c8-cb1-59"><a href="#c8-cb1-59" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Il cherche ce qui casse : secret exposé, droit en trop, déploiement bloqué, erreur de logique,</span>
-<span id="c8-cb1-60"><a href="#c8-cb1-60" aria-hidden="true" tabindex="-1"></a>   contradiction avec une ADR. Chaque constat a une gravité (<span class="in">`BLOQUANT`</span>, <span class="in">`MAJEUR`</span>, <span class="in">`MINEUR`</span>), un</span>
-<span id="c8-cb1-61"><a href="#c8-cb1-61" aria-hidden="true" tabindex="-1"></a>   scénario concret et un correctif minimal. Aucun constat est une réponse valable.</span>
-<span id="c8-cb1-62"><a href="#c8-cb1-62" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Corrige les <span class="in">`BLOQUANT`</span> et <span class="in">`MAJEUR`</span>, puis une seule contre-relecture. S&#39;il en reste, c&#39;est</span>
-<span id="c8-cb1-63"><a href="#c8-cb1-63" aria-hidden="true" tabindex="-1"></a>   ethan qui tranche.</span>
-<span id="c8-cb1-64"><a href="#c8-cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb1-65"><a href="#c8-cb1-65" aria-hidden="true" tabindex="-1"></a>Sur une carte du tableau, la relecture automatique tient lieu de cette étape. Écris son résultat</span>
-<span id="c8-cb1-66"><a href="#c8-cb1-66" aria-hidden="true" tabindex="-1"></a>dans la PR, avec ce qui n&#39;a pas pu être vérifié.</span>
-<span id="c8-cb1-67"><a href="#c8-cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb1-68"><a href="#c8-cb1-68" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Publier</span></span>
-<span id="c8-cb1-69"><a href="#c8-cb1-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c8-cb1-70"><a href="#c8-cb1-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Une branche par sujet, une PR, jamais de push direct sur <span class="in">`main`</span>.</span>
-<span id="c8-cb1-71"><a href="#c8-cb1-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Aucune modification à la main sur le serveur : elle bloquerait la synchronisation.</span>
-<span id="c8-cb1-72"><a href="#c8-cb1-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hermes ne fusionne jamais et ne modifie pas les zones réservées (liste dans <span class="in">`check.yml`</span>).</span></code></pre></div>
+<span id="c8-cb1-45"><a href="#c8-cb1-45" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`ansible/`</span> se lit sans aide : <span class="in">`installer.yml`</span> donne l&#39;ordre, et chaque étape est un fichier dans</span>
+<span id="c8-cb1-46"><a href="#c8-cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="in">`serveur/`</span>, <span class="in">`conteneurs/`</span>, <span class="in">`hermes/`</span> ou <span class="in">`acces/`</span>. Pas de sous-dossier en plus, pas de numéro, un</span>
+<span id="c8-cb1-47"><a href="#c8-cb1-47" aria-hidden="true" tabindex="-1"></a>  nom de tâche qui dit ce qu&#39;elle fait. Commente seulement un « pourquoi » qui ne se devine pas.</span>
+<span id="c8-cb1-48"><a href="#c8-cb1-48" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Interface : contraste et clavier selon WCAG 2.2 AA. Jamais une information donnée par la</span>
+<span id="c8-cb1-49"><a href="#c8-cb1-49" aria-hidden="true" tabindex="-1"></a>  couleur seule, à cause du daltonisme : ajoute un texte ou une icône.</span>
+<span id="c8-cb1-50"><a href="#c8-cb1-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Code expliqué dans <span class="in">`docs/manuel/`</span> : mets à jour le chapitre et ses numéros de lignes, puis</span>
+<span id="c8-cb1-51"><a href="#c8-cb1-51" aria-hidden="true" tabindex="-1"></a>  lance <span class="in">`python3 docs/manuel/construire.py`</span>. Sans <span class="in">`pandoc`</span> (cas d&#39;Hermes), signale-le dans la PR.</span>
+<span id="c8-cb1-52"><a href="#c8-cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb1-53"><a href="#c8-cb1-53" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Faire relire avant de publier</span></span>
+<span id="c8-cb1-54"><a href="#c8-cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb1-55"><a href="#c8-cb1-55" aria-hidden="true" tabindex="-1"></a>Pour tout changement non trivial (tout sauf une faute de frappe ou un texte) :</span>
+<span id="c8-cb1-56"><a href="#c8-cb1-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb1-57"><a href="#c8-cb1-57" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Lance les contrôles de <span class="in">`check.yml`</span> qui te sont accessibles.</span>
+<span id="c8-cb1-58"><a href="#c8-cb1-58" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Fais relire le <span class="in">`git diff`</span> par un agent **sans le contexte de l&#39;auteur**, en lecture seule. Il</span>
+<span id="c8-cb1-59"><a href="#c8-cb1-59" aria-hidden="true" tabindex="-1"></a>   reçoit l&#39;objectif en deux phrases, le diff, la liste des nouveaux fichiers et ce fichier.</span>
+<span id="c8-cb1-60"><a href="#c8-cb1-60" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Il cherche ce qui casse : secret exposé, droit en trop, déploiement bloqué, erreur de logique,</span>
+<span id="c8-cb1-61"><a href="#c8-cb1-61" aria-hidden="true" tabindex="-1"></a>   contradiction avec une ADR. Chaque constat a une gravité (<span class="in">`BLOQUANT`</span>, <span class="in">`MAJEUR`</span>, <span class="in">`MINEUR`</span>), un</span>
+<span id="c8-cb1-62"><a href="#c8-cb1-62" aria-hidden="true" tabindex="-1"></a>   scénario concret et un correctif minimal. Aucun constat est une réponse valable.</span>
+<span id="c8-cb1-63"><a href="#c8-cb1-63" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Corrige les <span class="in">`BLOQUANT`</span> et <span class="in">`MAJEUR`</span>, puis une seule contre-relecture. S&#39;il en reste, c&#39;est</span>
+<span id="c8-cb1-64"><a href="#c8-cb1-64" aria-hidden="true" tabindex="-1"></a>   ethan qui tranche.</span>
+<span id="c8-cb1-65"><a href="#c8-cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb1-66"><a href="#c8-cb1-66" aria-hidden="true" tabindex="-1"></a>Sur une carte du tableau, la relecture automatique tient lieu de cette étape. Écris son résultat</span>
+<span id="c8-cb1-67"><a href="#c8-cb1-67" aria-hidden="true" tabindex="-1"></a>dans la PR, avec ce qui n&#39;a pas pu être vérifié.</span>
+<span id="c8-cb1-68"><a href="#c8-cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb1-69"><a href="#c8-cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Publier</span></span>
+<span id="c8-cb1-70"><a href="#c8-cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c8-cb1-71"><a href="#c8-cb1-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Une branche par sujet, une PR, jamais de push direct sur <span class="in">`main`</span>.</span>
+<span id="c8-cb1-72"><a href="#c8-cb1-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Aucune modification à la main sur le serveur : elle bloquerait la synchronisation.</span>
+<span id="c8-cb1-73"><a href="#c8-cb1-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hermes ne fusionne jamais et ne modifie pas les zones réservées (liste dans <span class="in">`check.yml`</span>).</span></code></pre></div>
 <ul>
 <li>Un seul fichier pour tous : deux copies finiraient par se contredire.</li>
 <li>Une <strong>ADR</strong> est une fiche qui garde une décision et sa raison, comme un compte rendu de chantier. Elles sont dans <code>docs/adr/</code>.</li>
@@ -3515,9 +3550,9 @@ rules:
 <li><code>git fetch</code> trouve un nouveau SHA, puis <code>git merge --ff-only</code> met <code>~/infra</code> à jour.</li>
 <li><code>install.sh --apply</code> vérifie le système, puis lance <code>ansible-playbook</code>.</li>
 <li>Les étapes 1 à 4 répondent presque partout <code>ok</code> : rien à changer.</li>
-<li>L'étape 5 copie le dossier <code>notes</code>, puis l'étape 7 lance son conteneur.</li>
+<li><code>conteneurs/copier-les-fichiers.yml</code> copie le dossier <code>notes</code>, puis <code>conteneurs/lancer.yml</code> lance son conteneur.</li>
 <li>Homepage lit les labels du nouveau conteneur, et la carte apparaît.</li>
-<li>L'étape 10 vérifie le bouton, puis <code>infra-sync.sh</code> note la réussite. Fin.</li>
+<li><code>acces/bouton-synchroniser.yml</code> vérifie le bouton, puis <code>infra-sync.sh</code> note la réussite. Fin.</li>
 </ol>
 <h2 id="c9-lire-le-journal-dansible">Lire le journal d'Ansible</h2>
 <table>
@@ -3640,7 +3675,7 @@ rules:
 <li>Dans <code>/etc/infra/local-vars.yml</code>. <code>install.sh</code> le détecte sur la machine : c'est propre à ton serveur, pas au dépôt.</li>
 <li><code>/srv/data/hermes/claude</code> sur le serveur, <code>/opt/data/claude</code> dans le conteneur. C'est le même dossier, grâce au volume.</li>
 <li>Non. Le fichier est copié dans <code>/srv/data/hermes/</code>, mais ni l'image ni le <code>compose.yaml</code> ne changent.</li>
-<li>Dans <code>05-copier-les-fichiers.yml</code> : « Lister les services et les applis installés », « Arrêter ce qui a été supprimé du dépôt », puis la copie avec <code>delete: true</code> efface le dossier.</li>
+<li>Dans <code>conteneurs/copier-les-fichiers.yml</code> : « Lister les services et les applis installés », « Arrêter ce qui a été supprimé du dépôt », puis la copie avec <code>delete: true</code> efface le dossier.</li>
 <li>Rien : <code>creates: /swapfile</code> fait sauter la tâche, car le fichier existe déjà.</li>
 <li>Copier le fichier dans <code>apps/demo/compose.yaml</code>, puis changer le nom du service, <code>container_name</code>, <code>mem_limit: 32m</code> et <code>homepage.name</code>.</li>
 <li>L'étape « Statut ADR » échoue : elle cherche un fichier <code>docs/adr/0006-…</code> parmi ceux que la PR modifie.</li>
@@ -3661,9 +3696,12 @@ rules:
 ├── ansible/             configuration du serveur
 │   ├── installer.yml    la liste des étapes : commence ici
 │   ├── reglages.yml     ce que tu peux changer
-│   ├── 01-systeme.yml … 10-bouton-synchroniser.yml
 │   ├── redemarrages.yml
-│   └── modules.yml
+│   ├── modules.yml
+│   ├── serveur/         la machine : système, pare-feu, veille
+│   ├── conteneurs/      Docker : installer, copier, lancer
+│   ├── hermes/          l&#39;agent : configuration, extensions
+│   └── acces/           adresses web et bouton « Synchroniser »
 ├── stack/               services de base
 │   ├── dashboard/       le tableau de bord, avec son bouton « Synchroniser »
 │   └── hermes/
@@ -3799,7 +3837,7 @@ const TRAJETS = {
         ] },
       { nom: 'Une règle de pare-feu change',
         etapes: [
-          { ou: 'sync', titre: 'La nouvelle règle est téléchargée', texte: 'Elle est écrite dans `ansible/02-ssh-et-pare-feu.yml`. Le pare-feu, lui, n\'a pas bougé.' },
+          { ou: 'sync', titre: 'La nouvelle règle est téléchargée', texte: 'Elle est écrite dans `ansible/serveur/ssh-et-pare-feu.yml`. Le pare-feu, lui, n\'a pas bougé.' },
           { ou: 'install', titre: 'install.sh lance Ansible', texte: 'Le trajet est le même pour tous les changements.' },
           { ou: 'ansible', titre: 'Ansible compare avec le vrai pare-feu', texte: 'Il voit une différence et prépare la correction.' },
           { ou: 'debian', titre: 'Debian applique la règle', texte: 'Docker ne sait pas faire ça. C\'est pour cette raison qu\'il y a Ansible, et pas seulement Docker.' },
@@ -3976,13 +4014,13 @@ const CARTE = [
     claude: { nom: 'Claude', role: 'Le modèle d\'IA qu\'Hermes interroge.', ou: 'Ton abonnement', quand: 'Quand Hermes travaille', parle: ['hermes'] },
   } },
   { zone: 'La Surface, sous Debian', elements: {
-    ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/02-ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['tailscale', 'ssh', 'ansible'] },
-    tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/09-adresses-web.yml`', quand: 'En permanence', parle: ['pc', 'tel', 'ufw', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
-    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé seulement, une fois la tienne ajoutée et `sudo ./install.sh` relancé.', ou: '`ansible/02-ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
-    sonnette: { nom: 'Sonnette', role: 'Surveille le fichier écrit par le bouton, et lance la synchronisation.', ou: '`ansible/10-bouton-synchroniser.yml`', quand: 'En permanence', parle: ['bouton', 'sync'] },
+    ufw: { nom: 'Pare-feu', role: 'Refuse tout ce qui n\'est pas explicitement autorisé.', ou: '`ansible/serveur/ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['tailscale', 'ssh', 'ansible'] },
+    tailscale: { nom: 'Tailscale', role: 'Ton réseau privé, et les adresses HTTPS de tes applis.', ou: '`ansible/acces/adresses-web.yml`', quand: 'En permanence', parle: ['pc', 'tel', 'ufw', 'homepage', 'bouton', 'hermes', 'dozzle', 'doc', 'taches'] },
+    ssh: { nom: 'SSH', role: 'Ton terminal à distance. Par clé seulement, une fois la tienne ajoutée et `sudo ./install.sh` relancé.', ou: '`ansible/serveur/ssh-et-pare-feu.yml`', quand: 'En permanence', parle: ['pc', 'ufw', 'ansible'] },
+    sonnette: { nom: 'Sonnette', role: 'Surveille le fichier écrit par le bouton, et lance la synchronisation.', ou: '`ansible/acces/bouton-synchroniser.yml`', quand: 'En permanence', parle: ['bouton', 'sync'] },
     sync: { nom: 'infra-sync.sh', role: 'Télécharge `main`, puis lance `install.sh --apply` s\'il y a du nouveau.', ou: '`scripts/infra-sync.sh`', quand: 'À ton clic', parle: ['sonnette', 'github', 'ansible'] },
     ansible: { nom: 'Ansible', role: 'Compare le serveur au code, et corrige les différences.', ou: '`ansible/installer.yml`', quand: 'Lancé par `install.sh`', parle: ['sync', 'ufw', 'ssh', 'docker'] },
-    docker: { nom: 'Docker', role: 'Fait tourner chaque appli dans son conteneur.', ou: '`ansible/04-docker.yml`', quand: 'En permanence', parle: ['ansible', 'proxy'] },
+    docker: { nom: 'Docker', role: 'Fait tourner chaque appli dans son conteneur.', ou: '`ansible/conteneurs/installer-docker.yml`', quand: 'En permanence', parle: ['ansible', 'proxy'] },
     donnees: { nom: '/srv/data', role: 'Les tiroirs : ce que les conteneurs doivent garder.', ou: 'Sur le disque, hors de Git', quand: 'Lu et écrit par les conteneurs', parle: ['hermes', 'bouton'] },
   } },
   { zone: 'Dans Docker, sur la Surface', elements: {
@@ -4055,7 +4093,7 @@ const CHANGEMENTS = [
   { nom: 'Le compose.yaml de Tâches', effets: { taches: 'recree' }, texte: 'Docker voit que le conteneur ne correspond plus au fichier. Il recrée celui-là, et lui seul.' },
   { nom: 'Le SOUL.md d\'Hermes', effets: { hermes: 'redemarre' }, texte: 'Le fichier est copié, puis un *handler*, une tâche lancée seulement en cas de changement, redémarre Hermes. Sa mémoire reste, car elle est dans `/srv/data`.' },
   { nom: 'Un chapitre de la doc', effets: { doc: 'modifie' }, texte: 'On reconstruit la page avec `construire.py`, puis elle est remplacée sur le disque, et le petit serveur web la relit à chaque visite. Aucun redémarrage.' },
-  { nom: 'Une règle de pare-feu', effets: { debian: 'modifie' }, texte: 'L\'étape 2 corrige le pare-feu. Docker n\'est pas concerné.' },
+  { nom: 'Une règle de pare-feu', effets: { debian: 'modifie' }, texte: '`serveur/ssh-et-pare-feu.yml` corrige le pare-feu. Docker n\'est pas concerné.' },
   { nom: 'Le dossier apps/taches est supprimé', effets: { taches: 'arrete' }, texte: 'Ce qui n\'est plus dans le dépôt ne doit plus tourner. L\'appli est arrêtée, puis ses fichiers sont retirés de `/opt/infra`.' },
   { nom: 'Rien de tout ça, juste le README', effets: {}, texte: 'Ansible fait quand même le tour complet, et trouve tout conforme. Seules les mises à jour des paquets (Debian, Docker, Tailscale) peuvent s\'installer, si certaines sont disponibles.' },
 ];

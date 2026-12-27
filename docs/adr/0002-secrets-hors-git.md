@@ -2,7 +2,7 @@
 
 - **Statut** : Approuvé
 - **Date** : 2026-12-23
-- **Fichiers concernés** : `install.sh`, `ansible/05-copier-les-fichiers.yml`, `.github/workflows/check.yml`
+- **Fichiers concernés** : `install.sh`, `ansible/conteneurs/copier-les-fichiers.yml`, `.github/workflows/check.yml`
 
 ## Contexte
 

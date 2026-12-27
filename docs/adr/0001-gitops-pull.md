@@ -2,7 +2,7 @@
 
 - **Statut** : Approuvé (26 décembre 2026 : un bouton remplace le minuteur ; 27 décembre : l'option 1 est retirée du dépôt, le code du bouton rejoint `stack/dashboard/`, et sa carte remplace la page plein écran)
 - **Date** : 2026-12-23, modifiée le 2026-12-27
-- **Fichiers concernés** : `install.sh`, `scripts/infra-sync.sh`, `ansible/10-bouton-synchroniser.yml`, `stack/dashboard/bouton/`
+- **Fichiers concernés** : `install.sh`, `scripts/infra-sync.sh`, `ansible/acces/bouton-synchroniser.yml`, `stack/dashboard/bouton/`
 
 ## Contexte
 
@@ -24,7 +24,7 @@ Pour déclencher l'option 2 :
 ## Décision
 
 Option 2, avec un bouton. La carte montre les changements fusionnés et pas encore installés. Au clic, le
-conteneur `bouton` écrit un fichier ; `infra-sync.path` (systemd) le voit et lance `infra-sync.sh`, qui
+conteneur `bouton-synchroniser` écrit un fichier ; `infra-sync.path` (systemd) le voit et lance `infra-sync.sh`, qui
 applique `main` avec `install.sh --apply`. Le conteneur n'a ni root, ni Docker, ni secret : il peut
 sonner, pas choisir ce qui s'installe.
 

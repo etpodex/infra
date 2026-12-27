@@ -42,8 +42,9 @@ l'accord d'ethan sur cette décision. Une autorisation générale de fusionner n
 
 - Cherche ce qui existe déjà avant d'ajouter. Le plus petit changement qui répond au besoin.
 - Commentaires et textes en français simple. Chaque fichier dit son rôle et quand il est lancé.
-- `ansible/` se lit sans aide : un seul dossier, un fichier par étape, un nom de tâche qui dit ce
-  qu'elle fait. Commente seulement un « pourquoi » qui ne se devine pas.
+- `ansible/` se lit sans aide : `installer.yml` donne l'ordre, et chaque étape est un fichier dans
+  `serveur/`, `conteneurs/`, `hermes/` ou `acces/`. Pas de sous-dossier en plus, pas de numéro, un
+  nom de tâche qui dit ce qu'elle fait. Commente seulement un « pourquoi » qui ne se devine pas.
 - Interface : contraste et clavier selon WCAG 2.2 AA. Jamais une information donnée par la
   couleur seule, à cause du daltonisme : ajoute un texte ou une icône.
 - Code expliqué dans `docs/manuel/` : mets à jour le chapitre et ses numéros de lignes, puis

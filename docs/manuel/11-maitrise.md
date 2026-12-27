@@ -10,9 +10,9 @@ Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.y
 2. `git fetch` trouve un nouveau SHA, puis `git merge --ff-only` met `~/infra` à jour.
 3. `install.sh --apply` vérifie le système, puis lance `ansible-playbook`.
 4. Les étapes 1 à 4 répondent presque partout `ok` : rien à changer.
-5. L'étape 5 copie le dossier `notes`, puis l'étape 7 lance son conteneur.
+5. `conteneurs/copier-les-fichiers.yml` copie le dossier `notes`, puis `conteneurs/lancer.yml` lance son conteneur.
 6. Homepage lit les labels du nouveau conteneur, et la carte apparaît.
-7. L'étape 10 vérifie le bouton, puis `infra-sync.sh` note la réussite. Fin.
+7. `acces/bouton-synchroniser.yml` vérifie le bouton, puis `infra-sync.sh` note la réussite. Fin.
 
 ## Lire le journal d'Ansible
 
@@ -86,7 +86,7 @@ systemctl cat infra-sync.service          # le service écrit par Ansible
 2. Dans `/etc/infra/local-vars.yml`. `install.sh` le détecte sur la machine : c'est propre à ton serveur, pas au dépôt.
 3. `/srv/data/hermes/claude` sur le serveur, `/opt/data/claude` dans le conteneur. C'est le même dossier, grâce au volume.
 4. Non. Le fichier est copié dans `/srv/data/hermes/`, mais ni l'image ni le `compose.yaml` ne changent.
-5. Dans `05-copier-les-fichiers.yml` : « Lister les services et les applis installés », « Arrêter ce qui a été supprimé du dépôt », puis la copie avec `delete: true` efface le dossier.
+5. Dans `conteneurs/copier-les-fichiers.yml` : « Lister les services et les applis installés », « Arrêter ce qui a été supprimé du dépôt », puis la copie avec `delete: true` efface le dossier.
 6. Rien : `creates: /swapfile` fait sauter la tâche, car le fichier existe déjà.
 7. Copier le fichier dans `apps/demo/compose.yaml`, puis changer le nom du service, `container_name`, `mem_limit: 32m` et `homepage.name`.
 8. L'étape « Statut ADR » échoue : elle cherche un fichier `docs/adr/0006-…` parmi ceux que la PR modifie.

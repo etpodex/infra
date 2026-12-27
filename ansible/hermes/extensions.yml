@@ -1,4 +1,4 @@
-# Étape 8 : ce qui s'installe dans Hermes une fois son conteneur lancé.
+# Ce qui s'installe dans Hermes une fois son conteneur lancé.
 # « ignore_errors » : une extension en panne ne bloque pas le reste.
 - name: Installer le plugin qui relie Hermes à ton abonnement Claude
   ansible.builtin.command: docker exec hermes hermes plugins install claude-subscription-directsdk

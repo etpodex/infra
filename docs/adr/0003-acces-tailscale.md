@@ -2,7 +2,7 @@
 
 - **Statut** : Approuvé
 - **Date** : 2026-12-24
-- **Fichiers concernés** : `ansible/02-ssh-et-pare-feu.yml`, `ansible/09-adresses-web.yml`, `tailscale/policy.hujson`
+- **Fichiers concernés** : `ansible/serveur/ssh-et-pare-feu.yml`, `ansible/acces/adresses-web.yml`, `tailscale/policy.hujson`
 
 ## Contexte
 

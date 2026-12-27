@@ -6,7 +6,7 @@
 
 **Rôle global** : les règles communes à tout agent qui modifie le dépôt. **Quand** : lu par Hermes et par Claude avant de travailler. Jamais exécuté.
 
-@@ AGENTS.md 1 72
+@@ AGENTS.md 1 73
 
 - Un seul fichier pour tous : deux copies finiraient par se contredire.
 - Une **ADR** est une fiche qui garde une décision et sa raison, comme un compte rendu de chantier. Elles sont dans `docs/adr/`.

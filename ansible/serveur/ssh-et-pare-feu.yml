@@ -1,4 +1,4 @@
-# Étape 2 : qui a le droit d'entrer sur le serveur.
+# Qui a le droit d'entrer sur le serveur.
 - name: Protéger SSH
   ansible.builtin.copy:
     dest: /etc/ssh/sshd_config.d/10-durcissement.conf

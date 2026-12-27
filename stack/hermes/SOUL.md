@@ -39,7 +39,7 @@ Installé dans /srv/data/hermes/SOUL.md par Ansible. [À VÉRIFIER] le nom de fi
 - `mem_limit`, `read_only: true` si possible, `cap_drop: [ALL]`, `no-new-privileges`.
 - Réseau `apps` uniquement.
 - Labels `homepage.*` (pour le tableau de bord). Pour une adresse privée, publie le port sur
-  `127.0.0.1` et demande à ethan de l'ajouter dans `ansible/09-adresses-web.yml`.
+  `127.0.0.1` et demande à ethan de l'ajouter dans `ansible/acces/adresses-web.yml`.
 - Jamais de mot de passe en clair : demande à ethan de l'ajouter sur le serveur,
   dans `/etc/infra/secrets/apps/<nom>.env` (droits 600), **avant** de fusionner la PR.
 
