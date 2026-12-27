@@ -75,7 +75,7 @@
 
 **Rôle global** : les consignes permanentes données à l'agent. **Quand** : copié avec `config.yaml`, lu par Hermes.
 
-@@ stack/hermes/SOUL.md 1 49
+@@ stack/hermes/SOUL.md 1 63
 
 - Ce n'est pas du code, mais un texte lu par un modèle. Il **oriente**, il ne **bloque** pas.
 - Compare chaque règle à sa vraie barrière technique :
@@ -86,8 +86,10 @@
 | Ne modifie pas `ansible/`, `stack/`, `AGENTS.md`, etc. | `check.yml` met la PR en échec |
 | Annonce un statut ADR | `check.yml` met la PR en échec s'il manque |
 | Ne pousse pas sur `main` | **Rien aujourd'hui** : il faut la protection de branche |
+| Ajoute à la liste sans lancer | **Rien** : un oubli de `--triage` démarrerait la tâche |
 | Pas de version `latest`, pas de port ouvert | **Rien** : c'est ta relecture |
 
+- La section « La todo list d'ethan » lui donne les commandes exactes pour lire et modifier ta liste. `--triage` range la ligne sans la lancer.
 - La section « Prudence » vise l'**injection de prompt** : une page web qui contiendrait de faux ordres.
 
 ## stack/hermes/skills/dev/SKILL.md

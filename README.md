@@ -68,7 +68,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
 | **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
-| **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
+| **Tâches** | Ta todo list : cocher une ligne la confie à Hermes | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **filtre-docker** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
 
@@ -114,9 +114,12 @@ Pour que les actions d'Hermes soient tracées à part, et qu'il ne puisse pas d�
 
 ## Donner des tâches depuis le téléphone
 
-L'appli **Tâches** (`apps/taches/`) affiche le tableau de tâches (Kanban) d'Hermes. Tu écris
-une tâche, il la réalise pendant ton absence, puis un second passage, avec une mémoire
-neuve, la relit avant de la terminer.
+L'appli **Tâches** (`apps/taches/`) est ta todo list. Tu écris une ligne : rien ne démarre. Tu
+**coches** la case : Hermes la réalise pendant ton absence, puis un second passage, avec une
+mémoire neuve, la relit avant de la terminer. Touche le texte d'une ligne pour la préciser.
+
+Tu peux aussi demander à Hermes, dans son chat : « ajoute à ma liste : comparer trois disques ».
+La liste est la colonne « Triage » de son tableau de tâches (Kanban). Il n'y a pas d'autre copie.
 
 **Première fois**, sur le téléphone :
 
@@ -126,10 +129,10 @@ neuve, la relit avant de la terminer.
 
 | Dans l'appli | Ce que cela veut dire | Colonne d'Hermes |
 | --- | --- | --- |
+| **À faire** | Ta liste, rien ne démarre | Triage |
 | **Hermes attend ta réponse** | Réponds, puis relance | Blocked |
 | **En cours** | Hermes réalise la tâche, ou la relit | Running, Review |
 | **En attente** | Hermes la prendra à son tour, une à la fois | Ready, Todo, Scheduled |
-| **Brouillons** | Rien ne démarre | Triage |
 | **Terminées** | Réalisées et relues | Done |
 
 L'appli n'envoie pas de notification : il faut l'ouvrir pour voir les réponses.

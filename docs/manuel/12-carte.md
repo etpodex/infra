@@ -41,7 +41,7 @@ infra/
 | Conteneur | À quoi il sert | Adresse privée |
 | --- | --- | --- |
 | `doc-du-code` | Cette page | `https://<serveur>:8444` |
-| `taches` | Donner du travail à Hermes depuis le téléphone | `https://<serveur>:8443/taches/` |
+| `taches` | Ta todo list : cocher une ligne la confie à Hermes | `https://<serveur>:8443/taches/` |
 
 ## Les services de base (dossier stack)
 

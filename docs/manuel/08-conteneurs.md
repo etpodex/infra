@@ -103,7 +103,7 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 ## apps/taches/
 
-**Rôle global** : l'appli de téléphone qui affiche le tableau de tâches d'Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
+**Rôle global** : ta todo list. Cocher une ligne la confie à Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
 
 @@ apps/taches/compose.yaml 1 31
 
@@ -111,8 +111,20 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utilisée par toutes les autres pour parler à Hermes :
 
-@@ apps/taches/site/app.js 27 45
+@@ apps/taches/site/app.js 32 50
 
 - `fetch` envoie la demande. Le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
 - Code 401 : tu n'es pas connecté, la page t'envoie vers la connexion d'Hermes.
+
+Cocher une case appelle `confier` :
+
+@@ apps/taches/site/app.js 87 102
+
+- `changer` envoie un `PATCH`, c'est-à-dire « modifie seulement ces champs ». La ligne passe de la colonne `triage` à `ready`, celle où Hermes vient chercher son travail, environ une fois par minute.
+- La liste n'existe qu'à un endroit, dans la base du tableau d'Hermes (`/srv/data/hermes`). L'appli et Hermes modifient donc toujours la même.
+- En cas d'échec, `catch` décoche la case : l'écran ne dit jamais qu'une tâche est partie si elle ne l'est pas.
+- « Annuler » remet la ligne dans la liste, même si Hermes vient de commencer.
+
+Une protection vaut pour toute la page :
+
 - Les textes écrits par l'agent sont affichés avec `textContent`, jamais comme du HTML. C'est la protection contre l'injection de script (**XSS**).
