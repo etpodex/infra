@@ -111,7 +111,7 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utilisée par toutes les autres pour parler à l'une des deux IA :
 
-@@ apps/taches/site/app.js 36 56
+@@ apps/taches/site/app.js 38 58
 
 - `ia` vaut `claude` ou `hermes`. `IAS[ia]` donne l'adresse à appeler.
 - `fetch` envoie la demande. Pour Hermes, le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
@@ -119,10 +119,11 @@ Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utili
 
 Cocher une case appelle `confier` :
 
-@@ apps/taches/site/app.js 93 112
+@@ apps/taches/site/app.js 95 115
 
 - `changer` envoie un `PATCH`, c'est-à-dire « modifie seulement ces champs ». La ligne passe de l'état `triage` à `ready`. Claude démarre 10 secondes après, Hermes dans la minute.
 - Chaque ligne n'existe qu'à un endroit : le tableau d'Hermes (`/srv/data/hermes`) ou la file de Claude (`/home/claude/taches.json`). Changer d'IA crée la ligne d'un côté et la retire de l'autre.
+- **Onglets** : chaque ligne garde le nom de son onglet dans le champ `tenant`, prévu par le tableau d'Hermes et repris par `taches.py`. Tous tes appareils voient donc les mêmes onglets. Un onglet encore vide n'existe que sur l'appareil qui l'a créé, jusqu'à sa première ligne. Hermes ne permet pas de changer le `tenant` d'une ligne : la déplacer crée une nouvelle ligne et retire l'ancienne, comme pour un changement d'IA.
 - En cas d'échec, `catch` décoche la case : l'écran ne dit jamais qu'une tâche est partie si elle ne l'est pas.
 - « Annuler » remet la ligne dans la liste, même si l'IA vient de commencer.
 

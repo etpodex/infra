@@ -30,14 +30,15 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Ce que l'appli peut demander
 
-@@ stack/claude/taches.py 86 145
+@@ stack/claude/taches.py 86 146
 
+- `tenant` : l'onglet de la ligne dans l'appli, vide pour « Principale ». Les idées proposées par Claude arrivent dans l'onglet de la tâche qui les a fait naître.
 - `PASSAGES` est la liste des changements permis. Tout le reste est refusé : on ne peut pas modifier le texte d'une tâche déjà partie.
 - `SIGTERM` demande poliment l'arrêt, `SIGKILL` l'impose 15 secondes après. Une commande déjà lancée avec `sudo` va jusqu'au bout.
 
 ### Lancer Claude
 
-@@ stack/claude/taches.py 146 184
+@@ stack/claude/taches.py 147 185
 
 - `-p` : Claude reçoit une demande, travaille, répond et s'arrête, sans fenêtre.
 - `--permission-mode auto` : un second modèle juge chaque action. `--permission-prompts none` : ce qui demanderait ton accord est refusé, au lieu d'attendre pour toujours.
@@ -45,7 +46,7 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Une tâche, puis la suivante
 
-@@ stack/claude/taches.py 185 261
+@@ stack/claude/taches.py 186 262
 
 - Limite de l'abonnement atteinte : la tâche reprend sa place, et un nouvel essai a lieu toutes les 15 minutes.
 - Un message envoyé pendant qu'il travaille est lu dès qu'il a fini : la tâche reprend toute seule.
@@ -54,7 +55,7 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Le serveur web
 
-@@ stack/claude/taches.py 262 341
+@@ stack/claude/taches.py 263 342
 
 - `127.0.0.1` : invisible du Wi-Fi et des conteneurs. Seul `tailscale serve` y accède.
 - `Tailscale-User-Login` : Tailscale ajoute ton nom à chaque demande. Sans lui, refus.

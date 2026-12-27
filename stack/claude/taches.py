@@ -90,7 +90,7 @@ def ajouter(corps, auteur="toi"):
         raise Refus("il manque un titre")
     maintenant = int(time.time())
     t = {"id": "c_" + secrets.token_hex(4), "title": titre, "body": texte(corps, "body", 20000),
-         "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
+         "tenant": texte(corps, "tenant", 40), "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
          "latest_summary": "", "started_at": None, "created_at": maintenant}
     taches[t["id"]] = t
     changer(t)
@@ -110,13 +110,14 @@ PASSAGES = {"triage": {"ready", "archived"}, "ready": {"triage", "archived"},
 
 
 def modifier(t, corps):
-    if "title" in corps or "body" in corps:
+    if "title" in corps or "body" in corps or "tenant" in corps:
         if t["status"] != "triage":
             raise Refus("cette tâche est déjà partie")
         titre = texte(corps, "title", 120) if "title" in corps else t["title"]
         if not titre:
             raise Refus("il manque un titre")
-        changer(t, title=titre, body=texte(corps, "body", 20000) if "body" in corps else t["body"])
+        changer(t, title=titre, body=texte(corps, "body", 20000) if "body" in corps else t["body"],
+                tenant=texte(corps, "tenant", 40) if "tenant" in corps else t.get("tenant", ""))
     voulu = corps.get("status")
     if voulu and voulu != t["status"]:
         if voulu not in PASSAGES[t["status"]]:
@@ -224,7 +225,7 @@ def realiser(t):
             changer(t, status="done" if reponse["etat"] == "fini" else "blocked", latest_summary=message)
         for idee in reponse["idees"][:5]:
             if idee.strip():
-                ajouter({"title": idee.strip()[:120]}, auteur="claude")
+                ajouter({"title": idee.strip()[:120], "tenant": t.get("tenant", "")}, auteur="claude")
     return 0
 
 

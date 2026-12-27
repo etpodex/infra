@@ -2,6 +2,8 @@
 // Chaque ligne appartient à l'une des deux IA. Celles d'Hermes sont dans son tableau Kanban, celles
 // de Claude dans stack/claude/taches.py, qui répond avec les mêmes mots. « À faire » est l'état
 // « triage » : rien n'y démarre seul. Cocher une ligne la passe en « ready », et l'IA la prend.
+// Les onglets séparent plusieurs todo lists. L'onglet d'une ligne est son champ « tenant », prévu
+// par le tableau d'Hermes et repris par taches.py : tous tes appareils voient les mêmes onglets.
 // Quand : chargée par index.html à chaque ouverture de la page.
 // Sécurité : les textes viennent d'un agent IA. Ils sont toujours placés avec textContent,
 // jamais innerHTML : un texte piégé s'affiche, il ne s'exécute pas.
@@ -94,8 +96,9 @@ const adresse = tache => '/tasks/' + encodeURIComponent(tache.id);
 const changer = (tache, corps) => appeler(tache.ia, adresse(tache), 'PATCH', corps);
 // « assignee » : sans agent désigné, une tâche d'Hermes attendrait pour toujours. Claude l'ignore.
 const lancer = tache => changer(tache, { status: 'ready', assignee: 'default' });
-const creer = (ia, title, body) =>
-  appeler(ia, '/tasks', 'POST', { title, body: body || '', assignee: 'default', triage: true });
+// Sans onglet, « tenant » n'est pas envoyé : la ligne va dans « Principale ».
+const creer = (ia, title, body, tenant) =>
+  appeler(ia, '/tasks', 'POST', { title, body: body || '', assignee: 'default', triage: true, ...(tenant ? { tenant } : {}) });
 
 async function confier(tache, coche) {
   coche.disabled = true;
@@ -157,6 +160,109 @@ async function lire(ia) {
   }
 }
 
+// ---------- Les onglets ----------
+const PRINCIPALE = 'Principale';
+const ongletDe = t => t.tenant || '';                 // "" : l'onglet « Principale »
+const nomOnglet = o => o || PRINCIPALE;
+// Un onglet encore vide n'existe que sur cet appareil : il apparaît partout dès sa première ligne.
+function ongletsVides() {
+  try { return JSON.parse(localStorage.getItem('onglets')) || []; } catch { return []; }
+}
+const garderVides = liste => localStorage.setItem('onglets', JSON.stringify(liste));
+let onglet = localStorage.getItem('onglet') || '';
+let onglets = [''];                                   // la liste affichée, refaite à chaque lecture
+let derniere = [];                                    // les tâches lues en dernier, pour les onglets
+
+function listerOnglets(toutes) {
+  const noms = new Set([...toutes.map(ongletDe), ...ongletsVides()]);
+  noms.delete('');
+  return ['', ...[...noms].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }))];
+}
+
+function choisirOnglet(o, avecFocus) {
+  onglet = o;
+  localStorage.setItem('onglet', o);
+  afficher();
+  if (avecFocus) document.getElementById(idOnglet(o))?.focus();
+}
+const idOnglet = o => 'onglet-' + encodeURIComponent(o || '-');
+
+function dessinerOnglets(toutes) {
+  const barre = $('#onglets [role=tablist]');
+  barre.replaceChildren(...onglets.map(o => {
+    const b = element('button', 'onglet');
+    b.type = 'button';
+    b.id = idOnglet(o);
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(o === onglet));
+    b.tabIndex = o === onglet ? 0 : -1;               // flèches gauche et droite entre les onglets
+    b.append(element('span', '', nomOnglet(o)));
+    const ici = toutes.filter(t => ongletDe(t) === o);
+    const aFaire = ici.filter(t => t.status === 'triage' && !attend(t)).length;
+    if (aFaire) b.append(element('span', 'nombre', String(aFaire)));
+    if (ici.some(attend)) {                           // une question d'une IA : visible depuis tous les onglets
+      const q = element('span', 'question', '?');
+      q.title = 'Une IA attend ta réponse';
+      b.append(q);
+    }
+    b.setAttribute('aria-label', `${nomOnglet(o)}, ${aFaire} à faire${ici.some(attend) ? ', une IA attend ta réponse' : ''}`);
+    b.addEventListener('click', () => choisirOnglet(o));
+    return b;
+  }));
+  $('#listes').setAttribute('aria-labelledby', idOnglet(onglet));
+  if (montre !== onglet) {                            // onglet choisi hors de l'écran : la barre défile jusqu'à lui
+    document.getElementById(idOnglet(onglet))?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    montre = onglet;
+  }
+}
+let montre;
+
+$('#onglets [role=tablist]').addEventListener('keydown', e => {
+  const i = onglets.indexOf(onglet);
+  const vers = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: onglets.length - 1 }[e.key];
+  if (vers === undefined) return;
+  e.preventDefault();
+  choisirOnglet(onglets[(vers + onglets.length) % onglets.length], true);
+});
+
+const fenetreOnglet = $('#creer-onglet');
+$('#nouvel-onglet').addEventListener('click', () => {
+  const f = $('form', fenetreOnglet);
+  f.reset();
+  $('.erreur', f).hidden = true;
+  fenetreOnglet.showModal();
+});
+$('form', fenetreOnglet).addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.currentTarget;
+  const nom = f.nom.value.trim().replace(/\s+/g, ' ');
+  const pareil = onglets.find(o => nomOnglet(o).localeCompare(nom, 'fr', { sensitivity: 'base' }) === 0);
+  if (pareil === undefined) {
+    if (!nom) return signaler($('.erreur', f), new Error("Donne un nom à l'onglet."));
+    garderVides([...ongletsVides(), nom]);
+    onglets = listerOnglets(derniere);
+  }
+  fenetreOnglet.close();
+  choisirOnglet(pareil ?? nom);                       // un nom déjà pris : on va simplement dans cet onglet
+  $('#ajouter').titre.focus({ preventScroll: true });
+});
+
+// Supprimer un onglet : seulement quand plus rien n'y est en cours. Les tâches terminées sont retirées.
+async function supprimerOnglet() {
+  const finies = derniere.filter(t => ongletDe(t) === onglet);
+  if (finies.some(t => t.status !== 'done')) return;
+  if (!confirm(`Supprimer l'onglet « ${onglet} »${finies.length ? ` et ses ${finies.length} tâches terminées` : ''} ?`)) return;
+  try {
+    for (const t of finies) await changer(t, { status: 'archived' });
+    garderVides(ongletsVides().filter(o => o !== onglet));
+    onglet = '';
+    localStorage.setItem('onglet', '');
+  } catch (e) {
+    signaler($('#etat'), e);
+  }
+  await rafraichir();
+}
+
 async function rafraichir() {
   const etat = $('#etat');
   const lus = await Promise.all(Object.keys(IAS).map(lire));
@@ -166,7 +272,22 @@ async function rafraichir() {
     etat.className = 'erreur';
     return;
   }
-  const toutes = lus.flatMap(l => l.taches);
+  derniere = lus.flatMap(l => l.taches);
+  afficher();
+  const actives = Object.keys(IAS).filter(ia => derniere.some(t => t.ia === ia && ['running', 'review'].includes(t.status)));
+  const absents = lus.map(l => l.absent).filter(Boolean);
+  etat.textContent = absents.join(' ') || (actives.map(ia => `${IAS[ia].nom} travaille.`).join(' ') || 'Rien en cours.');
+  etat.className = absents.length ? 'erreur' : '';
+}
+
+// Dessine les onglets et la liste de l'onglet choisi, avec les tâches déjà lues.
+function afficher() {
+  onglets = listerOnglets(derniere);
+  if (!onglets.includes(onglet)) onglet = '';        // onglet supprimé depuis un autre appareil
+  const choisi = document.activeElement.id;          // la liste est refaite : garder la place du clavier
+  dessinerOnglets(derniere);
+  $('#ajouter').titre.placeholder = `Ajouter à « ${nomOnglet(onglet)} »…`;
+  const toutes = derniere.filter(t => ongletDe(t) === onglet);
   const blocs = [];
   for (const groupe of GROUPES) {
     const aFaire = groupe.colonnes[0] === 'triage';
@@ -181,13 +302,15 @@ async function rafraichir() {
     if (!taches.length) bloc.append(element('p', 'vide', 'Rien à faire. Ajoute une ligne en bas.'));
     blocs.push(bloc);
   }
-  const choisi = document.activeElement.id;   // la liste est refaite : garder la place du clavier
+  if (onglet && toutes.every(t => t.status === 'done')) {
+    const b = element('button', 'discret', `Supprimer l'onglet « ${onglet} »`);
+    b.type = 'button';
+    b.id = 'supprimer-onglet';
+    b.addEventListener('click', supprimerOnglet);
+    blocs.push(b);
+  }
   $('#listes').replaceChildren(...blocs);
   if (choisi) document.getElementById(choisi)?.focus({ preventScroll: true });
-  const actives = Object.keys(IAS).filter(ia => toutes.some(t => t.ia === ia && ['running', 'review'].includes(t.status)));
-  const absents = lus.map(l => l.absent).filter(Boolean);
-  etat.textContent = absents.join(' ') || (actives.map(ia => `${IAS[ia].nom} travaille.`).join(' ') || 'Rien en cours.');
-  etat.className = absents.length ? 'erreur' : '';
 }
 const fin = t => t.completed_at || t.updated_at || t.created_at;
 
@@ -306,7 +429,7 @@ $('#ajouter').addEventListener('submit', async evenement => {
   const bouton = $('button', f);
   bouton.disabled = true;
   try {
-    await creer(f.ia.value, titre);
+    await creer(f.ia.value, titre, '', onglet);
     f.titre.value = '';
     await rafraichir();
   } catch (e) {
@@ -329,6 +452,8 @@ async function modifier(tache) {
   f.ia.value = modifiee.ia;
   f.details.defaultValue = modifiee.body || '';
   f.details.value = f.details.defaultValue;
+  f.onglet.replaceChildren(...onglets.map(o => new Option(nomOnglet(o), o)));
+  f.onglet.value = ongletDe(modifiee);
   $('.erreur', f).hidden = true;
   $('#modifier').showModal();
 }
@@ -348,8 +473,10 @@ $('#formulaire').addEventListener('submit', async evenement => {
       const title = f.titre.value.trim();
       if (!title) throw new Error('Écris ce qu\'il y a à faire.');
       const details = f.details.value.trim();
-      if (f.ia.value !== tache.ia) {   // changer d'IA : la ligne passe d'un tableau à l'autre
-        const neuve = { ...(await creer(f.ia.value, title, details)).task, ia: f.ia.value };
+      const vers = f.onglet.value;
+      // Changer d'IA, ou d'onglet chez Hermes (son tableau ne le permet pas) : nouvelle ligne, l'ancienne est retirée.
+      if (f.ia.value !== tache.ia || (vers !== ongletDe(tache) && tache.ia === 'hermes')) {
+        const neuve = { ...(await creer(f.ia.value, title, details, vers)).task, ia: f.ia.value };
         await changer(tache, { status: 'archived' });
         modifiee = tache = neuve;
       } else {
@@ -357,6 +484,7 @@ $('#formulaire').addEventListener('submit', async evenement => {
         const corps = {};
         if (title !== tache.title) corps.title = title;
         if (f.details.value !== f.details.defaultValue) corps.body = details;
+        if (vers !== ongletDe(tache)) corps.tenant = vers;
         if (Object.keys(corps).length) await changer(tache, corps);
       }
       if (choix === 'lancer') {
