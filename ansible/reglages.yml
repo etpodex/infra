@@ -1,0 +1,22 @@
+# Les réglages que tu peux changer. Lus par installer.yml avant la première étape.
+#
+# Tes réponses à install.sh n'y sont pas, car ce dépôt est public. Elles sont sur le serveur,
+# dans /etc/infra/local-vars.yml : server_type, server_fqdn, infra_admin_user,
+# base_ssh_public_open et ssh_password_auth.
+
+nom_du_serveur: vps
+fuseau_horaire: Europe/Paris
+swap_en_mo: 2048
+
+# Dossiers de stack/ à lancer, dans cet ordre
+services_de_base: [dashboard, bouton, hermes]
+
+# Compétences d'Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.
+hermes_competences: [dev, gardien]
+# Installer ECC : des agents et commandes en plus pour Claude Code (code tiers)
+hermes_ecc: true
+
+# Dossier du dépôt sur le serveur : celui qui contient ansible/
+depot: "{{ playbook_dir | dirname }}"
+# Numéro de l'utilisateur « hermes » dans son conteneur, imposé par l'image officielle
+hermes_uid: "10000"

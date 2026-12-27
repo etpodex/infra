@@ -167,9 +167,9 @@ sudo ./install.sh                                # installe tout (voir README)
 ```
 
 `install.sh` détecte tout seul qu'il tourne sur un **vrai PC** (`systemd-detect-virt`)
-et active le rôle Ansible `homelab` en plus du reste :
+et ajoute l'étape `ansible/03-pc-toujours-allume.yml` :
 
-| Réglage du rôle `homelab` | Pourquoi |
+| Réglage | Pourquoi |
 | --- | --- |
 | veille et hibernation interdites | un serveur qui s'endort ne répond plus |
 | fermer l'écran d'un portable ne fait rien | on peut le ranger écran fermé |

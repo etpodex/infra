@@ -2,7 +2,7 @@
 
 **En schéma** : [le trajet d'un clic](#schema-clic).
 
-Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur ton PC.
+Trois petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/infra-sync.sh
 
@@ -13,7 +13,7 @@ Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur 
 @@ scripts/infra-sync.sh 1 13
 
 - `${1:?message}` : le 1er argument est **obligatoire**. S'il manque, Bash affiche le message et s'arrête.
-- C'est le service systemd qui fournit cet argument (voir le chapitre sur le rôle `synchro`).
+- C'est le service systemd qui fournit cet argument (`ansible/10-bouton-synchroniser.yml`).
 
 ### Lignes 15 à 19 : git sous ton nom
 
@@ -82,12 +82,3 @@ Quatre petits programmes dans `scripts/`. Trois tournent sur le serveur, un sur 
 - `2>/dev/null || true` : ignore l'erreur si la sonnette n'existe pas. Sans `|| true`, `set -e` arrêterait le script.
 - La boucle `for dossier in /opt/infra/apps/* …` parcourt chaque projet. `docker compose down` supprime conteneurs et réseaux du projet, pas les dossiers de `/srv/data`.
 - `tailscale serve reset` retire les adresses HTTPS. Le serveur reste dans ton réseau Tailscale, donc SSH continue de marcher.
-
-## scripts/chiffrer-secret.sh
-
-**Rôle global** : chiffrer un fichier de secrets avant de le mettre dans Git. **Quand** : à la main, sur ton PC, en mode `ci` seulement. Tu ne t'en sers pas aujourd'hui.
-
-@@ scripts/chiffrer-secret.sh 1 17
-
-- `grep -q '^sops_'` cherche la signature de SOPS sans rien afficher. Déjà chiffré ? On sort avec succès, sans chiffrer deux fois.
-- `--in-place` remplace le fichier en clair par sa version chiffrée. La clé utilisée vient de `.sops.yaml`.

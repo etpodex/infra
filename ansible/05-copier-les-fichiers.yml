@@ -1,0 +1,71 @@
+# Étape 5 : rendre /opt/infra identique au dépôt, puis y ajouter les secrets.
+- name: Créer les dossiers, chacun avec son propriétaire
+  ansible.builtin.file:
+    path: "{{ item.dossier }}"
+    state: directory
+    owner: "{{ item.a }}"
+    group: "{{ item.a }}"
+    mode: "{{ item.droits }}"
+  loop:
+    - { dossier: /opt/infra, a: root, droits: "0750" }
+    - { dossier: /srv/data, a: root, droits: "0750" }
+    - { dossier: /srv/data/hermes, a: "{{ hermes_uid }}", droits: "0700" }
+    - { dossier: /srv/data/hermes/claude, a: "{{ hermes_uid }}", droits: "0700" }
+    - { dossier: /srv/data/hermes/projets, a: "{{ hermes_uid }}", droits: "0700" }
+    - { dossier: /srv/data/hermes/skills, a: "{{ hermes_uid }}", droits: "0700" }
+    - { dossier: /srv/data/bouton, a: "65534", droits: "0700" }     # le bouton écrit ici
+    - { dossier: /var/lib/infra-sync, a: root, droits: "0755" }     # le bouton lit ici
+  loop_control:
+    label: "{{ item.dossier }}"
+
+- name: Lister les applis installées
+  ansible.builtin.find:
+    paths: /opt/infra/apps
+    patterns: compose.yaml
+    recurse: true
+    depth: 2
+  register: applis_installees
+
+- name: Arrêter les applis supprimées du dépôt
+  community.docker.docker_compose_v2:
+    project_src: "{{ item.path | dirname }}"
+    state: absent
+  loop: "{{ applis_installees.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: item.path | replace('/opt/infra', depot) is not file
+
+- name: Copier stack/ et apps/, et effacer ce qui n'est plus dans le dépôt
+  ansible.posix.synchronize:
+    src: "{{ depot }}/{{ item }}/"
+    dest: "/opt/infra/{{ item }}/"
+    delete: true
+    rsync_opts: ["--exclude=.env"]   # ne pas effacer les secrets
+  loop: [stack, apps]
+
+- name: Lister les secrets
+  ansible.builtin.find:
+    paths: [/etc/infra/secrets/stack, /etc/infra/secrets/apps]
+    patterns: "*.env"
+  register: secrets
+
+# Exemple : /etc/infra/secrets/apps/meteo.env devient /opt/infra/apps/meteo/.env
+- name: Donner à chaque service son secret
+  ansible.builtin.copy:
+    src: "{{ item.path }}"
+    dest: "{{ dossier }}/.env"
+    remote_src: true
+    mode: "0600"
+  vars:
+    dossier: "{{ item.path | replace('/etc/infra/secrets', '/opt/infra') | splitext | first }}"
+  loop: "{{ secrets.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: dossier is directory   # ignorer le secret d'une appli supprimée
+
+- name: Écrire l'adresse du serveur, utilisée par les compose.yaml
+  ansible.builtin.copy:
+    dest: /opt/infra/common.env
+    content: |
+      SERVER_FQDN={{ server_fqdn }}
+    mode: "0644"

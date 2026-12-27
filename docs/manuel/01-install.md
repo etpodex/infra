@@ -12,10 +12,10 @@ L'idée à garder en tête : `install.sh` ne configure presque rien lui-même. I
 | 83 à 104 | 1. Vérifier le système | oui |
 | 109 à 129 | 2. Installer Ansible | oui |
 | 131 à 158 | 3. Tailscale | non |
-| 160 à 246 | 4. Questions et secrets | non |
-| 248 à 256 | 5. Lancer Ansible | oui, puis le script s'arrête |
-| 260 à 279 | 6. Connecter Claude | non |
-| 281 à 300 | 7. Résumé | non |
+| 160 à 235 | 4. Questions et secrets | non |
+| 237 à 248 | 5. Lancer Ansible | oui, puis le script s'arrête |
+| 250 à 269 | 6. Connecter Claude | non |
+| 271 à 290 | 7. Résumé | non |
 
 ## Préparation
 
@@ -60,7 +60,7 @@ L'idée à garder en tête : `install.sh` ne configure presque rien lui-même. I
 
 ### Lignes 61 à 73 : `demander`, poser une question
 
-**Nature du bloc : définition d'une fonction.** Aucune question n'est posée ici, Bash mémorise seulement la recette. La fonction est appelée 6 fois plus loin, une fois par paramètre et sans boucle : lignes 146, 179, 180, 182, 185 et 229. Exemple d'appel :
+**Nature du bloc : définition d'une fonction.** Aucune question n'est posée ici, Bash mémorise seulement la recette. La fonction est appelée 5 fois plus loin, une fois par paramètre et sans boucle : lignes 146, 177, 178, 180 et 221. Exemple d'appel :
 
 ```bash
 demander GITHUB_TOKEN "Jeton GitHub du robot" secret
@@ -80,7 +80,7 @@ Le code de la fonction :
 
 ### Lignes 75 à 78 : `lire_env`, relire un ancien secret
 
-**Nature du bloc : définition d'une fonction.** Elle est appelée à l'étape 4, lignes 169 à 175, une fois par ancienne réponse à retrouver. Exemple d'appel : `lire_env "$HERMES_ENV" GITHUB_TOKEN`, où `$1` est le fichier et `$2` le nom à chercher.
+**Nature du bloc : définition d'une fonction.** Elle est appelée à l'étape 4, lignes 168 à 173, une fois par ancienne réponse à retrouver. Exemple d'appel : `lire_env "$HERMES_ENV" GITHUB_TOKEN`, où `$1` est le fichier et `$2` le nom à chercher.
 
 @@ install.sh 75 78
 
@@ -122,7 +122,7 @@ Le code de la fonction :
 
 @@ install.sh 124 129
 
-- `ansible-galaxy` installe les modules supplémentaires listés dans `requirements.yml`. Cette ligne tourne aussi avec `--apply`.
+- `ansible-galaxy` installe les modules supplémentaires listés dans `ansible/modules.yml`. Cette ligne tourne aussi avec `--apply`.
 - `mkdir -p` crée les dossiers parents et ne se plaint pas s'ils existent.
 - `chmod 700` : root peut lire, écrire et entrer. Les autres, rien. C'est le **Need to Know**.
 
@@ -132,7 +132,7 @@ Le code de la fonction :
 
 @@ install.sh 131 140
 
-- Le `if` de la ligne 131 englobe les étapes 3 et 4, jusqu'à la ligne 246. Avec `--apply`, on saute tout.
+- Le `if` de la ligne 131 englobe les étapes 3 et 4, jusqu'à la ligne 235. Avec `--apply`, on saute tout.
 - `command -v tailscale` vérifie que la commande existe.
 - `curl … | sh` exécute un script venu d'Internet. C'est la méthode officielle de Tailscale, mais retiens le réflexe : on ne fait ça qu'avec une source de confiance, en HTTPS. `-f` fait échouer curl sur une erreur 404 au lieu d'exécuter une page d'erreur.
 - `systemctl enable --now` : démarre maintenant **et** à chaque démarrage.
@@ -154,63 +154,64 @@ Le code de la fonction :
 
 ## Étape 4 : questions et secrets (installation seulement)
 
-### Lignes 160 à 175 : retrouver les anciennes réponses
+### Lignes 160 à 173 : retrouver les anciennes réponses
 
-@@ install.sh 160 175
+@@ install.sh 160 173
 
 - `: "${VAR:=valeur}"` est un idiome Bash. `:` ne fait rien, mais `:=` affecte la valeur si `VAR` est vide.
 - Conséquence sans `--reconfigure` : les jetons déjà donnés sont relus, et `demander` ne pose que les questions restées **vides**.
 - **Piège** : avec `--reconfigure`, les anciens jetons ne sont **pas** relus. Appuyer sur Entrée les **efface**. Pour ajouter un seul jeton, lance plutôt `sudo ./install.sh` sans option.
 
-### Lignes 177 à 189 : les questions
+### Lignes 175 à 184 : les questions
 
-@@ install.sh 177 189
+@@ install.sh 175 184
 
 - Le mot `secret` en 3e argument active la frappe cachée.
 - `[[ -n "$X" ]] || X=…` : « si X est rempli, ne fais rien, sinon génère-le ». Ton mot de passe d'interface est donc créé une fois et gardé ensuite, même avec `--reconfigure`.
 - `openssl rand -base64 18` tire 18 octets au hasard. `tr -d '/+='` enlève les caractères pénibles à recopier.
 
-### Lignes 191 à 206 : écrire les secrets
+### Lignes 186 à 198 : écrire les secrets
 
-@@ install.sh 191 206
+@@ install.sh 186 198
 
 - Les parenthèses `( … )` ouvrent un **sous-shell** : le `umask 077` ne vaut qu'à l'intérieur.
 - `umask 077` retire tous les droits au groupe et aux autres. Le fichier **naît** en 600, sans instant où il serait lisible.
 - `cat > fichier <<EOF … EOF` est un *heredoc* : tout le texte est écrit dans le fichier, variables remplacées.
 
-### Lignes 208 à 231 : ne pas s'enfermer dehors
+### Lignes 200 à 223 : ne pas s'enfermer dehors
 
-@@ install.sh 208 231
+@@ install.sh 200 223
 
 - `getent passwd … | cut -d: -f6` donne le dossier personnel (6e champ, séparé par `:`).
 - `-s` : le fichier existe **et** n'est pas vide. Sans clé SSH, le mot de passe reste permis. Dès qu'une clé est là, il est coupé.
 - Le script vérifie qu'une clé existe, pas que **tu** possèdes la bonne. C'est ce qui t'est arrivé avec les deux profils Windows.
-- Ligne 218 : sans `--reconfigure`, on relit l'ancien choix dans `local-vars.yml`.
+- Ligne 210 : sans `--reconfigure`, on relit l'ancien choix dans `local-vars.yml`.
 - **Piège** : seule la réponse exacte `oui` ferme le port. Entrée, `Oui` ou `o` le rouvrent.
 
-### Lignes 233 à 246 : écrire `local-vars.yml`
+### Lignes 225 à 235 : écrire `local-vars.yml`
 
-@@ install.sh 233 246
+@@ install.sh 225 235
 
 - C'est le **pont** entre Bash et Ansible : chaque ligne devient une variable Ansible.
 - `$(date '+%F %T')` met la date dans l'en-tête, pratique pour savoir quand la config a changé.
 
 ## Étapes 5 à 7
 
-### Lignes 248 à 258 : lancer Ansible
+### Lignes 237 à 248 : lancer Ansible
 
-@@ install.sh 248 258
+@@ install.sh 237 248
 
-- Le test de la ligne 248 protège `--apply` : sans `local-vars.yml`, rien n'a encore été installé.
-- `ANSIBLE_CONFIG=… commande` définit la variable pour cette seule commande.
-- `-i` choisit l'inventaire, `-e "@fichier"` charge des variables avec la **priorité maximale**.
+- Le test de la ligne 237 protège `--apply` : sans `local-vars.yml`, rien n'a encore été installé.
+- `ANSIBLE_…=… commande` règle Ansible pour cette seule commande.
+- `--inventory localhost,` : la machine à configurer est celle-ci. La virgule dit « voici la liste », et non un nom de fichier.
+- `--extra-vars "@fichier"` charge tes réponses avec la **priorité maximale**.
 - `[[ … ]] && exit 0` : en mode `--apply`, le travail est terminé ici.
 
-### Lignes 260 à 279 : connecter Claude
+### Lignes 250 à 269 : connecter Claude
 
-**Nature du bloc : définition d'une fonction, puis une condition qui l'utilise.** `claude_dans_hermes` est définie aux lignes 266 à 270. Le `if` juste en dessous l'appelle ligne 271 pour savoir si Claude est connecté, et ligne 276 pour lancer la connexion.
+**Nature du bloc : définition d'une fonction, puis une condition qui l'utilise.** `claude_dans_hermes` est définie aux lignes 256 à 260. Le `if` juste en dessous l'appelle ligne 261 pour savoir si Claude est connecté, et ligne 266 pour lancer la connexion.
 
-@@ install.sh 260 279
+@@ install.sh 250 269
 
 - `opts=()` est un **tableau** vide. `"${opts[@]}"` se déplie en zéro ou plusieurs arguments propres.
 - `shift` retire le premier argument : `-it` part vers `docker exec`, le reste va à `claude`. Mélanger les deux était le bug de la PR #5 (`No such container: auth`).
@@ -218,9 +219,9 @@ Le code de la fonction :
 - La logique : déjà connecté ? Sinon, y a-t-il un humain devant (`-t 0`) ? Sinon, message pour plus tard.
 - `|| alerte` : un login raté ne fait pas échouer toute l'installation.
 
-### Lignes 281 à 300 : le résumé
+### Lignes 271 à 290 : le résumé
 
-@@ install.sh 281 300
+@@ install.sh 271 290
 
 - `SERVER_FQDN` est relu depuis le fichier avec `sed`, puis inséré dans le texte du heredoc.
 - Le mot de passe n'est **pas** affiché, seulement la commande pour le lire. Il ne traîne donc pas dans l'historique du terminal.

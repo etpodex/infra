@@ -1,10 +1,10 @@
-# Tableau de bord, TSDProxy, Traefik et applis
+# Tableau de bord, bouton et applis
 
 **En schéma** : [conteneur et volume](#schema-conteneur).
 
 ## stack/dashboard/compose.yaml
 
-**Rôle global** : trois conteneurs d'observation. **Quand** : premier projet lancé par le rôle `stack`.
+**Rôle global** : trois conteneurs d'observation. **Quand** : premier projet lancé par Ansible.
 
 ### Lignes 1 à 20 : socket-proxy
 
@@ -15,21 +15,21 @@
 - Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est `POST: 0` qui protège.
 - `privileged: true` est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.
 
-### Lignes 22 à 42 : Homepage
+### Lignes 22 à 37 : Homepage
 
-@@ stack/dashboard/compose.yaml 22 42
+@@ stack/dashboard/compose.yaml 22 37
 
 - `depends_on` règle l'ordre de démarrage, sans attendre que l'autre soit vraiment prêt.
 - `HOMEPAGE_ALLOWED_HOSTS` : la page refuse un nom d'hôte inconnu. Une adresse absente de cette liste donne une erreur.
 - `${SERVER_FQDN:-vps.example.ts.net}` : la valeur de `common.env`, ou un exemple si elle manque.
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
 
-### Lignes 44 à 69 : Dozzle
+### Lignes 39 à 61 : Dozzle
 
-@@ stack/dashboard/compose.yaml 44 69
+@@ stack/dashboard/compose.yaml 39 61
 
 - `tcp://socket-proxy:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
-- Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage et TSDProxy viennent lire.
+- Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
 ## stack/bouton/
 
@@ -81,18 +81,17 @@
 
 ## apps/hello/compose.yaml
 
-**Rôle global** : l'appli de test, et le modèle à copier. **Quand** : lancée par le rôle `stack`, après le socle.
+**Rôle global** : l'appli de test, et le modèle à copier. **Quand** : lancée par Ansible, après les services de base.
 
-@@ apps/hello/compose.yaml 1 28
+@@ apps/hello/compose.yaml 1 25
 
 - Pas de `container_name` : Compose invente `hello-hello-1` (projet, service, numéro).
 - `read_only: true` : un attaquant ne peut pas écrire de fichier dans le conteneur.
-- `tsdproxy.port.1: "443/https:80/http"` se lit « reçoit en HTTPS sur 443, transmet en HTTP au port 80 ».
-- **Chez toi, la carte Hello mène à une adresse qui n'existe pas** : `https://hello.…` est créée par TSDProxy, qui est arrêté faute de clé. Le conteneur, lui, tourne bien.
+- La carte Hello n'a pas de lien : l'appli n'a pas d'adresse. Les deux dernières lignes de commentaire disent comment lui en donner une.
 
 ## apps/doc/compose.yaml
 
-**Rôle global** : la doc que tu es en train de lire. **Quand** : lancée par le rôle `stack`, comme toutes les applis.
+**Rôle global** : la doc que tu es en train de lire. **Quand** : lancée par Ansible, comme toutes les applis.
 
 @@ apps/doc/compose.yaml 1 27
 
@@ -102,7 +101,7 @@
 
 ## apps/taches/
 
-**Rôle global** : l'appli de téléphone qui affiche le tableau de tâches d'Hermes. **Quand** : le conteneur est lancé par le rôle `stack` ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
+**Rôle global** : l'appli de téléphone qui affiche le tableau de tâches d'Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
 
 @@ apps/taches/compose.yaml 1 30
 
@@ -115,27 +114,3 @@ Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utili
 - `fetch` envoie la demande. Le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
 - Code 401 : tu n'es pas connecté, la page t'envoie vers la connexion d'Hermes.
 - Les textes écrits par l'agent sont affichés avec `textContent`, jamais comme du HTML. C'est la protection contre l'injection de script (**XSS**).
-
-## stack/tsdproxy/
-
-**Rôle global** : donner une adresse Tailscale à chaque appli. **Quand** : seulement si une clé `tag:apps` a été fournie. Arrêté chez toi.
-
-@@ stack/tsdproxy/compose.yaml 1 23
-
-- Il rejoint **tous** les réseaux, car il doit pouvoir joindre chaque conteneur. C'est donc un point sensible.
-
-@@ stack/tsdproxy/tsdproxy.yaml 1 25
-
-- `host` : il découvre les conteneurs en passant par socket-proxy, comme Homepage.
-- `authKeyFile: /data/authkey` est le fichier écrit par le rôle `stack` dans `/srv/data/tsdproxy/`. Les commentaires qui parlent du `.env` sont imprécis : c'est ce fichier qui compte.
-
-## stack/traefik/compose.yaml
-
-**Rôle global** : rendre une appli publique sur Internet. **Quand** : seulement si `public_apps: true`. Arrêté chez toi.
-
-@@ stack/traefik/compose.yaml 1 29
-
-- `command` est une liste d'options données au programme.
-- Tout ce qui arrive sur le port 80 est redirigé vers 443, donc vers HTTPS.
-- Ici `ports: "80:80"` n'a **pas** de `127.0.0.1` : le but est justement d'être visible de l'extérieur.
-- `acme.tlschallenge` : Let's Encrypt vérifie que tu contrôles le nom, puis délivre le certificat.

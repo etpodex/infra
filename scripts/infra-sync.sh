@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # infra-sync : le serveur va chercher lui-même les changements sur GitHub (GitOps "pull").
 # Quand : à chaque clic sur « Synchroniser » dans le tableau de bord. Le bouton écrit un
-#         fichier, surveillé par infra-sync.path (rôle Ansible "synchro").
+#         fichier, surveillé par infra-sync.path (ansible/10-bouton-synchroniser.yml).
 #         À la main : sudo systemctl start infra-sync
 #
 # Pourquoi "pull" plutôt que "push" depuis GitHub Actions :

@@ -16,14 +16,14 @@ permissions:
 jobs:
   acl:
     # Désactivé tant que la variable TAILSCALE_GITOPS n'est pas "true"
-    # (il faut d'abord créer le client OAuth "policy_file", voir README)
+    # (il faut d'abord créer, dans Tailscale, un client OAuth avec le droit "policy_file")
     if: github.actor == 'etpodex' && vars.TAILSCALE_GITOPS == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: tailscale/gitops-acl-action@v1   # [À VÉRIFIER] version
         with:
-          # Client OAuth distinct de celui du déploiement, avec le droit "policy_file"
+          # Client OAuth avec le seul droit "policy_file"
           oauth-client-id: ${{ secrets.TS_ACL_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_ACL_OAUTH_SECRET }}
           tailnet: "-"                          # "-" = ton réseau par défaut
