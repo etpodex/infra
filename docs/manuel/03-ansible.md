@@ -545,22 +545,22 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 ### Installer Claude Code
 
-@@ ansible/serveur/claude.yml 1 14
+@@ ansible/serveur/claude.yml 1 17
 
-- **Effet** : ajoute le dépôt d'Anthropic à `apt`, puis installe la commande `claude`. `signed_by` : `apt` refuse un paquet qui n'est pas signé avec cette clé.
+- **Effet** : ajoute le dépôt d'Anthropic à `apt`, puis installe la commande `claude` et deux outils pour elle : `gh` (les PR GitHub) et `pandoc` (ce manuel). `signed_by` : `apt` refuse un paquet qui n'est pas signé avec cette clé.
 - **À savoir** : le canal `stable` a environ une semaine de retard sur la dernière version, pour éviter les gros défauts. Les mises à jour arrivent avec celles du système, à chaque clic.
 - **Vérifier** : `claude --version`
 
 ### Son compte et ses dossiers
 
-@@ ansible/serveur/claude.yml 16 30
+@@ ansible/serveur/claude.yml 19 33
 
 - **Effet** : crée l'utilisateur Linux `claude`. Un mot de passe `!` n'est le résultat d'aucune saisie possible, et SSH n'accepte que ton compte : personne ne peut se connecter sous ce nom.
 - `0700` : lui seul, et root, lisent son dossier. Ta connexion Claude y est rangée.
 
 ### Ses droits
 
-@@ ansible/serveur/claude.yml 32 38
+@@ ansible/serveur/claude.yml 35 41
 
 - **Effet** : écrit une règle `sudo`. Elle se lit « le compte claude, sur toute machine, peut agir comme root, sans mot de passe, pour : tout ». Avec `claude_administrateur: false`, « tout » devient une seule commande, lancer la sauvegarde.
 - `validate` fait vérifier le fichier par `visudo` avant de le poser. Une faute ici bloquerait `sudo` pour toi aussi.
@@ -568,20 +568,20 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 ### Ses fichiers
 
-@@ ansible/serveur/claude.yml 40 57
+@@ ansible/serveur/claude.yml 43 60
 
 - **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#c6-claude-sur-le-serveur). Ils appartiennent à root.
 
 ### Son service
 
-@@ ansible/serveur/claude.yml 59 84
+@@ ansible/serveur/claude.yml 62 87
 
 - **Effet** : garde `taches.py` en marche en permanence, sous le compte `claude`.
 - `ConditionPathExists=!…` : le `!` veut dire « n'existe pas ». Tant que `/etc/infra/claude-coupe` est là, le service ne démarre pas, même après un clic sur « Installer ».
 - `EnvironmentFile=-…` : lit un secret s'il existe. Le `-` évite une erreur s'il manque.
 - `Restart=always` : relancé 5 secondes après un plantage.
 
-@@ ansible/serveur/claude.yml 86 93
+@@ ansible/serveur/claude.yml 89 96
 
 - **Effet** : applique les changements, puis démarre ou arrête selon `reglages.yml`.
 - **Vérifier** : `systemctl status claude-taches`

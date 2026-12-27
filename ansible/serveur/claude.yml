@@ -8,9 +8,12 @@
     components: main
     signed_by: https://downloads.claude.ai/keys/claude-code.asc
 
-- name: Installer Claude Code
+- name: Installer Claude Code et ses outils
   ansible.builtin.apt:
-    name: claude-code
+    name:
+      - claude-code
+      - gh       # ouvrir et suivre une PR
+      - pandoc   # reconstruire le manuel
     update_cache: true
 
 - name: Créer son compte, sans mot de passe

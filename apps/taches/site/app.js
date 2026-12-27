@@ -3,7 +3,8 @@
 // de Claude dans stack/claude/taches.py, qui répond avec les mêmes mots. « À faire » est l'état
 // « triage » : rien n'y démarre seul. Cocher une ligne la passe en « ready », et l'IA la prend.
 // Les onglets séparent plusieurs todo lists. L'onglet d'une ligne est son champ « tenant », prévu
-// par le tableau d'Hermes et repris par taches.py : tous tes appareils voient les mêmes onglets.
+// par le tableau d'Hermes et repris par taches.py. Ce champ ne change plus ensuite : renommer un onglet
+// change seulement le nom affiché, gardé par taches.py. Tous tes appareils voient les mêmes onglets.
 // Quand : chargée par index.html à chaque ouverture de la page.
 // Sécurité : les textes viennent d'un agent IA. Ils sont toujours placés avec textContent,
 // jamais innerHTML : un texte piégé s'affiche, il ne s'exécute pas.
@@ -151,6 +152,7 @@ async function lire(ia) {
   const { nom } = IAS[ia];
   try {
     const recu = await appeler(ia, ia === 'hermes' ? '/board' : '/tasks');
+    if (recu.onglets) noms = recu.onglets;
     const taches = recu.tasks || recu.columns.flatMap(c => c.tasks);
     const absent = recu.connecte === false && 'Claude n\'est pas encore connecté : sudo ./scripts/claude-serveur.sh connecter';
     return { taches: taches.map(t => ({ ...t, ia })), absent };
@@ -163,20 +165,17 @@ async function lire(ia) {
 // ---------- Les onglets ----------
 const PRINCIPALE = 'Principale';
 const ongletDe = t => t.tenant || '';                 // "" : l'onglet « Principale »
-const nomOnglet = o => o || PRINCIPALE;
-// Un onglet encore vide n'existe que sur cet appareil : il apparaît partout dès sa première ligne.
-function ongletsVides() {
-  try { return JSON.parse(localStorage.getItem('onglets')) || []; } catch { return []; }
-}
-const garderVides = liste => localStorage.setItem('onglets', JSON.stringify(liste));
+let noms = {};                                        // onglet -> nom affiché, donné par taches.py
+const nomOnglet = o => noms[o] || o || PRINCIPALE;
+const nommer = (cle, nom) => appeler('claude', '/onglets', 'POST', { cle, nom });
 let onglet = localStorage.getItem('onglet') || '';
 let onglets = [''];                                   // la liste affichée, refaite à chaque lecture
 let derniere = [];                                    // les tâches lues en dernier, pour les onglets
 
 function listerOnglets(toutes) {
-  const noms = new Set([...toutes.map(ongletDe), ...ongletsVides()]);
-  noms.delete('');
-  return ['', ...[...noms].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }))];
+  const cles = new Set([...toutes.map(ongletDe), ...Object.keys(noms)]);
+  cles.delete('');
+  return ['', ...[...cles].sort((a, b) => nomOnglet(a).localeCompare(nomOnglet(b), 'fr', { sensitivity: 'base' }))];
 }
 
 function choisirOnglet(o, avecFocus) {
@@ -225,36 +224,57 @@ $('#onglets [role=tablist]').addEventListener('keydown', e => {
   choisirOnglet(onglets[(vers + onglets.length) % onglets.length], true);
 });
 
-const fenetreOnglet = $('#creer-onglet');
-$('#nouvel-onglet').addEventListener('click', () => {
+const fenetreOnglet = $('#nom-onglet');
+let renomme;                                          // l'onglet à renommer, ou null pour en créer un
+function demanderNom(o) {
+  renomme = o;
   const f = $('form', fenetreOnglet);
-  f.reset();
+  $('h2', f).textContent = o === null ? 'Nouvel onglet' : `Renommer « ${nomOnglet(o)} »`;
+  $('.principal', f).textContent = o === null ? 'Créer' : 'Renommer';
+  f.nom.value = o === null ? '' : nomOnglet(o);
   $('.erreur', f).hidden = true;
   fenetreOnglet.showModal();
-});
-$('form', fenetreOnglet).addEventListener('submit', e => {
+  f.nom.select();
+}
+$('#nouvel-onglet').addEventListener('click', () => demanderNom(null));
+$('#renommer-onglet').addEventListener('click', () => demanderNom(onglet));
+$('form', fenetreOnglet).addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.currentTarget;
+  const bouton = $('.principal', f);
+  const cible = renomme;
   const nom = f.nom.value.trim().replace(/\s+/g, ' ');
-  const pareil = onglets.find(o => nomOnglet(o).localeCompare(nom, 'fr', { sensitivity: 'base' }) === 0);
-  if (pareil === undefined) {
-    if (!nom) return signaler($('.erreur', f), new Error("Donne un nom à l'onglet."));
-    garderVides([...ongletsVides(), nom]);
-    onglets = listerOnglets(derniere);
+  bouton.disabled = true;
+  try {
+    if (!nom) throw new Error("Donne un nom à l'onglet.");
+    const pareil = onglets.find(o => o !== cible && nomOnglet(o).localeCompare(nom, 'fr', { sensitivity: 'base' }) === 0);
+    if (pareil !== undefined && cible !== null) throw new Error('Un autre onglet porte déjà ce nom.');
+    let o = cible ?? pareil;                          // créer un nom déjà pris : on va simplement dans cet onglet
+    if (pareil === undefined) {
+      // Un ancien onglet renommé a pu garder ce mot comme clé : en prendre une autre.
+      o ??= onglets.includes(nom) ? `${nom} ${Date.now().toString(36)}` : nom;
+      await nommer(o, nom);
+      noms[o] = nom;
+    }
+    fenetreOnglet.close();
+    choisirOnglet(o);
+    if (cible === null) $('#ajouter').titre.focus({ preventScroll: true });
+  } catch (erreur) {
+    signaler($('.erreur', f), erreur);
+  } finally {
+    bouton.disabled = false;
   }
-  fenetreOnglet.close();
-  choisirOnglet(pareil ?? nom);                       // un nom déjà pris : on va simplement dans cet onglet
-  $('#ajouter').titre.focus({ preventScroll: true });
 });
 
 // Supprimer un onglet : seulement quand plus rien n'y est en cours. Les tâches terminées sont retirées.
 async function supprimerOnglet() {
   const finies = derniere.filter(t => ongletDe(t) === onglet);
   if (finies.some(t => t.status !== 'done')) return;
-  if (!confirm(`Supprimer l'onglet « ${onglet} »${finies.length ? ` et ses ${finies.length} tâches terminées` : ''} ?`)) return;
+  if (!confirm(`Supprimer l'onglet « ${nomOnglet(onglet)} »${finies.length ? ` et ses ${finies.length} tâches terminées` : ''} ?`)) return;
   try {
     for (const t of finies) await changer(t, { status: 'archived' });
-    garderVides(ongletsVides().filter(o => o !== onglet));
+    await nommer(onglet, '');
+    delete noms[onglet];
     onglet = '';
     localStorage.setItem('onglet', '');
   } catch (e) {
@@ -286,6 +306,7 @@ function afficher() {
   if (!onglets.includes(onglet)) onglet = '';        // onglet supprimé depuis un autre appareil
   const choisi = document.activeElement.id;          // la liste est refaite : garder la place du clavier
   dessinerOnglets(derniere);
+  $('#renommer-onglet').setAttribute('aria-label', `Renommer l'onglet « ${nomOnglet(onglet)} »`);
   $('#ajouter').titre.placeholder = `Ajouter à « ${nomOnglet(onglet)} »…`;
   const toutes = derniere.filter(t => ongletDe(t) === onglet);
   const blocs = [];
@@ -303,7 +324,7 @@ function afficher() {
     blocs.push(bloc);
   }
   if (onglet && toutes.every(t => t.status === 'done')) {
-    const b = element('button', 'discret', `Supprimer l'onglet « ${onglet} »`);
+    const b = element('button', 'discret', `Supprimer l'onglet « ${nomOnglet(onglet)} »`);
     b.type = 'button';
     b.id = 'supprimer-onglet';
     b.addEventListener('click', supprimerOnglet);

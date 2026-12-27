@@ -21,6 +21,7 @@
 <!-- Les onglets : une todo list par onglet, comme les sections d'un carnet. -->
 <nav id="onglets" aria-label="Mes listes">
   <div role="tablist" aria-label="Mes listes"></div>
+  <button type="button" id="renommer-onglet" class="second" title="Renommer l'onglet">✎</button>
   <button type="button" id="nouvel-onglet" class="second" aria-label="Nouvel onglet" title="Nouvel onglet">+</button>
 </nav>
 <main id="listes" role="tabpanel" tabindex="-1"></main>
@@ -68,7 +69,7 @@
   <div id="d-actions"></div>
   <button class="discret" type="button" data-fermer>Fermer</button>
 </dialog>
-<dialog id="creer-onglet" aria-labelledby="o-titre">
+<dialog id="nom-onglet" aria-labelledby="o-titre">
   <form>
     <h2 id="o-titre">Nouvel onglet</h2>
     <label>Nom

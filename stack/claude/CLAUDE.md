@@ -41,9 +41,11 @@ Le serveur est décrit par le dépôt public `etpodex/infra`. À chaque clic sur
 ses fichiers : un réglage fait à la main peut donc disparaître.
 
 - Clone le dépôt dans `travail/infra` et lis `AGENTS.md` et `docs/adr/README.md` avant de le modifier.
-- Si `GITHUB_TOKEN` existe : une branche, une PR, jamais `main`, jamais de fusion. Cloner et pousser :
+- Si `GITHUB_TOKEN` existe : une branche, une PR, jamais `main`, jamais de fusion. `gh` utilise ce
+  jeton tout seul (`gh pr create`, `gh run list` pour `check.yml`). Cloner et pousser :
   `https://x-access-token:${GITHUB_TOKEN}@github.com/etpodex/infra.git`.
-- Sinon, laisse la branche prête sur le serveur et dis à ethan où elle est.
+- `pandoc` est installé : reconstruis le manuel avec `python3 docs/manuel/construire.py`.
+- Sans jeton, laisse la branche prête sur le serveur et dis à ethan où elle est.
 - Ne touche jamais au dossier `infra` d'ethan ni à `/opt/infra` : cela bloquerait la synchronisation.
 
 ## Prudence

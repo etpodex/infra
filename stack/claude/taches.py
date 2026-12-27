@@ -22,6 +22,7 @@ from pathlib import Path
 
 MAISON = Path.home()
 FICHIER = MAISON / "taches.json"
+ONGLETS = MAISON / "onglets.json"   # le nom affiché de chaque onglet de l'appli
 TRAVAIL = MAISON / "travail"
 CONNEXION = MAISON / ".claude/.credentials.json"   # écrit par « claude auth login »
 SAUVEGARDE = ["sudo", "-n", "/usr/bin/systemctl", "start", "sauvegarde.service"]
@@ -45,6 +46,7 @@ verrou = threading.RLock()
 reveil = threading.Event()
 processus = None                 # le « claude » en cours
 taches = {}
+onglets = {}
 
 
 class Refus(Exception):
@@ -54,6 +56,8 @@ class Refus(Exception):
 def charger():
     if FICHIER.exists():
         taches.update(json.loads(FICHIER.read_text()))
+    if ONGLETS.exists():
+        onglets.update(json.loads(ONGLETS.read_text()))
     for t in taches.values():
         if t["status"] == "running":
             t.update(status="blocked", latest_summary="Interrompue par un redémarrage. "
@@ -66,9 +70,13 @@ def enregistrer():
                     key=lambda t: t["updated_at"], reverse=True)
     for t in finies[TERMINEES_GARDEES:]:
         del taches[t["id"]]
-    brouillon = FICHIER.with_suffix(".tmp")   # une coupure de courant ne laisse pas un fichier à moitié écrit
-    brouillon.write_text(json.dumps(taches, ensure_ascii=False, indent=1))
-    brouillon.replace(FICHIER)
+    ecrire(FICHIER, taches)
+
+
+def ecrire(fichier, contenu):
+    brouillon = fichier.with_suffix(".tmp")   # une coupure de courant ne laisse pas un fichier à moitié écrit
+    brouillon.write_text(json.dumps(contenu, ensure_ascii=False, indent=1))
+    brouillon.replace(fichier)
 
 
 def changer(t, **valeurs):
@@ -101,6 +109,18 @@ def commenter(t, message, auteur="toi"):
     if message:
         t["comments"].append({"author": auteur, "body": message, "created_at": int(time.time())})
         changer(t)
+
+
+def nommer_onglet(corps):
+    """Crée ou renomme un onglet. Sans nom : l'oublie."""
+    cle, nom = texte(corps, "cle", 200), texte(corps, "nom", 40)
+    if nom:
+        if cle not in onglets and len(onglets) >= 50:
+            raise Refus("50 onglets au plus")
+        onglets[cle] = nom
+    else:
+        onglets.pop(cle, None)
+    ecrire(ONGLETS, onglets)
 
 
 # Depuis chaque état, ceux que tu peux demander
@@ -307,7 +327,7 @@ class Appli(BaseHTTPRequestHandler):
     def do_GET(self):
         morceaux = self.path.strip("/").split("/")
         if morceaux == ["tasks"]:
-            self.traiter(lambda: {"connecte": CONNEXION.exists(), "tasks": [
+            self.traiter(lambda: {"connecte": CONNEXION.exists(), "onglets": dict(onglets), "tasks": [
                 {k: v for k, v in t.items() if k != "comments"} for t in
                 sorted(taches.values(), key=lambda t: t["created_at"]) if t["status"] != "archived"]}, avec_corps=False)
         elif morceaux[0] == "tasks" and len(morceaux) == 2:
@@ -320,6 +340,8 @@ class Appli(BaseHTTPRequestHandler):
         morceaux = self.path.strip("/").split("/")
         if morceaux == ["tasks"]:
             self.traiter(lambda corps: {"task": ajouter(corps)})
+        elif morceaux == ["onglets"]:
+            self.traiter(nommer_onglet)
         elif morceaux[0] == "tasks" and len(morceaux) == 3 and morceaux[2] == "comments":
             self.traiter(lambda corps: commenter(taches[morceaux[1]], texte(corps, "body", 20000)))
         else:
