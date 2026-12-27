@@ -75,7 +75,7 @@ Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 **Rôle global** : gérer Claude sur le serveur, à ne pas confondre avec `connecter-claude.sh`, qui concerne le conteneur d'Hermes. **Quand** : à la main uniquement.
 
-@@ scripts/claude-serveur.sh 1 46
+@@ scripts/claude-serveur.sh 1 47
 
 - `case … esac` : un aiguillage. Bash compare le premier argument à chaque étiquette et n'exécute que le bloc correspondant. `*)` attrape tout le reste.
 - `sudo -iu claude` ouvre une session du compte `claude`, puis lance la commande `claude`. D'où le mot écrit deux fois.

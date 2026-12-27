@@ -19,11 +19,12 @@ case "${1:-}" in
     ;;
   github)
     # La clé se colle à la question, jamais dans la commande : sudo note chaque commande dans le journal
+    echo "Si Claude travaille, sa tâche sera interrompue : tu la relanceras dans Tâches."
     read -rsp "Colle ta clé GitHub, puis Entrée (rien ne s'affiche) : " cle; echo
     [[ "$cle" == github_pat_* ]] || { echo "Une clé commence par github_pat_. Rien n'a été changé."; exit 1; }
     (umask 077; echo "GITHUB_TOKEN=$cle" > /etc/infra/secrets/claude.env)
     chmod 600 /etc/infra/secrets/claude.env   # si le fichier existait déjà avec d'autres droits
-    systemctl restart claude-taches
+    systemctl try-restart claude-taches   # le relance seulement s'il tournait
     echo "Clé enregistrée. Claude peut ouvrir des PR."
     ;;
   couper)

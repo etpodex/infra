@@ -155,7 +155,7 @@ async function lire(ia) {
     if (recu.onglets) noms = recu.onglets;
     const taches = recu.tasks || recu.columns.flatMap(c => c.tasks);
     const absent = recu.connecte === false && 'Claude n\'est pas encore connecté : sudo ./scripts/claude-serveur.sh connecter';
-    return { taches: taches.map(t => ({ ...t, ia })), absent };
+    return { lu: true, taches: taches.map(t => ({ ...t, ia })), absent };
   } catch (e) {
     // fetch échoue avec TypeError quand le serveur est injoignable
     return { taches: [], injoignable: e instanceof TypeError, absent: e instanceof TypeError ? `${nom} est injoignable.` : e.message };
@@ -170,6 +170,7 @@ const nomOnglet = o => noms[o] || o || PRINCIPALE;
 const nommer = (cle, nom) => appeler('claude', '/onglets', 'POST', { cle, nom });
 let onglet = localStorage.getItem('onglet') || '';
 let onglets = [''];                                   // la liste affichée, refaite à chaque lecture
+let complet = false;                                  // les deux IA ont répondu à la dernière lecture
 let derniere = [];                                    // les tâches lues en dernier, pour les onglets
 
 function listerOnglets(toutes) {
@@ -277,10 +278,11 @@ async function supprimerOnglet() {
     delete noms[onglet];
     onglet = '';
     localStorage.setItem('onglet', '');
+    await rafraichir();
   } catch (e) {
+    await rafraichir();
     signaler($('#etat'), e);
   }
-  await rafraichir();
 }
 
 async function rafraichir() {
@@ -292,6 +294,7 @@ async function rafraichir() {
     etat.className = 'erreur';
     return;
   }
+  complet = lus.every(l => l.lu);
   derniere = lus.flatMap(l => l.taches);
   afficher();
   const actives = Object.keys(IAS).filter(ia => derniere.some(t => t.ia === ia && ['running', 'review'].includes(t.status)));
@@ -323,7 +326,7 @@ function afficher() {
     if (!taches.length) bloc.append(element('p', 'vide', 'Rien à faire. Ajoute une ligne en bas.'));
     blocs.push(bloc);
   }
-  if (onglet && toutes.every(t => t.status === 'done')) {
+  if (onglet && complet && toutes.every(t => t.status === 'done')) {
     const b = element('button', 'discret', `Supprimer l'onglet « ${nomOnglet(onglet)} »`);
     b.type = 'button';
     b.id = 'supprimer-onglet';
