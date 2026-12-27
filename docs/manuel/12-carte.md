@@ -12,8 +12,7 @@ infra/
 ├── CLAUDE.md            les mêmes, plus celles propres à Claude
 ├── .github/pull_request_template.md
 ├── .github/workflows/   vérifications
-│   ├── check.yml
-│   └── tailscale-acl.yml
+│   └── check.yml
 ├── ansible/             configuration du serveur
 │   ├── installer.yml    la liste des étapes : commence ici
 │   ├── reglages.yml     ce que tu peux changer

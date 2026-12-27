@@ -37,7 +37,7 @@
 
 ## tailscale/policy.hujson
 
-**Rôle global** : qui peut joindre quoi dans le réseau privé. **Quand** : par `tailscale-acl.yml`, donc **pas appliqué aujourd'hui**.
+**Rôle global** : qui peut joindre quoi dans le réseau privé. **Quand** : seulement si tu le colles à la main dans la console Tailscale. **Ce n'est pas encore fait.**
 
 @@ tailscale/policy.hujson 1 16
 

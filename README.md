@@ -86,12 +86,11 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
 | `stack/bouton/` | Le bouton « Synchroniser » du tableau de bord | En permanence, à `https://<serveur>/sync/` |
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées, statut ADR) | À chaque pull request |
-| `.github/workflows/tailscale-acl.yml` | Applique les règles d'accès du réseau privé | Quand `tailscale/policy.hujson` change |
 | `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (étape 7) |
 | `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (étape 7) |
 | `stack/hermes/config.yaml` | Configuration d'Hermes (modèle Claude, préparation multi-IA) | Copié sur le serveur puis lu au démarrage d'Hermes |
 | `stack/hermes/SOUL.md` | Les règles de travail d'Hermes | Lu par Hermes |
-| `tailscale/policy.hujson` | Qui a le droit de joindre quoi dans le réseau privé | Lancé par `tailscale-acl.yml` |
+| `tailscale/policy.hujson` | Qui a le droit de joindre quoi dans le réseau privé | Jamais lancé : à coller à la main dans la console Tailscale |
 
 ---
 

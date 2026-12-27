@@ -6,7 +6,7 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 
 ## .github/workflows/check.yml
 
-**Rôle global** : contrôler une pull request. **Quand** : à chaque PR et à chaque nouveau commit dessus. C'est le seul workflow qui travaille vraiment.
+**Rôle global** : contrôler une pull request. **Quand** : à chaque PR et à chaque nouveau commit dessus. C'est le seul workflow du dépôt.
 
 ### Lignes 1 à 20 : déclencheur et droits
 
@@ -63,12 +63,3 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 **Rôle global** : le texte qui remplit d'avance la description d'une PR. **Quand** : à l'ouverture d'une PR sur le site de GitHub. Un agent qui passe par l'API doit le recopier lui-même.
 
 @@ .github/pull_request_template.md 1 20
-
-## .github/workflows/tailscale-acl.yml
-
-**Rôle global** : appliquer les règles du réseau privé. **Quand** : si `policy.hujson` change **et** si `TAILSCALE_GITOPS` vaut `true`. Inactif chez toi.
-
-@@ .github/workflows/tailscale-acl.yml 1 31
-
-- `paths:` limite le déclenchement à un fichier.
-- `A && 'test' || 'apply'` est le *if* de GitHub : sur une PR on teste, sinon on applique.

@@ -1,5 +1,5 @@
 // Règles d'accès du réseau privé Tailscale (Zero Trust : tout est refusé
-// sauf ce qui est écrit ici). Appliquées par .github/workflows/tailscale-acl.yml.
+// sauf ce qui est écrit ici). À coller à la main dans la console Tailscale (Access controls).
 {
   // Qui a le droit d'attribuer chaque étiquette à une machine
   "tagOwners": {
