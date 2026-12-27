@@ -75,10 +75,11 @@ Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 **Rôle global** : gérer Claude sur le serveur, à ne pas confondre avec `connecter-claude.sh`, qui concerne le conteneur d'Hermes. **Quand** : à la main uniquement.
 
-@@ scripts/claude-serveur.sh 1 36
+@@ scripts/claude-serveur.sh 1 47
 
 - `case … esac` : un aiguillage. Bash compare le premier argument à chaque étiquette et n'exécute que le bloc correspondant. `*)` attrape tout le reste.
 - `sudo -iu claude` ouvre une session du compte `claude`, puis lance la commande `claude`. D'où le mot écrit deux fois.
+- `github` demande la clé **après** le lancement. Écrite dans la commande, elle resterait dans l'historique du terminal et dans le journal de `sudo`. `read -s` n'affiche rien, `umask 077` et `chmod 600` réservent le fichier à root.
 - `couper` crée d'abord le fichier qui interdit le démarrage, puis arrête le service. Dans l'autre ordre, le service pourrait repartir entre les deux.
 - `systemctl stop` arrête aussi les programmes lancés par Claude, même en root : systemd les garde dans un même groupe. Un conteneur qu'il a démarré continue, car il dépend de Docker.
 

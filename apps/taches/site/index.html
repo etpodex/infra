@@ -18,7 +18,13 @@
   <h1>Tâches</h1>
   <p id="etat" role="status">Chargement…</p>
 </header>
-<main id="listes" tabindex="-1"></main>
+<!-- Les onglets : une todo list par onglet, comme les sections d'un carnet. -->
+<nav id="onglets" aria-label="Mes listes">
+  <div role="tablist" aria-label="Mes listes"></div>
+  <button type="button" id="renommer-onglet" class="second" title="Renommer l'onglet">✎</button>
+  <button type="button" id="nouvel-onglet" class="second" aria-label="Nouvel onglet" title="Nouvel onglet">+</button>
+</nav>
+<main id="listes" role="tabpanel" tabindex="-1"></main>
 <div id="annonce" hidden><span role="status"></span><button type="button">Annuler</button><button type="button">OK</button></div>
 <form id="ajouter">
   <fieldset class="choix">
@@ -38,6 +44,8 @@
       <input name="titre" required maxlength="120" autocomplete="off"></label>
     <label>Détails, si besoin
       <textarea name="details" rows="6" placeholder="À quoi ça sert, et à quoi tu verras que c'est réussi"></textarea></label>
+    <label>Onglet
+      <select name="onglet"></select></label>
     <fieldset class="choix">
       <legend>Pour</legend>
       <label><input type="radio" name="ia" value="claude">Claude <span>(serveur, dev)</span></label>
@@ -60,6 +68,16 @@
   <p class="erreur" hidden></p>
   <div id="d-actions"></div>
   <button class="discret" type="button" data-fermer>Fermer</button>
+</dialog>
+<dialog id="nom-onglet" aria-labelledby="o-titre">
+  <form>
+    <h2 id="o-titre">Nouvel onglet</h2>
+    <label>Nom
+      <input name="nom" required maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="Maison, Travail, Courses…"></label>
+    <p class="erreur" hidden></p>
+    <button class="principal">Créer</button>
+    <button class="discret" type="button" data-fermer>Annuler</button>
+  </form>
 </dialog>
 <script src="/taches/app.js" defer></script>
 </body>

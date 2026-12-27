@@ -128,8 +128,8 @@ préciser ou changer d'IA.
 | Chercher, comparer, rédiger, le quotidien | **Hermes** | Sans accès au serveur, relu par un second passage |
 
 **Pour Claude, une seule fois** : `sudo ./scripts/claude-serveur.sh connecter`, puis ouvre le lien affiché.
-Pour qu'il ouvre des PR (facultatif), mets `GITHUB_TOKEN=…` dans `/etc/infra/secrets/claude.env` (droits 600)
-puis relance : `sudo systemctl restart claude-taches`. Le jeton : *fine-grained*, limité à ce dépôt, droits
+Pour qu'il ouvre des PR (facultatif), lance `sudo ./scripts/claude-serveur.sh github`
+et colle ta clé quand il la demande. La clé : *fine-grained*, limitée à ce dépôt, droits
 *Contents* et *Pull requests*.
 Pour l'arrêter : `sudo ./scripts/claude-serveur.sh couper`.
 

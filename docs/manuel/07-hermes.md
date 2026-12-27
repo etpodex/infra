@@ -75,7 +75,7 @@
 
 **Rôle global** : les consignes permanentes données à l'agent. **Quand** : copié avec `config.yaml`, lu par Hermes.
 
-@@ stack/hermes/SOUL.md 1 68
+@@ stack/hermes/SOUL.md 1 69
 
 - Ce n'est pas du code, mais un texte lu par un modèle. Il **oriente**, il ne **bloque** pas.
 - Compare chaque règle à sa vraie barrière technique :

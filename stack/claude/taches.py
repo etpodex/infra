@@ -22,6 +22,7 @@ from pathlib import Path
 
 MAISON = Path.home()
 FICHIER = MAISON / "taches.json"
+ONGLETS = MAISON / "onglets.json"   # le nom affiché de chaque onglet de l'appli
 TRAVAIL = MAISON / "travail"
 CONNEXION = MAISON / ".claude/.credentials.json"   # écrit par « claude auth login »
 SAUVEGARDE = ["sudo", "-n", "/usr/bin/systemctl", "start", "sauvegarde.service"]
@@ -45,6 +46,7 @@ verrou = threading.RLock()
 reveil = threading.Event()
 processus = None                 # le « claude » en cours
 taches = {}
+onglets = {}
 
 
 class Refus(Exception):
@@ -54,6 +56,8 @@ class Refus(Exception):
 def charger():
     if FICHIER.exists():
         taches.update(json.loads(FICHIER.read_text()))
+    if ONGLETS.exists():
+        onglets.update(json.loads(ONGLETS.read_text()))
     for t in taches.values():
         if t["status"] == "running":
             t.update(status="blocked", latest_summary="Interrompue par un redémarrage. "
@@ -66,9 +70,13 @@ def enregistrer():
                     key=lambda t: t["updated_at"], reverse=True)
     for t in finies[TERMINEES_GARDEES:]:
         del taches[t["id"]]
-    brouillon = FICHIER.with_suffix(".tmp")   # une coupure de courant ne laisse pas un fichier à moitié écrit
-    brouillon.write_text(json.dumps(taches, ensure_ascii=False, indent=1))
-    brouillon.replace(FICHIER)
+    ecrire(FICHIER, taches)
+
+
+def ecrire(fichier, contenu):
+    brouillon = fichier.with_suffix(".tmp")   # une coupure de courant ne laisse pas un fichier à moitié écrit
+    brouillon.write_text(json.dumps(contenu, ensure_ascii=False, indent=1))
+    brouillon.replace(fichier)
 
 
 def changer(t, **valeurs):
@@ -90,7 +98,7 @@ def ajouter(corps, auteur="toi"):
         raise Refus("il manque un titre")
     maintenant = int(time.time())
     t = {"id": "c_" + secrets.token_hex(4), "title": titre, "body": texte(corps, "body", 20000),
-         "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
+         "tenant": texte(corps, "tenant", 200), "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
          "latest_summary": "", "started_at": None, "created_at": maintenant}
     taches[t["id"]] = t
     changer(t)
@@ -103,6 +111,18 @@ def commenter(t, message, auteur="toi"):
         changer(t)
 
 
+def nommer_onglet(corps):
+    """Crée ou renomme un onglet. Sans nom : l'oublie."""
+    cle, nom = texte(corps, "cle", 200), texte(corps, "nom", 40)
+    if nom:
+        if cle not in onglets and len(onglets) >= 50:
+            raise Refus("50 onglets au plus")
+        onglets[cle] = nom
+    else:
+        onglets.pop(cle, None)
+    ecrire(ONGLETS, onglets)
+
+
 # Depuis chaque état, ceux que tu peux demander
 PASSAGES = {"triage": {"ready", "archived"}, "ready": {"triage", "archived"},
             "running": {"blocked", "triage"}, "blocked": {"ready", "archived"},
@@ -110,13 +130,14 @@ PASSAGES = {"triage": {"ready", "archived"}, "ready": {"triage", "archived"},
 
 
 def modifier(t, corps):
-    if "title" in corps or "body" in corps:
+    if "title" in corps or "body" in corps or "tenant" in corps:
         if t["status"] != "triage":
             raise Refus("cette tâche est déjà partie")
         titre = texte(corps, "title", 120) if "title" in corps else t["title"]
         if not titre:
             raise Refus("il manque un titre")
-        changer(t, title=titre, body=texte(corps, "body", 20000) if "body" in corps else t["body"])
+        changer(t, title=titre, body=texte(corps, "body", 20000) if "body" in corps else t["body"],
+                tenant=texte(corps, "tenant", 200) if "tenant" in corps else t.get("tenant", ""))
     voulu = corps.get("status")
     if voulu and voulu != t["status"]:
         if voulu not in PASSAGES[t["status"]]:
@@ -224,7 +245,7 @@ def realiser(t):
             changer(t, status="done" if reponse["etat"] == "fini" else "blocked", latest_summary=message)
         for idee in reponse["idees"][:5]:
             if idee.strip():
-                ajouter({"title": idee.strip()[:120]}, auteur="claude")
+                ajouter({"title": idee.strip()[:120], "tenant": t.get("tenant", "")}, auteur="claude")
     return 0
 
 
@@ -306,7 +327,7 @@ class Appli(BaseHTTPRequestHandler):
     def do_GET(self):
         morceaux = self.path.strip("/").split("/")
         if morceaux == ["tasks"]:
-            self.traiter(lambda: {"connecte": CONNEXION.exists(), "tasks": [
+            self.traiter(lambda: {"connecte": CONNEXION.exists(), "onglets": dict(onglets), "tasks": [
                 {k: v for k, v in t.items() if k != "comments"} for t in
                 sorted(taches.values(), key=lambda t: t["created_at"]) if t["status"] != "archived"]}, avec_corps=False)
         elif morceaux[0] == "tasks" and len(morceaux) == 2:
@@ -319,6 +340,8 @@ class Appli(BaseHTTPRequestHandler):
         morceaux = self.path.strip("/").split("/")
         if morceaux == ["tasks"]:
             self.traiter(lambda corps: {"task": ajouter(corps)})
+        elif morceaux == ["onglets"]:
+            self.traiter(nommer_onglet)
         elif morceaux[0] == "tasks" and len(morceaux) == 3 and morceaux[2] == "comments":
             self.traiter(lambda corps: commenter(taches[morceaux[1]], texte(corps, "body", 20000)))
         else:
