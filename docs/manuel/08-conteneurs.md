@@ -31,13 +31,13 @@
 - `tcp://socket-proxy:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-### Lignes 59 à 93 : le bouton et les réseaux
+### Lignes 59 à 92 : le bouton et les réseaux
 
-@@ stack/dashboard/compose.yaml 59 93
+@@ stack/dashboard/compose.yaml 59 92
 
 - `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
-- `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord. Sans `homepage.href`, la carte n'ouvre rien d'autre.
+- `homepage.widget.type: iframe` affiche la page du bouton **dans** le tableau de bord. `homepage.id` lui donne un nom, que `custom.css` utilise pour le placer en haut à droite.
 
 ## stack/dashboard/bouton/
 
@@ -60,9 +60,13 @@
 
 **Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `homepage`.
 
-`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux.
+`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page.
 
 @@ stack/dashboard/homepage/settings.yaml 1 28
+
+`custom.css` : ce que Homepage ne sait pas régler lui-même, ici la place du bouton « Synchroniser ». `@media (min-width: 1024px)` limite une règle aux écrans larges.
+
+@@ stack/dashboard/homepage/custom.css 1 12
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 

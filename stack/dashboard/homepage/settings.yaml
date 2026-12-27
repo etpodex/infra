@@ -8,16 +8,16 @@ headerStyle: clean
 
 # Deux pages, choisies en haut de l'écran. "tab" dit sur quelle page va chaque groupe.
 # Chaque page a son adresse, à mettre en favori : /#applis et /#code
-# Un groupe sans "tab" s'affiche sur les deux pages.
+# Les pages suivent l'ordre des groupes : la première citée s'ouvre par défaut.
+# Un groupe absent d'ici s'afficherait sur les deux pages.
 layout:
-  Mises à jour:       # le bouton « Synchroniser », toujours visible en premier
-    header: false     # la carte porte déjà son nom
-    style: row
-    columns: 3
   Mes applis:
     tab: Applis
     style: row
     columns: 3
+  Mises à jour:       # le bouton « Synchroniser », placé en haut à droite par custom.css
+    tab: Code
+    header: false
   Administration:
     tab: Code
     style: row

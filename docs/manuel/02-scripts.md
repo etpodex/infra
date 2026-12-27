@@ -6,7 +6,7 @@ Trois petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/infra-sync.sh
 
-**Rôle global** : comparer le serveur à la branche `main` et appliquer les nouveautés. C'est le cœur du GitOps. **Quand** : à chaque clic sur « Synchroniser » dans le tableau de bord, par `infra-sync.path`. **Lancé par** : root, via systemd.
+**Rôle global** : comparer le serveur à la branche `main` et appliquer les nouveautés. C'est le cœur du GitOps. **Quand** : à chaque clic sur « Installer » dans le tableau de bord, par `infra-sync.path`. **Lancé par** : root, via systemd.
 
 ### Lignes 1 à 13 : arguments et dossier
 

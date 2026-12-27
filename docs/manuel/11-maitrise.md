@@ -6,7 +6,7 @@ Lire ne suffit pas : on maîtrise un code quand on sait prédire ce qu'il va fai
 
 Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.yaml` :
 
-1. Tu cliques sur « Synchroniser ». Le bouton écrit un fichier, `infra-sync.path` le voit et lance `infra-sync.service`, donc `infra-sync.sh`.
+1. Tu cliques sur « Installer ». Le bouton écrit un fichier, `infra-sync.path` le voit et lance `infra-sync.service`, donc `infra-sync.sh`.
 2. `git fetch` trouve un nouveau SHA, puis `git merge --ff-only` met `~/infra` à jour.
 3. `install.sh --apply` vérifie le système, puis lance `ansible-playbook`.
 4. Les étapes 1 à 4 répondent presque partout `ok` : rien à changer.

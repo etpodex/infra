@@ -33,7 +33,7 @@ du tableau de bord.
 | Bot Telegram + ton identifiant | @BotFather et @userinfobot | Non (pour parler à Hermes) |
 | Jeton GitHub du compte robot d'Hermes | « Compte robot GitHub » plus bas | Non (pour qu'Hermes ouvre des PR) |
 
-**Ensuite, tout se passe dans le tableau de bord** : la carte « Synchroniser » montre ce
+**Ensuite, tout se passe dans le tableau de bord** : page Code, le bouton en haut à droite montre ce
 qui a été fusionné dans `main` et pas encore installé. Rien ne s'installe sans ton clic
 (`journalctl -u infra-sync` pour voir le détail).
 
@@ -67,7 +67,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | --- | --- | --- |
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
-| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
+| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, page Code (`/#code`), en haut à droite |
 | **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **socket-proxy** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
@@ -79,7 +79,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `AGENTS.md` | **Les règles** de tout agent qui modifie ce dépôt (`CLAUDE.md` les reprend pour Claude) | Lu avant chaque modification |
 | `docs/adr/` | Les décisions d'architecture et leurs raisons | Lu avant un changement, complété quand une décision change |
 | `install.sh` | **Installation en une commande** sur le serveur | Une fois, à la main ; puis par `infra-sync` (`--apply`) |
-| `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | À chaque clic sur « Synchroniser » |
+| `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | À chaque clic sur « Installer » |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
 | `ansible/installer.yml` | **La liste des étapes** de l'installation, un fichier numéroté par étape | Par `install.sh` |
 | `ansible/reglages.yml` | **Les réglages** que tu peux changer | À chaque exécution d'Ansible |
@@ -110,7 +110,7 @@ Pour que les actions d'Hermes soient tracées à part, et qu'il ne puisse pas d�
 1. Tu demandes à Hermes (Telegram) : « installe-moi un Vaultwarden ».
 2. Hermes crée `apps/vaultwarden/compose.yaml` sur une branche et ouvre une PR.
 3. `check.yml` vérifie la PR.
-4. Tu relis, tu fusionnes : tu cliques sur « Synchroniser », l'appli apparaît dans Homepage.
+4. Tu relis, tu fusionnes : tu cliques sur « Installer », l'appli apparaît dans Homepage.
 
 ## Donner des tâches depuis le téléphone
 

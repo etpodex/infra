@@ -184,8 +184,8 @@ que `ssh ton-user@vps.<ton-réseau>.ts.net` marche via Tailscale, puis relance
 
 ## Au quotidien
 
-- Mettre à jour : fusionne une PR dans `main`, puis clique sur « Synchroniser » dans le
-  tableau de bord (`journalctl -u infra-sync` pour le détail).
+- Mettre à jour : fusionne une PR dans `main`, puis clique sur « Installer » dans le
+  tableau de bord, page Code (`journalctl -u infra-sync` pour le détail).
 - Santé du disque : `sudo smartctl -H /dev/sda` (ou `/dev/nvme0`).
 - Température : `sensors`.
 - Après une coupure de courant : le PC redémarre seul (réglage BIOS), Docker relance

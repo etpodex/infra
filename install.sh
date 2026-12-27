@@ -284,7 +284,7 @@ cat <<EOF
     Identifiant de l'interface d'Hermes : admin
     Mot de passe : sudo grep PASSWORD $SECRETS_DIR/stack/hermes.env
 
-    Mises à jour : fusionne une PR dans main sur GitHub, puis clique sur « Synchroniser »
-    dans le tableau de bord (journal : journalctl -u infra-sync).
+    Mises à jour : fusionne une PR dans main sur GitHub, puis clique sur « Installer »
+    dans le tableau de bord, page Code (journal : journalctl -u infra-sync).
 
 EOF

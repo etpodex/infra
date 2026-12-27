@@ -1,0 +1,12 @@
+/* Place le bouton « Synchroniser » en haut à droite. Quand : chargé par Homepage à chaque ouverture.
+   "synchroniser" est le homepage.id donné au bouton dans ../compose.yaml. */
+
+/* Ni titre, ni cadre : on ne garde que le contenu, qui a sa propre apparence (../bouton/site/) */
+#synchroniser .service-title { display: none; }
+#synchroniser .service-card, #synchroniser .service-block { margin: 0; padding: 0; background: none; box-shadow: none; }
+
+/* Écran large : à droite des jauges. Sinon (téléphone), une ligne sous les onglets. */
+@media (min-width: 1024px) {
+  .services-group:has(#synchroniser) { position: absolute; top: 2rem; right: 2.25rem; z-index: 30; width: 24rem; padding: 0; }
+  .services-group:has(#synchroniser) .services-list { display: block; }
+}

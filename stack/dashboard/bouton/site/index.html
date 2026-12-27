@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Le contenu de la carte « Synchroniser ». Quand : affiché par le tableau de bord. -->
+<!-- Le bouton « Synchroniser », en haut à droite du tableau de bord. Quand : affiché par Homepage. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -8,30 +8,34 @@
 <link rel="stylesheet" href="/sync/style.css">
 </head>
 <body>
-<main>
-  <section id="panneau" data-genre="attente">
-    <!-- Une forme par état : la couleur seule ne dit jamais rien -->
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="10"/>
-      <path class="ok" d="m7.5 12.5 3 3 6-6.5"/>
-      <path class="nouveau" d="M12 7v9m-3.5-3.5L12 16l3.5-3.5"/>
-      <path class="alerte" d="M12 7v6m0 3.4v.1"/>
-      <path class="attente" d="M12 7v5l3 2"/>
-    </svg>
-    <div id="etat" tabindex="-1">
-      <!-- role="status" : un lecteur d'écran annonce le titre dès qu'il change -->
-      <p id="titre" role="status">Chargement…</p>
-      <p id="detail"></p>
-    </div>
+<main id="panneau" data-genre="attente">
+    <!-- Un clic sur l'état ouvre ou ferme le panneau -->
+    <button id="plus" aria-expanded="false" aria-controls="suite">
+      <!-- Une forme par état : la couleur seule ne dit jamais rien -->
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path class="ok" d="m7.5 12.5 3 3 6-6.5"/>
+        <path class="nouveau" d="M12 7v9m-3.5-3.5L12 16l3.5-3.5"/>
+        <path class="alerte" d="M12 7v6m0 3.4v.1"/>
+        <path class="attente" d="M12 7v5l3 2"/>
+      </svg>
+      <span id="titre">Chargement…</span>
+      <svg id="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+  <div id="barre" hidden></div>
+  <!-- role="status" : un lecteur d'écran annonce ce texte, invisible, dès qu'il change -->
+  <p id="annonce" role="status"></p>
+  <div id="suite" hidden>
+    <p id="detail"></p>
     <code id="commande" hidden></code>
-    <div id="barre" hidden></div>
+    <div id="changements" hidden>
+      <ul id="liste" aria-label="Ce qui va changer"></ul>
+      <p id="liens"><span id="reste" hidden></span>
+        <a id="diff" target="_blank" rel="noopener">Voir le code sur GitHub</a></p>
+    </div>
+    <!-- Sous la liste, exprès : on voit ce qui va changer avant de pouvoir installer -->
     <button id="lancer" hidden></button>
-  </section>
-  <section id="changements" hidden>
-    <ul id="liste" aria-label="Ce qui va changer"></ul>
-    <p id="liens"><span id="reste" hidden></span>
-      <a id="diff" target="_blank" rel="noopener">Voir le code sur GitHub</a></p>
-  </section>
+  </div>
 </main>
 <script src="/sync/page.js"></script>
 </body>
