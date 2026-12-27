@@ -111,14 +111,14 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utilisée par toutes les autres pour parler à Hermes :
 
-@@ apps/taches/site/app.js 29 47
+@@ apps/taches/site/app.js 32 50
 
 - `fetch` envoie la demande. Le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
 - Code 401 : tu n'es pas connecté, la page t'envoie vers la connexion d'Hermes.
 
 Cocher une case appelle `confier` :
 
-@@ apps/taches/site/app.js 84 98
+@@ apps/taches/site/app.js 87 102
 
 - `changer` envoie un `PATCH`, c'est-à-dire « modifie seulement ces champs ». La ligne passe de la colonne `triage` à `ready`, celle où Hermes vient chercher son travail, environ une fois par minute.
 - La liste n'existe qu'à un endroit, dans la base du tableau d'Hermes (`/srv/data/hermes`). L'appli et Hermes modifient donc toujours la même.

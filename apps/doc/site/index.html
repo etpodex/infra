@@ -3189,7 +3189,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle pas à Hermes.</li>
 </ul>
 <p>Le cœur de <code>site/app.js</code> est la <strong>définition de la fonction</strong> <code>appeler</code>, utilisée par toutes les autres pour parler à Hermes :</p>
-<p><em>apps/taches/site/app.js, lignes 29 à 47</em></p>
+<p><em>apps/taches/site/app.js, lignes 32 à 50</em></p>
 <div class="sourceCode" id="c6-cb15"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c6-cb15-1"><a href="#c6-cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Appelle Hermes. Le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
 <span id="c6-cb15-2"><a href="#c6-cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
 <span id="c6-cb15-3"><a href="#c6-cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(API <span class="op">+</span> chemin<span class="op">,</span> {</span>
@@ -3214,7 +3214,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Code 401 : tu n'es pas connecté, la page t'envoie vers la connexion d'Hermes.</li>
 </ul>
 <p>Cocher une case appelle <code>confier</code> :</p>
-<p><em>apps/taches/site/app.js, lignes 84 à 98</em></p>
+<p><em>apps/taches/site/app.js, lignes 87 à 102</em></p>
 <div class="sourceCode" id="c6-cb16"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c6-cb16-1"><a href="#c6-cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> changer <span class="op">=</span> (id<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(<span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(id)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
 <span id="c6-cb16-2"><a href="#c6-cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb16-3"><a href="#c6-cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
@@ -3227,9 +3227,10 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c6-cb16-10"><a href="#c6-cb16-10" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (e) {</span>
 <span id="c6-cb16-11"><a href="#c6-cb16-11" aria-hidden="true" tabindex="-1"></a>    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
 <span id="c6-cb16-12"><a href="#c6-cb16-12" aria-hidden="true" tabindex="-1"></a>    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="c6-cb16-13"><a href="#c6-cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
-<span id="c6-cb16-14"><a href="#c6-cb16-14" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="c6-cb16-15"><a href="#c6-cb16-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<span id="c6-cb16-13"><a href="#c6-cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
+<span id="c6-cb16-14"><a href="#c6-cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
+<span id="c6-cb16-15"><a href="#c6-cb16-15" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="c6-cb16-16"><a href="#c6-cb16-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <ul>
 <li><code>changer</code> envoie un <code>PATCH</code>, c'est-à-dire « modifie seulement ces champs ». La ligne passe de la colonne <code>triage</code> à <code>ready</code>, celle où Hermes vient chercher son travail, environ une fois par minute.</li>
 <li>La liste n'existe qu'à un endroit, dans la base du tableau d'Hermes (<code>/srv/data/hermes</code>). L'appli et Hermes modifient donc toujours la même.</li>

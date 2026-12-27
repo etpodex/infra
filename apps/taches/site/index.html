@@ -18,8 +18,8 @@
   <h1>Tâches</h1>
   <p id="etat" role="status">Chargement…</p>
 </header>
-<main id="listes"></main>
-<p id="annonce" role="status" hidden><span></span><button type="button">Annuler</button></p>
+<main id="listes" tabindex="-1"></main>
+<div id="annonce" hidden><span role="status"></span><button type="button">Annuler</button><button type="button">OK</button></div>
 <form id="ajouter">
   <input name="titre" required maxlength="120" autocomplete="off" enterkeyhint="done"
     aria-label="Nouvelle ligne de la liste" placeholder="Ajouter à la liste…">

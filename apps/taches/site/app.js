@@ -24,6 +24,9 @@ const STATUTS = {
   archived: 'Retirée',
 };
 const MAX_TERMINEES = 15;
+// Hermes range en « triage » une carte bloquée deux fois : elle attend une réponse, ce n'est pas
+// une ligne de la liste.
+const attend = t => t.status === 'blocked' || (t.status === 'triage' && t.block_recurrences >= 2);
 const PAUSE = "Mis en pause depuis le téléphone. L'agent s'arrête en 2 minutes environ.";
 
 // Appelle Hermes. Le navigateur joint tout seul le cookie de connexion (même adresse).
@@ -93,42 +96,51 @@ async function confier(tache, coche) {
   } catch (e) {
     coche.checked = false;
     coche.disabled = false;
+    await rafraichir();   // réponse perdue en route ? le tableau dit si la tâche est partie
     signaler($('#etat'), e);
   }
 }
 
 // Un message en bas de l'écran, avec un bouton pour revenir en arrière.
-let finAnnonce;
+// Il reste affiché jusqu'à ton choix : pas de délai pour se corriger.
 function annoncer(texte, annuler) {
   const a = $('#annonce');
-  const cacher = () => { clearTimeout(finAnnonce); a.hidden = true; };
+  const [non, oui] = a.querySelectorAll('button');
+  const cacher = () => { a.hidden = true; $('#listes').focus({ preventScroll: true }); };
   $('span', a).textContent = texte;
-  $('button', a).onclick = async () => {
+  oui.onclick = cacher;
+  non.onclick = async () => {
     cacher();
     try { await annuler(); await rafraichir(); } catch (e) { signaler($('#etat'), e); }
   };
   a.hidden = false;
-  clearTimeout(finAnnonce);
-  finAnnonce = setTimeout(cacher, 15000);
+  oui.focus({ preventScroll: true });   // la case cochée a disparu : le clavier continue ici
 }
 
 function carte(tache) {
-  const c = element('button', 'carte' + (tache.status === 'blocked' ? ' attend' : ''));
+  const c = element('button', 'carte' + (attend(tache) ? ' attend' : ''));
   c.append(element('strong', '', tache.title));
   const debut = tache.current_run_started_at || tache.started_at;
-  let ligne = STATUTS[tache.status];
+  let ligne = STATUTS[attend(tache) ? 'blocked' : tache.status];
   if (tache.status === 'running' && debut) ligne += `, commencé ${ilYA(debut)}`;
-  if (['done', 'blocked'].includes(tache.status) && tache.latest_summary) ligne = tache.latest_summary;
+  if ((tache.status === 'done' || attend(tache)) && tache.latest_summary) ligne = tache.latest_summary;
   c.append(element('span', '', ligne));
   c.addEventListener('click', () => ouvrir(tache.id));
   return c;
 }
 
+let appui = false;
+addEventListener('pointerdown', () => { appui = true; });
+['pointerup', 'pointercancel'].forEach(e => addEventListener(e, () => { appui = false; }));
+
 async function rafraichir() {
   const etat = $('#etat');
   try {
     const tableau = await appeler('/board');
+    if (appui) return;   // ne pas décaler la liste sous le doigt
     const par = Object.fromEntries(tableau.columns.map(c => [c.name, c.tasks]));
+    par.blocked = [...par.blocked, ...par.triage.filter(attend)];
+    par.triage = par.triage.filter(t => !attend(t));
     const blocs = [];
     for (const groupe of GROUPES) {
       const taches = groupe.colonnes.flatMap(c => par[c] || []);
@@ -171,11 +183,11 @@ async function ouvrir(id) {
   try { d = await appeler('/tasks/' + encodeURIComponent(id)); } catch (e) { return signaler($('#etat'), e); }
   const t = d.task;
   $('#d-titre').textContent = t.title;
-  $('#d-statut').textContent = STATUTS[t.status] || t.status;
+  $('#d-statut').textContent = STATUTS[attend(t) ? 'blocked' : t.status] || t.status;
   const contenu = [];
   const bloc = (titre, texte) => texte && contenu.push(element('h3', '', titre), element('p', 'texte', texte));
   const resume = t.latest_summary || t.result;
-  bloc(t.status === 'blocked' ? 'Ce que dit Hermes' : 'Résultat', resume);
+  bloc(attend(t) ? 'Ce que dit Hermes' : 'Résultat', resume);
   if (d.attachments.length) {
     contenu.push(element('h3', '', 'Fichiers'));
     for (const f of d.attachments) {
@@ -200,7 +212,7 @@ async function ouvrir(id) {
   $('.erreur', boite).hidden = true;
   const champ = $('#d-reponse textarea');
   champ.value = '';
-  const boutons = boutonsPour(t.status, resume === PAUSE).map(([texte, statut, obligatoire], i) =>
+  const boutons = boutonsPour(attend(t) ? 'blocked' : t.status, resume === PAUSE).map(([texte, statut, obligatoire], i) =>
     action(texte, i ? 'second' : 'principal', async () => {
       const message = champ.value.trim();
       if (obligatoire && !message) { champ.focus(); throw new Error("Écris d'abord ton message à Hermes."); }
@@ -209,7 +221,7 @@ async function ouvrir(id) {
         statut === 'blocked' ? { status: statut, block_reason: PAUSE } : { status: statut });
     }));
   // Un message sans changer l'état : lu par l'agent à son prochain passage.
-  if (!['blocked', 'done'].includes(t.status)) {
+  if (t.status !== 'done' && !attend(t)) {
     boutons.push(action('Ajouter un message', 'second', async () => {
       if (!champ.value.trim()) { champ.focus(); throw new Error("Écris d'abord ton message à Hermes."); }
       await envoyerMessage(id, champ);
@@ -283,7 +295,8 @@ async function modifier(id) {
   try { modifiee = (await appeler('/tasks/' + encodeURIComponent(id))).task; } catch (e) { return signaler($('#etat'), e); }
   const f = $('#formulaire');
   f.titre.value = modifiee.title;
-  f.details.value = modifiee.body || '';
+  f.details.defaultValue = modifiee.body || '';
+  f.details.value = f.details.defaultValue;
   $('.erreur', f).hidden = true;
   $('#modifier').showModal();
 }
@@ -302,7 +315,11 @@ $('#formulaire').addEventListener('submit', async evenement => {
     } else {
       const title = f.titre.value.trim();
       if (!title) throw new Error('Écris ce qu\'il y a à faire.');
-      await changer(id, { title, body: f.details.value.trim() });
+      // Seulement ce que tu as changé : Hermes a pu modifier le reste entre-temps.
+      const corps = {};
+      if (title !== modifiee.title) corps.title = title;
+      if (f.details.value !== f.details.defaultValue) corps.body = f.details.value.trim();
+      if (Object.keys(corps).length) await changer(id, corps);
       if (choix === 'lancer') {
         await changer(id, { status: 'ready', assignee: 'default' });
         annoncer(`« ${title} » est confiée à Hermes.`, () => changer(id, { status: 'triage' }));

@@ -56,8 +56,11 @@ button:disabled { opacity: .55; cursor: default; }
   align-items: center; justify-content: space-between; padding: .25rem .375rem .25rem 1rem;
   background: var(--texte); color: var(--fond); border-radius: .75rem;
 }
-#annonce span { overflow-wrap: anywhere; min-width: 0; }
+#listes:focus { outline: 0; }
+body:has(#annonce:not([hidden])) { padding-bottom: calc(11rem + env(safe-area-inset-bottom)); }
+#annonce span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
 #annonce button { background: none; border: 0; color: inherit; font-weight: 600; text-decoration: underline; padding: 0 .75rem; }
+#annonce button + button { text-decoration: none; }
 #annonce :focus-visible { outline-color: currentColor; }
 
 .ligne {
