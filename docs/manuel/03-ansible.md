@@ -50,7 +50,7 @@ Tout Ansible est fait de blocs comme celui-ci. On les appelle des **tâches**.
   notify: Redémarrer les journaux            # si le fichier a changé, prévenir ce redémarrage
 ```
 
-Le premier clic écrit le fichier et redémarre les journaux. Au clic suivant, le fichier est déjà bon : Ansible affiche `ok` et passe à la suite.
+Le premier clic écrit le fichier et redémarre les journaux. Au clic suivant, le fichier est déjà bon : Ansible affiche `ok` et passe à la suite. C'est l'**idempotence** : relancer ne refait que ce qui manque.
 
 Les autres mots que tu croiseras :
 
@@ -63,99 +63,468 @@ Les autres mots que tu croiseras :
 | `{{ nom }}` | Remplacé par la valeur du réglage |
 | `ignore_errors` | Si ça rate, continuer quand même |
 
+## Comment lire la suite
+
+Sous chaque bloc de code, tu trouves :
+
+- **Effet** : ce qui change réellement sur le serveur ;
+- **À la main** : la commande qui ferait la même chose ;
+- **Vérifier** : une commande qui ne modifie rien, pour voir le résultat chez toi ;
+- **À savoir** : une limite, un piège ou une valeur par défaut utile.
+
 ## installer.yml, le point de départ
 
-@@ ansible/installer.yml 1 43
+### La cible et les droits
 
-- **Nature** : une liste. Chaque `import_tasks` insère le contenu d'un fichier.
-- `hosts: localhost` : le serveur s'installe lui-même.
-- L'ordre compte : sans Docker, impossible de lancer les conteneurs.
+@@ ansible/installer.yml 1 7
+
+- **Effet** : ouvre un *play*, c'est-à-dire « telles tâches sur telle machine ». `connection: local` exécute tout directement, sans passer par SSH. `become: true` fait exécuter chaque tâche par root, avec `sudo`.
+- **À la main** : `sudo ./install.sh --apply`, qui lance `ansible-playbook` sur ce fichier.
+- **À savoir** : avant la première tâche, Ansible inspecte la machine (*Gathering Facts*). C'est là qu'il apprend que c'est une Debian 13, ce que l'étape 4 utilise pour choisir le bon dépôt Docker.
+
+### La liste des étapes
+
+@@ ansible/installer.yml 9 40
+
+- **Effet** : `import_tasks` insère les tâches de chaque fichier à cet endroit, au chargement. Ansible voit donc une seule longue liste, exécutée de haut en bas.
+- L'étape 3 dépend de `server_type`. `install.sh` l'a trouvé avec `systemd-detect-virt` : `homelab` sur un vrai PC, `vps` dans une machine virtuelle.
+- **À savoir** : à la première tâche en échec, tout s'arrête et les étapes suivantes ne sont pas faites. La version n'est pas notée comme installée, donc un nouveau clic repart du début.
+- **Vérifier** : `sudo journalctl -u infra-sync -n 40 --no-pager` montre le déroulé du dernier clic.
+
+### Les redémarrages
+
+@@ ansible/installer.yml 41 43
+
+- **Effet** : charge `redemarrages.yml` sans rien lancer. Ces tâches attendent qu'un `notify` les appelle.
 
 ## reglages.yml
 
 @@ ansible/reglages.yml 1 22
 
-- **Nature** : des noms et leurs valeurs, rien ne s'exécute.
-- Si un réglage est aussi dans `/etc/infra/local-vars.yml`, c'est la valeur du serveur qui gagne.
+- **Effet** : crée des variables en mémoire, le temps de l'exécution. Rien n'est écrit sur le serveur.
+
+| Réglage | Où il sert | Si tu le changes |
+| --- | --- | --- |
+| `nom_du_serveur` | étape 1 | Le nom Linux change, mais pas l'adresse Tailscale, fixée par `install.sh` |
+| `fuseau_horaire` | étape 1 | L'heure affichée dans les journaux change |
+| `swap_en_mo` | étape 1 | Aucun effet si `/swapfile` existe déjà |
+| `services_de_base` | étape 7 | Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner |
+| `hermes_competences` | étapes 6 et 8 | La compétence est ajoutée ou retirée, avec son rapport planifié pour le gardien |
+| `hermes_ecc` | étape 8 | `false` empêche l'installation, sans désinstaller |
+
+- `playbook_dir` est fourni par Ansible : le dossier de `installer.yml`. `dirname` remonte d'un cran, donc `depot` vaut `/home/ethan/infra`.
+- `hermes_uid` : Linux compare des **numéros** d'utilisateur, pas des noms. Un dossier du serveur qui appartient à 10000 est accessible à l'utilisateur 10000 du conteneur.
 
 ## 01-systeme.yml
 
-@@ ansible/01-systeme.yml 1 77
+### Mises à jour
 
-- Le swap est un morceau de disque qui sert de mémoire quand la RAM est pleine.
-- `creates: /swapfile` : le fichier existe déjà, donc la tâche est sautée. Changer `swap_en_mo` après coup n'a pas d'effet.
+@@ ansible/01-systeme.yml 1 6
+
+- **Effet** : télécharge la liste des versions disponibles, puis met à jour tous les paquets installés, y compris Docker et Tailscale. `safe` peut ajouter une dépendance, mais ne supprime jamais un paquet.
+- **À la main** : `sudo apt-get update && sudo apt-get upgrade --with-new-pkgs`
+- **Vérifier** : `apt list --upgradable`
+- **À savoir** : un nouveau noyau Linux est installé, mais il ne sert qu'après un redémarrage du PC. Personne ne le fait à ta place.
+
+### Outils
+
+@@ ansible/01-systeme.yml 8 21
+
+- **Effet** : installe les paquets absents. Ceux qui sont déjà là ne bougent pas.
+- **À la main** : `sudo apt-get install dbus ufw fail2ban …`
+- `fail2ban` lit le journal de SSH. Avec ses valeurs d'origine, 5 échecs en 10 minutes bloquent l'adresse IP pendant 10 minutes.
+- `auditd` écrit dans `/var/log/audit/audit.log`. Nous n'ajoutons aucune règle : il note surtout les connexions et les authentifications.
+- **Vérifier** : `sudo fail2ban-client status sshd`
+
+### D-Bus et l'heure
+
+@@ ansible/01-systeme.yml 23 28
+
+- **Effet** : `started` lance le service maintenant, `enabled` le relance à chaque démarrage. Ce sont deux réglages séparés.
+- D-Bus est le canal par lequel les programmes système se parlent. `hostnamectl` et `timedatectl`, utilisés juste après, passent par lui.
+- `systemd-timesyncd` interroge un serveur de temps (protocole **NTP**). Une horloge fausse fait échouer le HTTPS, car un certificat a une date de début et de fin. Chez toi, Windows peut la décaler : il écrit l'heure locale dans l'horloge du PC, Linux y lit de l'UTC.
+- **À la main** : `sudo systemctl enable --now dbus systemd-timesyncd`
+- **Vérifier** : `timedatectl`, ligne « System clock synchronized: yes »
+
+### Nom et fuseau horaire
+
+@@ ansible/01-systeme.yml 30 36
+
+- **Effet** : écrit `vps` dans `/etc/hostname`, et fait pointer `/etc/localtime` vers `Europe/Paris`.
+- **À la main** : `sudo hostnamectl set-hostname vps`, puis `sudo timedatectl set-timezone Europe/Paris`
+- **À savoir** : le noyau compte toujours en UTC. Le fuseau change l'affichage et l'heure des tâches planifiées du système.
+
+### Correctifs automatiques
+
+@@ ansible/01-systeme.yml 38 44
+
+- **Effet** : active deux minuteurs de Debian. `apt-daily.timer` télécharge les listes, `apt-daily-upgrade.timer` installe les correctifs, vers 6 h. Le `"1"` veut dire « tous les jours ».
+- Avec les réglages d'origine, seuls les paquets de **Debian** sont concernés. Docker et Tailscale viennent d'autres dépôts : ils attendent ton prochain clic.
+- **Utilité** : une faille connue de Debian est corrigée même si tu ne cliques pas pendant un mois.
+- **Vérifier** : `sudo tail /var/log/unattended-upgrades/unattended-upgrades.log`
+
+### Taille des journaux
+
+@@ ansible/01-systeme.yml 46 59
+
+- **Effet** : ajoute un petit fichier que `journald` lit en plus de sa configuration. Au-delà de 500 Mo dans `/var/log/journal`, les entrées les plus anciennes sont effacées.
+- Le dossier en `.d` évite de modifier le fichier de Debian, qui pourrait être remplacé par une mise à jour. Le préfixe `10-` fixe l'ordre de lecture.
+- **À savoir** : sans limite, `journald` peut prendre 10 % du disque, plafonnés à 4 Go. Les journaux des conteneurs sont à part, voir l'étape 4.
+- **Vérifier** : `journalctl --disk-usage`
+
+### Mémoire de secours
+
+@@ ansible/01-systeme.yml 61 77
+
+- **Effet** : réserve un fichier de 2 Go (`fallocate`), le prépare (`mkswap`), puis l'active (`swapon`). Quand la RAM est pleine, le noyau y déplace les données les moins utilisées.
+- **Utilité** : sans swap, une RAM pleine déclenche plus vite l'*OOM killer*, qui tue un programme pour sauver le système.
+- `chmod 600` est une protection : le swap contient des morceaux de mémoire, donc parfois des mots de passe.
+- La seconde tâche ajoute une ligne dans `/etc/fstab`, le fichier lu au démarrage pour monter les disques. Elle n'active rien elle-même.
+- **Vérifier** : `swapon --show`
 
 ## 02-ssh-et-pare-feu.yml
 
-@@ ansible/02-ssh-et-pare-feu.yml 1 52
+### SSH
 
-- `AllowUsers` : une liste d'invités. Seul ton compte peut se connecter en SSH.
-- `validate` teste le fichier avant de le poser. S'il est faux, l'ancien reste en place.
-- Le pare-feu refuse tout, sauf ce qui arrive par Tailscale.
-- **À savoir** : Docker contourne ce pare-feu. C'est pour cela que chaque port d'appli commence par `127.0.0.1:`.
+@@ ansible/02-ssh-et-pare-feu.yml 1 14
+
+- **Effet** : écrit les règles de connexion, les teste avec `sshd -t`, puis demande à SSH de les relire. Tes connexions ouvertes ne sont pas coupées.
+
+| Ligne | Conséquence |
+| --- | --- |
+| `PasswordAuthentication no` | Seule une clé permet d'entrer. Deviner un mot de passe devient inutile |
+| `KbdInteractiveAuthentication no` | Ferme l'autre chemin par lequel un mot de passe peut être demandé |
+| `PermitRootLogin no` | Il faut entrer avec ton compte, puis `sudo` : on sait qui a fait quoi |
+| `AllowUsers ethan` | Tout autre compte est refusé, même avec une clé valide |
+| `MaxAuthTries 3` | La connexion est coupée après 3 essais. Un PC qui propose trop de clés peut donc être refusé |
+| `X11Forwarding no` | Pas d'affichage graphique à distance, inutile ici |
+
+- **À savoir** : SSH garde la **première** valeur lue. Debian charge ce dossier au début de `/etc/ssh/sshd_config`, donc nos lignes l'emportent.
+- **Vérifier** : `sudo sshd -T | grep -Ei 'passwordauth|allowusers|permitroot'` affiche la configuration réellement appliquée.
+
+### L'ancien compte deploy
+
+@@ ansible/02-ssh-et-pare-feu.yml 16 27
+
+- **Effet** : retire d'abord son droit `sudo` sans mot de passe, puis le compte lui-même. Son dossier `/home/deploy` reste sur le disque.
+- **Utilité** : un compte administrateur que personne n'utilise est une porte de trop (*Least Privilege*).
+- **À la main** : `sudo rm /etc/sudoers.d/deploy`, puis `sudo userdel deploy`
+- **Vérifier** : `id deploy` répond « no such user »
+
+### Pare-feu : ce qui a le droit d'entrer
+
+@@ ansible/02-ssh-et-pare-feu.yml 29 46
+
+- **Règle 1** : `tailscale0` est la carte réseau virtuelle de Tailscale. Un paquet qui en sort a été déchiffré par Tailscale, donc il vient d'un appareil de ton réseau.
+- **Règle 2** : le port UDP 41641 reçoit le trafic chiffré **WireGuard**. S'il était fermé, la connexion pourrait passer par un relais de Tailscale, plus lent.
+- **Règle 3** : `delete` vaut l'inverse de `base_ssh_public_open`. Port à fermer : la règle est retirée. Port à ouvrir : elle est ajoutée.
+- **À la main** : `sudo ufw allow in on tailscale0`, `sudo ufw allow 41641/udp`, `sudo ufw delete allow 22/tcp`
+
+### Pare-feu : le reste est refusé
+
+@@ ansible/02-ssh-et-pare-feu.yml 48 52
+
+- **Effet** : active ufw, maintenant et à chaque démarrage. Toute connexion **entrante** sans règle est ignorée.
+- Les connexions **sortantes** restent permises, et leurs réponses aussi : le pare-feu se souvient de ce que le serveur a demandé (*stateful*).
+- **À la main** : `sudo ufw default deny incoming`, puis `sudo ufw enable`
+- **À savoir** : Docker redirige le trafic de ses ports publiés **avant** les règles d'ufw. Un `ports: ["8080:80"]` serait donc visible depuis ton Wi-Fi, malgré le `deny`. Avec `127.0.0.1:8080:80`, seul le serveur lui-même peut le joindre.
+- **Vérifier** : `sudo ufw status verbose`
 
 ## 03-pc-toujours-allume.yml
 
-@@ ansible/03-pc-toujours-allume.yml 1 54
+### Veille
 
-- `masked: true` : plus personne ne peut lancer la veille, même par erreur.
+@@ ansible/03-pc-toujours-allume.yml 1 6
+
+- **Effet** : relie ces quatre unités à `/dev/null`, le « fichier vide ». systemd ne peut plus les démarrer, même si un programme le demande.
+- **À la main** : `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target`
+- **Utilité** : un PC en veille coupe le réseau, donc tes applis et SSH.
+- **Vérifier** : `systemctl is-enabled sleep.target` répond « masked »
+
+### Écran fermé, écran éteint
+
+@@ ansible/03-pc-toujours-allume.yml 8 34
+
+- **Capot** : `systemd-logind` reçoit les événements du capot et des touches. `ignore` lui dit de ne rien faire, que le PC soit sur batterie, sur secteur ou sur une station d'accueil.
+- Le bouton d'alimentation n'est pas dans la liste : il éteint toujours le PC proprement.
+- **Écran** : `consoleblank=60` est une option donnée au noyau par GRUB, le programme de démarrage. L'écran texte devient noir après 60 secondes sans frappe.
+- `$GRUB_CMDLINE_LINUX_DEFAULT` est repris au début de la ligne : on ajoute notre option aux anciennes, sans les effacer.
+- **À savoir** : `update-grub` réécrit `/boot/grub/grub.cfg`. L'effet sur l'écran n'arrive qu'au prochain démarrage.
+- **Vérifier** : `cat /sys/module/kernel/parameters/consoleblank` affiche 60
+
+### Santé du matériel
+
+@@ ansible/03-pc-toujours-allume.yml 36 54
+
+- `smartmontools` lit les compteurs **SMART** du disque : usure, erreurs, température. Son service les relit toutes les 30 minutes environ et note les anomalies dans le journal.
+- **À savoir** : il essaie d'envoyer un e-mail à root, mais aucun serveur d'e-mail n'est installé. Tu ne seras donc pas prévenu : il faut aller voir.
+- `fstrim.timer` indique au SSD, une fois par semaine, les blocs libérés par les fichiers effacés. Le SSD garde ainsi sa vitesse d'écriture.
+- **Vérifier** : `sudo smartctl -H /dev/nvme0` pour le disque, `sensors` pour les températures, `systemctl list-timers fstrim.timer` pour le prochain passage
 
 ## 04-docker.yml
 
-@@ ansible/04-docker.yml 1 53
+### Le dépôt de Docker
 
-- `signed_by` : le serveur refuse un paquet qui n'est pas signé par Docker.
-- Un réseau par usage : si une appli est piratée, elle ne voit pas Hermes.
+@@ ansible/04-docker.yml 1 9
+
+- **Effet** : crée `/etc/apt/sources.list.d/docker.sources` et range la clé publique de Docker dans `/etc/apt/keyrings/`.
+- Chez toi, `distribution` vaut `debian` et `distribution_release` vaut `trixie`, le nom de Debian 13. L'adresse est donc calculée pour ton système.
+- **Utilité** : la clé vérifie la **signature** des paquets. Quelqu'un qui modifierait un paquet en route serait refusé par apt.
+- **Vérifier** : `cat /etc/apt/sources.list.d/docker.sources`
+
+### L'installation
+
+@@ ansible/04-docker.yml 11 20
+
+- `docker-ce` est le service `dockerd`, qui reçoit les ordres. `docker-ce-cli` est la commande `docker`. `containerd.io` gère l'exécution des conteneurs. `docker-compose-plugin` ajoute `docker compose`.
+- `update_cache` relit les dépôts juste avant, car celui de Docker vient d'être ajouté.
+- **Vérifier** : `docker --version` et `docker compose version`
+
+### Les réglages de Docker
+
+@@ ansible/04-docker.yml 22 39
+
+| Réglage | Effet |
+| --- | --- |
+| `max-size`, `max-file` | 3 fichiers de 10 Mo, donc 30 Mo de journaux au plus par conteneur |
+| `no-new-privileges` | Un programme du conteneur ne peut pas gagner de droits en lançant un exécutable *setuid*, comme `sudo` |
+| `live-restore` | Les conteneurs continuent de tourner pendant que `dockerd` redémarre |
+
+- **À savoir** : la limite des journaux ne vaut que pour les conteneurs créés **après** ce réglage. `live-restore` couvre les petites mises à jour de Docker, pas les changements de version majeure.
+- **Vérifier** : `sudo docker info`
+
+### Les réseaux
+
+@@ ansible/04-docker.yml 41 53
+
+- **Effet** : crée quatre commutateurs virtuels (*bridges*), chacun avec sa plage d'adresses. Docker bloque le trafic de l'un à l'autre. C'est de la **segmentation**, comme des VLAN.
+- Dans un même réseau, Docker fournit un DNS : Homepage joint le proxy en écrivant simplement `socket-proxy`.
+- `internal: true` : le réseau `socket` n'a pas de sortie vers Internet. Il mène à l'API de Docker, qui équivaut à un accès root.
+- **À la main** : `sudo docker network create apps`, et `sudo docker network create --internal socket`
+- **Vérifier** : `sudo docker network inspect apps` montre les conteneurs qui y sont branchés
 
 ## 05-copier-les-fichiers.yml
 
-@@ ansible/05-copier-les-fichiers.yml 1 71
+### Les dossiers
 
-- Le premier bloc est un tableau : un dossier, son propriétaire (`a`) et ses droits. `0700` veut dire « lui seul ».
-- Une appli supprimée est arrêtée **avant** la copie. Après, son fichier n'existe plus et Docker ne saurait plus quoi arrêter.
-- Les secrets viennent de `/etc/infra/secrets/`, jamais de Git.
+@@ ansible/05-copier-les-fichiers.yml 1 19
+
+- **Effet** : crée les dossiers absents et corrige le propriétaire ou les droits s'ils ont changé.
+- Lire les droits : trois chiffres pour le propriétaire, le groupe, les autres. 7 = tout, 5 = lire et entrer, 0 = rien. `0750` ferme donc le dossier aux autres utilisateurs.
+- `65534` est l'utilisateur `nobody`, sans aucun pouvoir. Le bouton tourne sous ce compte.
+- `/srv/data/bouton` et `/var/lib/infra-sync` sont séparés exprès : le bouton écrit dans l'un, root dans l'autre. Un bouton piraté ne peut pas falsifier ce que root écrit.
+- **À la main**, pour une ligne : `sudo install -d -o 10000 -g 10000 -m 0700 /srv/data/hermes`
+- **Vérifier** : `sudo ls -ln /srv/data`
+
+### Arrêter ce qui a été supprimé
+
+@@ ansible/05-copier-les-fichiers.yml 21 36
+
+- **Effet** : pour chaque appli installée, cherche son double dans le dépôt. `/opt/infra/apps/hello/compose.yaml` devient `/home/ethan/infra/apps/hello/compose.yaml`. Si ce fichier n'existe pas, l'appli est arrêtée.
+- `register` garde la liste trouvée. `depth: 2` limite la recherche à `apps/<nom>/`.
+- **À la main** : `sudo docker compose --project-directory /opt/infra/apps/hello down`, qui supprime le conteneur.
+- **À savoir** : ses données dans `/srv/data` et son secret restent. C'est voulu : on ne détruit pas tes données sur une erreur de fusion.
+
+### Copier le dépôt
+
+@@ ansible/05-copier-les-fichiers.yml 38 44
+
+- **Effet** : `rsync` compare la taille et la date de chaque fichier, envoie seulement les différences, et supprime ce qui n'est plus dans Git.
+- **Utilité** : le dépôt dans `~/infra` appartient à ton compte. `/opt/infra` est fermé aux autres par root, car il contient les secrets.
+- **À la main** : `sudo rsync -a --delete --exclude=.env ~/infra/apps/ /opt/infra/apps/`
+- **À savoir** : le `/` final de la source veut dire « le contenu du dossier ». Une modification faite à la main dans `/opt/infra` est écrasée au prochain passage.
+
+### Les secrets
+
+@@ ansible/05-copier-les-fichiers.yml 46 64
+
+- **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
+- `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
+- `remote_src: true` : le fichier source est déjà sur le serveur. Sans cette ligne, Ansible le chercherait à côté du code.
+- Docker Compose transmet ensuite le contenu du `.env` au conteneur, sous forme de variables d'environnement.
+- **Vérifier** : `sudo ls -l /opt/infra/stack/hermes/.env` montre les droits sans afficher le contenu
+
+### L'adresse du serveur
+
+@@ ansible/05-copier-les-fichiers.yml 66 71
+
+- **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
+- **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.
 
 ## 06-regler-hermes.yml
 
-@@ ansible/06-regler-hermes.yml 1 26
+### Configuration et règles
 
-- Hermes lit sa configuration au démarrage : si elle change, il redémarre.
+@@ ansible/06-regler-hermes.yml 1 10
+
+- **Effet** : lit chaque modèle, remplace les `{{ … }}`, puis écrit le résultat dans `/srv/data/hermes`. Dans `config.yaml`, `{{ server_fqdn }}` devient ainsi ta vraie adresse.
+- `/srv/data/hermes` sur le serveur est `/opt/data` dans le conteneur : c'est le même dossier, partagé par un volume.
+- **À savoir** : si tu modifies `config.yaml` directement sur le serveur, ton changement est écrasé au prochain clic. Il faut passer par Git.
+- **Vérifier** : `sudo grep public_url /srv/data/hermes/config.yaml`
+
+### Compétences
+
+@@ ansible/06-regler-hermes.yml 12 26
+
+- **Effet** : copie le dossier `dev` ou `gardien` dans les compétences d'Hermes. Chacun contient un `SKILL.md`, un mode d'emploi que le modèle lit.
+- `directory_mode` règle les dossiers créés, `mode` les fichiers. Un dossier a besoin du droit « entrer » en plus, d'où `0700` et non `0600`.
+- `difference` soustrait deux listes : `[dev, gardien]` moins ce que tu as gardé. Le résultat est ce qu'il faut effacer.
+- **À savoir** : les autres compétences, créées par Hermes lui-même, ne sont pas touchées.
+- **Vérifier** : `sudo ls /srv/data/hermes/skills`
 
 ## 07-lancer-les-conteneurs.yml
 
-@@ ansible/07-lancer-les-conteneurs.yml 1 29
+### Les services de base
 
-- `docker_compose_v2` fait la même chose que `docker compose up -d`.
-- Les redémarrages attendent normalement la fin. `flush_handlers` les fait tout de suite, car l'étape 8 a besoin d'un Hermes à jour.
+@@ ansible/07-lancer-les-conteneurs.yml 1 8
+
+- **Effet** : pour chaque service, Compose compare le conteneur en marche à son `compose.yaml`. Identique : rien. Différent (image, variable, port, étiquette) : l'ancien est supprimé, un nouveau est créé.
+- `build: always` relance la construction de l'image. Docker réutilise chaque étape inchangée du `Dockerfile`, donc c'est presque instantané.
+- `remove_orphans` supprime le conteneur d'un service retiré du `compose.yaml`.
+- **À la main** : `sudo docker compose --project-directory /opt/infra/stack/hermes --env-file /opt/infra/common.env up -d --build --remove-orphans`
+- **Vérifier** : `sudo docker ps`, colonne « CREATED » pour voir ce qui a été recréé
+
+### Les redémarrages en attente
+
+@@ ansible/07-lancer-les-conteneurs.yml 10 11
+
+- **Effet** : exécute tout de suite les redémarrages demandés depuis le début, au lieu d'attendre la fin.
+- **Utilité** : l'étape 8 parle à Hermes. Il doit avoir relu sa configuration avant.
+
+### Tes applis
+
+@@ ansible/07-lancer-les-conteneurs.yml 13 29
+
+- **Effet** : cherche chaque `apps/<nom>/compose.yaml` et le lance. C'est pour cela qu'ajouter un dossier dans Git suffit à installer une appli.
+- `pull: missing` télécharge l'image seulement si le serveur ne l'a pas. Pour mettre à jour une appli, il faut donc changer le numéro de version dans son `compose.yaml`.
+- **À savoir** : si une seule appli échoue, les autres sont quand même lancées, puis l'installation s'arrête en erreur.
 
 ## 08-extensions-hermes.yml
 
-@@ ansible/08-extensions-hermes.yml 1 47
+### Le plugin Claude
 
-- `docker exec hermes …` : lancer une commande **dans** le conteneur d'Hermes.
-- Le gardien et ECC suivent le même schéma : lire ce qui est déjà là, puis ajouter seulement s'il manque.
+@@ ansible/08-extensions-hermes.yml 1 8
+
+- **Effet** : lance la commande `hermes plugins install` **dans** le conteneur. Le plugin permet à Hermes d'utiliser ton abonnement Claude, par le programme Claude Code, sans clé d'API payante.
+- Il est rangé dans `/srv/data/hermes/plugins`, donc il survit quand le conteneur est recréé.
+- `creates` avec `*` : si un dossier de ce nom existe, la commande n'est pas lancée.
+- `failed_when` redéfinit l'échec : un code d'erreur, **sauf** si le message dit que le plugin est déjà là. Un code de retour de 0 veut dire « réussi ».
+- **À savoir** : c'est la seule tâche de ce fichier qui peut arrêter l'installation. Sans elle, Hermes ne peut pas répondre.
+
+### Le rapport du gardien
+
+@@ ansible/08-extensions-hermes.yml 10 29
+
+- **Effet** : lit les tâches planifiées d'Hermes, puis ajoute le rapport s'il manque, ou le retire si tu as enlevé `gardien` des réglages.
+- `0 8 * * *` est une date **cron** : minute 0, heure 8, puis chaque jour du mois, chaque mois, chaque jour de la semaine.
+- `-u 10000` exécute la commande sous le compte `hermes`. En root, les fichiers créés pourraient lui être interdits.
+- `--deliver local` garde le rapport dans `/srv/data/hermes/cron/output/`, sans l'envoyer sur Telegram.
+- `argv` donne la commande mot par mot : les espaces et les `*` sont transmis tels quels.
+- `changed_when: false` : lire une liste ne modifie rien, donc Ansible ne doit pas le compter comme un changement.
+- **Vérifier** : `sudo docker exec -u 10000 hermes hermes cron list`
+
+### ECC
+
+@@ ansible/08-extensions-hermes.yml 31 47
+
+- **Effet** : ajoute le catalogue `affaan-m/ECC` à Claude Code, puis installe le plugin `ecc`, seulement s'il est absent.
+- Les deux `-e` indiquent où Claude Code range ses fichiers. `/opt/data/claude` est dans le volume, donc ta connexion et tes plugins sont conservés.
+- `sh -c '… && …'` : la seconde commande ne part que si la première a réussi.
+- **À savoir** : ECC ne sert que si tu lances `claude` toi-même. Quand Hermes répond, son plugin coupe ceux de Claude Code.
 
 ## 09-adresses-web.yml
 
-@@ ansible/09-adresses-web.yml 1 30
+### Démarrer Tailscale
 
-- Une ligne = une adresse. `{ appli: Doc du code, adresse: 8444, conteneur: 8081 }` veut dire : `https://<serveur>:8444` mène au port 8081 du serveur.
-- `chemin` ajoute un bout à la fin de l'adresse, comme `/sync`. Sans lui, c'est `/`.
+@@ ansible/09-adresses-web.yml 1 6
+
+- **Effet** : garantit que `tailscaled` tourne, maintenant et au prochain démarrage. C'est `install.sh` qui l'a installé et connecté à ton compte.
+- **Vérifier** : `tailscale status`
+
+### Les adresses
+
+@@ ansible/09-adresses-web.yml 8 23
+
+- **Effet** : fait de Tailscale un *reverse proxy*. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.
+
+```text
+ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → conteneur doc
+               chiffré                   déchiffre   interne au serveur
+```
+
+- Tailscale obtient et renouvelle le certificat HTTPS tout seul. Rien n'est ouvert sur Internet : seul un appareil de ton réseau Tailscale peut se connecter.
+- `--bg` enregistre le réglage : il survit à un redémarrage. `timeout 30` abandonne après 30 secondes, car la commande attendrait sans fin si HTTPS n'était pas activé dans ton compte.
+- `chemin` range deux applis sous la même adresse, comme `/sync`. Pour le navigateur, c'est alors le **même site** : l'appli Tâches réutilise ton cookie de connexion à Hermes.
+- **Ajouter une appli** : `- { appli: Notes, adresse: 8445, conteneur: 8084 }`, avec `ports: ["127.0.0.1:8084:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
+- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8445 off`.
+- **Vérifier** : `tailscale serve status`
+
+### Le message d'aide
+
+@@ ansible/09-adresses-web.yml 25 30
+
+- **Effet** : affiche un conseil dans le journal si au moins une adresse a échoué. `rc` est le code de retour de chaque commande, et `rejectattr` écarte celles qui valent 0.
+- **À savoir** : la tâche d'avant ne s'arrête jamais en erreur (`failed_when: false`). Tes conteneurs tournent donc même si une adresse manque.
 
 ## 10-bouton-synchroniser.yml
 
-@@ ansible/10-bouton-synchroniser.yml 1 43
+### Le service
 
-- Comme une sonnette : le bouton sonne, le serveur ouvre. Le bouton ne choisit pas ce qui est installé.
-- Le `.path` surveille le fichier, le `.service` fait le travail. Ils vont ensemble car ils portent le même nom.
+@@ ansible/10-bouton-synchroniser.yml 1 19
+
+- **Effet** : crée une **unité systemd**, c'est-à-dire la fiche d'un programme que systemd sait lancer et surveiller.
+
+| Ligne | Effet |
+| --- | --- |
+| `After`, `Wants` | Attend le réseau et Docker. `After` donne l'ordre, `Wants` demande de démarrer l'autre |
+| `StartLimitIntervalSec=0` | Retire la limite de systemd : 5 lancements en 10 secondes |
+| `Type=oneshot` | Le programme fait son travail puis se termine, ce n'est pas un service permanent |
+| `ExecStart` | La commande lancée, suivie de son argument : le dossier du dépôt |
+| `TimeoutStartSec=30min` | Coupe une installation bloquée depuis 30 minutes |
+
+- Aucun `User=` : il tourne en **root**, nécessaire pour installer des paquets et régler le pare-feu.
+- **À la main** : `sudo systemctl start infra-sync` fait la même chose que ton clic
+- **Vérifier** : `systemctl status infra-sync`
+
+### Le déclencheur
+
+@@ ansible/10-bouton-synchroniser.yml 21 34
+
+- **Effet** : le noyau prévient systemd quand un programme a fini d'écrire dans `clic`. systemd lance alors le `.service` du même nom.
+- **Utilité** : le conteneur du bouton n'a ni root, ni Docker, ni accès au serveur. Il peut seulement écrire ce fichier, et systemd n'en lit jamais le contenu. Un bouton piraté pourrait donc déclencher une installation de `main`, rien d'autre.
+- `WantedBy=paths.target` : la surveillance reprend à chaque démarrage du PC.
+
+### L'activation
+
+@@ ansible/10-bouton-synchroniser.yml 36 43
+
+- **Effet** : fait relire ses fichiers à systemd (`daemon-reload`), puis commence la surveillance. Dans l'autre ordre, il ne connaîtrait pas encore la nouvelle unité.
+- **À la main** : `sudo systemctl daemon-reload && sudo systemctl enable --now infra-sync.path`
+- **Vérifier** : `systemctl is-active infra-sync.path` répond « active »
 
 ## redemarrages.yml
 
 @@ ansible/redemarrages.yml 1 33
 
-- **Nature** : des tâches en attente. Ansible les appelle des *handlers*.
-- Demandé trois fois, un redémarrage n'est fait qu'une fois.
+- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent aux deux `flush_handlers` (étapes 7 et 10) ou à la fin, dans l'ordre de ce fichier.
+- Trois demandes du même redémarrage n'en font qu'un.
+
+| Redémarrage | À la main | Ce que tu perds pendant ce temps |
+| --- | --- | --- |
+| SSH | `sudo systemctl reload ssh` | Rien, les connexions ouvertes restent |
+| Journaux | `sudo systemctl restart systemd-journald` | Rien de visible |
+| Écran et veille | `sudo systemctl restart systemd-logind` | Rien de visible |
+| Menu de démarrage | `sudo update-grub` | Rien, l'effet vient au prochain démarrage |
+| Docker | `sudo systemctl restart docker` | Rien, grâce à `live-restore` |
+| Hermes | `sudo docker restart hermes` | Hermes ne répond plus quelques instants, la tâche en cours reprend après |
+| systemd | `sudo systemctl daemon-reload` | Rien |
+
+- **À savoir** : si l'installation échoue avant un `flush_handlers`, les redémarrages en attente sont perdus. Au clic suivant, le fichier est déjà bon, donc rien ne les redemande.
 
 ## modules.yml
 
 @@ ansible/modules.yml 1 5
+
+- **Effet** : `install.sh` télécharge ces trois **collections** depuis Ansible Galaxy, le catalogue officiel. Les modules `ansible.builtin.…` sont fournis d'office.
+- **À la main** : `ansible-galaxy collection install -r modules.yml`
+- **À savoir** : aucune version n'est imposée. Une machine neuve prend donc la dernière, alors que ton serveur garde celle qu'il a déjà.
