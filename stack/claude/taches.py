@@ -90,7 +90,7 @@ def ajouter(corps, auteur="toi"):
         raise Refus("il manque un titre")
     maintenant = int(time.time())
     t = {"id": "c_" + secrets.token_hex(4), "title": titre, "body": texte(corps, "body", 20000),
-         "tenant": texte(corps, "tenant", 40), "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
+         "tenant": texte(corps, "tenant", 200), "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
          "latest_summary": "", "started_at": None, "created_at": maintenant}
     taches[t["id"]] = t
     changer(t)
@@ -117,7 +117,7 @@ def modifier(t, corps):
         if not titre:
             raise Refus("il manque un titre")
         changer(t, title=titre, body=texte(corps, "body", 20000) if "body" in corps else t["body"],
-                tenant=texte(corps, "tenant", 40) if "tenant" in corps else t.get("tenant", ""))
+                tenant=texte(corps, "tenant", 200) if "tenant" in corps else t.get("tenant", ""))
     voulu = corps.get("status")
     if voulu and voulu != t["status"]:
         if voulu not in PASSAGES[t["status"]]:

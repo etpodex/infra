@@ -185,7 +185,7 @@ function choisirOnglet(o, avecFocus) {
   afficher();
   if (avecFocus) document.getElementById(idOnglet(o))?.focus();
 }
-const idOnglet = o => 'onglet-' + encodeURIComponent(o || '-');
+const idOnglet = o => o ? 'onglet-n-' + encodeURIComponent(o) : 'onglet-principale';
 
 function dessinerOnglets(toutes) {
   const barre = $('#onglets [role=tablist]');
@@ -452,7 +452,9 @@ async function modifier(tache) {
   f.ia.value = modifiee.ia;
   f.details.defaultValue = modifiee.body || '';
   f.details.value = f.details.defaultValue;
-  f.onglet.replaceChildren(...onglets.map(o => new Option(nomOnglet(o), o)));
+  // L'onglet de la ligne, même s'il vient d'apparaître sur un autre appareil : sinon elle partirait dans « Principale ».
+  const choix = onglets.includes(ongletDe(modifiee)) ? onglets : [...onglets, ongletDe(modifiee)];
+  f.onglet.replaceChildren(...choix.map(o => new Option(nomOnglet(o), o)));
   f.onglet.value = ongletDe(modifiee);
   $('.erreur', f).hidden = true;
   $('#modifier').showModal();
