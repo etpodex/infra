@@ -26,6 +26,7 @@
     owner: claude
     group: claude
     mode: "0700"
+    follow: false   # ne jamais donner à Claude le dossier visé par un lien
   loop: [".", .claude, travail]
 
 - name: Choisir ses droits

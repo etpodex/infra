@@ -1086,8 +1086,8 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>systemctl stop</code> arrête aussi les programmes lancés par Claude, même en root : systemd les garde dans un même groupe. Un conteneur qu'il a démarré continue, car il dépend de Docker.</li>
 </ul>
 <h2 id="c3-scriptssauvegardersh">scripts/sauvegarder.sh</h2>
-<p><strong>Rôle global</strong> : garder les 20 dernières copies des données et des secrets. <strong>Quand</strong> : chaque nuit à 3 h, et avant chaque nouvelle tâche de Claude. <strong>Lancé par</strong> : root, via <code>sauvegarde.service</code>.</p>
-<p><em>scripts/sauvegarder.sh, lignes 1 à 36</em></p>
+<p><strong>Rôle global</strong> : garder les 20 dernières copies des données et des secrets, plus la première de chacun des 7 derniers jours. <strong>Quand</strong> : chaque nuit à 3 h, et avant chaque nouvelle tâche de Claude. <strong>Lancé par</strong> : root, via <code>sauvegarde.service</code>.</p>
+<p><em>scripts/sauvegarder.sh, lignes 1 à 40</em></p>
 <div class="sourceCode" id="c3-cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="c3-cb9-1"><a href="#c3-cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
 <span id="c3-cb9-2"><a href="#c3-cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Copie les données et les secrets du serveur dans /var/backups/infra/&lt;date&gt;.</span></span>
 <span id="c3-cb9-3"><a href="#c3-cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Quand : chaque nuit à 3 h (sauvegarde.timer) et avant chaque nouvelle tâche de Claude.</span></span>
@@ -1099,33 +1099,37 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c3-cb9-9"><a href="#c3-cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
 <span id="c3-cb9-10"><a href="#c3-cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Remettre un dossier comme avant, exemple avec une appli :</span></span>
 <span id="c3-cb9-11"><a href="#c3-cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#   sudo docker stop meteo</span></span>
-<span id="c3-cb9-12"><a href="#c3-cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#   sudo rsync -a --delete /var/backups/infra/&lt;date&gt;/srv/data/meteo/ /srv/data/meteo/</span></span>
-<span id="c3-cb9-13"><a href="#c3-cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#   sudo docker start meteo</span></span>
-<span id="c3-cb9-14"><a href="#c3-cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
-<span id="c3-cb9-15"><a href="#c3-cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb9-16"><a href="#c3-cb9-16" aria-hidden="true" tabindex="-1"></a><span class="va">COPIES</span><span class="op">=</span>/var/backups/infra</span>
-<span id="c3-cb9-17"><a href="#c3-cb9-17" aria-hidden="true" tabindex="-1"></a><span class="va">GARDER</span><span class="op">=</span>20</span>
-<span id="c3-cb9-18"><a href="#c3-cb9-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb9-19"><a href="#c3-cb9-19" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span></span>
-<span id="c3-cb9-20"><a href="#c3-cb9-20" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span>   <span class="co"># elles contiennent les secrets : root seulement</span></span>
-<span id="c3-cb9-21"><a href="#c3-cb9-21" aria-hidden="true" tabindex="-1"></a><span class="va">brouillon</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">/.en-cours&quot;</span></span>
-<span id="c3-cb9-22"><a href="#c3-cb9-22" aria-hidden="true" tabindex="-1"></a><span class="va">derniere</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">find</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span> <span class="at">-mindepth</span> 1 <span class="at">-maxdepth</span> 1 <span class="at">-type</span> d <span class="at">-name</span> <span class="st">&#39;2*&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-n</span> 1<span class="va">)</span><span class="st">&quot;</span></span>
-<span id="c3-cb9-23"><a href="#c3-cb9-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb9-24"><a href="#c3-cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Hermes est figé pendant la copie, sinon sa base de données serait copiée à moitié écrite.</span></span>
-<span id="c3-cb9-25"><a href="#c3-cb9-25" aria-hidden="true" tabindex="-1"></a><span class="co"># &quot;trap ... EXIT&quot; le réveille quoi qu&#39;il arrive.</span></span>
-<span id="c3-cb9-26"><a href="#c3-cb9-26" aria-hidden="true" tabindex="-1"></a><span class="bu">trap</span> <span class="st">&#39;docker unpause hermes &gt;/dev/null 2&gt;&amp;1 || true; rm -rf &quot;$brouillon&quot;&#39;</span> EXIT</span>
-<span id="c3-cb9-27"><a href="#c3-cb9-27" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> pause hermes <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">||</span> <span class="fu">true</span></span>
-<span id="c3-cb9-28"><a href="#c3-cb9-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb9-29"><a href="#c3-cb9-29" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">&quot;</span></span>
-<span id="c3-cb9-30"><a href="#c3-cb9-30" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">&quot;</span></span>
-<span id="c3-cb9-31"><a href="#c3-cb9-31" aria-hidden="true" tabindex="-1"></a><span class="fu">rsync</span> <span class="at">-aR</span> <span class="at">--numeric-ids</span> <span class="at">--exclude</span><span class="op">=</span>node_modules <span class="at">--exclude</span><span class="op">=</span>.cache <span class="dt">\</span></span>
-<span id="c3-cb9-32"><a href="#c3-cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="va">${derniere</span><span class="op">:+</span>--link-dest=<span class="st">&quot;</span><span class="va">$derniere</span><span class="st">&quot;</span><span class="va">}</span> /srv/data /etc/infra <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">/&quot;</span></span>
-<span id="c3-cb9-33"><a href="#c3-cb9-33" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">/</span><span class="va">$(</span><span class="fu">date</span> +%Y-%m-%d_%H%M%S<span class="va">)</span><span class="st">&quot;</span></span>
-<span id="c3-cb9-34"><a href="#c3-cb9-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb9-35"><a href="#c3-cb9-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Ne garder que les plus récentes</span></span>
-<span id="c3-cb9-36"><a href="#c3-cb9-36" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span> <span class="at">-mindepth</span> 1 <span class="at">-maxdepth</span> 1 <span class="at">-type</span> d <span class="at">-name</span> <span class="st">&#39;2*&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> <span class="st">&quot;-</span><span class="va">$GARDER</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-r</span> rm <span class="at">-rf</span></span></code></pre></div>
+<span id="c3-cb9-12"><a href="#c3-cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#   sudo rsync -a --delete --exclude=node_modules --exclude=.cache \</span></span>
+<span id="c3-cb9-13"><a href="#c3-cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#     /var/backups/infra/&lt;date&gt;/srv/data/meteo/ /srv/data/meteo/</span></span>
+<span id="c3-cb9-14"><a href="#c3-cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co">#   sudo docker start meteo</span></span>
+<span id="c3-cb9-15"><a href="#c3-cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="c3-cb9-16"><a href="#c3-cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb9-17"><a href="#c3-cb9-17" aria-hidden="true" tabindex="-1"></a><span class="va">COPIES</span><span class="op">=</span>/var/backups/infra</span>
+<span id="c3-cb9-18"><a href="#c3-cb9-18" aria-hidden="true" tabindex="-1"></a><span class="va">GARDER</span><span class="op">=</span>20   <span class="co"># les plus récentes...</span></span>
+<span id="c3-cb9-19"><a href="#c3-cb9-19" aria-hidden="true" tabindex="-1"></a><span class="va">JOURS</span><span class="op">=</span>7     <span class="co"># ...et la première copie de chacun des derniers jours</span></span>
+<span id="c3-cb9-20"><a href="#c3-cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb9-21"><a href="#c3-cb9-21" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-22"><a href="#c3-cb9-22" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span>   <span class="co"># elles contiennent les secrets : root seulement</span></span>
+<span id="c3-cb9-23"><a href="#c3-cb9-23" aria-hidden="true" tabindex="-1"></a><span class="va">brouillon</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">/.en-cours&quot;</span></span>
+<span id="c3-cb9-24"><a href="#c3-cb9-24" aria-hidden="true" tabindex="-1"></a><span class="va">derniere</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">find</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span> <span class="at">-mindepth</span> 1 <span class="at">-maxdepth</span> 1 <span class="at">-type</span> d <span class="at">-name</span> <span class="st">&#39;2*&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-n</span> 1<span class="va">)</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-25"><a href="#c3-cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb9-26"><a href="#c3-cb9-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Hermes est figé pendant la copie, sinon sa base de données serait copiée à moitié écrite.</span></span>
+<span id="c3-cb9-27"><a href="#c3-cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co"># &quot;trap ... EXIT&quot; le réveille quoi qu&#39;il arrive.</span></span>
+<span id="c3-cb9-28"><a href="#c3-cb9-28" aria-hidden="true" tabindex="-1"></a><span class="bu">trap</span> <span class="st">&#39;docker unpause hermes &gt;/dev/null 2&gt;&amp;1 || true; rm -rf &quot;$brouillon&quot;&#39;</span> EXIT</span>
+<span id="c3-cb9-29"><a href="#c3-cb9-29" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> pause hermes <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="c3-cb9-30"><a href="#c3-cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb9-31"><a href="#c3-cb9-31" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-32"><a href="#c3-cb9-32" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-33"><a href="#c3-cb9-33" aria-hidden="true" tabindex="-1"></a><span class="fu">rsync</span> <span class="at">-aR</span> <span class="at">--numeric-ids</span> <span class="at">--exclude</span><span class="op">=</span>node_modules <span class="at">--exclude</span><span class="op">=</span>.cache <span class="dt">\</span></span>
+<span id="c3-cb9-34"><a href="#c3-cb9-34" aria-hidden="true" tabindex="-1"></a>  <span class="va">${derniere</span><span class="op">:+</span>--link-dest=<span class="st">&quot;</span><span class="va">$derniere</span><span class="st">&quot;</span><span class="va">}</span> /srv/data /etc/infra <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">/&quot;</span> <span class="kw">||</span> <span class="kw">[[</span> <span class="va">$?</span> <span class="ot">-eq</span> 24 <span class="kw">]]</span>   <span class="co"># 24 : un fichier temporaire a disparu pendant la copie</span></span>
+<span id="c3-cb9-35"><a href="#c3-cb9-35" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> <span class="st">&quot;</span><span class="va">$brouillon</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">/</span><span class="va">$(</span><span class="fu">date</span> +%Y-%m-%d_%H%M%S<span class="va">)</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-36"><a href="#c3-cb9-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb9-37"><a href="#c3-cb9-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Effacer celles qui ne sont ni parmi les plus récentes, ni la première de leur jour</span></span>
+<span id="c3-cb9-38"><a href="#c3-cb9-38" aria-hidden="true" tabindex="-1"></a><span class="va">toutes</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="fu">find</span> <span class="st">&quot;</span><span class="va">$COPIES</span><span class="st">&quot;</span> <span class="at">-mindepth</span> 1 <span class="at">-maxdepth</span> 1 <span class="at">-type</span> d <span class="at">-name</span> <span class="st">&#39;2*&#39;</span> <span class="kw">|</span> <span class="fu">sort</span><span class="va">)</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-39"><a href="#c3-cb9-39" aria-hidden="true" tabindex="-1"></a><span class="va">gardees</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span> <span class="kw">(</span><span class="fu">tail</span> <span class="at">-n</span> <span class="st">&quot;</span><span class="va">$GARDER</span><span class="st">&quot;</span> <span class="op">&lt;&lt;&lt;</span> <span class="st">&quot;</span><span class="va">$toutes</span><span class="st">&quot;</span><span class="kw">;</span> <span class="fu">awk</span> <span class="at">-F_</span> <span class="st">&#39;!vu[$1]++&#39;</span> <span class="op">&lt;&lt;&lt;</span> <span class="st">&quot;</span><span class="va">$toutes</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">tail</span> <span class="at">-n</span> <span class="st">&quot;</span><span class="va">$JOURS</span><span class="st">&quot;</span><span class="kw">)</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span><span class="va">)</span><span class="st">&quot;</span></span>
+<span id="c3-cb9-40"><a href="#c3-cb9-40" aria-hidden="true" tabindex="-1"></a><span class="fu">comm</span> <span class="at">-23</span> <span class="op">&lt;(</span><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$toutes</span><span class="st">&quot;</span><span class="op">)</span> <span class="op">&lt;(</span><span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$gardees</span><span class="st">&quot;</span><span class="op">)</span> <span class="kw">|</span> <span class="fu">xargs</span> <span class="at">-r</span> rm <span class="at">-rf</span></span></code></pre></div>
 <ul>
-<li><code>rsync --link-dest</code> compare avec la copie précédente. Un fichier identique n'est pas recopié : les deux copies pointent vers le même contenu sur le disque (un <strong>lien physique</strong>). Vingt copies prennent donc à peine plus de place qu'une.</li>
+<li><code>rsync --link-dest</code> compare avec la copie précédente. Un fichier identique n'est pas recopié : les deux copies pointent vers le même contenu sur le disque (un <strong>lien physique</strong>). Ces copies prennent donc à peine plus de place qu'une.</li>
 <li><code>docker pause</code> fige Hermes sans l'arrêter, le temps de la copie. <code>trap … EXIT</code> le réveille à la fin, même en cas d'erreur.</li>
 <li>La copie se fait dans <code>.en-cours</code>, renommé à la fin : un dossier daté est toujours complet.</li>
 <li><code>${derniere:+…}</code> : n'ajoute l'option que si une copie précédente existe.</li>
@@ -2470,7 +2474,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>claude --version</code></li>
 </ul>
 <h3 id="c4-son-compte-et-ses-dossiers">Son compte et ses dossiers</h3>
-<p><em>ansible/serveur/claude.yml, lignes 16 à 29</em></p>
+<p><em>ansible/serveur/claude.yml, lignes 16 à 30</em></p>
 <div class="sourceCode" id="c4-cb48"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb48-1"><a href="#c4-cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer son compte, sans mot de passe</span></span>
 <span id="c4-cb48-2"><a href="#c4-cb48-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.user</span><span class="kw">:</span></span>
 <span id="c4-cb48-3"><a href="#c4-cb48-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude</span></span>
@@ -2484,13 +2488,14 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb48-11"><a href="#c4-cb48-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> claude</span></span>
 <span id="c4-cb48-12"><a href="#c4-cb48-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> claude</span></span>
 <span id="c4-cb48-13"><a href="#c4-cb48-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0700&quot;</span></span>
-<span id="c4-cb48-14"><a href="#c4-cb48-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;.&quot;</span><span class="kw">,</span><span class="at"> .claude</span><span class="kw">,</span><span class="at"> travail</span><span class="kw">]</span></span></code></pre></div>
+<span id="c4-cb48-14"><a href="#c4-cb48-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">follow</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">   # ne jamais donner à Claude le dossier visé par un lien</span></span>
+<span id="c4-cb48-15"><a href="#c4-cb48-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;.&quot;</span><span class="kw">,</span><span class="at"> .claude</span><span class="kw">,</span><span class="at"> travail</span><span class="kw">]</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : crée l'utilisateur Linux <code>claude</code>. Un mot de passe <code>!</code> n'est le résultat d'aucune saisie possible, et SSH n'accepte que ton compte : personne ne peut se connecter sous ce nom.</li>
 <li><code>0700</code> : lui seul, et root, lisent son dossier. Ta connexion Claude y est rangée.</li>
 </ul>
 <h3 id="c4-ses-droits">Ses droits</h3>
-<p><em>ansible/serveur/claude.yml, lignes 31 à 37</em></p>
+<p><em>ansible/serveur/claude.yml, lignes 32 à 38</em></p>
 <div class="sourceCode" id="c4-cb49"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb49-1"><a href="#c4-cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Choisir ses droits</span></span>
 <span id="c4-cb49-2"><a href="#c4-cb49-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb49-3"><a href="#c4-cb49-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/sudoers.d/claude</span></span>
@@ -2504,7 +2509,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo -l -U claude</code></li>
 </ul>
 <h3 id="c4-ses-fichiers">Ses fichiers</h3>
-<p><em>ansible/serveur/claude.yml, lignes 39 à 56</em></p>
+<p><em>ansible/serveur/claude.yml, lignes 40 à 57</em></p>
 <div class="sourceCode" id="c4-cb50"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb50-1"><a href="#c4-cb50-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le dossier de ses limites</span></span>
 <span id="c4-cb50-2"><a href="#c4-cb50-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
 <span id="c4-cb50-3"><a href="#c4-cb50-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /etc/claude-code</span></span>
@@ -2527,7 +2532,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Effet</strong> : pose les trois fichiers de <code>stack/claude/</code>, expliqués dans <a href="#c4-c6-claude-sur-le-serveur">Claude sur le serveur</a>. Ils appartiennent à root.</li>
 </ul>
 <h3 id="c4-son-service">Son service</h3>
-<p><em>ansible/serveur/claude.yml, lignes 58 à 83</em></p>
+<p><em>ansible/serveur/claude.yml, lignes 59 à 84</em></p>
 <div class="sourceCode" id="c4-cb51"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb51-1"><a href="#c4-cb51-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer son service</span></span>
 <span id="c4-cb51-2"><a href="#c4-cb51-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb51-3"><a href="#c4-cb51-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/claude-taches.service</span></span>
@@ -2560,7 +2565,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>EnvironmentFile=-…</code> : lit un secret s'il existe. Le <code>-</code> évite une erreur s'il manque.</li>
 <li><code>Restart=always</code> : relancé 5 secondes après un plantage.</li>
 </ul>
-<p><em>ansible/serveur/claude.yml, lignes 85 à 92</em></p>
+<p><em>ansible/serveur/claude.yml, lignes 86 à 93</em></p>
 <div class="sourceCode" id="c4-cb52"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb52-1"><a href="#c4-cb52-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
 <span id="c4-cb52-2"><a href="#c4-cb52-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
 <span id="c4-cb52-3"><a href="#c4-cb52-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3147,7 +3152,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c6-stackclaudetachespy">stack/claude/taches.py</h2>
 <p><strong>Rôle global</strong> : garder les lignes confiées à Claude, et lancer celles que tu coches. <strong>Quand</strong> : en permanence, par le service <code>claude-taches</code>. <strong>Lancé par</strong> : le compte <code>claude</code>.</p>
 <h3 id="c6-réglages-et-forme-de-la-réponse">Réglages et forme de la réponse</h3>
-<p><em>stack/claude/taches.py, lignes 1 à 52</em></p>
+<p><em>stack/claude/taches.py, lignes 1 à 49</em></p>
 <div class="sourceCode" id="c6-cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="c6-cb2-1"><a href="#c6-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;Claude sur le serveur : la file des tâches que tu lui confies.</span></span>
 <span id="c6-cb2-2"><a href="#c6-cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb2-3"><a href="#c6-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">Quand : tourne en permanence (service systemd « claude-taches »), sous le compte Linux « claude ».</span></span>
@@ -3194,47 +3199,47 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c6-cb2-44"><a href="#c6-cb2-44" aria-hidden="true" tabindex="-1"></a>verrou <span class="op">=</span> threading.RLock()</span>
 <span id="c6-cb2-45"><a href="#c6-cb2-45" aria-hidden="true" tabindex="-1"></a>reveil <span class="op">=</span> threading.Event()</span>
 <span id="c6-cb2-46"><a href="#c6-cb2-46" aria-hidden="true" tabindex="-1"></a>processus <span class="op">=</span> <span class="va">None</span>                 <span class="co"># le « claude » en cours</span></span>
-<span id="c6-cb2-47"><a href="#c6-cb2-47" aria-hidden="true" tabindex="-1"></a>taches <span class="op">=</span> {}</span>
-<span id="c6-cb2-48"><a href="#c6-cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb2-49"><a href="#c6-cb2-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb2-50"><a href="#c6-cb2-50" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Refus(<span class="pp">Exception</span>):</span>
-<span id="c6-cb2-51"><a href="#c6-cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Demande impossible : le message est affiché dans l&#39;appli.&quot;&quot;&quot;</span></span></code></pre></div>
+<span id="c6-cb2-47"><a href="#c6-cb2-47" aria-hidden="true" tabindex="-1"></a>taches <span class="op">=</span> {}</span></code></pre></div>
 <ul>
 <li><code>REPONSE</code> est un <strong>schéma JSON</strong> : un formulaire que Claude doit remplir. Le programme sait donc toujours s'il a fini ou s'il attend une réponse, sans deviner dans le texte.</li>
 <li><code>verrou</code> : la page web et l'exécution tournent en même temps. Le verrou évite que les deux modifient la liste au même instant.</li>
 </ul>
 <h3 id="c6-lire-et-écrire-la-file">Lire et écrire la file</h3>
-<p><em>stack/claude/taches.py, lignes 53 à 85</em></p>
-<div class="sourceCode" id="c6-cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="c6-cb3-1"><a href="#c6-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> charger():</span>
-<span id="c6-cb3-2"><a href="#c6-cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> FICHIER.exists():</span>
-<span id="c6-cb3-3"><a href="#c6-cb3-3" aria-hidden="true" tabindex="-1"></a>        taches.update(json.loads(FICHIER.read_text()))</span>
-<span id="c6-cb3-4"><a href="#c6-cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> taches.values():</span>
-<span id="c6-cb3-5"><a href="#c6-cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t[<span class="st">&quot;status&quot;</span>] <span class="op">==</span> <span class="st">&quot;running&quot;</span>:</span>
-<span id="c6-cb3-6"><a href="#c6-cb3-6" aria-hidden="true" tabindex="-1"></a>            t.update(status<span class="op">=</span><span class="st">&quot;blocked&quot;</span>, latest_summary<span class="op">=</span><span class="st">&quot;Interrompue par un redémarrage. &quot;</span></span>
-<span id="c6-cb3-7"><a href="#c6-cb3-7" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;Relance-la pour que Claude reprenne où il en était.&quot;</span>)</span>
-<span id="c6-cb3-8"><a href="#c6-cb3-8" aria-hidden="true" tabindex="-1"></a>    enregistrer()</span>
-<span id="c6-cb3-9"><a href="#c6-cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb3-10"><a href="#c6-cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb3-11"><a href="#c6-cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> enregistrer():</span>
-<span id="c6-cb3-12"><a href="#c6-cb3-12" aria-hidden="true" tabindex="-1"></a>    finies <span class="op">=</span> <span class="bu">sorted</span>((t <span class="cf">for</span> t <span class="kw">in</span> taches.values() <span class="cf">if</span> t[<span class="st">&quot;status&quot;</span>] <span class="kw">in</span> (<span class="st">&quot;done&quot;</span>, <span class="st">&quot;archived&quot;</span>)),</span>
-<span id="c6-cb3-13"><a href="#c6-cb3-13" aria-hidden="true" tabindex="-1"></a>                    key<span class="op">=</span><span class="kw">lambda</span> t: t[<span class="st">&quot;updated_at&quot;</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
-<span id="c6-cb3-14"><a href="#c6-cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> finies[TERMINEES_GARDEES:]:</span>
-<span id="c6-cb3-15"><a href="#c6-cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="kw">del</span> taches[t[<span class="st">&quot;id&quot;</span>]]</span>
-<span id="c6-cb3-16"><a href="#c6-cb3-16" aria-hidden="true" tabindex="-1"></a>    brouillon <span class="op">=</span> FICHIER.with_suffix(<span class="st">&quot;.tmp&quot;</span>)   <span class="co"># une coupure de courant ne laisse pas un fichier à moitié écrit</span></span>
-<span id="c6-cb3-17"><a href="#c6-cb3-17" aria-hidden="true" tabindex="-1"></a>    brouillon.write_text(json.dumps(taches, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">1</span>))</span>
-<span id="c6-cb3-18"><a href="#c6-cb3-18" aria-hidden="true" tabindex="-1"></a>    brouillon.replace(FICHIER)</span>
-<span id="c6-cb3-19"><a href="#c6-cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb3-20"><a href="#c6-cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb3-21"><a href="#c6-cb3-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> changer(t, <span class="op">**</span>valeurs):</span>
-<span id="c6-cb3-22"><a href="#c6-cb3-22" aria-hidden="true" tabindex="-1"></a>    t.update(valeurs, updated_at<span class="op">=</span><span class="bu">int</span>(time.time()))</span>
-<span id="c6-cb3-23"><a href="#c6-cb3-23" aria-hidden="true" tabindex="-1"></a>    enregistrer()</span>
+<p><em>stack/claude/taches.py, lignes 50 à 85</em></p>
+<div class="sourceCode" id="c6-cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="c6-cb3-1"><a href="#c6-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Refus(<span class="pp">Exception</span>):</span>
+<span id="c6-cb3-2"><a href="#c6-cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Demande impossible : le message est affiché dans l&#39;appli.&quot;&quot;&quot;</span></span>
+<span id="c6-cb3-3"><a href="#c6-cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb3-4"><a href="#c6-cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb3-5"><a href="#c6-cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> charger():</span>
+<span id="c6-cb3-6"><a href="#c6-cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> FICHIER.exists():</span>
+<span id="c6-cb3-7"><a href="#c6-cb3-7" aria-hidden="true" tabindex="-1"></a>        taches.update(json.loads(FICHIER.read_text()))</span>
+<span id="c6-cb3-8"><a href="#c6-cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> taches.values():</span>
+<span id="c6-cb3-9"><a href="#c6-cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t[<span class="st">&quot;status&quot;</span>] <span class="op">==</span> <span class="st">&quot;running&quot;</span>:</span>
+<span id="c6-cb3-10"><a href="#c6-cb3-10" aria-hidden="true" tabindex="-1"></a>            t.update(status<span class="op">=</span><span class="st">&quot;blocked&quot;</span>, latest_summary<span class="op">=</span><span class="st">&quot;Interrompue par un redémarrage. &quot;</span></span>
+<span id="c6-cb3-11"><a href="#c6-cb3-11" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;Relance-la pour que Claude reprenne où il en était.&quot;</span>)</span>
+<span id="c6-cb3-12"><a href="#c6-cb3-12" aria-hidden="true" tabindex="-1"></a>    enregistrer()</span>
+<span id="c6-cb3-13"><a href="#c6-cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb3-14"><a href="#c6-cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb3-15"><a href="#c6-cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> enregistrer():</span>
+<span id="c6-cb3-16"><a href="#c6-cb3-16" aria-hidden="true" tabindex="-1"></a>    finies <span class="op">=</span> <span class="bu">sorted</span>((t <span class="cf">for</span> t <span class="kw">in</span> taches.values() <span class="cf">if</span> t[<span class="st">&quot;status&quot;</span>] <span class="kw">in</span> (<span class="st">&quot;done&quot;</span>, <span class="st">&quot;archived&quot;</span>)),</span>
+<span id="c6-cb3-17"><a href="#c6-cb3-17" aria-hidden="true" tabindex="-1"></a>                    key<span class="op">=</span><span class="kw">lambda</span> t: t[<span class="st">&quot;updated_at&quot;</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="c6-cb3-18"><a href="#c6-cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> finies[TERMINEES_GARDEES:]:</span>
+<span id="c6-cb3-19"><a href="#c6-cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="kw">del</span> taches[t[<span class="st">&quot;id&quot;</span>]]</span>
+<span id="c6-cb3-20"><a href="#c6-cb3-20" aria-hidden="true" tabindex="-1"></a>    brouillon <span class="op">=</span> FICHIER.with_suffix(<span class="st">&quot;.tmp&quot;</span>)   <span class="co"># une coupure de courant ne laisse pas un fichier à moitié écrit</span></span>
+<span id="c6-cb3-21"><a href="#c6-cb3-21" aria-hidden="true" tabindex="-1"></a>    brouillon.write_text(json.dumps(taches, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="c6-cb3-22"><a href="#c6-cb3-22" aria-hidden="true" tabindex="-1"></a>    brouillon.replace(FICHIER)</span>
+<span id="c6-cb3-23"><a href="#c6-cb3-23" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb3-24"><a href="#c6-cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb3-25"><a href="#c6-cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb3-26"><a href="#c6-cb3-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> texte(corps, nom, maximum):</span>
-<span id="c6-cb3-27"><a href="#c6-cb3-27" aria-hidden="true" tabindex="-1"></a>    valeur <span class="op">=</span> corps.get(nom, <span class="st">&quot;&quot;</span>)</span>
-<span id="c6-cb3-28"><a href="#c6-cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(valeur, <span class="bu">str</span>) <span class="kw">or</span> <span class="bu">len</span>(valeur) <span class="op">&gt;</span> maximum:</span>
-<span id="c6-cb3-29"><a href="#c6-cb3-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> Refus(<span class="ss">f&quot;« </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> » doit être un texte de </span><span class="sc">{</span>maximum<span class="sc">}</span><span class="ss"> caractères au plus&quot;</span>)</span>
-<span id="c6-cb3-30"><a href="#c6-cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> valeur.strip()</span></code></pre></div>
+<span id="c6-cb3-25"><a href="#c6-cb3-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> changer(t, <span class="op">**</span>valeurs):</span>
+<span id="c6-cb3-26"><a href="#c6-cb3-26" aria-hidden="true" tabindex="-1"></a>    t.update(valeurs, updated_at<span class="op">=</span><span class="bu">int</span>(time.time()))</span>
+<span id="c6-cb3-27"><a href="#c6-cb3-27" aria-hidden="true" tabindex="-1"></a>    enregistrer()</span>
+<span id="c6-cb3-28"><a href="#c6-cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb3-29"><a href="#c6-cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb3-30"><a href="#c6-cb3-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> texte(corps, nom, maximum):</span>
+<span id="c6-cb3-31"><a href="#c6-cb3-31" aria-hidden="true" tabindex="-1"></a>    valeur <span class="op">=</span> corps.get(nom, <span class="st">&quot;&quot;</span>)</span>
+<span id="c6-cb3-32"><a href="#c6-cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(valeur, <span class="bu">str</span>) <span class="kw">or</span> <span class="bu">len</span>(valeur) <span class="op">&gt;</span> maximum:</span>
+<span id="c6-cb3-33"><a href="#c6-cb3-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> Refus(<span class="ss">f&quot;« </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> » doit être un texte de </span><span class="sc">{</span>maximum<span class="sc">}</span><span class="ss"> caractères au plus&quot;</span>)</span>
+<span id="c6-cb3-34"><a href="#c6-cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> valeur.strip()</span></code></pre></div>
 <ul>
 <li>Une tâche encore <code>running</code> au démarrage a été coupée net : elle attend que tu la relances, car la refaire toute seule pourrait répéter une action.</li>
 </ul>
@@ -3334,7 +3339,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c6-cb5-28"><a href="#c6-cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
 <span id="c6-cb5-29"><a href="#c6-cb5-29" aria-hidden="true" tabindex="-1"></a>        sortie, erreurs <span class="op">=</span> processus.communicate(demande, timeout<span class="op">=</span>DUREE_MAX)</span>
 <span id="c6-cb5-30"><a href="#c6-cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> subprocess.TimeoutExpired:</span>
-<span id="c6-cb5-31"><a href="#c6-cb5-31" aria-hidden="true" tabindex="-1"></a>        tuer(processus, signal.SIGKILL)</span>
+<span id="c6-cb5-31"><a href="#c6-cb5-31" aria-hidden="true" tabindex="-1"></a>        arreter()</span>
 <span id="c6-cb5-32"><a href="#c6-cb5-32" aria-hidden="true" tabindex="-1"></a>        processus.communicate()</span>
 <span id="c6-cb5-33"><a href="#c6-cb5-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="st">&quot;is_error&quot;</span>: <span class="va">True</span>, <span class="st">&quot;result&quot;</span>: <span class="st">&quot;Arrêtée après 2 heures. Découpe la tâche, ou relance-la.&quot;</span>}</span>
 <span id="c6-cb5-34"><a href="#c6-cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
@@ -3347,7 +3352,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>--session-id</code> puis <code>--resume</code> : quand tu réponds à une question, Claude retrouve toute la conversation.</li>
 </ul>
 <h3 id="c6-une-tâche-puis-la-suivante">Une tâche, puis la suivante</h3>
-<p><em>stack/claude/taches.py, lignes 185 à 248</em></p>
+<p><em>stack/claude/taches.py, lignes 185 à 261</em></p>
 <div class="sourceCode" id="c6-cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="c6-cb6-1"><a href="#c6-cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> realiser(t):</span>
 <span id="c6-cb6-2"><a href="#c6-cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Une tâche, de la sauvegarde au résultat. Rend le nombre de secondes à attendre ensuite.&quot;&quot;&quot;</span></span>
 <span id="c6-cb6-3"><a href="#c6-cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> t[<span class="st">&quot;session&quot;</span>]:</span>
@@ -3382,41 +3387,55 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c6-cb6-32"><a href="#c6-cb6-32" aria-hidden="true" tabindex="-1"></a>                 <span class="cf">for</span> r <span class="kw">in</span> resultat.get(<span class="st">&quot;permission_denials&quot;</span>) <span class="kw">or</span> []]</span>
 <span id="c6-cb6-33"><a href="#c6-cb6-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> refus:</span>
 <span id="c6-cb6-34"><a href="#c6-cb6-34" aria-hidden="true" tabindex="-1"></a>            message <span class="op">+=</span> <span class="st">&quot;</span><span class="ch">\n\n</span><span class="st">Actions refusées par le contrôle automatique :</span><span class="ch">\n</span><span class="st">&quot;</span> <span class="op">+</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join(<span class="ss">f&quot;- </span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> r <span class="kw">in</span> refus[:<span class="dv">5</span>])</span>
-<span id="c6-cb6-35"><a href="#c6-cb6-35" aria-hidden="true" tabindex="-1"></a>        commenter(t, message, <span class="st">&quot;claude&quot;</span>)</span>
-<span id="c6-cb6-36"><a href="#c6-cb6-36" aria-hidden="true" tabindex="-1"></a>        changer(t, status<span class="op">=</span><span class="st">&quot;done&quot;</span> <span class="cf">if</span> reponse[<span class="st">&quot;etat&quot;</span>] <span class="op">==</span> <span class="st">&quot;fini&quot;</span> <span class="cf">else</span> <span class="st">&quot;blocked&quot;</span>, latest_summary<span class="op">=</span>message)</span>
-<span id="c6-cb6-37"><a href="#c6-cb6-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> idee <span class="kw">in</span> reponse[<span class="st">&quot;idees&quot;</span>][:<span class="dv">5</span>]:</span>
-<span id="c6-cb6-38"><a href="#c6-cb6-38" aria-hidden="true" tabindex="-1"></a>            ajouter({<span class="st">&quot;title&quot;</span>: idee[:<span class="dv">120</span>]}, auteur<span class="op">=</span><span class="st">&quot;claude&quot;</span>)</span>
-<span id="c6-cb6-39"><a href="#c6-cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span></span>
-<span id="c6-cb6-40"><a href="#c6-cb6-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb6-41"><a href="#c6-cb6-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c6-cb6-42"><a href="#c6-cb6-42" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boucle():</span>
-<span id="c6-cb6-43"><a href="#c6-cb6-43" aria-hidden="true" tabindex="-1"></a>    attente <span class="op">=</span> <span class="dv">0</span></span>
-<span id="c6-cb6-44"><a href="#c6-cb6-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
-<span id="c6-cb6-45"><a href="#c6-cb6-45" aria-hidden="true" tabindex="-1"></a>        reveil.wait(timeout<span class="op">=</span>attente <span class="kw">or</span> <span class="dv">5</span>)</span>
-<span id="c6-cb6-46"><a href="#c6-cb6-46" aria-hidden="true" tabindex="-1"></a>        reveil.clear()</span>
-<span id="c6-cb6-47"><a href="#c6-cb6-47" aria-hidden="true" tabindex="-1"></a>        attente <span class="op">=</span> <span class="dv">0</span></span>
-<span id="c6-cb6-48"><a href="#c6-cb6-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> CONNEXION.exists():</span>
-<span id="c6-cb6-49"><a href="#c6-cb6-49" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
-<span id="c6-cb6-50"><a href="#c6-cb6-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> verrou:</span>
-<span id="c6-cb6-51"><a href="#c6-cb6-51" aria-hidden="true" tabindex="-1"></a>            pretes <span class="op">=</span> [t <span class="cf">for</span> t <span class="kw">in</span> taches.values() <span class="cf">if</span> t[<span class="st">&quot;status&quot;</span>] <span class="op">==</span> <span class="st">&quot;ready&quot;</span></span>
-<span id="c6-cb6-52"><a href="#c6-cb6-52" aria-hidden="true" tabindex="-1"></a>                      <span class="kw">and</span> time.time() <span class="op">-</span> t[<span class="st">&quot;pret_a&quot;</span>] <span class="op">&gt;=</span> DELAI_POUR_ANNULER]</span>
-<span id="c6-cb6-53"><a href="#c6-cb6-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> pretes:</span>
-<span id="c6-cb6-54"><a href="#c6-cb6-54" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
-<span id="c6-cb6-55"><a href="#c6-cb6-55" aria-hidden="true" tabindex="-1"></a>            t <span class="op">=</span> <span class="bu">min</span>(pretes, key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="st">&quot;pret_a&quot;</span>])</span>
-<span id="c6-cb6-56"><a href="#c6-cb6-56" aria-hidden="true" tabindex="-1"></a>            changer(t, status<span class="op">=</span><span class="st">&quot;running&quot;</span>, started_at<span class="op">=</span><span class="bu">int</span>(time.time()), latest_summary<span class="op">=</span><span class="st">&quot;&quot;</span>)</span>
-<span id="c6-cb6-57"><a href="#c6-cb6-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
-<span id="c6-cb6-58"><a href="#c6-cb6-58" aria-hidden="true" tabindex="-1"></a>            attente <span class="op">=</span> realiser(t)</span>
-<span id="c6-cb6-59"><a href="#c6-cb6-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:                     <span class="co"># une erreur ici ne doit pas arrêter la file</span></span>
-<span id="c6-cb6-60"><a href="#c6-cb6-60" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f&quot;Erreur sur </span><span class="sc">{</span>t[<span class="st">&#39;id&#39;</span>]<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span>e<span class="sc">!r}</span><span class="ss">&quot;</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
-<span id="c6-cb6-61"><a href="#c6-cb6-61" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> verrou:</span>
-<span id="c6-cb6-62"><a href="#c6-cb6-62" aria-hidden="true" tabindex="-1"></a>                changer(t, status<span class="op">=</span><span class="st">&quot;blocked&quot;</span>, latest_summary<span class="op">=</span><span class="ss">f&quot;Claude n&#39;a pas pu démarrer : </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<span id="c6-cb6-35"><a href="#c6-cb6-35" aria-hidden="true" tabindex="-1"></a>        non_lu <span class="op">=</span> <span class="bu">any</span>(c[<span class="st">&quot;author&quot;</span>] <span class="op">==</span> <span class="st">&quot;toi&quot;</span> <span class="cf">for</span> c <span class="kw">in</span> t[<span class="st">&quot;comments&quot;</span>][t[<span class="st">&quot;lus&quot;</span>]:])</span>
+<span id="c6-cb6-36"><a href="#c6-cb6-36" aria-hidden="true" tabindex="-1"></a>        commenter(t, message, <span class="st">&quot;claude&quot;</span>)</span>
+<span id="c6-cb6-37"><a href="#c6-cb6-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> non_lu:      <span class="co"># tu as écrit pendant qu&#39;il travaillait : il reprend avec ton message</span></span>
+<span id="c6-cb6-38"><a href="#c6-cb6-38" aria-hidden="true" tabindex="-1"></a>            changer(t, status<span class="op">=</span><span class="st">&quot;ready&quot;</span>, latest_summary<span class="op">=</span>message)</span>
+<span id="c6-cb6-39"><a href="#c6-cb6-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="c6-cb6-40"><a href="#c6-cb6-40" aria-hidden="true" tabindex="-1"></a>            changer(t, status<span class="op">=</span><span class="st">&quot;done&quot;</span> <span class="cf">if</span> reponse[<span class="st">&quot;etat&quot;</span>] <span class="op">==</span> <span class="st">&quot;fini&quot;</span> <span class="cf">else</span> <span class="st">&quot;blocked&quot;</span>, latest_summary<span class="op">=</span>message)</span>
+<span id="c6-cb6-41"><a href="#c6-cb6-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> idee <span class="kw">in</span> reponse[<span class="st">&quot;idees&quot;</span>][:<span class="dv">5</span>]:</span>
+<span id="c6-cb6-42"><a href="#c6-cb6-42" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> idee.strip():</span>
+<span id="c6-cb6-43"><a href="#c6-cb6-43" aria-hidden="true" tabindex="-1"></a>                ajouter({<span class="st">&quot;title&quot;</span>: idee.strip()[:<span class="dv">120</span>]}, auteur<span class="op">=</span><span class="st">&quot;claude&quot;</span>)</span>
+<span id="c6-cb6-44"><a href="#c6-cb6-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="c6-cb6-45"><a href="#c6-cb6-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb6-46"><a href="#c6-cb6-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb6-47"><a href="#c6-cb6-47" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> travailler():</span>
+<span id="c6-cb6-48"><a href="#c6-cb6-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="c6-cb6-49"><a href="#c6-cb6-49" aria-hidden="true" tabindex="-1"></a>        boucle()</span>
+<span id="c6-cb6-50"><a href="#c6-cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">BaseException</span> <span class="im">as</span> e:     <span class="co"># disque plein, par exemple : systemd relance le programme</span></span>
+<span id="c6-cb6-51"><a href="#c6-cb6-51" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;La file s&#39;est arrêtée : </span><span class="sc">{</span>e<span class="sc">!r}</span><span class="ss">&quot;</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="c6-cb6-52"><a href="#c6-cb6-52" aria-hidden="true" tabindex="-1"></a>        os._exit(<span class="dv">1</span>)</span>
+<span id="c6-cb6-53"><a href="#c6-cb6-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb6-54"><a href="#c6-cb6-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c6-cb6-55"><a href="#c6-cb6-55" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boucle():</span>
+<span id="c6-cb6-56"><a href="#c6-cb6-56" aria-hidden="true" tabindex="-1"></a>    attente <span class="op">=</span> <span class="dv">0</span></span>
+<span id="c6-cb6-57"><a href="#c6-cb6-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="c6-cb6-58"><a href="#c6-cb6-58" aria-hidden="true" tabindex="-1"></a>        reveil.wait(timeout<span class="op">=</span>attente <span class="kw">or</span> <span class="dv">5</span>)</span>
+<span id="c6-cb6-59"><a href="#c6-cb6-59" aria-hidden="true" tabindex="-1"></a>        reveil.clear()</span>
+<span id="c6-cb6-60"><a href="#c6-cb6-60" aria-hidden="true" tabindex="-1"></a>        attente <span class="op">=</span> <span class="dv">0</span></span>
+<span id="c6-cb6-61"><a href="#c6-cb6-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> CONNEXION.exists():</span>
+<span id="c6-cb6-62"><a href="#c6-cb6-62" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="c6-cb6-63"><a href="#c6-cb6-63" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> verrou:</span>
+<span id="c6-cb6-64"><a href="#c6-cb6-64" aria-hidden="true" tabindex="-1"></a>            pretes <span class="op">=</span> [t <span class="cf">for</span> t <span class="kw">in</span> taches.values() <span class="cf">if</span> t[<span class="st">&quot;status&quot;</span>] <span class="op">==</span> <span class="st">&quot;ready&quot;</span></span>
+<span id="c6-cb6-65"><a href="#c6-cb6-65" aria-hidden="true" tabindex="-1"></a>                      <span class="kw">and</span> time.time() <span class="op">-</span> t[<span class="st">&quot;pret_a&quot;</span>] <span class="op">&gt;=</span> DELAI_POUR_ANNULER]</span>
+<span id="c6-cb6-66"><a href="#c6-cb6-66" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> pretes:</span>
+<span id="c6-cb6-67"><a href="#c6-cb6-67" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="c6-cb6-68"><a href="#c6-cb6-68" aria-hidden="true" tabindex="-1"></a>            t <span class="op">=</span> <span class="bu">min</span>(pretes, key<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="st">&quot;pret_a&quot;</span>])</span>
+<span id="c6-cb6-69"><a href="#c6-cb6-69" aria-hidden="true" tabindex="-1"></a>            changer(t, status<span class="op">=</span><span class="st">&quot;running&quot;</span>, started_at<span class="op">=</span><span class="bu">int</span>(time.time()), latest_summary<span class="op">=</span><span class="st">&quot;&quot;</span>)</span>
+<span id="c6-cb6-70"><a href="#c6-cb6-70" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="c6-cb6-71"><a href="#c6-cb6-71" aria-hidden="true" tabindex="-1"></a>            attente <span class="op">=</span> realiser(t)</span>
+<span id="c6-cb6-72"><a href="#c6-cb6-72" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:                     <span class="co"># une erreur ici ne doit pas arrêter la file</span></span>
+<span id="c6-cb6-73"><a href="#c6-cb6-73" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f&quot;Erreur sur </span><span class="sc">{</span>t[<span class="st">&#39;id&#39;</span>]<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span>e<span class="sc">!r}</span><span class="ss">&quot;</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="c6-cb6-74"><a href="#c6-cb6-74" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> verrou:</span>
+<span id="c6-cb6-75"><a href="#c6-cb6-75" aria-hidden="true" tabindex="-1"></a>                changer(t, status<span class="op">=</span><span class="st">&quot;blocked&quot;</span>, latest_summary<span class="op">=</span><span class="ss">f&quot;Claude n&#39;a pas pu démarrer : </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
 <ul>
 <li>Limite de l'abonnement atteinte : la tâche reprend sa place, et un nouvel essai a lieu toutes les 15 minutes.</li>
+<li>Un message envoyé pendant qu'il travaille est lu dès qu'il a fini : la tâche reprend toute seule.</li>
 <li>Les actions refusées par le contrôle sont ajoutées au résultat. Pour en autoriser une, réponds en la nommant clairement : « oui, redémarre le serveur ».</li>
 <li><strong>Vérifier</strong> : <code>sudo ./scripts/claude-serveur.sh journal</code></li>
 </ul>
 <h3 id="c6-le-serveur-web">Le serveur web</h3>
-<p><em>stack/claude/taches.py, lignes 249 à 328</em></p>
+<p><em>stack/claude/taches.py, lignes 262 à 341</em></p>
 <div class="sourceCode" id="c6-cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="c6-cb7-1"><a href="#c6-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ---------- Le serveur web ----------</span></span>
 <span id="c6-cb7-2"><a href="#c6-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Appli(BaseHTTPRequestHandler):</span>
 <span id="c6-cb7-3"><a href="#c6-cb7-3" aria-hidden="true" tabindex="-1"></a>    timeout <span class="op">=</span> <span class="dv">10</span>    <span class="co"># une connexion muette est coupée après 10 secondes</span></span>
@@ -3495,7 +3514,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c6-cb7-76"><a href="#c6-cb7-76" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c6-cb7-77"><a href="#c6-cb7-77" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
 <span id="c6-cb7-78"><a href="#c6-cb7-78" aria-hidden="true" tabindex="-1"></a>    charger()</span>
-<span id="c6-cb7-79"><a href="#c6-cb7-79" aria-hidden="true" tabindex="-1"></a>    threading.Thread(target<span class="op">=</span>boucle, daemon<span class="op">=</span><span class="va">True</span>).start()</span>
+<span id="c6-cb7-79"><a href="#c6-cb7-79" aria-hidden="true" tabindex="-1"></a>    threading.Thread(target<span class="op">=</span>travailler, daemon<span class="op">=</span><span class="va">True</span>).start()</span>
 <span id="c6-cb7-80"><a href="#c6-cb7-80" aria-hidden="true" tabindex="-1"></a>    ThreadingHTTPServer((<span class="st">&quot;127.0.0.1&quot;</span>, <span class="dv">8084</span>), Appli).serve_forever()</span></code></pre></div>
 <ul>
 <li><code>127.0.0.1</code> : invisible du Wi-Fi et des conteneurs. Seul <code>tailscale serve</code> y accède.</li>

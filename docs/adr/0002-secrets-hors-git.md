@@ -17,9 +17,11 @@ Le dépôt est public. Les services ont besoin de jetons et de mots de passe.
 ## Décision
 
 Option 2. Ils sont dans `/etc/infra/secrets/<stack|apps>/<nom>.env`, en mode 600 : `install.sh` écrit
-ceux du socle, ethan ajoute à la main ceux des applis, avant de fusionner leur PR. Ansible les copie en `.env` à côté du `compose.yaml` déployé. `check.yml` refuse tout fichier `.env` dans Git.
+ceux du socle, ethan ajoute à la main ceux des applis, avant de fusionner leur PR. Celui de Claude
+est dans `/etc/infra/secrets/claude.env` (ADR 0006). Ansible les copie en `.env` à côté du `compose.yaml` déployé. `check.yml` refuse tout fichier `.env` dans Git.
 
 ## Conséquences
 
 - **Positives** : aucun secret à voler dans GitHub.
-- **Négatives** : ils sont en clair pour root, sur un disque non chiffré, et n'ont pas de sauvegarde.
+- **Négatives** : ils sont en clair pour root, sur un disque non chiffré, et leur seule
+  sauvegarde, `/var/backups/infra`, est sur le même disque (ADR 0006).

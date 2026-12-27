@@ -173,7 +173,7 @@ def lancer(t):
     try:
         sortie, erreurs = processus.communicate(demande, timeout=DUREE_MAX)
     except subprocess.TimeoutExpired:
-        tuer(processus, signal.SIGKILL)
+        arreter()
         processus.communicate()
         return {"is_error": True, "result": "Arrêtée après 2 heures. Découpe la tâche, ou relance-la."}
     try:
@@ -216,11 +216,24 @@ def realiser(t):
                  for r in resultat.get("permission_denials") or []]
         if refus:
             message += "\n\nActions refusées par le contrôle automatique :\n" + "\n".join(f"- {r}" for r in refus[:5])
+        non_lu = any(c["author"] == "toi" for c in t["comments"][t["lus"]:])
         commenter(t, message, "claude")
-        changer(t, status="done" if reponse["etat"] == "fini" else "blocked", latest_summary=message)
+        if non_lu:      # tu as écrit pendant qu'il travaillait : il reprend avec ton message
+            changer(t, status="ready", latest_summary=message)
+        else:
+            changer(t, status="done" if reponse["etat"] == "fini" else "blocked", latest_summary=message)
         for idee in reponse["idees"][:5]:
-            ajouter({"title": idee[:120]}, auteur="claude")
+            if idee.strip():
+                ajouter({"title": idee.strip()[:120]}, auteur="claude")
     return 0
+
+
+def travailler():
+    try:
+        boucle()
+    except BaseException as e:     # disque plein, par exemple : systemd relance le programme
+        print(f"La file s'est arrêtée : {e!r}", flush=True)
+        os._exit(1)
 
 
 def boucle():
@@ -324,5 +337,5 @@ class Appli(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     charger()
-    threading.Thread(target=boucle, daemon=True).start()
+    threading.Thread(target=travailler, daemon=True).start()
     ThreadingHTTPServer(("127.0.0.1", 8084), Appli).serve_forever()

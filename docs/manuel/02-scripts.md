@@ -84,11 +84,11 @@ Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/sauvegarder.sh
 
-**Rôle global** : garder les 20 dernières copies des données et des secrets. **Quand** : chaque nuit à 3 h, et avant chaque nouvelle tâche de Claude. **Lancé par** : root, via `sauvegarde.service`.
+**Rôle global** : garder les 20 dernières copies des données et des secrets, plus la première de chacun des 7 derniers jours. **Quand** : chaque nuit à 3 h, et avant chaque nouvelle tâche de Claude. **Lancé par** : root, via `sauvegarde.service`.
 
-@@ scripts/sauvegarder.sh 1 36
+@@ scripts/sauvegarder.sh 1 40
 
-- `rsync --link-dest` compare avec la copie précédente. Un fichier identique n'est pas recopié : les deux copies pointent vers le même contenu sur le disque (un **lien physique**). Vingt copies prennent donc à peine plus de place qu'une.
+- `rsync --link-dest` compare avec la copie précédente. Un fichier identique n'est pas recopié : les deux copies pointent vers le même contenu sur le disque (un **lien physique**). Ces copies prennent donc à peine plus de place qu'une.
 - `docker pause` fige Hermes sans l'arrêter, le temps de la copie. `trap … EXIT` le réveille à la fin, même en cas d'erreur.
 - La copie se fait dans `.en-cours`, renommé à la fin : un dossier daté est toujours complet.
 - `${derniere:+…}` : n'ajoute l'option que si une copie précédente existe.

@@ -17,14 +17,14 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Réglages et forme de la réponse
 
-@@ stack/claude/taches.py 1 52
+@@ stack/claude/taches.py 1 49
 
 - `REPONSE` est un **schéma JSON** : un formulaire que Claude doit remplir. Le programme sait donc toujours s'il a fini ou s'il attend une réponse, sans deviner dans le texte.
 - `verrou` : la page web et l'exécution tournent en même temps. Le verrou évite que les deux modifient la liste au même instant.
 
 ### Lire et écrire la file
 
-@@ stack/claude/taches.py 53 85
+@@ stack/claude/taches.py 50 85
 
 - Une tâche encore `running` au démarrage a été coupée net : elle attend que tu la relances, car la refaire toute seule pourrait répéter une action.
 
@@ -45,15 +45,16 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Une tâche, puis la suivante
 
-@@ stack/claude/taches.py 185 248
+@@ stack/claude/taches.py 185 261
 
 - Limite de l'abonnement atteinte : la tâche reprend sa place, et un nouvel essai a lieu toutes les 15 minutes.
+- Un message envoyé pendant qu'il travaille est lu dès qu'il a fini : la tâche reprend toute seule.
 - Les actions refusées par le contrôle sont ajoutées au résultat. Pour en autoriser une, réponds en la nommant clairement : « oui, redémarre le serveur ».
 - **Vérifier** : `sudo ./scripts/claude-serveur.sh journal`
 
 ### Le serveur web
 
-@@ stack/claude/taches.py 249 328
+@@ stack/claude/taches.py 262 341
 
 - `127.0.0.1` : invisible du Wi-Fi et des conteneurs. Seul `tailscale serve` y accède.
 - `Tailscale-User-Login` : Tailscale ajoute ton nom à chaque demande. Sans lui, refus.
