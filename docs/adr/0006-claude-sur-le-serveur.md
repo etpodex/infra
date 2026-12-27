@@ -1,6 +1,6 @@
 # ADR 0006 : Claude administre le serveur, quand ethan coche
 
-- **Statut** : Proposé
+- **Statut** : Approuvé
 - **Date** : 2026-12-27
 - **Fichiers concernés** : `stack/claude/`, `ansible/serveur/claude.yml`, `ansible/serveur/sauvegarde.yml`, `ansible/reglages.yml`, `scripts/claude-serveur.sh`, `scripts/sauvegarder.sh`, `apps/taches/`
 
