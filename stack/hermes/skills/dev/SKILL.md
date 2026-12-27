@@ -23,11 +23,11 @@ ethan a écrit la carte depuis son téléphone et n'est pas là : il lit le rés
   - **Critères de réussite** : 3 à 7 points que l'on peut vérifier par une commande ou un essai.
   - **Hors périmètre** : ce que tu ne feras pas.
   - **Étapes** : cases à cocher, chacune livrable et testable seule.
-  - **Décisions** : chaque choix fait à la place d'ethan, avec sa raison.
+  - **Décisions** : les réponses d'ethan, et les choix purement techniques avec leur raison.
 - Dépôt public (comme `etpodex/infra`) : garde `OBJECTIF.md` hors de Git, en l'ajoutant à
   `.git/info/exclude`. Il contient les mots d'ethan.
-- Une information manque et changerait le résultat ? `kanban_block` avec une seule question
-  précise. Sinon, choisis le plus simple et note-le dans Décisions.
+- Un point de la carte n'est pas clair, même un détail que verra ethan ? `kanban_block` avant tout code,
+  avec toutes tes questions, numérotées, et la réponse que tu conseilles pour chacune.
 - Le projet a un `AGENTS.md` ou un dossier `docs/adr/` ? Lis-les et suis-les. Écris dans
   `OBJECTIF.md` le statut ADR annoncé (`[PAS D'IMPACT ADR]`, `[MISE À JOUR ADR-XXXX]` ou
   `[NOUVEL ADR-XXXX]`). Pour les deux derniers, rédige l'ADR au statut « Proposé », puis
