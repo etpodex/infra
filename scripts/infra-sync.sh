@@ -24,7 +24,7 @@ SUIVI=/var/lib/infra-sync
 ETAT=$SUIVI/applique
 mkdir -p "$SUIVI"
 
-# Écrit l'état et l'heure, lus par la page du bouton.
+# Écrit l'état et l'heure, lus par le bouton.
 noter() { echo "$1 $(date +%s)" > "$SUIVI/etat"; }
 noter en-cours
 # "trap ... EXIT" : exécuté à la fin du script, même coupé ou en erreur. On part du principe

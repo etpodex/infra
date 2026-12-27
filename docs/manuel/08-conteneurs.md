@@ -4,7 +4,7 @@
 
 ## stack/dashboard/compose.yaml
 
-**Rôle global** : trois conteneurs d'observation. **Quand** : premier projet lancé par Ansible.
+**Rôle global** : le tableau de bord, en quatre conteneurs. **Quand** : premier projet lancé par Ansible.
 
 ### Lignes 1 à 20 : socket-proxy
 
@@ -24,31 +24,32 @@
 - `${SERVER_FQDN:-vps.example.ts.net}` : la valeur de `common.env`, ou un exemple si elle manque.
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
 
-### Lignes 39 à 61 : Dozzle
+### Lignes 39 à 57 : Dozzle
 
-@@ stack/dashboard/compose.yaml 39 61
+@@ stack/dashboard/compose.yaml 39 57
 
 - `tcp://socket-proxy:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-## stack/bouton/
+### Lignes 59 à 93 : le bouton et les réseaux
 
-**Rôle global** : le bouton « Synchroniser » et la page qui montre ce qui attend dans `main`. **Quand** : le conteneur tourne en permanence, juste après le tableau de bord.
+@@ stack/dashboard/compose.yaml 59 93
 
-### compose.yaml
-
-@@ stack/bouton/compose.yaml 1 36
-
+- `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
-- `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord.
+- `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord. Sans `homepage.href`, la carte n'ouvre rien d'autre.
+
+## stack/dashboard/bouton/
+
+**Rôle global** : le code du bouton « Synchroniser », qui montre ce qui attend dans `main`. **Quand** : le conteneur tourne en permanence, avec le reste du tableau de bord.
 
 ### Dockerfile
 
-@@ stack/bouton/Dockerfile 1 7
+@@ stack/dashboard/bouton/Dockerfile 1 7
 
 ### serveur.py
 
-@@ stack/bouton/serveur.py 1 70
+@@ stack/dashboard/bouton/serveur.py 1 70
 
 - `lire` et `etat` sont des **définitions de fonctions**, `Bouton` une **définition de classe**. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.
 - `do_GET` est appelée quand le navigateur **demande** quelque chose, `do_POST` quand il **envoie** une action, donc le clic.
@@ -59,9 +60,9 @@
 
 **Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `homepage`.
 
-`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page.
+`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux.
 
-@@ stack/dashboard/homepage/settings.yaml 1 24
+@@ stack/dashboard/homepage/settings.yaml 1 28
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 

@@ -1,4 +1,4 @@
-# Tableaux de bord : socket-proxy + Homepage + Dozzle.
+# Tableau de bord : socket-proxy + Homepage + Dozzle + le bouton « Synchroniser ».
 # Lancé par Ansible (07-lancer-les-conteneurs.yml).
 
 services:
@@ -55,6 +55,38 @@ services:
       homepage.icon: dozzle.png
       homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:10000
       homepage.description: Logs en direct des conteneurs
+
+  # Le bouton « Synchroniser », affiché dans une carte de Homepage. Son code est dans bouton/.
+  # Un conteneur à part, car Homepage ne sait pas lancer d'action. Celui-ci ne sait que
+  # « sonner » : il écrit un fichier, et c'est systemd, sur le serveur, qui lance la
+  # synchronisation. Il n'a ni Docker, ni root, ni secret.
+  bouton:
+    build: ./bouton
+    image: local/bouton:latest
+    container_name: bouton
+    restart: unless-stopped
+    user: "65534:65534"                # "nobody" : aucun droit particulier
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 64m
+    pids_limit: 64
+    volumes:
+      - /srv/data/bouton:/sonnette           # le seul dossier où il peut écrire
+      - /var/lib/infra-sync:/suivi:ro        # version installée et état, en lecture seule
+    # Publié par "tailscale serve" à /sync/ : c'est là que la carte va chercher son contenu
+    ports: ["127.0.0.1:8083:8080"]
+    # Pas de "networks" : Docker lui donne un réseau à lui, séparé des trois autres conteneurs
+    labels:
+      homepage.group: Mises à jour     # affiché sur les deux pages (voir homepage/settings.yaml)
+      homepage.name: Synchroniser
+      homepage.icon: mdi-sync
+      homepage.description: Installer les changements de GitHub
+      # Affiche le bouton directement dans la carte
+      homepage.widget.type: iframe
+      homepage.widget.name: synchroniser
+      homepage.widget.src: https://${SERVER_FQDN:-vps.example.ts.net}/sync/
+      homepage.widget.classes: h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72
 
 networks:
   socket: { external: true }

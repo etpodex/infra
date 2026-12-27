@@ -20,8 +20,7 @@ infra/
 │   ├── redemarrages.yml
 │   └── modules.yml
 ├── stack/               services de base
-│   ├── bouton/          le bouton « Synchroniser »
-│   ├── dashboard/
+│   ├── dashboard/       le tableau de bord, avec son bouton « Synchroniser »
 │   └── hermes/
 ├── apps/                tes applis (un dossier chacune)
 │   ├── doc/
@@ -46,7 +45,7 @@ infra/
 
 | Service | À quoi il sert | Adresse privée |
 | --- | --- | --- |
-| Bouton | Installer ce qui attend dans `main` | `https://<serveur>/sync/` |
+| Bouton | Installer ce qui attend dans `main` | dans Homepage |
 | Homepage | Tableau de bord en deux pages : les applis, et le code | `https://<serveur>` |
 | Hermes | L'agent (interface web) | `https://<serveur>:8443` |
 | Dozzle | Journaux des conteneurs | `https://<serveur>:10000` |

@@ -1,6 +1,5 @@
 <!doctype html>
-<!-- La page du bouton. Quand : ouverte dans la carte du tableau de bord, ou en plein écran.
-     Les mêmes éléments servent aux deux : style.css les dispose autrement dans la carte. -->
+<!-- Le contenu de la carte « Synchroniser ». Quand : affiché par le tableau de bord. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,10 +8,6 @@
 <link rel="stylesheet" href="/sync/style.css">
 </head>
 <body>
-<header>
-  <a href="/#code">← Tableau de bord</a>
-  <h1>Synchroniser</h1>
-</header>
 <main>
   <section id="panneau" data-genre="attente">
     <!-- Une forme par état : la couleur seule ne dit jamais rien -->
@@ -33,20 +28,10 @@
     <button id="lancer" hidden></button>
   </section>
   <section id="changements" hidden>
-    <h2>Ce qui va changer</h2>
-    <ul id="liste"></ul>
-    <p id="liens"><a id="reste" href="/sync/" target="_top" hidden></a>
+    <ul id="liste" aria-label="Ce qui va changer"></ul>
+    <p id="liens"><span id="reste" hidden></span>
       <a id="diff" target="_blank" rel="noopener">Voir le code sur GitHub</a></p>
   </section>
-  <details>
-    <summary>Que se passe-t-il quand je clique ?</summary>
-    <ol>
-      <li>Le bouton écrit un fichier sur le serveur, rien de plus.</li>
-      <li><code>infra-sync.path</code> voit ce fichier et lance <code>infra-sync.sh</code>.</li>
-      <li>Le script télécharge la dernière version de <code>main</code>.</li>
-      <li><code>install.sh</code> l'installe. Tes données ne sont pas touchées.</li>
-    </ol>
-  </details>
 </main>
 <script src="/sync/page.js"></script>
 </body>

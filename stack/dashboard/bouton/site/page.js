@@ -1,11 +1,11 @@
-// Page du bouton : montre ce qui attend sur GitHub, puis demande la synchronisation.
+// Carte « Synchroniser » : montre ce qui attend sur GitHub, puis demande la synchronisation.
 // Quand : chargée par index.html à chaque ouverture.
 // Les textes venus de GitHub passent par textContent : ils s'affichent, sans jamais s'exécuter.
 'use strict';
 
 const DEPOT = 'etpodex/infra';
 const LIMITE = 30 * 60;      // au-delà de 30 minutes, systemd a arrêté la synchronisation
-const DANS_CARTE = window.self !== window.top;   // affichée dans le tableau de bord ?
+const PLACE = 3;             // changements listés dans la carte, la suite est sur GitHub
 const $ = id => document.getElementById(id);
 let demande = 0;             // heure du dernier clic, 0 si aucun clic n'attend de réponse
 let dateAuClic = 0;          // date de l'état au moment du clic : si elle change, le serveur a réagi
@@ -64,18 +64,14 @@ function afficherListe() {
   if (!nouveautes) return;
   // Les commits de fusion répètent ce que disent les autres : on les saute
   const commits = nouveautes.commits.filter(c => c.parents.length === 1).reverse();
-  const place = DANS_CARTE ? 3 : 30;
-  $('liste').replaceChildren(...commits.slice(0, place).map(c => {
-    const li = document.createElement('li'), nom = document.createElement('span'), quand = document.createElement('time');
-    nom.textContent = c.commit.message.split('\n')[0];
-    quand.textContent = ilYA(Date.parse(c.commit.committer.date) / 1000);
-    li.append(nom, quand);
+  $('liste').replaceChildren(...commits.slice(0, PLACE).map(c => {
+    const li = document.createElement('li');
+    li.textContent = c.commit.message.split('\n')[0];
     return li;
   }));
-  const reste = commits.length - place;
+  const reste = commits.length - PLACE;
   ecrire('reste', reste > 0 ? `et ${reste} de plus` : '');
   $('diff').href = `https://github.com/${DEPOT}/compare/${versionComparee}...main`;
-  if (!DANS_CARTE) $('reste').href = $('diff').href;   // déjà en plein écran : la suite est sur GitHub
 }
 
 async function rafraichir(relireGithub) {
@@ -138,12 +134,12 @@ $('lancer').addEventListener('click', async () => {
   }
 });
 
-// Dans la carte : la page donne sa hauteur au cadre, pour ne laisser ni vide ni barre de défilement
-if (DANS_CARTE) {
-  document.documentElement.classList.add('carte');
-  const cadre = window.frameElement;     // null si le tableau de bord a une autre adresse
-  if (cadre) new ResizeObserver(() => { cadre.style.height = `${document.body.offsetHeight}px`; }).observe(document.body);
-}
+// Ouverte hors du tableau de bord (un ancien favori, par exemple) : elle y renvoie
+if (window.self === window.top) location.replace('/');
+
+// La page donne sa hauteur à la carte, pour ne laisser ni vide ni barre de défilement
+const cadre = window.frameElement;
+if (cadre) new ResizeObserver(() => { cadre.style.height = `${document.body.offsetHeight}px`; }).observe(document.body);
 
 // Suit l'avancement toutes les 5 secondes, seulement si la page est visible
 setInterval(() => { if (!document.hidden) rafraichir(false); }, 5000);
