@@ -31,3 +31,9 @@
 - name: Relire les services systemd
   ansible.builtin.systemd_service:
     daemon_reload: true
+
+- name: Redémarrer la file de Claude
+  ansible.builtin.systemd_service:
+    name: claude-taches
+    state: restarted
+  when: claude_sur_le_serveur

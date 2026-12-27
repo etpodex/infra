@@ -21,6 +21,11 @@
 <main id="listes" tabindex="-1"></main>
 <div id="annonce" hidden><span role="status"></span><button type="button">Annuler</button><button type="button">OK</button></div>
 <form id="ajouter">
+  <fieldset class="choix">
+    <legend>Pour</legend>
+    <label><input type="radio" name="ia" value="claude" checked>Claude <span>(serveur, dev)</span></label>
+    <label><input type="radio" name="ia" value="hermes">Hermes <span>(recherche, quotidien)</span></label>
+  </fieldset>
   <input name="titre" required maxlength="120" autocomplete="off" enterkeyhint="done"
     aria-label="Nouvelle ligne de la liste" placeholder="Ajouter à la liste…">
   <button class="principal">Ajouter</button>
@@ -33,9 +38,14 @@
       <input name="titre" required maxlength="120" autocomplete="off"></label>
     <label>Détails, si besoin
       <textarea name="details" rows="6" placeholder="À quoi ça sert, et à quoi tu verras que c'est réussi"></textarea></label>
+    <fieldset class="choix">
+      <legend>Pour</legend>
+      <label><input type="radio" name="ia" value="claude">Claude <span>(serveur, dev)</span></label>
+      <label><input type="radio" name="ia" value="hermes">Hermes <span>(recherche, quotidien)</span></label>
+    </fieldset>
     <p class="erreur" hidden></p>
     <button class="principal" value="enregistrer">Enregistrer</button>
-    <button class="second" value="lancer">Enregistrer et confier à Hermes</button>
+    <button class="second" value="lancer">Enregistrer et lancer</button>
     <button class="discret" value="retirer" formnovalidate>Retirer de la liste</button>
     <button class="discret" type="button" data-fermer>Annuler</button>
   </form>
@@ -45,7 +55,7 @@
   <h2 id="d-titre"></h2>
   <p id="d-statut"></p>
   <div id="d-contenu"></div>
-  <label id="d-reponse">Ton message à Hermes
+  <label id="d-reponse"><span id="d-pour"></span>
     <textarea rows="3"></textarea></label>
   <p class="erreur" hidden></p>
   <div id="d-actions"></div>

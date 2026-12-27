@@ -35,6 +35,9 @@ tableau Kanban, affichée dans l'appli Tâches. Modifie-la avec ces commandes, j
 - Modifier : `hermes kanban edit <id> --title "…" --body "…"` (lis d'abord avec `hermes kanban show <id>`)
 - Retirer : `hermes kanban archive <id>`, seulement si ethan le demande
 
+Les lignes confiées à Claude sont ailleurs, tu ne les vois pas : c'est voulu. Si une demande touche au
+serveur (paquet, Docker, réglage), ajoute la ligne et dis à ethan de choisir « Claude » en l'ouvrant.
+
 N'oublie jamais `--triage` : sans lui, la tâche démarre aussitôt. C'est ethan qui lance, en cochant la case.
 Ne lance une ligne et ne la réalise que s'il te le demande clairement. Garde ses mots, une ligne par
 sujet, puis relis la liste pour confirmer.

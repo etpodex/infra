@@ -68,7 +68,8 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
 | **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
-| **Tâches** | Ta todo list : cocher une ligne la confie à Hermes | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
+| **Tâches** | Ta todo list : cocher une ligne la confie à Claude ou à Hermes | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
+| **Claude** | Réalise les tâches cochées pour lui, en administrateur | Dans l'appli Tâches |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **filtre-docker** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
 
@@ -81,6 +82,9 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `install.sh` | **Installation en une commande** sur le serveur | Une fois, à la main ; puis par `infra-sync` (`--apply`) |
 | `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | À chaque clic sur « Synchroniser » |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
+| `scripts/claude-serveur.sh` | Connecte, coupe ou remet Claude sur le serveur | À la main |
+| `scripts/sauvegarder.sh` | Copie les données et les secrets dans `/var/backups/infra` | Chaque nuit, et avant chaque nouvelle tâche de Claude |
+| `stack/claude/` | La file des tâches de Claude, ses consignes et ses limites | En permanence |
 | `ansible/installer.yml` | **La liste des étapes** de l'installation, dans l'ordre. Les étapes sont rangées dans `serveur/`, `conteneurs/`, `hermes/` et `acces/` | Par `install.sh` |
 | `ansible/reglages.yml` | **Les réglages** que tu peux changer | À chaque exécution d'Ansible |
 | `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
@@ -115,11 +119,23 @@ Pour que les actions d'Hermes soient tracées à part, et qu'il ne puisse pas d�
 ## Donner des tâches depuis le téléphone
 
 L'appli **Tâches** (`apps/taches/`) est ta todo list. Tu écris une ligne : rien ne démarre. Tu
-**coches** la case : Hermes la réalise pendant ton absence, puis un second passage, avec une
-mémoire neuve, la relit avant de la terminer. Touche le texte d'une ligne pour la préciser.
+**coches** la case : elle est réalisée pendant ton absence. Touche le texte d'une ligne pour la
+préciser ou changer d'IA.
+
+| Pour | Choisis | Comment |
+| --- | --- | --- |
+| Installer, configurer, réparer, coder pour le serveur | **Claude** | Administrateur du serveur, une sauvegarde avant chaque tâche |
+| Chercher, comparer, rédiger, le quotidien | **Hermes** | Sans accès au serveur, relu par un second passage |
+
+**Pour Claude, une seule fois** : `sudo ./scripts/claude-serveur.sh connecter`, puis ouvre le lien affiché.
+Pour qu'il ouvre des PR (facultatif), mets `GITHUB_TOKEN=…` dans `/etc/infra/secrets/claude.env` (droits 600)
+puis relance : `sudo systemctl restart claude-taches`. Le jeton : *fine-grained*, limité à ce dépôt, droits
+*Contents* et *Pull requests*.
+Pour l'arrêter : `sudo ./scripts/claude-serveur.sh couper`.
 
 Tu peux aussi demander à Hermes, dans son chat : « ajoute à ma liste : comparer trois disques ».
-La liste est la colonne « Triage » de son tableau de tâches (Kanban). Il n'y a pas d'autre copie.
+Ses lignes sont la colonne « Triage » de son tableau de tâches (Kanban). Celles de Claude sont dans
+`/home/claude/taches.json`, où Hermes ne peut rien écrire.
 
 **Première fois**, sur le téléphone :
 
@@ -130,10 +146,10 @@ La liste est la colonne « Triage » de son tableau de tâches (Kanban). Il n'y 
 | Dans l'appli | Ce que cela veut dire | Colonne d'Hermes |
 | --- | --- | --- |
 | **À faire** | Ta liste, rien ne démarre | Triage |
-| **Hermes attend ta réponse** | Réponds, puis relance | Blocked |
-| **En cours** | Hermes réalise la tâche, ou la relit | Running, Review |
-| **En attente** | Hermes la prendra à son tour, une à la fois | Ready, Todo, Scheduled |
-| **Terminées** | Réalisées et relues | Done |
+| **On attend ta réponse** | Réponds, puis relance | Blocked |
+| **En cours** | La tâche est réalisée, ou relue par Hermes | Running, Review |
+| **En attente** | Prise à son tour, une à la fois par IA | Ready, Todo, Scheduled |
+| **Terminées** | Réalisées | Done |
 
 L'appli n'envoie pas de notification : il faut l'ouvrir pour voir les réponses.
 

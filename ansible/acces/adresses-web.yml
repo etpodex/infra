@@ -14,6 +14,7 @@
     - { appli: Bouton Synchroniser, adresse: 443, chemin: /sync, conteneur: 8083 }
     - { appli: Hermes, adresse: 8443, conteneur: 9120 }
     - { appli: Tâches, adresse: 8443, chemin: /taches, conteneur: 8082 }   # même adresse qu'Hermes : même connexion
+    - { appli: Tâches de Claude, adresse: 8443, chemin: /claude, conteneur: 8084 }
     - { appli: Doc du code, adresse: 8444, conteneur: 8081 }
     - { appli: Logs, adresse: 10000, conteneur: 8080 }
   loop_control:

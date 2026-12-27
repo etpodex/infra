@@ -24,13 +24,15 @@ Puis un dossier par sujet :
 | **`serveur/`** la machine | `systeme.yml` | Mises à jour, outils, heure, journaux | 1 |
 | | `ssh-et-pare-feu.yml` | Qui a le droit d'entrer | 2 |
 | | `pc-toujours-allume.yml` | Pas de veille, même écran fermé | 3 |
+| | `sauvegarde.yml` | Une copie des données chaque nuit | 6 |
+| | `claude.yml` | Installe Claude, qui réalise tes tâches cochées | 12 |
 | **`conteneurs/`** Docker et tes applis | `installer-docker.yml` | Installe Docker et crée les réseaux | 4 |
 | | `copier-les-fichiers.yml` | Copie le dépôt et les secrets à leur place | 5 |
-| | `lancer.yml` | Lance ce qui a changé | 7 |
-| **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 6 |
-| | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 8 |
-| **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 9 |
-| | `bouton-synchroniser.yml` | Relie le bouton au serveur | 10 |
+| | `lancer.yml` | Lance ce qui a changé | 8 |
+| **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 7 |
+| | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 9 |
+| **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 10 |
+| | `bouton-synchroniser.yml` | Relie le bouton au serveur | 11 |
 
 Pourquoi `hermes/` passe entre deux fichiers de `conteneurs/` ? Hermes lit sa configuration au démarrage : elle doit être en place avant de lancer son conteneur, et ses extensions s'installent après. La suite de ce chapitre suit l'ordre d'exécution.
 
@@ -40,7 +42,7 @@ Pourquoi `hermes/` passe entre deux fichiers de `conteneurs/` ? Hermes lit sa co
 | --- | --- |
 | Ajouter une appli | `apps/<nom>/compose.yaml`, rien à faire dans Ansible |
 | Lui donner une adresse | `acces/adresses-web.yml`, une ligne dans la liste |
-| Retirer le gardien, ne pas installer ECC | `reglages.yml` |
+| Retirer le gardien, ne pas installer ECC, réduire les droits de Claude | `reglages.yml` |
 | Installer un outil sur le serveur | `serveur/systeme.yml`, une ligne dans la liste |
 | Ouvrir un port | `serveur/ssh-et-pare-feu.yml`, à éviter : Tailscale suffit |
 
@@ -93,7 +95,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### La liste des étapes
 
-@@ ansible/installer.yml 9 40
+@@ ansible/installer.yml 9 46
 
 - **Effet** : `import_tasks` insère les tâches de chaque fichier à cet endroit, au chargement. Ansible voit donc une seule longue liste, exécutée de haut en bas.
 - `serveur/pc-toujours-allume.yml` dépend de `server_type`. `install.sh` l'a trouvé avec `systemd-detect-virt` : `homelab` sur un vrai PC, `vps` dans une machine virtuelle.
@@ -102,13 +104,13 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les redémarrages
 
-@@ ansible/installer.yml 41 43
+@@ ansible/installer.yml 48 50
 
 - **Effet** : charge `redemarrages.yml` sans rien lancer. Ces tâches attendent qu'un `notify` les appelle.
 
 ## reglages.yml
 
-@@ ansible/reglages.yml 1 22
+@@ ansible/reglages.yml 1 27
 
 - **Effet** : crée des variables en mémoire, le temps de l'exécution. Rien n'est écrit sur le serveur.
 
@@ -120,6 +122,8 @@ Sous chaque bloc de code, tu trouves :
 | `services_de_base` | `conteneurs/lancer.yml` | Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner tant que son dossier est dans `stack/` |
 | `hermes_competences` | les deux fichiers de `hermes/` | La compétence est ajoutée ou retirée, avec son rapport planifié pour le gardien |
 | `hermes_ecc` | `hermes/extensions.yml` | `false` empêche l'installation, sans désinstaller |
+| `claude_sur_le_serveur` | `serveur/claude.yml` | `false` arrête son service, sans désinstaller |
+| `claude_administrateur` | `serveur/claude.yml` | `false` lui retire `sudo` : il ne peut plus que coder dans son dossier |
 
 - `playbook_dir` est fourni par Ansible : le dossier de `installer.yml`. `dirname` remonte d'un cran, donc `depot` vaut `/home/ethan/infra`.
 - `hermes_uid` : Linux compare des **numéros** d'utilisateur, pas des noms. Un dossier du serveur qui appartient à 10000 est accessible à l'utilisateur 10000 du conteneur.
@@ -360,6 +364,32 @@ Sous chaque bloc de code, tu trouves :
 - **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
 - **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.
 
+## serveur/sauvegarde.yml
+
+### Le service
+
+@@ ansible/serveur/sauvegarde.yml 1 16
+
+- **Effet** : crée une unité systemd qui lance le script expliqué dans [Les scripts](#c3-scriptssauvegardersh), en root.
+- `ExecStopPost` s'exécute à la fin, même si la copie a échoué ou a été tuée. Le `-` devant ignore son erreur quand Hermes n'était pas figé.
+- **À la main** : `sudo systemctl start sauvegarde`
+- **Vérifier** : `sudo ls /var/backups/infra`
+
+### Chaque nuit
+
+@@ ansible/serveur/sauvegarde.yml 18 33
+
+- **Effet** : un `.timer` est le réveil de systemd. Il lance le `.service` du même nom.
+- `Persistent=true` : si le PC était sous Windows ou éteint à 3 h, la copie se fait au démarrage suivant de Debian.
+- **Vérifier** : `systemctl list-timers sauvegarde.timer`
+
+### Installer et démarrer
+
+@@ ansible/serveur/sauvegarde.yml 35 49
+
+- **Effet** : copie le script dans un dossier qui appartient à root, puis met le réveil en route.
+- **Utilité de la copie** : un programme lancé en root ne doit pas pouvoir être modifié par un compte qui ne l'est pas.
+
 ## hermes/configurer.yml
 
 ### Configuration et règles
@@ -452,7 +482,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les adresses
 
-@@ ansible/acces/adresses-web.yml 8 23
+@@ ansible/acces/adresses-web.yml 8 24
 
 - **Effet** : fait de Tailscale un *reverse proxy*. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.
 
@@ -464,13 +494,13 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - Tailscale obtient et renouvelle le certificat HTTPS tout seul. Rien n'est ouvert sur Internet : seul un appareil de ton réseau Tailscale peut se connecter.
 - `--bg` enregistre le réglage : il survit à un redémarrage. `timeout 30` abandonne après 30 secondes, car la commande attendrait sans fin si HTTPS n'était pas activé dans ton compte.
 - `chemin` range deux applis sous la même adresse, comme `/sync`. Pour le navigateur, c'est alors le **même site** : l'appli Tâches réutilise ton cookie de connexion à Hermes.
-- **Ajouter une appli** : `- { appli: Notes, adresse: 8445, conteneur: 8084 }`, avec `ports: ["127.0.0.1:8084:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
+- **Ajouter une appli** : `- { appli: Notes, adresse: 8445, conteneur: 8085 }`, avec `ports: ["127.0.0.1:8085:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
 - **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8445 off`.
 - **Vérifier** : `tailscale serve status`
 
 ### Le message d'aide
 
-@@ ansible/acces/adresses-web.yml 25 30
+@@ ansible/acces/adresses-web.yml 26 31
 
 - **Effet** : affiche un conseil dans le journal si au moins une adresse a échoué. `rc` est le code de retour de chaque commande, et `rejectattr` écarte celles qui valent 0.
 - **À savoir** : la tâche d'avant ne s'arrête jamais en erreur (`failed_when: false`). Tes conteneurs tournent donc même si une adresse manque.
@@ -511,11 +541,56 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - **À la main** : `sudo systemctl daemon-reload && sudo systemctl enable --now infra-sync.path`
 - **Vérifier** : `systemctl is-active infra-sync.path` répond « active »
 
+## serveur/claude.yml
+
+### Installer Claude Code
+
+@@ ansible/serveur/claude.yml 1 14
+
+- **Effet** : ajoute le dépôt d'Anthropic à `apt`, puis installe la commande `claude`. `signed_by` : `apt` refuse un paquet qui n'est pas signé avec cette clé.
+- **À savoir** : le canal `stable` a environ une semaine de retard sur la dernière version, pour éviter les gros défauts. Les mises à jour arrivent avec celles du système, à chaque clic.
+- **Vérifier** : `claude --version`
+
+### Son compte et ses dossiers
+
+@@ ansible/serveur/claude.yml 16 29
+
+- **Effet** : crée l'utilisateur Linux `claude`. Un mot de passe `!` n'est le résultat d'aucune saisie possible, et SSH n'accepte que ton compte : personne ne peut se connecter sous ce nom.
+- `0700` : lui seul, et root, lisent son dossier. Ta connexion Claude y est rangée.
+
+### Ses droits
+
+@@ ansible/serveur/claude.yml 31 37
+
+- **Effet** : écrit une règle `sudo`. Elle se lit « le compte claude, sur toute machine, peut agir comme root, sans mot de passe, pour : tout ». Avec `claude_administrateur: false`, « tout » devient une seule commande, lancer la sauvegarde.
+- `validate` fait vérifier le fichier par `visudo` avant de le poser. Une faute ici bloquerait `sudo` pour toi aussi.
+- **Vérifier** : `sudo -l -U claude`
+
+### Ses fichiers
+
+@@ ansible/serveur/claude.yml 39 56
+
+- **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#c6-claude-sur-le-serveur). Ils appartiennent à root.
+
+### Son service
+
+@@ ansible/serveur/claude.yml 58 83
+
+- **Effet** : garde `taches.py` en marche en permanence, sous le compte `claude`.
+- `ConditionPathExists=!…` : le `!` veut dire « n'existe pas ». Tant que `/etc/infra/claude-coupe` est là, le service ne démarre pas, même après un clic sur « Installer ».
+- `EnvironmentFile=-…` : lit un secret s'il existe. Le `-` évite une erreur s'il manque.
+- `Restart=always` : relancé 5 secondes après un plantage.
+
+@@ ansible/serveur/claude.yml 85 92
+
+- **Effet** : applique les changements, puis démarre ou arrête selon `reglages.yml`.
+- **Vérifier** : `systemctl status claude-taches`
+
 ## redemarrages.yml
 
-@@ ansible/redemarrages.yml 1 33
+@@ ansible/redemarrages.yml 1 39
 
-- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent aux deux `flush_handlers` (`conteneurs/lancer.yml` et `acces/bouton-synchroniser.yml`) ou à la fin, dans l'ordre de ce fichier.
+- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent au prochain `flush_handlers` (il y en a un dans `serveur/sauvegarde.yml`, `conteneurs/lancer.yml`, `acces/bouton-synchroniser.yml` et `serveur/claude.yml`) ou à la fin, dans l'ordre de ce fichier.
 - Trois demandes du même redémarrage n'en font qu'un.
 
 | Redémarrage | À la main | Ce que tu perds pendant ce temps |
@@ -527,6 +602,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 | Docker | `sudo systemctl restart docker` | Les conteneurs continuent (`live-restore`), mais les adresses web peuvent couper quelques secondes |
 | Hermes | `sudo docker restart hermes` | Hermes ne répond plus quelques instants, la tâche en cours reprend après |
 | systemd | `sudo systemctl daemon-reload` | Rien |
+| File de Claude | `sudo systemctl restart claude-taches` | La tâche en cours s'arrête et attend que tu la relances |
 
 - **À savoir** : si l'installation échoue avant un `flush_handlers`, les redémarrages en attente sont perdus. Au clic suivant, le fichier est déjà bon, donc rien ne les redemande.
 

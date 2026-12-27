@@ -2,7 +2,7 @@
 
 **En schéma** : [le trajet d'un clic](#schema-clic).
 
-Trois petits programmes dans `scripts/`. Ils tournent sur le serveur.
+Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/infra-sync.sh
 
@@ -71,6 +71,30 @@ Trois petits programmes dans `scripts/`. Ils tournent sur le serveur.
 - `CLAUDE_CONFIG_DIR=/opt/data/claude` range la connexion dans le volume, soit `/srv/data/hermes/claude` sur le serveur. Sans cela, elle disparaîtrait à la prochaine reconstruction du conteneur.
 - La 2e commande n'a pas `-it` : elle ne fait qu'afficher un état.
 
+## scripts/claude-serveur.sh
+
+**Rôle global** : gérer Claude sur le serveur, à ne pas confondre avec `connecter-claude.sh`, qui concerne le conteneur d'Hermes. **Quand** : à la main uniquement.
+
+@@ scripts/claude-serveur.sh 1 36
+
+- `case … esac` : un aiguillage. Bash compare le premier argument à chaque étiquette et n'exécute que le bloc correspondant. `*)` attrape tout le reste.
+- `sudo -iu claude` ouvre une session du compte `claude`, puis lance la commande `claude`. D'où le mot écrit deux fois.
+- `couper` crée d'abord le fichier qui interdit le démarrage, puis arrête le service. Dans l'autre ordre, le service pourrait repartir entre les deux.
+- `systemctl stop` arrête aussi les programmes lancés par Claude, même en root : systemd les garde dans un même groupe. Un conteneur qu'il a démarré continue, car il dépend de Docker.
+
+## scripts/sauvegarder.sh
+
+**Rôle global** : garder les 20 dernières copies des données et des secrets. **Quand** : chaque nuit à 3 h, et avant chaque nouvelle tâche de Claude. **Lancé par** : root, via `sauvegarde.service`.
+
+@@ scripts/sauvegarder.sh 1 36
+
+- `rsync --link-dest` compare avec la copie précédente. Un fichier identique n'est pas recopié : les deux copies pointent vers le même contenu sur le disque (un **lien physique**). Vingt copies prennent donc à peine plus de place qu'une.
+- `docker pause` fige Hermes sans l'arrêter, le temps de la copie. `trap … EXIT` le réveille à la fin, même en cas d'erreur.
+- La copie se fait dans `.en-cours`, renommé à la fin : un dossier daté est toujours complet.
+- `${derniere:+…}` : n'ajoute l'option que si une copie précédente existe.
+- **À savoir** : même disque, donc aucune protection contre une panne ou un vol. Une copie ailleurs reste à prévoir.
+- **Remettre des données** : les commandes sont en haut du script.
+
 ## scripts/desinstaller.sh
 
 **Rôle global** : arrêter et supprimer les conteneurs en gardant données et secrets. **Quand** : à la main uniquement.
@@ -78,7 +102,7 @@ Trois petits programmes dans `scripts/`. Ils tournent sur le serveur.
 @@ scripts/desinstaller.sh 1 17
 
 - La réponse doit être exactement `oui`. Toute autre réponse quitte sans rien faire.
-- La sonnette est coupée **en premier**. Sinon, `infra-sync` pourrait relancer ce que tu viens d'arrêter.
+- La sonnette, Claude et la sauvegarde de nuit sont coupés **en premier**. Sinon, `infra-sync` pourrait relancer ce que tu viens d'arrêter.
 - `2>/dev/null || true` : ignore l'erreur si la sonnette n'existe pas. Sans `|| true`, `set -e` arrêterait le script.
 - La boucle `for dossier in /opt/infra/apps/* …` parcourt chaque projet. `docker compose down` supprime conteneurs et réseaux du projet, pas les dossiers de `/srv/data`.
 - `tailscale serve reset` retire les adresses HTTPS. Le serveur reste dans ton réseau Tailscale, donc SSH continue de marcher.

@@ -16,6 +16,11 @@ hermes_competences: [dev, gardien]
 # Installer ECC : des agents et commandes en plus pour Claude Code (code tiers)
 hermes_ecc: true
 
+# Claude réalise les lignes cochées pour lui dans l'appli Tâches. false : son service est arrêté.
+claude_sur_le_serveur: true
+# true : il a sudo, il peut presque tout faire. false : il code dans son dossier, sans toucher au serveur.
+claude_administrateur: true
+
 # Dossier du dépôt sur le serveur : celui qui contient ansible/
 depot: "{{ playbook_dir | dirname }}"
 # Numéro de l'utilisateur « hermes » dans son conteneur, imposé par l'image officielle
