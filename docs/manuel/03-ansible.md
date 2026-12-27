@@ -159,7 +159,7 @@ Sous chaque bloc de code, tu trouves :
 @@ ansible/01-systeme.yml 38 44
 
 - **Effet** : active deux minuteurs de Debian. `apt-daily.timer` télécharge les listes, `apt-daily-upgrade.timer` installe les correctifs, vers 6 h. Le `"1"` veut dire « tous les jours ».
-- Avec les réglages d'origine, seuls les paquets de **Debian** sont concernés. Docker et Tailscale viennent d'autres dépôts : ils attendent ton prochain clic.
+- Avec les réglages d'origine, seuls les paquets de **Debian** sont concernés. Docker et Tailscale viennent d'autres dépôts : ils attendent la prochaine nouveauté que tu installes, ou un `sudo ./install.sh --apply`.
 - **Utilité** : une faille connue de Debian est corrigée même si tu ne cliques pas pendant un mois.
 - **Vérifier** : `sudo tail /var/log/unattended-upgrades/unattended-upgrades.log`
 
@@ -180,7 +180,7 @@ Sous chaque bloc de code, tu trouves :
 - **Utilité** : sans swap, une RAM pleine déclenche plus vite l'*OOM killer*, qui tue un programme pour sauver le système.
 - `chmod 600` est une protection : le swap contient des morceaux de mémoire, donc parfois des mots de passe.
 - La seconde tâche ajoute une ligne dans `/etc/fstab`, le fichier lu au démarrage pour monter les disques. Elle n'active rien elle-même.
-- **Vérifier** : `swapon --show`
+- **Vérifier** : `sudo swapon --show`
 
 ## 02-ssh-et-pare-feu.yml
 
@@ -192,7 +192,7 @@ Sous chaque bloc de code, tu trouves :
 
 | Ligne | Conséquence |
 | --- | --- |
-| `PasswordAuthentication no` | Seule une clé permet d'entrer. Deviner un mot de passe devient inutile |
+| `PasswordAuthentication` | `no` si ton compte avait une clé SSH au dernier `sudo ./install.sh` : deviner un mot de passe devient inutile. Sinon `yes`, pour ne pas t'enfermer dehors |
 | `KbdInteractiveAuthentication no` | Ferme l'autre chemin par lequel un mot de passe peut être demandé |
 | `PermitRootLogin no` | Il faut entrer avec ton compte, puis `sudo` : on sait qui a fait quoi |
 | `AllowUsers ethan` | Tout autre compte est refusé, même avec une clé valide |
@@ -218,7 +218,7 @@ Sous chaque bloc de code, tu trouves :
 - **Règle 1** : `tailscale0` est la carte réseau virtuelle de Tailscale. Un paquet qui en sort a été déchiffré par Tailscale, donc il vient d'un appareil de ton réseau.
 - **Règle 2** : le port UDP 41641 reçoit le trafic chiffré **WireGuard**. S'il était fermé, la connexion pourrait passer par un relais de Tailscale, plus lent.
 - **Règle 3** : `delete` vaut l'inverse de `base_ssh_public_open`. Port à fermer : la règle est retirée. Port à ouvrir : elle est ajoutée.
-- **À la main** : `sudo ufw allow in on tailscale0`, `sudo ufw allow 41641/udp`, `sudo ufw delete allow 22/tcp`
+- **À la main** : `sudo ufw allow in on tailscale0`, `sudo ufw allow 41641/udp`. Pour fermer SSH hors de Tailscale : `sudo ufw delete allow 22/tcp`, seulement après avoir vérifié que SSH marche par Tailscale
 
 ### Pare-feu : le reste est refusé
 
@@ -340,8 +340,8 @@ Sous chaque bloc de code, tu trouves :
 
 - **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
 - `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
-- `remote_src: true` : le fichier source est déjà sur le serveur. Sans cette ligne, Ansible le chercherait à côté du code.
-- Docker Compose transmet ensuite le contenu du `.env` au conteneur, sous forme de variables d'environnement.
+- `remote_src: true` précise que le fichier source est déjà sur le serveur. Ici, Ansible tourne sur ce même serveur : la ligne rend surtout l'intention claire.
+- Le conteneur ne reçoit ces valeurs, en variables d'environnement, que si son `compose.yaml` contient `env_file: [{ path: .env, required: false }]`.
 - **Vérifier** : `sudo ls -l /opt/infra/stack/hermes/.env` montre les droits sans afficher le contenu
 
 ### L'adresse du serveur
@@ -359,7 +359,7 @@ Sous chaque bloc de code, tu trouves :
 
 - **Effet** : lit chaque modèle, remplace les `{{ … }}`, puis écrit le résultat dans `/srv/data/hermes`. Dans `config.yaml`, `{{ server_fqdn }}` devient ainsi ta vraie adresse.
 - `/srv/data/hermes` sur le serveur est `/opt/data` dans le conteneur : c'est le même dossier, partagé par un volume.
-- **À savoir** : si tu modifies `config.yaml` directement sur le serveur, ton changement est écrasé au prochain clic. Il faut passer par Git.
+- **À savoir** : si tu modifies `config.yaml` directement sur le serveur, ton changement est écrasé à la prochaine installation. Il faut passer par Git.
 - **Vérifier** : `sudo grep public_url /srv/data/hermes/config.yaml`
 
 ### Compétences
@@ -409,7 +409,7 @@ Sous chaque bloc de code, tu trouves :
 - Il est rangé dans `/srv/data/hermes/plugins`, donc il survit quand le conteneur est recréé.
 - `creates` avec `*` : si un dossier de ce nom existe, la commande n'est pas lancée.
 - `failed_when` redéfinit l'échec : un code d'erreur, **sauf** si le message dit que le plugin est déjà là. Un code de retour de 0 veut dire « réussi ».
-- **À savoir** : c'est la seule tâche de ce fichier qui peut arrêter l'installation. Sans elle, Hermes ne peut pas répondre.
+- **À savoir** : ici, un échec arrête l'installation. C'est voulu : sans ce plugin, Hermes ne peut pas répondre.
 
 ### Le rapport du gardien
 
@@ -430,7 +430,7 @@ Sous chaque bloc de code, tu trouves :
 - **Effet** : ajoute le catalogue `affaan-m/ECC` à Claude Code, puis installe le plugin `ecc`, seulement s'il est absent.
 - Les deux `-e` indiquent où Claude Code range ses fichiers. `/opt/data/claude` est dans le volume, donc ta connexion et tes plugins sont conservés.
 - `sh -c '… && …'` : la seconde commande ne part que si la première a réussi.
-- **À savoir** : ECC ne sert que si tu lances `claude` toi-même. Quand Hermes répond, son plugin coupe ceux de Claude Code.
+- **À savoir** : ECC ne sert que si tu lances `claude` toi-même. Quand Hermes répond, son plugin lance Claude Code sans ses propres plugins.
 
 ## 09-adresses-web.yml
 
@@ -498,7 +498,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 @@ ansible/10-bouton-synchroniser.yml 36 43
 
-- **Effet** : fait relire ses fichiers à systemd (`daemon-reload`), puis commence la surveillance. Dans l'autre ordre, il ne connaîtrait pas encore la nouvelle unité.
+- **Effet** : fait relire ses fichiers à systemd (`daemon-reload`), puis commence la surveillance. Sans cette relecture, il garderait l'ancienne version d'une unité modifiée.
 - **À la main** : `sudo systemctl daemon-reload && sudo systemctl enable --now infra-sync.path`
 - **Vérifier** : `systemctl is-active infra-sync.path` répond « active »
 
@@ -515,7 +515,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 | Journaux | `sudo systemctl restart systemd-journald` | Rien de visible |
 | Écran et veille | `sudo systemctl restart systemd-logind` | Rien de visible |
 | Menu de démarrage | `sudo update-grub` | Rien, l'effet vient au prochain démarrage |
-| Docker | `sudo systemctl restart docker` | Rien, grâce à `live-restore` |
+| Docker | `sudo systemctl restart docker` | Les conteneurs continuent (`live-restore`), mais les adresses web peuvent couper quelques secondes |
 | Hermes | `sudo docker restart hermes` | Hermes ne répond plus quelques instants, la tâche en cours reprend après |
 | systemd | `sudo systemctl daemon-reload` | Rien |
 
@@ -526,5 +526,5 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 @@ ansible/modules.yml 1 5
 
 - **Effet** : `install.sh` télécharge ces trois **collections** depuis Ansible Galaxy, le catalogue officiel. Les modules `ansible.builtin.…` sont fournis d'office.
-- **À la main** : `ansible-galaxy collection install -r modules.yml`
+- **À la main** : `sudo /opt/infra-tools/venv/bin/ansible-galaxy collection install -r ~/infra/ansible/modules.yml`
 - **À savoir** : aucune version n'est imposée. Une machine neuve prend donc la dernière, alors que ton serveur garde celle qu'il a déjà.

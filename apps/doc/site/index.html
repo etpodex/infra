@@ -1436,7 +1436,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb10-7"><a href="#c4-cb10-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : active deux minuteurs de Debian. <code>apt-daily.timer</code> télécharge les listes, <code>apt-daily-upgrade.timer</code> installe les correctifs, vers 6 h. Le <code>"1"</code> veut dire « tous les jours ».</li>
-<li>Avec les réglages d'origine, seuls les paquets de <strong>Debian</strong> sont concernés. Docker et Tailscale viennent d'autres dépôts : ils attendent ton prochain clic.</li>
+<li>Avec les réglages d'origine, seuls les paquets de <strong>Debian</strong> sont concernés. Docker et Tailscale viennent d'autres dépôts : ils attendent la prochaine nouveauté que tu installes, ou un <code>sudo ./install.sh --apply</code>.</li>
 <li><strong>Utilité</strong> : une faille connue de Debian est corrigée même si tu ne cliques pas pendant un mois.</li>
 <li><strong>Vérifier</strong> : <code>sudo tail /var/log/unattended-upgrades/unattended-upgrades.log</code></li>
 </ul>
@@ -1486,7 +1486,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Utilité</strong> : sans swap, une RAM pleine déclenche plus vite l'<em>OOM killer</em>, qui tue un programme pour sauver le système.</li>
 <li><code>chmod 600</code> est une protection : le swap contient des morceaux de mémoire, donc parfois des mots de passe.</li>
 <li>La seconde tâche ajoute une ligne dans <code>/etc/fstab</code>, le fichier lu au démarrage pour monter les disques. Elle n'active rien elle-même.</li>
-<li><strong>Vérifier</strong> : <code>swapon --show</code></li>
+<li><strong>Vérifier</strong> : <code>sudo swapon --show</code></li>
 </ul>
 <h2 id="c4-02-ssh-et-pare-feuyml">02-ssh-et-pare-feu.yml</h2>
 <h3 id="c4-ssh">SSH</h3>
@@ -1517,8 +1517,8 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>PasswordAuthentication no</code></td>
-<td>Seule une clé permet d'entrer. Deviner un mot de passe devient inutile</td>
+<td><code>PasswordAuthentication</code></td>
+<td><code>no</code> si ton compte avait une clé SSH au dernier <code>sudo ./install.sh</code> : deviner un mot de passe devient inutile. Sinon <code>yes</code>, pour ne pas t'enfermer dehors</td>
 </tr>
 <tr class="even">
 <td><code>KbdInteractiveAuthentication no</code></td>
@@ -1590,7 +1590,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Règle 1</strong> : <code>tailscale0</code> est la carte réseau virtuelle de Tailscale. Un paquet qui en sort a été déchiffré par Tailscale, donc il vient d'un appareil de ton réseau.</li>
 <li><strong>Règle 2</strong> : le port UDP 41641 reçoit le trafic chiffré <strong>WireGuard</strong>. S'il était fermé, la connexion pourrait passer par un relais de Tailscale, plus lent.</li>
 <li><strong>Règle 3</strong> : <code>delete</code> vaut l'inverse de <code>base_ssh_public_open</code>. Port à fermer : la règle est retirée. Port à ouvrir : elle est ajoutée.</li>
-<li><strong>À la main</strong> : <code>sudo ufw allow in on tailscale0</code>, <code>sudo ufw allow 41641/udp</code>, <code>sudo ufw delete allow 22/tcp</code></li>
+<li><strong>À la main</strong> : <code>sudo ufw allow in on tailscale0</code>, <code>sudo ufw allow 41641/udp</code>. Pour fermer SSH hors de Tailscale : <code>sudo ufw delete allow 22/tcp</code>, seulement après avoir vérifié que SSH marche par Tailscale</li>
 </ul>
 <h3 id="c4-pare-feu--le-reste-est-refusé">Pare-feu : le reste est refusé</h3>
 <p><em>ansible/02-ssh-et-pare-feu.yml, lignes 48 à 52</em></p>
@@ -1881,8 +1881,8 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <ul>
 <li><strong>Effet</strong> : copie chaque secret en <code>.env</code> à côté du <code>compose.yaml</code> qui en a besoin. Le mode <code>0600</code> le rend lisible par root seulement.</li>
 <li><code>splitext | first</code> enlève l'extension : <code>…/apps/meteo.env</code> devient <code>…/apps/meteo</code>, le dossier de destination.</li>
-<li><code>remote_src: true</code> : le fichier source est déjà sur le serveur. Sans cette ligne, Ansible le chercherait à côté du code.</li>
-<li>Docker Compose transmet ensuite le contenu du <code>.env</code> au conteneur, sous forme de variables d'environnement.</li>
+<li><code>remote_src: true</code> précise que le fichier source est déjà sur le serveur. Ici, Ansible tourne sur ce même serveur : la ligne rend surtout l'intention claire.</li>
+<li>Le conteneur ne reçoit ces valeurs, en variables d'environnement, que si son <code>compose.yaml</code> contient <code>env_file: [{ path: .env, required: false }]</code>.</li>
 <li><strong>Vérifier</strong> : <code>sudo ls -l /opt/infra/stack/hermes/.env</code> montre les droits sans afficher le contenu</li>
 </ul>
 <h3 id="c4-ladresse-du-serveur">L'adresse du serveur</h3>
@@ -1913,7 +1913,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <ul>
 <li><strong>Effet</strong> : lit chaque modèle, remplace les <code>{{ … }}</code>, puis écrit le résultat dans <code>/srv/data/hermes</code>. Dans <code>config.yaml</code>, <code>{{ server_fqdn }}</code> devient ainsi ta vraie adresse.</li>
 <li><code>/srv/data/hermes</code> sur le serveur est <code>/opt/data</code> dans le conteneur : c'est le même dossier, partagé par un volume.</li>
-<li><strong>À savoir</strong> : si tu modifies <code>config.yaml</code> directement sur le serveur, ton changement est écrasé au prochain clic. Il faut passer par Git.</li>
+<li><strong>À savoir</strong> : si tu modifies <code>config.yaml</code> directement sur le serveur, ton changement est écrasé à la prochaine installation. Il faut passer par Git.</li>
 <li><strong>Vérifier</strong> : <code>sudo grep public_url /srv/data/hermes/config.yaml</code></li>
 </ul>
 <h3 id="c4-compétences">Compétences</h3>
@@ -2006,7 +2006,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Il est rangé dans <code>/srv/data/hermes/plugins</code>, donc il survit quand le conteneur est recréé.</li>
 <li><code>creates</code> avec <code>*</code> : si un dossier de ce nom existe, la commande n'est pas lancée.</li>
 <li><code>failed_when</code> redéfinit l'échec : un code d'erreur, <strong>sauf</strong> si le message dit que le plugin est déjà là. Un code de retour de 0 veut dire « réussi ».</li>
-<li><strong>À savoir</strong> : c'est la seule tâche de ce fichier qui peut arrêter l'installation. Sans elle, Hermes ne peut pas répondre.</li>
+<li><strong>À savoir</strong> : ici, un échec arrête l'installation. C'est voulu : sans ce plugin, Hermes ne peut pas répondre.</li>
 </ul>
 <h3 id="c4-le-rapport-du-gardien">Le rapport du gardien</h3>
 <p><em>ansible/08-extensions-hermes.yml, lignes 10 à 29</em></p>
@@ -2062,7 +2062,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Effet</strong> : ajoute le catalogue <code>affaan-m/ECC</code> à Claude Code, puis installe le plugin <code>ecc</code>, seulement s'il est absent.</li>
 <li>Les deux <code>-e</code> indiquent où Claude Code range ses fichiers. <code>/opt/data/claude</code> est dans le volume, donc ta connexion et tes plugins sont conservés.</li>
 <li><code>sh -c '… &amp;&amp; …'</code> : la seconde commande ne part que si la première a réussi.</li>
-<li><strong>À savoir</strong> : ECC ne sert que si tu lances <code>claude</code> toi-même. Quand Hermes répond, son plugin coupe ceux de Claude Code.</li>
+<li><strong>À savoir</strong> : ECC ne sert que si tu lances <code>claude</code> toi-même. Quand Hermes répond, son plugin lance Claude Code sans ses propres plugins.</li>
 </ul>
 <h2 id="c4-09-adresses-webyml">09-adresses-web.yml</h2>
 <h3 id="c4-démarrer-tailscale">Démarrer Tailscale</h3>
@@ -2212,7 +2212,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb43-7"><a href="#c4-cb43-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
 <span id="c4-cb43-8"><a href="#c4-cb43-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
-<li><strong>Effet</strong> : fait relire ses fichiers à systemd (<code>daemon-reload</code>), puis commence la surveillance. Dans l'autre ordre, il ne connaîtrait pas encore la nouvelle unité.</li>
+<li><strong>Effet</strong> : fait relire ses fichiers à systemd (<code>daemon-reload</code>), puis commence la surveillance. Sans cette relecture, il garderait l'ancienne version d'une unité modifiée.</li>
 <li><strong>À la main</strong> : <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now infra-sync.path</code></li>
 <li><strong>Vérifier</strong> : <code>systemctl is-active infra-sync.path</code> répond « active »</li>
 </ul>
@@ -2287,7 +2287,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <tr class="odd">
 <td>Docker</td>
 <td><code>sudo systemctl restart docker</code></td>
-<td>Rien, grâce à <code>live-restore</code></td>
+<td>Les conteneurs continuent (<code>live-restore</code>), mais les adresses web peuvent couper quelques secondes</td>
 </tr>
 <tr class="even">
 <td>Hermes</td>
@@ -2313,7 +2313,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb45-5"><a href="#c4-cb45-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> ansible.posix</span><span class="co">       # copie de dossiers, swap</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : <code>install.sh</code> télécharge ces trois <strong>collections</strong> depuis Ansible Galaxy, le catalogue officiel. Les modules <code>ansible.builtin.…</code> sont fournis d'office.</li>
-<li><strong>À la main</strong> : <code>ansible-galaxy collection install -r modules.yml</code></li>
+<li><strong>À la main</strong> : <code>sudo /opt/infra-tools/venv/bin/ansible-galaxy collection install -r ~/infra/ansible/modules.yml</code></li>
 <li><strong>À savoir</strong> : aucune version n'est imposée. Une machine neuve prend donc la dernière, alors que ton serveur garde celle qu'il a déjà.</li>
 </ul>
 </section>
