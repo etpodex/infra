@@ -134,8 +134,11 @@ $('lancer').addEventListener('click', async () => {
   }
 });
 
+// Ouverte hors du tableau de bord (un ancien favori, par exemple) : elle y renvoie
+if (window.self === window.top) location.replace('/');
+
 // La page donne sa hauteur à la carte, pour ne laisser ni vide ni barre de défilement
-const cadre = window.frameElement;     // null si la page est ouverte hors du tableau de bord
+const cadre = window.frameElement;
 if (cadre) new ResizeObserver(() => { cadre.style.height = `${document.body.offsetHeight}px`; }).observe(document.body);
 
 // Suit l'avancement toutes les 5 secondes, seulement si la page est visible
