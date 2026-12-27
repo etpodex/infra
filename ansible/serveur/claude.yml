@@ -1,0 +1,93 @@
+# Claude Code sur le serveur : il réalise les lignes de la todo list que tu coches pour lui.
+- name: Ajouter le dépôt officiel de Claude Code
+  ansible.builtin.deb822_repository:
+    name: claude-code
+    types: deb
+    uris: https://downloads.claude.ai/claude-code/apt/stable
+    suites: stable
+    components: main
+    signed_by: https://downloads.claude.ai/keys/claude-code.asc
+
+- name: Installer Claude Code
+  ansible.builtin.apt:
+    name: claude-code
+    update_cache: true
+
+- name: Créer son compte, sans mot de passe
+  ansible.builtin.user:
+    name: claude
+    shell: /bin/bash
+    password: "!"   # personne ne peut se connecter avec
+
+- name: Créer ses dossiers
+  ansible.builtin.file:
+    path: "/home/claude/{{ item }}"
+    state: directory
+    owner: claude
+    group: claude
+    mode: "0700"
+    follow: false   # ne jamais donner à Claude le dossier visé par un lien
+  loop: [".", .claude, travail]
+
+- name: Choisir ses droits
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/claude
+    content: |
+      claude ALL=(root) NOPASSWD: {{ 'ALL' if claude_administrateur else '/usr/bin/systemctl start sauvegarde.service' }}
+    mode: "0440"
+    validate: visudo -cf %s   # une erreur ici casserait sudo pour tout le monde
+
+- name: Créer le dossier de ses limites
+  ansible.builtin.file:
+    path: /etc/claude-code
+    state: directory
+    mode: "0755"
+
+- name: Installer ses limites, ses consignes et sa file de tâches
+  ansible.builtin.copy:
+    src: "{{ depot }}/stack/claude/{{ item.fichier }}"
+    dest: "{{ item.vers }}"
+    mode: "0644"
+  loop:
+    - { fichier: managed-settings.json, vers: /etc/claude-code/managed-settings.json }
+    - { fichier: CLAUDE.md, vers: /home/claude/.claude/CLAUDE.md }
+    - { fichier: taches.py, vers: /usr/local/lib/claude-taches.py }
+  loop_control:
+    label: "{{ item.fichier }}"
+  notify: Redémarrer la file de Claude
+
+- name: Créer son service
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/claude-taches.service
+    content: |
+      [Unit]
+      Description=Réalise les tâches confiées à Claude
+      After=network-online.target
+      Wants=network-online.target
+      # Présent après « claude-serveur.sh couper » : le service refuse alors de démarrer
+      ConditionPathExists=!/etc/infra/claude-coupe
+
+      [Service]
+      User=claude
+      WorkingDirectory=/home/claude
+      ExecStart=/usr/bin/python3 -u /usr/local/lib/claude-taches.py
+      # Facultatif : GITHUB_TOKEN, pour que Claude ouvre des PR
+      EnvironmentFile=-/etc/infra/secrets/claude.env
+      Restart=always
+      RestartSec=5
+
+      [Install]
+      WantedBy=multi-user.target
+    mode: "0644"
+  notify:
+    - Relire les services systemd
+    - Redémarrer la file de Claude
+
+- name: Faire maintenant les redémarrages demandés
+  ansible.builtin.meta: flush_handlers
+
+- name: Démarrer ou arrêter la file de Claude
+  ansible.builtin.systemd_service:
+    name: claude-taches
+    state: "{{ 'started' if claude_sur_le_serveur else 'stopped' }}"
+    enabled: "{{ claude_sur_le_serveur }}"

@@ -33,7 +33,7 @@ compte `deploy`, secrets chiffrés). L'historique Git la garde.
 
 ## Conséquences
 
-- **Positives** : rien à ouvrir, une seule façon de modifier le serveur, et un accord humain avant
+- **Positives** : rien à ouvrir, une seule façon de modifier durablement le serveur (exception pour essayer ou réparer : ADR 0006), et un accord humain avant
   chaque installation.
 - **Négatives** : tout ce qui entre dans `main` s'exécute en root, donc `main` doit être protégée.
   Un correctif de sécurité attend le clic. Tout appareil du réseau Tailscale peut cliquer, mais le clic

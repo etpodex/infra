@@ -18,18 +18,19 @@ infra/
 │   ├── reglages.yml     ce que tu peux changer
 │   ├── redemarrages.yml
 │   ├── modules.yml
-│   ├── serveur/         la machine : système, pare-feu, veille
+│   ├── serveur/         la machine : système, pare-feu, veille, sauvegarde, Claude
 │   ├── conteneurs/      Docker : installer, copier, lancer
 │   ├── hermes/          l'agent : configuration, extensions
 │   └── acces/           adresses web et bouton « Synchroniser »
 ├── stack/               services de base
 │   ├── dashboard/       le tableau de bord, avec son bouton « Synchroniser »
+│   ├── claude/          Claude sur le serveur : file de tâches, consignes, limites
 │   └── hermes/
 ├── apps/                tes applis (un dossier chacune)
 │   ├── doc/
 │   ├── taches/
 │   └── modele.yaml      à copier pour créer une appli, jamais lancé
-├── scripts/             mise à jour, connexion Claude, désinstallation
+├── scripts/             mise à jour, sauvegarde, connexion Claude, désinstallation
 ├── tailscale/           règles d'accès au réseau privé
 └── docs/                les textes de cette doc
     ├── adr/             décisions d'architecture
@@ -41,7 +42,7 @@ infra/
 | Conteneur | À quoi il sert | Adresse privée |
 | --- | --- | --- |
 | `doc-du-code` | Cette page | `https://<serveur>:8444` |
-| `taches` | Ta todo list : cocher une ligne la confie à Hermes | `https://<serveur>:8443/taches/` |
+| `taches` | Ta todo list : cocher une ligne la confie à Claude ou à Hermes | `https://<serveur>:8443/taches/` |
 
 ## Les services de base (dossier stack)
 

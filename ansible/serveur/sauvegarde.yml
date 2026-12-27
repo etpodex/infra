@@ -1,0 +1,49 @@
+# Une copie des données chaque nuit, et avant chaque nouvelle tâche de Claude.
+- name: Créer le service qui copie les données
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/sauvegarde.service
+    content: |
+      [Unit]
+      Description=Copie les données et les secrets dans /var/backups/infra
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/sauvegarder
+      # Réveille Hermes même si la copie a été tuée
+      ExecStopPost=-/usr/bin/docker unpause hermes
+      TimeoutStartSec=1h
+    mode: "0644"
+  notify: Relire les services systemd
+
+- name: Le lancer chaque nuit
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/sauvegarde.timer
+    content: |
+      [Unit]
+      Description=Sauvegarde de chaque nuit
+
+      [Timer]
+      OnCalendar=03:00
+      # PC éteint à 3 h : la copie se fait au démarrage suivant
+      Persistent=true
+
+      [Install]
+      WantedBy=timers.target
+    mode: "0644"
+  notify: Relire les services systemd
+
+# Une copie du script, car le dossier du dépôt appartient à ethan et le service tourne en root.
+- name: Installer le script de sauvegarde
+  ansible.builtin.copy:
+    src: "{{ depot }}/scripts/sauvegarder.sh"
+    dest: /usr/local/sbin/sauvegarder
+    mode: "0755"
+
+- name: Faire maintenant les redémarrages demandés
+  ansible.builtin.meta: flush_handlers
+
+- name: Démarrer la sauvegarde de chaque nuit
+  ansible.builtin.systemd_service:
+    name: sauvegarde.timer
+    state: started
+    enabled: true

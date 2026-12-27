@@ -23,6 +23,9 @@
     - name: Copier les fichiers du dépôt
       ansible.builtin.import_tasks: conteneurs/copier-les-fichiers.yml
 
+    - name: Sauvegarder les données
+      ansible.builtin.import_tasks: serveur/sauvegarde.yml
+
     - name: Régler Hermes
       ansible.builtin.import_tasks: hermes/configurer.yml
 
@@ -37,6 +40,10 @@
 
     - name: Brancher le bouton « Synchroniser »
       ansible.builtin.import_tasks: acces/bouton-synchroniser.yml
+
+    # En dernier : si le site de Claude ne répond pas, tout le reste est déjà installé.
+    - name: Installer Claude sur le serveur
+      ansible.builtin.import_tasks: serveur/claude.yml
 
   handlers:
     - name: Redémarrer ce qui a changé

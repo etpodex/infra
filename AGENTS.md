@@ -69,5 +69,6 @@ dans la PR, avec ce qui n'a pas pu être vérifié.
 ## 6. Publier
 
 - Une branche par sujet, une PR, jamais de push direct sur `main`.
-- Aucune modification à la main sur le serveur : elle bloquerait la synchronisation.
+- Aucune modification à la main sur le serveur : elle bloquerait la synchronisation. Exception :
+  Claude sur le serveur (ADR 0006), pour essayer ou réparer. Ce qui doit durer passe quand même par une PR.
 - Hermes ne fusionne jamais et ne modifie pas les zones réservées (liste dans `check.yml`).

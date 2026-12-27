@@ -103,27 +103,28 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 ## apps/taches/
 
-**Rôle global** : ta todo list. Cocher une ligne la confie à Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
+**Rôle global** : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
 
 @@ apps/taches/compose.yaml 1 31
 
-- Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle pas à Hermes.
+- Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle à aucune IA : c'est ton navigateur qui le fait.
 
-Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utilisée par toutes les autres pour parler à Hermes :
+Le cœur de `site/app.js` est la **définition de la fonction** `appeler`, utilisée par toutes les autres pour parler à l'une des deux IA :
 
-@@ apps/taches/site/app.js 32 50
+@@ apps/taches/site/app.js 36 56
 
-- `fetch` envoie la demande. Le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
+- `ia` vaut `claude` ou `hermes`. `IAS[ia]` donne l'adresse à appeler.
+- `fetch` envoie la demande. Pour Hermes, le navigateur joint le **cookie de session** d'Hermes, parce que la page a la même adresse : c'est la règle de la **même origine**.
 - Code 401 : tu n'es pas connecté, la page t'envoie vers la connexion d'Hermes.
 
 Cocher une case appelle `confier` :
 
-@@ apps/taches/site/app.js 87 102
+@@ apps/taches/site/app.js 93 112
 
-- `changer` envoie un `PATCH`, c'est-à-dire « modifie seulement ces champs ». La ligne passe de la colonne `triage` à `ready`, celle où Hermes vient chercher son travail, environ une fois par minute.
-- La liste n'existe qu'à un endroit, dans la base du tableau d'Hermes (`/srv/data/hermes`). L'appli et Hermes modifient donc toujours la même.
+- `changer` envoie un `PATCH`, c'est-à-dire « modifie seulement ces champs ». La ligne passe de l'état `triage` à `ready`. Claude démarre 10 secondes après, Hermes dans la minute.
+- Chaque ligne n'existe qu'à un endroit : le tableau d'Hermes (`/srv/data/hermes`) ou la file de Claude (`/home/claude/taches.json`). Changer d'IA crée la ligne d'un côté et la retire de l'autre.
 - En cas d'échec, `catch` décoche la case : l'écran ne dit jamais qu'une tâche est partie si elle ne l'est pas.
-- « Annuler » remet la ligne dans la liste, même si Hermes vient de commencer.
+- « Annuler » remet la ligne dans la liste, même si l'IA vient de commencer.
 
 Une protection vaut pour toute la page :
 

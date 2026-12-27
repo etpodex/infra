@@ -1,7 +1,7 @@
-# Appli « Tâches » : ta todo list. Cocher une ligne la confie à Hermes. Pensée pour le téléphone.
+# Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.
 # Adresse privée : https://<serveur>:8443/taches/, publiée par "tailscale serve" (ansible/acces/adresses-web.yml).
 #
-# Ce conteneur ne sert que des fichiers fixes. C'est le navigateur qui parle à Hermes, avec
+# Ce conteneur ne sert que des fichiers fixes. C'est le navigateur qui parle à Claude et à Hermes, avec
 # la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.
 
 services:
@@ -24,7 +24,7 @@ services:
       homepage.name: Tâches
       homepage.icon: mdi-checkbox-marked-circle-outline
       homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/
-      homepage.description: Ta todo list, réalisée par Hermes
+      homepage.description: Ta todo list, réalisée par Claude ou Hermes
 
 networks:
   apps:

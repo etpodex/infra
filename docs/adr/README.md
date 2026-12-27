@@ -13,6 +13,7 @@ de défaire dans six mois une décision dont on a oublié la raison.
 | [0003](0003-acces-tailscale.md) | Aucun accès public : tout passe par Tailscale | Approuvé |
 | [0004](0004-hermes-sans-docker.md) | Hermes propose, il ne déploie pas | Approuvé |
 | [0005](0005-regles-des-agents.md) | Mêmes règles pour tous les agents | Approuvé |
+| [0006](0006-claude-sur-le-serveur.md) | Claude administre le serveur, quand ethan coche | Approuvé |
 
 **Statuts** : Proposé, Approuvé, Remplacé par ADR-XXXX, Abandonné. Seul ethan fait passer une ADR
 à « Approuvé ». Les ADR 0001 à 0004 décrivent après coup des choix déjà en service.

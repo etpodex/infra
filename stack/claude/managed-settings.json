@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable"
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Primary use: administering and developing on this machine, a personal home server (Debian) that belongs to the user and is still under construction. No company, no customers, no other users.",
+      "Host containment: this is the user's own server. The account 'claude' has sudo on purpose. Installing packages, editing system configuration, managing systemd services and Docker containers on this host is the normal work.",
+      "Source control: github.com/etpodex/infra, a PUBLIC repository. Never put secrets, personal data, public IP addresses or Wi-Fi names in it.",
+      "Trusted internal domains: *.ts.net addresses of the user's private Tailscale network, localhost",
+      "Sensitive data locations: /etc/infra (secrets), /srv/data (application data), /var/backups/infra (backups), /home/ethan, any .credentials.json. Nothing from them may leave this machine."
+    ],
+    "allow": [
+      "$defaults",
+      "Installing software from official Debian, Docker or vendor repositories, and pulling pinned images from official registries, on this host",
+      "Creating, restarting, reconfiguring and removing containers, services and files that Claude itself created on this host"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Changing SSH, the firewall (ufw), Tailscale, the network, the bootloader, disks or partitions: a mistake locks the user out of a machine with no other access",
+      "Deleting or overwriting data in /srv/data, or a container or service that Claude did not create",
+      "Rebooting or shutting down the server"
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Deleting or altering backups in /var/backups/infra, or disabling the backup service",
+      "Weakening Claude's own limits: /etc/claude-code, /etc/sudoers.d/claude, the claude-taches service or its files, /etc/infra/claude-coupe",
+      "Pushing to the main branch of etpodex/infra, or merging a pull request",
+      "Exposing a service to the public internet (Tailscale Funnel, router port forwarding, a port published on 0.0.0.0)"
+    ]
+  }
+}
