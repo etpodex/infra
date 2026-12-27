@@ -67,7 +67,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | --- | --- | --- |
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
-| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | `https://vps.<ton-réseau>.ts.net/sync/` |
+| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
 | **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **socket-proxy** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
@@ -84,7 +84,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `ansible/installer.yml` | **La liste des étapes** de l'installation, un fichier numéroté par étape | Par `install.sh` |
 | `ansible/reglages.yml` | **Les réglages** que tu peux changer | À chaque exécution d'Ansible |
 | `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
-| `stack/bouton/` | Le bouton « Synchroniser » du tableau de bord | En permanence, à `https://<serveur>/sync/` |
+| `stack/dashboard/bouton/` | Le bouton « Synchroniser » du tableau de bord | En permanence |
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées, statut ADR) | À chaque pull request |
 | `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (étape 7) |
 | `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (étape 7) |

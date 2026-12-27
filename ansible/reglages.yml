@@ -9,7 +9,7 @@ fuseau_horaire: Europe/Paris
 swap_en_mo: 2048
 
 # Dossiers de stack/ à lancer, dans cet ordre
-services_de_base: [dashboard, bouton, hermes]
+services_de_base: [dashboard, hermes]
 
 # Compétences d'Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.
 hermes_competences: [dev, gardien]

@@ -18,19 +18,19 @@
   loop_control:
     label: "{{ item.dossier }}"
 
-- name: Lister les applis installées
+- name: Lister les services et les applis installés
   ansible.builtin.find:
-    paths: /opt/infra/apps
+    paths: [/opt/infra/stack, /opt/infra/apps]
     patterns: compose.yaml
     recurse: true
     depth: 2
-  register: applis_installees
+  register: installes
 
-- name: Arrêter les applis supprimées du dépôt
+- name: Arrêter ce qui a été supprimé du dépôt
   community.docker.docker_compose_v2:
     project_src: "{{ item.path | dirname }}"
     state: absent
-  loop: "{{ applis_installees.files }}"
+  loop: "{{ installes.files }}"
   loop_control:
     label: "{{ item.path }}"
   when: item.path | replace('/opt/infra', depot) is not file

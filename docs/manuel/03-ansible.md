@@ -108,7 +108,7 @@ Sous chaque bloc de code, tu trouves :
 | `nom_du_serveur` | étape 1 | Le nom Linux change, mais pas l'adresse Tailscale, fixée par `install.sh` |
 | `fuseau_horaire` | étape 1 | L'heure affichée dans les journaux change |
 | `swap_en_mo` | étape 1 | Aucun effet si `/swapfile` existe déjà |
-| `services_de_base` | étape 7 | Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner |
+| `services_de_base` | étape 7 | Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner tant que son dossier est dans `stack/` |
 | `hermes_competences` | étapes 6 et 8 | La compétence est ajoutée ou retirée, avec son rapport planifié pour le gardien |
 | `hermes_ecc` | étape 8 | `false` empêche l'installation, sans désinstaller |
 
@@ -320,8 +320,8 @@ Sous chaque bloc de code, tu trouves :
 
 @@ ansible/05-copier-les-fichiers.yml 21 36
 
-- **Effet** : pour chaque appli installée, cherche son double dans le dépôt. `/opt/infra/apps/hello/compose.yaml` devient `/home/ethan/infra/apps/hello/compose.yaml`. Si ce fichier n'existe pas, l'appli est arrêtée.
-- `register` garde la liste trouvée. `depth: 2` limite la recherche à `apps/<nom>/`.
+- **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/hello/compose.yaml` devient `/home/ethan/infra/apps/hello/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
+- `register` garde la liste trouvée. `depth: 2` limite la recherche à `stack/<nom>/` et `apps/<nom>/`.
 - **À la main** : `sudo docker compose --project-directory /opt/infra/apps/hello down`, qui supprime le conteneur.
 - **À savoir** : ses données dans `/srv/data` et son secret restent. C'est voulu : on ne détruit pas tes données sur une erreur de fusion.
 
