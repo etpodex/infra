@@ -6,7 +6,9 @@
 
 **Rôle global** : le tableau de bord, en quatre conteneurs. **Quand** : premier projet lancé par Ansible.
 
-### Lignes 1 à 20 : socket-proxy
+Chaque service porte le même nom que son conteneur (`container_name`). Sans cette ligne, Compose invente « dossier-service-numéro », par exemple `doc-doc-1`.
+
+### Lignes 1 à 20 : filtre-docker
 
 @@ stack/dashboard/compose.yaml 1 20
 
@@ -15,7 +17,7 @@
 - Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est `POST: 0` qui protège.
 - `privileged: true` est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.
 
-### Lignes 22 à 37 : Homepage
+### Lignes 22 à 37 : tableau-de-bord (Homepage)
 
 @@ stack/dashboard/compose.yaml 22 37
 
@@ -24,14 +26,14 @@
 - `${SERVER_FQDN:-vps.example.ts.net}` : la valeur de `common.env`, ou un exemple si elle manque.
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
 
-### Lignes 39 à 57 : Dozzle
+### Lignes 39 à 57 : journaux (Dozzle)
 
 @@ stack/dashboard/compose.yaml 39 57
 
-- `tcp://socket-proxy:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
+- `tcp://filtre-docker:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-### Lignes 59 à 93 : le bouton et les réseaux
+### Lignes 59 à 93 : bouton-synchroniser et les réseaux
 
 @@ stack/dashboard/compose.yaml 59 93
 
@@ -58,7 +60,7 @@
 
 ## stack/dashboard/homepage/
 
-**Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `homepage`.
+**Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `tableau-de-bord`.
 
 `settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux.
 
@@ -80,21 +82,20 @@
 
 @@ stack/dashboard/homepage/bookmarks.yaml 1 14
 
-## apps/hello/compose.yaml
+## apps/modele.yaml
 
-**Rôle global** : l'appli de test, et le modèle à copier. **Quand** : lancée par Ansible, après les services de base.
+**Rôle global** : le modèle à copier pour créer une appli. **Quand** : jamais lancé. Ansible ne cherche que les fichiers nommés `compose.yaml`, dans un dossier d'`apps/`.
 
-@@ apps/hello/compose.yaml 1 25
+@@ apps/modele.yaml 1 26
 
-- Pas de `container_name` : Compose invente `hello-hello-1` (projet, service, numéro).
 - `read_only: true` : un attaquant ne peut pas écrire de fichier dans le conteneur.
-- La carte Hello n'a pas de lien : l'appli n'a pas d'adresse. Les deux dernières lignes de commentaire disent comment lui en donner une.
+- La carte n'a pas de lien, car le modèle n'a pas d'adresse. Les deux dernières lignes de commentaire disent comment lui en donner une.
 
 ## apps/doc/compose.yaml
 
 **Rôle global** : la doc que tu es en train de lire. **Quand** : lancée par Ansible, comme toutes les applis.
 
-@@ apps/doc/compose.yaml 1 27
+@@ apps/doc/compose.yaml 1 28
 
 - `busybox` est une image minuscule qui contient un petit serveur web. La page est un simple fichier, donc rien de plus n'est nécessaire.
 - `127.0.0.1:8081:8080` se lit « adresse du serveur, port du serveur, port du conteneur ». C'est `tailscale serve` qui la publie ensuite en HTTPS sur le port 8444.
@@ -104,7 +105,7 @@
 
 **Rôle global** : l'appli de téléphone qui affiche le tableau de tâches d'Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
 
-@@ apps/taches/compose.yaml 1 30
+@@ apps/taches/compose.yaml 1 31
 
 - Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle pas à Hermes.
 

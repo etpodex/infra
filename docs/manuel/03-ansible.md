@@ -298,7 +298,7 @@ Sous chaque bloc de code, tu trouves :
 @@ ansible/04-docker.yml 41 53
 
 - **Effet** : crée quatre commutateurs virtuels (*bridges*), chacun avec sa plage d'adresses. Docker bloque le trafic de l'un à l'autre. C'est de la **segmentation**, comme des VLAN.
-- Dans un même réseau, Docker fournit un DNS : Homepage joint le proxy en écrivant simplement `socket-proxy`.
+- Dans un même réseau, Docker fournit un DNS : Homepage joint le proxy en écrivant simplement `filtre-docker`.
 - `internal: true` : le réseau `socket` n'a pas de sortie vers Internet. Il mène à l'API de Docker, qui équivaut à un accès root.
 - **À la main** : `sudo docker network create apps`, et `sudo docker network create --internal socket`
 - **Vérifier** : `sudo docker network inspect apps` montre les conteneurs qui y sont branchés
@@ -320,9 +320,9 @@ Sous chaque bloc de code, tu trouves :
 
 @@ ansible/05-copier-les-fichiers.yml 21 36
 
-- **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/hello/compose.yaml` devient `/home/ethan/infra/apps/hello/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
+- **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/taches/compose.yaml` devient `/home/ethan/infra/apps/taches/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
 - `register` garde la liste trouvée. `depth: 2` limite la recherche à `stack/<nom>/` et `apps/<nom>/`.
-- **À la main** : `sudo docker compose --project-directory /opt/infra/apps/hello down`, qui supprime le conteneur.
+- **À la main** : `sudo docker compose --project-directory /opt/infra/apps/taches down`, qui supprime le conteneur.
 - **À savoir** : ses données dans `/srv/data` et son secret restent. C'est voulu : on ne détruit pas tes données sur une erreur de fusion.
 
 ### Copier le dépôt

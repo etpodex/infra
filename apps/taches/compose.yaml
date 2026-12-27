@@ -7,6 +7,7 @@
 services:
   taches:
     image: busybox:1.37.0              # contient un mini serveur web (httpd)
+    container_name: taches
     command: httpd -f -p 8080 -h /www  # -f : reste au premier plan ; -h : dossier servi
     user: "65534:65534"                # "nobody" : aucun droit particulier
     restart: unless-stopped

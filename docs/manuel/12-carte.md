@@ -24,8 +24,8 @@ infra/
 │   └── hermes/
 ├── apps/                tes applis (un dossier chacune)
 │   ├── doc/
-│   ├── hello/
-│   └── taches/
+│   ├── taches/
+│   └── modele.yaml      à copier pour créer une appli, jamais lancé
 ├── scripts/             mise à jour, connexion Claude, désinstallation
 ├── tailscale/           règles d'accès au réseau privé
 └── docs/                les textes de cette doc
@@ -35,18 +35,17 @@ infra/
 
 ## Tes applis (dossier apps)
 
-| Appli | À quoi elle sert | Adresse privée |
+| Conteneur | À quoi il sert | Adresse privée |
 | --- | --- | --- |
-| Doc du code | Cette page | `https://<serveur>:8444` |
-| Tâches | Donner du travail à Hermes depuis le téléphone | `https://<serveur>:8443/taches/` |
-| Hello | Appli de test, modèle à copier | aucune |
+| `doc-du-code` | Cette page | `https://<serveur>:8444` |
+| `taches` | Donner du travail à Hermes depuis le téléphone | `https://<serveur>:8443/taches/` |
 
 ## Les services de base (dossier stack)
 
-| Service | À quoi il sert | Adresse privée |
+| Conteneur | À quoi il sert | Adresse privée |
 | --- | --- | --- |
-| Bouton | Installer ce qui attend dans `main` | dans Homepage |
-| Homepage | Tableau de bord en deux pages : les applis, et le code | `https://<serveur>` |
-| Hermes | L'agent (interface web) | `https://<serveur>:8443` |
-| Dozzle | Journaux des conteneurs | `https://<serveur>:10000` |
-| socket-proxy | Accès à Docker en lecture seule | aucune |
+| `bouton-synchroniser` | Installer ce qui attend dans `main` | dans Homepage |
+| `tableau-de-bord` | Homepage, en deux pages : les applis, et le code | `https://<serveur>` |
+| `hermes` | L'agent (interface web) | `https://<serveur>:8443` |
+| `journaux` | Dozzle : les journaux des conteneurs | `https://<serveur>:10000` |
+| `filtre-docker` | Accès à Docker en lecture seule | aucune |

@@ -2,8 +2,9 @@
 # Adresse privée : https://<serveur>:8444, publiée par "tailscale serve" (ansible/09-adresses-web.yml).
 
 services:
-  doc:
+  doc-du-code:
     image: busybox:1.37.0              # contient un mini serveur web (httpd)
+    container_name: doc-du-code
     command: httpd -f -p 8080 -h /www  # -f : reste au premier plan ; -h : dossier servi
     user: "65534:65534"                # "nobody" : aucun droit particulier
     restart: unless-stopped

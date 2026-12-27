@@ -247,11 +247,10 @@ const CARTE = [
     homepage: { nom: 'Tableau de bord', role: 'Homepage : liste tes applis grâce à leurs labels.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['tailscale', 'proxy'] },
     bouton: { nom: 'Bouton', role: 'Montre ce qui attend, et sonne quand tu cliques.', ou: '`stack/dashboard/bouton/`', quand: 'En permanence', parle: ['tailscale', 'donnees', 'sonnette'] },
     dozzle: { nom: 'Logs', role: 'Dozzle : les journaux des conteneurs, en direct.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['tailscale', 'proxy'] },
-    proxy: { nom: 'socket-proxy', role: 'Laisse lire l\'état de Docker, sans pouvoir lui donner d\'ordre.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['docker', 'homepage', 'dozzle'] },
+    proxy: { nom: 'Filtre Docker', role: 'Laisse lire l\'état de Docker, sans pouvoir lui donner d\'ordre.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['docker', 'homepage', 'dozzle'] },
     hermes: { nom: 'Hermes', role: 'Ton agent IA. Isolé des autres applis, sans accès à Docker.', ou: '`stack/hermes/`', quand: 'En permanence', parle: ['tailscale', 'claude', 'github', 'donnees'] },
     taches: { nom: 'Tâches', role: 'La page pour donner du travail à Hermes.', ou: '`apps/taches/`', quand: 'En permanence', parle: ['tailscale'] },
     doc: { nom: 'Doc du code', role: 'Tu es ici.', ou: '`apps/doc/`', quand: 'En permanence', parle: ['tailscale'] },
-    hello: { nom: 'Hello', role: 'L\'appli d\'exemple, à copier pour en créer une.', ou: '`apps/hello/`', quand: 'En permanence', parle: [] },
   } },
 ];
 
@@ -307,7 +306,7 @@ const FONCTION = [
 // 'modifie' ou 'arrete'. Tout ce qui n'est pas cité reste en place.
 const CIBLES = {
   debian: 'Debian (SSH, pare-feu)', homepage: 'Tableau de bord', hermes: 'Hermes', taches: 'Tâches',
-  doc: 'Doc du code', hello: 'Hello', donnees: 'Tes données (/srv/data)', jetons: 'Tes jetons (/etc/infra)',
+  doc: 'Doc du code', donnees: 'Tes données (/srv/data)', jetons: 'Tes jetons (/etc/infra)',
 };
 const EFFETS = { recree: 'recréé', redemarre: 'redémarre', modifie: 'modifié', arrete: 'arrêté et retiré' };
 const CHANGEMENTS = [
@@ -315,6 +314,6 @@ const CHANGEMENTS = [
   { nom: 'Le SOUL.md d\'Hermes', effets: { hermes: 'redemarre' }, texte: 'Le fichier est copié, puis un *handler*, une tâche lancée seulement en cas de changement, redémarre Hermes. Sa mémoire reste, car elle est dans `/srv/data`.' },
   { nom: 'Un chapitre de la doc', effets: { doc: 'modifie' }, texte: 'On reconstruit la page avec `construire.py`, puis elle est remplacée sur le disque, et le petit serveur web la relit à chaque visite. Aucun redémarrage.' },
   { nom: 'Une règle de pare-feu', effets: { debian: 'modifie' }, texte: 'L\'étape 2 corrige le pare-feu. Docker n\'est pas concerné.' },
-  { nom: 'Le dossier apps/hello est supprimé', effets: { hello: 'arrete' }, texte: 'Ce qui n\'est plus dans le dépôt ne doit plus tourner. L\'appli est arrêtée, puis ses fichiers sont retirés de `/opt/infra`.' },
+  { nom: 'Le dossier apps/taches est supprimé', effets: { taches: 'arrete' }, texte: 'Ce qui n\'est plus dans le dépôt ne doit plus tourner. L\'appli est arrêtée, puis ses fichiers sont retirés de `/opt/infra`.' },
   { nom: 'Rien de tout ça, juste le README', effets: {}, texte: 'Ansible fait quand même le tour complet, et trouve tout conforme. Seules les mises à jour des paquets (Debian, Docker, Tailscale) peuvent s\'installer, si certaines sont disponibles.' },
 ];

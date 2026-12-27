@@ -70,7 +70,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
 | **Tâches** | Donner du travail à Hermes depuis le téléphone | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
-| **socket-proxy** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
+| **filtre-docker** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
 
 ## Les fichiers, et quand ils servent
 
