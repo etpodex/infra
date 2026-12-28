@@ -15,6 +15,7 @@
       - docker-ce-cli
       - containerd.io
       - docker-compose-plugin
+      - docker-buildx-plugin   # construit les images et vide leur cache
       - python3-requests   # les deux derniers servent à Ansible
       - python3-yaml
     update_cache: true
