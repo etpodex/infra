@@ -37,9 +37,8 @@ REPONSE = json.dumps({
     "properties": {
         "etat": {"enum": ["fini", "question"]},
         "message": {"type": "string"},
-        "idees": {"type": "array", "maxItems": 5, "items": {"type": "string", "maxLength": 120}},
     },
-    "required": ["etat", "message", "idees"],
+    "required": ["etat", "message"],
 })
 
 verrou = threading.RLock()
@@ -92,13 +91,13 @@ def texte(corps, nom, maximum):
 
 
 # ---------- Ce que l'appli peut demander ----------
-def ajouter(corps, auteur="toi"):
+def ajouter(corps):
     titre = texte(corps, "title", 120)
     if not titre:
         raise Refus("il manque un titre")
     maintenant = int(time.time())
     t = {"id": "c_" + secrets.token_hex(4), "title": titre, "body": texte(corps, "body", 20000),
-         "tenant": texte(corps, "tenant", 200), "status": "triage", "auteur": auteur, "comments": [], "lus": 0, "session": None,
+         "tenant": texte(corps, "tenant", 200), "status": "triage", "comments": [], "lus": 0, "session": None,
          "latest_summary": "", "started_at": None, "created_at": maintenant}
     taches[t["id"]] = t
     changer(t)
@@ -231,7 +230,7 @@ def realiser(t):
                        "sudo ./scripts/claude-serveur.sh connecter, puis relance la tâche."
             changer(t, status="blocked", latest_summary=brut or "Claude s'est arrêté sur une erreur.")
             return 0
-        reponse = resultat.get("structured_output") or {"etat": "question", "message": brut, "idees": []}
+        reponse = resultat.get("structured_output") or {"etat": "question", "message": brut}
         message = reponse["message"].strip() or "Claude n'a rien écrit."
         refus = [str(r.get("tool_input", {}).get("command") or r.get("tool_name"))[:200]
                  for r in resultat.get("permission_denials") or []]
@@ -243,9 +242,6 @@ def realiser(t):
             changer(t, status="ready", latest_summary=message)
         else:
             changer(t, status="done" if reponse["etat"] == "fini" else "blocked", latest_summary=message)
-        for idee in reponse["idees"][:5]:
-            if idee.strip():
-                ajouter({"title": idee.strip()[:120], "tenant": t.get("tenant", "")}, auteur="claude")
     return 0
 
 

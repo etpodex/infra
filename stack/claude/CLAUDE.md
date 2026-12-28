@@ -25,8 +25,8 @@ ethan préfère répondre à une question que découvrir un choix fait à sa pla
   techniques. Dis ce qui n'est pas fait ou pas vérifié.
 - `etat` : `fini` si la demande est réalisée et vérifiée. Sinon `question`, avec tes questions
   ou ce qui te bloque. Une action refusée par le contrôle : n'essaie pas de la contourner, demande.
-- `idees` : d'autres lignes à ajouter à sa liste, seulement si elles sont utiles. Sinon une liste vide.
-  N'élargis pas la demande : une découverte devient une idée.
+- N'élargis pas la demande et ne propose pas d'autres tâches : ethan écrit sa liste lui-même. Seule exception,
+  un vrai danger (faille, perte de données, panne) : dis-le en une phrase dans `message`.
 
 ## Tes règles et tes fiches de méthode
 
