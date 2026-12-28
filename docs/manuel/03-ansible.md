@@ -25,16 +25,17 @@ Puis un dossier par sujet :
 | | `ssh-et-pare-feu.yml` | Qui a le droit d'entrer | 2 |
 | | `pc-toujours-allume.yml` | Pas de veille, même écran fermé | 3 |
 | | `sauvegarde.yml` | Une copie des données chaque nuit | 6 |
-| | `claude.yml` | Installe Claude, qui réalise tes tâches cochées | 12 |
+| | `carte-tailscale.yml` | La liste des appareils Tailscale, pour le tableau de bord | 8 |
+| | `claude.yml` | Installe Claude, qui réalise tes tâches cochées | 13 |
 | **`conteneurs/`** Docker et tes applis | `installer-docker.yml` | Installe Docker et crée les réseaux | 4 |
 | | `copier-les-fichiers.yml` | Copie le dépôt et les secrets à leur place | 5 |
-| | `lancer.yml` | Lance ce qui a changé | 8 |
+| | `lancer.yml` | Lance ce qui a changé | 9 |
 | **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 7 |
-| | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 9 |
-| **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 10 |
-| | `bouton-synchroniser.yml` | Relie le bouton au serveur | 11 |
+| | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 10 |
+| **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 11 |
+| | `bouton-synchroniser.yml` | Relie le bouton au serveur | 12 |
 
-Pourquoi `hermes/` passe entre deux fichiers de `conteneurs/` ? Hermes lit sa configuration au démarrage : elle doit être en place avant de lancer son conteneur, et ses extensions s'installent après. La suite de ce chapitre suit l'ordre d'exécution.
+Pourquoi `hermes/` passe entre deux fichiers de `conteneurs/` ? Hermes lit sa configuration au démarrage : elle doit être en place avant de lancer son conteneur, et ses extensions s'installent après. De même, `serveur/carte-tailscale.yml` écrit son fichier avant le démarrage du tableau de bord, qui ne sert que les fichiers déjà présents à ce moment-là. La suite de ce chapitre suit l'ordre d'exécution.
 
 ## Je veux changer quelque chose
 
@@ -95,7 +96,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### La liste des étapes
 
-@@ ansible/installer.yml 9 46
+@@ ansible/installer.yml 9 49
 
 - **Effet** : `import_tasks` insère les tâches de chaque fichier à cet endroit, au chargement. Ansible voit donc une seule longue liste, exécutée de haut en bas.
 - `serveur/pc-toujours-allume.yml` dépend de `server_type`. `install.sh` l'a trouvé avec `systemd-detect-virt` : `homelab` sur un vrai PC, `vps` dans une machine virtuelle.
@@ -104,7 +105,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les redémarrages
 
-@@ ansible/installer.yml 48 50
+@@ ansible/installer.yml 51 53
 
 - **Effet** : charge `redemarrages.yml` sans rien lancer. Ces tâches attendent qu'un `notify` les appelle.
 
@@ -389,6 +390,36 @@ Sous chaque bloc de code, tu trouves :
 
 - **Effet** : copie le script dans un dossier qui appartient à root, puis met le réveil en route.
 - **Utilité de la copie** : un programme lancé en root ne doit pas pouvoir être modifié par un compte qui ne l'est pas.
+
+## serveur/carte-tailscale.yml
+
+**Rôle global** : chaque minute, écrire la liste des appareils Tailscale pour la carte « Réseau Tailscale » du tableau de bord. Aucune clé API : `tailscale status` lit ce que le serveur sait déjà.
+
+### Le script et le service
+
+@@ ansible/serveur/carte-tailscale.yml 1 36
+
+- **Effet** : copie le script expliqué dans [Les scripts](#c3-scriptscarte-tailscalepy), puis crée le service qui le lance.
+- `DynamicUser=yes` : systemd invente un utilisateur pour la durée du lancement, puis l'oublie. Il n'a aucun droit sur le reste du serveur.
+- `StateDirectory=carte-tailscale` : le seul dossier où il peut écrire, `/var/lib/carte-tailscale`. Systemd le crée et le garde d'une fois sur l'autre.
+- `ProtectSystem=strict` et `ProtectHome=yes` : tout le reste du disque est en lecture seule, et les dossiers personnels sont cachés.
+- `RestrictAddressFamilies=AF_UNIX` : pas d'accès au réseau. Il ne parle qu'à Tailscale, par son fichier local `/var/run/tailscale/tailscaled.sock`.
+- **À la main** : `sudo systemctl start carte-tailscale`
+- **Vérifier** : `sudo cat /var/lib/carte-tailscale/appareils.json`
+
+### Chaque minute
+
+@@ ansible/serveur/carte-tailscale.yml 38 52
+
+- **Effet** : `OnCalendar=minutely` lance le service au début de chaque minute. `AccuracySec=5s` : systemd peut décaler ce départ de 5 secondes au plus.
+- **Vérifier** : `systemctl list-timers carte-tailscale.timer`
+
+### Démarrer
+
+@@ ansible/serveur/carte-tailscale.yml 54 67
+
+- **Effet** : applique les changements de systemd, écrit la liste une première fois, puis met le réveil en route.
+- **À savoir** : si le fichier n'existait pas au démarrage du tableau de bord, la carte affiche une erreur. Redémarre-le : `docker restart tableau-de-bord`.
 
 ## hermes/configurer.yml
 

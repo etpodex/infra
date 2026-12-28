@@ -31,6 +31,8 @@ services:
     env_file: [{ path: .env, required: false }]
     volumes:
       - ./homepage:/app/config      # configuration versionnée dans le dépôt (Homepage y écrit ses logs)
+      # Les appareils Tailscale, écrits par le serveur (ansible/serveur/carte-tailscale.yml)
+      - /var/lib/carte-tailscale:/app/public/tailscale:ro
     # Boucle locale seulement : publié dans le réseau Tailscale par "tailscale serve" (port 443)
     ports: ["127.0.0.1:3000:3000"]
     networks: [socket, admin]

@@ -18,6 +18,10 @@ layout:
     tab: Applis
     style: row
     columns: 3
+  Appareils:          # la carte Tailscale (voir services.yaml)
+    tab: Applis
+    style: row
+    columns: 3
   Administration:
     tab: Code
     style: row

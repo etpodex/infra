@@ -96,6 +96,19 @@ Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
 - **À savoir** : même disque, donc aucune protection contre une panne ou un vol. Une copie ailleurs reste à prévoir.
 - **Remettre des données** : les commandes sont en haut du script.
 
+## scripts/carte-tailscale.py
+
+**Rôle global** : écrire la liste des appareils Tailscale, avec leur état et la date où leur accès expire. **Quand** : chaque minute. **Lancé par** : `carte-tailscale.service`, sous un utilisateur jetable sans aucun droit.
+
+@@ scripts/carte-tailscale.py 1 69
+
+- **Exemple suivi de bout en bout** : pour ton téléphone, `tailscale status --json` donne `"HostName": "Pixel 6"`, `"Online": true` et `"KeyExpiry": "2027-06-22T17:31:06Z"`. `appareil()` en fait `{"nom": "Pixel 6 · en ligne", "acces": "expire le 22 juin 2027"}`. Homepage affiche « Pixel 6 · en ligne » à gauche et la date à droite.
+- `date()` : Tailscale écrit `0001-01-01…` quand il n'a pas de date. La fonction rend alors `None`, c'est-à-dire « rien ».
+- Moins de 30 jours avant la fin, la ligne devient « ⚠ expire dans 12 j ». Le symbole et les mots le disent, pas seulement une couleur.
+- La dernière ligne, « Mis à jour », donne l'heure de l'écriture. Si Tailscale ne répond plus, le script s'arrête en erreur sans toucher au fichier, et cette heure cesse d'avancer.
+- `os.replace` à la fin : le fichier est écrit à côté, puis renommé. Homepage ne lit jamais un fichier à moitié écrit.
+- **À savoir** : le fichier ne contient ni adresse ni clé. On le lit depuis le réseau Tailscale, à `/tailscale/appareils.json`, comme le reste du tableau de bord.
+
 ## scripts/desinstaller.sh
 
 **Rôle global** : arrêter et supprimer les conteneurs en gardant données et secrets. **Quand** : à la main uniquement.

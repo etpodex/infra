@@ -1,3 +1,19 @@
 # Les applis sont découvertes automatiquement grâce à leurs labels "homepage.*".
-# Ce fichier reste vide : rien à déclarer à la main.
-[]
+# Ici, seulement ce qui n'est pas un conteneur : la carte des appareils Tailscale.
+# Quand : relu par Homepage à l'ouverture de la page.
+- Appareils:
+    - Réseau Tailscale:
+        icon: mdi-lan
+        href: https://login.tailscale.com/admin/machines
+        description: Chaque appareil, et jusqu'à quand il a accès
+        widget:
+          type: customapi
+          # Écrit chaque minute par scripts/carte-tailscale.py, sans clé API, et servi
+          # par Homepage lui-même (dossier monté dans compose.yaml)
+          url: http://127.0.0.1:3000/tailscale/appareils.json
+          refreshInterval: 60000      # en millisecondes : une fois par minute
+          display: dynamic-list       # une ligne par appareil
+          mappings:
+            items: appareils
+            name: nom                 # « Pixel 6 · en ligne »
+            label: acces              # « expire le 22 juin 2027 »

@@ -17,25 +17,26 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 - Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est `POST: 0` qui protège.
 - `privileged: true` est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.
 
-### Lignes 22 à 37 : tableau-de-bord (Homepage)
+### Lignes 22 à 39 : tableau-de-bord (Homepage)
 
-@@ stack/dashboard/compose.yaml 22 37
+@@ stack/dashboard/compose.yaml 22 39
 
 - `depends_on` règle l'ordre de démarrage, sans attendre que l'autre soit vraiment prêt.
 - `HOMEPAGE_ALLOWED_HOSTS` : la page refuse un nom d'hôte inconnu. Une adresse absente de cette liste donne une erreur.
 - `${SERVER_FQDN:-vps.example.ts.net}` : la valeur de `common.env`, ou un exemple si elle manque.
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
+- `/var/lib/carte-tailscale` est monté en lecture seule (`:ro`) dans `/app/public/tailscale`. Homepage sert ce qui s'y trouve à l'adresse `/tailscale/…`, et va lui-même y lire la liste des appareils (voir `services.yaml`).
 
-### Lignes 39 à 57 : journaux (Dozzle)
+### Lignes 41 à 59 : journaux (Dozzle)
 
-@@ stack/dashboard/compose.yaml 39 57
+@@ stack/dashboard/compose.yaml 41 59
 
 - `tcp://filtre-docker:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-### Lignes 59 à 93 : bouton-synchroniser et les réseaux
+### Lignes 61 à 95 : bouton-synchroniser et les réseaux
 
-@@ stack/dashboard/compose.yaml 59 93
+@@ stack/dashboard/compose.yaml 61 95
 
 - `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
@@ -64,15 +65,19 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 `settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux.
 
-@@ stack/dashboard/homepage/settings.yaml 1 28
+@@ stack/dashboard/homepage/settings.yaml 1 32
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 
 @@ stack/dashboard/homepage/docker.yaml 1 5
 
-`services.yaml` : une liste vide (`[]`), car les applis se déclarent par leurs labels.
+`services.yaml` : les cartes qui ne sont pas des conteneurs. Les applis, elles, se déclarent par leurs labels. Ici, une seule carte, « Réseau Tailscale » : une ligne par appareil, avec son état et la date où son accès expire.
 
-@@ stack/dashboard/homepage/services.yaml 1 3
+@@ stack/dashboard/homepage/services.yaml 1 19
+
+- `customapi` : un widget de Homepage qui lit un fichier JSON à une adresse. Ici, c'est Homepage lui-même qui sert le fichier écrit par `scripts/carte-tailscale.py`.
+- `display: dynamic-list` : une ligne par élément de la liste `appareils`, avec `nom` à gauche et `acces` à droite.
+- **Vérifier** : la dernière ligne, « Mis à jour », donne une heure de moins d'une minute.
 
 `widgets.yaml` : processeur, mémoire et disque en haut de page.
 

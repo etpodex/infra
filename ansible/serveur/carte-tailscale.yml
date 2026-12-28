@@ -1,0 +1,67 @@
+# La carte « Réseau Tailscale » de Homepage : chaque minute, le serveur écrit la liste de ses
+# appareils dans /var/lib/carte-tailscale, que le tableau de bord lit (stack/dashboard/compose.yaml).
+# Sans clé API : « tailscale status » donne ce que le serveur sait déjà.
+# Avant « Lancer les conteneurs » : Homepage ne sert que les fichiers présents à son démarrage.
+- name: Installer le script de la carte Tailscale
+  ansible.builtin.copy:
+    src: "{{ depot }}/scripts/carte-tailscale.py"
+    dest: /usr/local/bin/carte-tailscale
+    mode: "0755"
+
+- name: Créer le service qui écrit la liste des appareils
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/carte-tailscale.service
+    content: |
+      [Unit]
+      Description=Écrit la liste des appareils Tailscale pour le tableau de bord
+      After=tailscaled.service
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/carte-tailscale
+      # Un utilisateur jetable, sans aucun droit. Il ne peut écrire que dans son dossier,
+      # /var/lib/carte-tailscale, et ne parle qu'à Tailscale, par son fichier local.
+      DynamicUser=yes
+      StateDirectory=carte-tailscale
+      StateDirectoryMode=0755
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+      NoNewPrivileges=yes
+      CapabilityBoundingSet=
+      RestrictAddressFamilies=AF_UNIX
+      MemoryMax=64M
+      TimeoutStartSec=1min
+    mode: "0644"
+  notify: Relire les services systemd
+
+- name: Le lancer chaque minute
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/carte-tailscale.timer
+    content: |
+      [Unit]
+      Description=Met à jour la carte Tailscale chaque minute
+
+      [Timer]
+      OnCalendar=minutely
+      AccuracySec=5s
+
+      [Install]
+      WantedBy=timers.target
+    mode: "0644"
+  notify: Relire les services systemd
+
+- name: Faire maintenant les redémarrages demandés
+  ansible.builtin.meta: flush_handlers
+
+# Une première fois tout de suite, pour que le fichier existe avant le démarrage de Homepage
+- name: Écrire la liste des appareils maintenant
+  ansible.builtin.systemd_service:
+    name: carte-tailscale.service
+    state: started
+
+- name: Mettre à jour la liste chaque minute
+  ansible.builtin.systemd_service:
+    name: carte-tailscale.timer
+    state: started
+    enabled: true
