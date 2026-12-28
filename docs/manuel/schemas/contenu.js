@@ -81,7 +81,7 @@ const TRAJETS = {
         etapes: [
           { ou: 'branche', titre: 'On travaille sur une copie', texte: 'Une branche est une copie du code à côté de la version officielle. On peut y faire des erreurs sans rien casser.', val: ['présent', 'absent', 'absent'] },
           { ou: 'pr', titre: 'On propose le changement', texte: 'PR veut dire *pull request* : « voici ce que je veux ajouter à `main`, tu es d\'accord ? ». On y voit chaque ligne modifiée.' },
-          { ou: 'check', titre: 'Un robot vérifie', texte: '`check.yml` tourne sur GitHub : mots de passe oubliés, erreurs de syntaxe, zones réservées. Le résultat est vert ou rouge.' },
+          { ou: 'check', titre: 'Un robot vérifie', texte: '`check.yml` tourne sur GitHub : mots de passe oubliés, erreurs de syntaxe. Un second contrôle, `accord-ethan`, dit si Hermes peut fusionner ou si la PR t\'attend.' },
           { ou: 'toi', titre: 'Tu décides', texte: 'Tu lis, tu poses des questions, puis tu acceptes ou non. Tu peux confier à Claude les petits changements sans risque.' },
           { ou: 'main', titre: 'Fusionner, c\'est accepter', texte: 'Le changement entre dans `main`, la version officielle. Sur ton serveur, il ne s\'est encore rien passé.', val: ['présent', 'présent', 'absent'] },
           { ou: 'serveur', titre: 'Ton clic l\'installe', texte: 'Le bouton « Synchroniser » récupère `main`. Le deuxième schéma de cette page montre la suite.', val: ['présent', 'présent', 'présent'] },
@@ -89,7 +89,7 @@ const TRAJETS = {
       { nom: 'Un contrôle est rouge',
         etapes: [
           { ou: 'pr', titre: 'Le changement est proposé', texte: 'Imagine qu\'il contienne une faute dans un `compose.yaml`.' },
-          { ou: 'check', titre: 'Le robot trouve la faute', texte: 'Le contrôle devient rouge, avec la ligne à corriger dans son journal. GitHub n\'empêche pas forcément de fusionner : c\'est à toi d\'attendre le vert.', ko: true, mot: 'à corriger' },
+          { ou: 'check', titre: 'Le robot trouve la faute', texte: 'Le contrôle devient rouge, avec la ligne à corriger dans son journal. Si `main` est protégée, GitHub bloque la fusion. Toi, tu peux passer outre : attends quand même le vert.', ko: true, mot: 'à corriger' },
           { ou: 'branche', titre: 'On corrige dans la branche', texte: 'La PR se met à jour toute seule. `main` et ton serveur n\'ont rien vu.' },
           { ou: 'pr', titre: 'Même PR, nouveau contenu', texte: 'Les contrôles repartent automatiquement.' },
           { ou: 'check', titre: 'Cette fois, c\'est vert', texte: 'La PR peut être relue et acceptée.' },

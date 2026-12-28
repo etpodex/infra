@@ -75,7 +75,7 @@
 
 **Rôle global** : les consignes permanentes données à l'agent. **Quand** : copié avec `config.yaml`, lu par Hermes.
 
-@@ stack/hermes/SOUL.md 1 72
+@@ stack/hermes/SOUL.md 1 87
 
 - Ce n'est pas du code, mais un texte lu par un modèle. Il **oriente**, il ne **bloque** pas.
 - Compare chaque règle à sa vraie barrière technique :
@@ -83,12 +83,14 @@
 | Consigne | Ce qui l'impose vraiment |
 | --- | --- |
 | Ne lance pas de conteneur | Aucun socket Docker dans son conteneur |
-| Ne modifie pas `ansible/`, `stack/`, `AGENTS.md`, etc. | `check.yml` met la PR en échec |
+| Ne fusionne pas ce qui touche au système | Le contrôle `accord-ethan` et la protection de `main` |
+| Attend ton « oui » pour fusionner une appli | **Rien** : la vraie barrière est ton clic sur « Synchroniser » |
 | Annonce un statut ADR | `check.yml` met la PR en échec s'il manque |
-| Ne pousse pas sur `main` | **Rien aujourd'hui** : il faut la protection de branche |
+| Ne pousse pas sur `main` | La protection de `main`, à activer avant de créer son jeton |
 | N'ajoute une ligne que si tu le demandes | **Rien** : il a la commande pour le faire |
 | Ajoute à la liste sans lancer | **Rien** : un oubli de `--triage` démarrerait la tâche |
-| Pas de version `latest`, pas de port ouvert | **Rien** : c'est ta relecture |
+| Pas de port ouvert | Le contrôle `accord-ethan` |
+| Pas de version `latest` | **Rien** : c'est ta relecture |
 
 - La section « La todo list d'ethan » lui donne les commandes exactes pour lire et modifier ta liste. `--triage` range la ligne sans la lancer.
 - La section « Prudence » vise l'**injection de prompt** : une page web qui contiendrait de faux ordres.

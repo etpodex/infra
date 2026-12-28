@@ -35,8 +35,8 @@ La dernière ligne, `PLAY RECAP`, donne les totaux. Un `changed` qui revient à 
 | Docker contourne ufw | Un port sans `127.0.0.1` est visible sur le Wi-Fi | Vérifier `ports:` dans chaque PR |
 | `config.yaml` ou `SOUL.md` modifié | Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite | Synchroniser quand aucune carte ne tourne |
 | `latest` et cache Docker | Claude Code ne se met pas à jour seul | Fixer une version dans le `Dockerfile` |
-| `check.yml` ne juge pas le contenu de `apps/` | Une appli peut demander `privileged` | Relire avec les 5 questions ci-dessous |
-| `main` non protégée | Un check rouge n'empêche rien | Activer la protection de branche |
+| `accord-ethan` ne juge pas le programme d'une appli | Une image malveillante passe si ses réglages sont sages | Relire avec les 5 questions ci-dessous |
+| `main` non protégée | Un check rouge n'empêche rien | L'activer avant de donner un jeton à Hermes (`README.md`) |
 
 ## Relire une PR d'Hermes en 5 questions
 

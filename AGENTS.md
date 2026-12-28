@@ -74,4 +74,5 @@ dans la PR, avec ce qui n'a pas pu être vérifié.
 - Une branche par sujet, une PR, jamais de push direct sur `main`.
 - Aucune modification à la main sur le serveur : elle bloquerait la synchronisation. Exception :
   Claude sur le serveur (ADR 0006), pour essayer ou réparer. Ce qui doit durer passe quand même par une PR.
-- Hermes ne fusionne jamais et ne modifie pas les zones réservées (liste dans `check.yml`).
+- Hermes fusionne seulement les applis et la doc, après le « oui » d'ethan pour cette PR (ADR 0004). Le reste
+  attend ethan : le contrôle `accord-ethan` est alors rouge, ce qui est normal.
