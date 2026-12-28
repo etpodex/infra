@@ -1,0 +1,22 @@
+/* Retouches d'apparence du tableau de bord. Quand : chargé par Homepage à chaque ouverture.
+   Homepage n'a pas de réglage pour cela : on vise ses éléments par leurs noms (version v1.4.0).
+   Après une mise à jour de Homepage, vérifie que le bouton « Synchroniser » est toujours en place. */
+
+/* Le bouton « Synchroniser » tient sur une ligne : sans titre ni pastille « Démarré »,
+   car sa page dit déjà ce qu'il fait. La hauteur suit la page (page.js) : 3rem au chargement. */
+li.service[data-name="Synchroniser"] .service-title { display: none; }
+li.service[data-name="Synchroniser"] iframe { height: 3rem; }
+.services-list:has(> li.service[data-name="Synchroniser"]) { grid-template-columns: 1fr; }
+
+/* Écran large : en haut à droite, sur sa propre ligne, au-dessus des indicateurs et de l'heure.
+   Plus étroit (téléphone), il reste en haut de la page, sur toute la largeur. */
+@media (min-width: 1024px) {
+  #layout-groups > .services-group:has(li.service[data-name="Synchroniser"]) {
+    position: absolute; top: 1rem; right: 2.25rem; z-index: 30;
+    width: 36rem; flex: none; padding: 0;
+  }
+  /* La place de cette ligne : sans elle, le bouton couvrirait la date et l'heure */
+  body:has(li.service[data-name="Synchroniser"]) #information-widgets { margin-top: 5.75rem; }
+  /* Fond opaque : la liste dépliée passe par-dessus ce qui est dessous */
+  li.service[data-name="Synchroniser"] > div { margin: 0; background: #283244; }
+}

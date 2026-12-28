@@ -10,8 +10,8 @@ headerStyle: clean
 # Chaque page a son adresse, à mettre en favori : /#applis et /#code
 # Un groupe sans "tab" s'affiche sur les deux pages.
 layout:
-  Mises à jour:       # le bouton « Synchroniser », toujours visible en premier
-    header: false     # la carte porte déjà son nom
+  Mises à jour:       # le bouton « Synchroniser », en haut à droite (voir custom.css)
+    header: false     # la ligne dit déjà ce qu'elle fait
     style: row
     columns: 3
   Mes applis:

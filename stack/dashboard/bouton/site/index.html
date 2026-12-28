@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Le contenu de la carte « Synchroniser ». Quand : affiché par le tableau de bord. -->
+<!-- Le bouton « Synchroniser », sur une ligne en haut du tableau de bord. Quand : affiché par le tableau de bord. -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -21,7 +21,8 @@
     <div id="etat" tabindex="-1">
       <!-- role="status" : un lecteur d'écran annonce le titre dès qu'il change -->
       <p id="titre" role="status">Chargement…</p>
-      <p id="detail"></p>
+      <p><span id="detail"></span>
+        <button id="voir" type="button" aria-expanded="false" aria-controls="changements" hidden></button></p>
     </div>
     <code id="commande" hidden></code>
     <div id="barre" hidden></div>
