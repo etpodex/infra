@@ -1,5 +1,15 @@
-# Petits indicateurs en haut de la page : charge du serveur.
+# Petits indicateurs en haut de la page : charge et température du serveur, puis date et heure.
 - resources:
     cpu: true
     memory: true
     disk: /
+    cputemp: true       # lu dans /sys, visible depuis le conteneur sans droit en plus
+    units: metric       # en °C
+    uptime: true        # depuis quand le serveur est allumé
+# Calculées par le navigateur : c'est l'heure de l'appareil qui affiche la page.
+- datetime:
+    text_size: md
+    format:
+      dateStyle: long   # 28 décembre 2026
+      timeStyle: short  # 14:05
+      hourCycle: h23
