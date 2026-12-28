@@ -2418,13 +2418,13 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb38-5"><a href="#c4-cb38-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> menage_du_cache</span></span>
 <span id="c4-cb38-6"><a href="#c4-cb38-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> menage_du_cache.stdout is not search(&#39;Total:\\s+0B&#39;)</span></span></code></pre></div>
 <ul>
-<li><strong>Effet</strong> : le <strong>cache de construction</strong>, ce sont les étapes d'images déjà construites, gardées pour aller plus vite la fois suivante. Sans limite, il grossit à chaque construction. Cette tâche efface les morceaux les plus anciens jusqu'à repasser sous <code>cache_de_construction_max</code> (5 Go, dans <code>reglages.yml</code>).</li>
+<li><strong>Effet</strong> : le <strong>cache de construction</strong>, ce sont les étapes d'images déjà construites, gardées pour aller plus vite la fois suivante. Sans limite, il grossit à chaque construction. Cette tâche efface les morceaux les plus anciens jusqu'à repasser sous <code>cache_de_construction_max</code> (<code>5GB</code>, dans <code>reglages.yml</code>). Docker compte 1 GB = 1024 × 1024 × 1024 octets, donc la limite fait environ 5,4 milliards d'octets.</li>
 <li>Rien d'utile n'est perdu : une étape effacée est simplement refaite à la prochaine construction, un peu plus lentement.</li>
 <li><code>--force</code> évite la question « Are you sure? », à laquelle personne ne répondrait.</li>
 <li><code>changed_when</code> : la commande finit par <code>Total: 0B</code> quand elle n'a rien effacé. Ansible affiche alors « ok », sinon « changed ».</li>
 <li><strong>À la main</strong> : <code>sudo docker buildx prune --force --max-used-space 5GB</code></li>
 <li><strong>Vérifier</strong> : <code>sudo docker buildx du</code>, dernière ligne <code>Total</code></li>
-<li><strong>À savoir</strong> : un morceau plus gros que la limite est effacé en entier.</li>
+<li><strong>À savoir</strong> : chaque morceau est gardé ou effacé en entier. Le cache peut donc finir nettement sous la limite.</li>
 </ul>
 <h3 id="c4-les-redémarrages-en-attente">Les redémarrages en attente</h3>
 <p><em>ansible/conteneurs/lancer.yml, lignes 17 à 18</em></p>

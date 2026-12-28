@@ -460,13 +460,13 @@ Sous chaque bloc de code, tu trouves :
 
 @@ ansible/conteneurs/lancer.yml 10 15
 
-- **Effet** : le **cache de construction**, ce sont les étapes d'images déjà construites, gardées pour aller plus vite la fois suivante. Sans limite, il grossit à chaque construction. Cette tâche efface les morceaux les plus anciens jusqu'à repasser sous `cache_de_construction_max` (5 Go, dans `reglages.yml`).
+- **Effet** : le **cache de construction**, ce sont les étapes d'images déjà construites, gardées pour aller plus vite la fois suivante. Sans limite, il grossit à chaque construction. Cette tâche efface les morceaux les plus anciens jusqu'à repasser sous `cache_de_construction_max` (`5GB`, dans `reglages.yml`). Docker compte 1 GB = 1024 × 1024 × 1024 octets, donc la limite fait environ 5,4 milliards d'octets.
 - Rien d'utile n'est perdu : une étape effacée est simplement refaite à la prochaine construction, un peu plus lentement.
 - `--force` évite la question « Are you sure? », à laquelle personne ne répondrait.
 - `changed_when` : la commande finit par `Total: 0B` quand elle n'a rien effacé. Ansible affiche alors « ok », sinon « changed ».
 - **À la main** : `sudo docker buildx prune --force --max-used-space 5GB`
 - **Vérifier** : `sudo docker buildx du`, dernière ligne `Total`
-- **À savoir** : un morceau plus gros que la limite est effacé en entier.
+- **À savoir** : chaque morceau est gardé ou effacé en entier. Le cache peut donc finir nettement sous la limite.
 
 ### Les redémarrages en attente
 
