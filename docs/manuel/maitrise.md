@@ -26,7 +26,7 @@ Voici ce qui se passe quand tu fusionnes une PR qui ajoute `apps/notes/compose.y
 
 La dernière ligne, `PLAY RECAP`, donne les totaux. Un `changed` qui revient à **chaque** passage signale une tâche mal écrite.
 
-## Les sept pièges du dépôt
+## Les six pièges du dépôt
 
 | Piège | Conséquence | Que faire |
 | --- | --- | --- |
@@ -36,7 +36,6 @@ La dernière ligne, `PLAY RECAP`, donne les totaux. Un `changed` qui revient à 
 | `config.yaml` ou `SOUL.md` modifié | Hermes redémarre et interrompt la carte en cours, qui est reprise ensuite | Synchroniser quand aucune carte ne tourne |
 | `latest` et cache Docker | Claude Code ne se met pas à jour seul | Fixer une version dans le `Dockerfile` |
 | `accord-ethan` ne juge pas le programme d'une appli | Une image malveillante passe si ses réglages sont sages | Relire avec les 5 questions ci-dessous |
-| `main` non protégée | Un check rouge n'empêche rien | L'activer avant de donner un jeton à Hermes (`README.md`) |
 
 ## Relire une PR d'Hermes en 5 questions
 

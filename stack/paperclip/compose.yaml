@@ -1,8 +1,8 @@
 # Paperclip : le bureau des agents (qui fait quoi, avec quels droits). Lancé par Ansible
 # (ansible/conteneurs/lancer.yml). Décision et limites : docs/adr/0007-paperclip.md.
 #
-# Sécurité : ni socket Docker, ni sudo, ni dossier du serveur. Les agents travaillent DANS le
-# conteneur de Paperclip : ils voient ses fichiers, pas ceux du serveur ni d'Hermes.
+# Sécurité : ni socket Docker, ni sudo, ni dossier du serveur. Les agents travaillent dans un
+# conteneur à part, l'atelier : ni secrets de Paperclip, ni base, ni Internet.
 
 services:
   paperclip:
@@ -19,6 +19,7 @@ services:
       PAPERCLIP_DEPLOYMENT_MODE: authenticated   # il faut un compte
       PAPERCLIP_DEPLOYMENT_EXPOSURE: private     # n'accepte que l'adresse ci-dessous
       PAPERCLIP_PUBLIC_URL: https://${SERVER_FQDN:-vps.example.ts.net}:8445
+      PAPERCLIP_ALLOWED_HOSTNAMES: paperclip     # le nom par lequel l'atelier l'appelle
       # "false" le temps qu'ethan crée son compte, puis "true" : plus personne ne peut s'inscrire
       PAPERCLIP_AUTH_DISABLE_SIGN_UP: "false"
       # Aucune statistique envoyée, aucune annonce téléchargée
@@ -30,12 +31,14 @@ services:
     volumes:
       - /srv/data/paperclip:/paperclip   # consignes, skills, fichiers des agents, clé des secrets
       - ./outils:/outils:ro              # le faux agent « Recherche », en lecture seule
+      - /etc/infra/secrets/paperclip/bureau:/cles:ro   # sa clé pour entrer dans l'atelier
     # Sur la boucle locale seulement : Tailscale la publie dans ton réseau privé, port 8445
     ports: ["127.0.0.1:3100:3100"]
-    networks: [sortie, base]
+    networks: [sortie, base, atelier]
     dns: [1.1.1.1, 9.9.9.9]              # fixe, comme Hermes : survit à un changement de Wi-Fi
     depends_on:
       base: { condition: service_healthy }
+      atelier: { condition: service_started }
     healthcheck:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3100/api/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
       interval: 30s
@@ -55,6 +58,26 @@ services:
       homepage.icon: mdi-paperclip
       homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8445
       homepage.description: Le bureau des agents
+
+  # L'endroit où travaillent les agents. Aucun .env ici : il n'y a aucun secret de Paperclip à voler.
+  atelier:
+    build: ./atelier
+    container_name: paperclip-atelier
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: [/usr/sbin/sshd, -D, -e, -f, /etc/ssh/atelier.conf]
+    volumes:
+      - /etc/infra/secrets/paperclip/atelier:/cles:ro
+      - ./outils:/outils:ro
+      - /srv/data/paperclip-atelier:/travail   # le seul dossier où un agent peut écrire, avec /tmp
+    read_only: true
+    tmpfs: [/tmp]
+    networks: [atelier]                  # il ne joint que Paperclip
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
 
   # Sa base de données : comptes, agents, tâches, droits. Seul Paperclip peut la joindre.
   base:
@@ -86,3 +109,7 @@ networks:
   sortie: {}
   base:
     internal: true                       # coupé d'Internet
+  atelier:
+    internal: true                       # coupé d'Internet, tant qu'aucune vraie IA n'est choisie
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated   # coupé aussi du serveur lui-même

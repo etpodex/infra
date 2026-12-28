@@ -27,8 +27,12 @@ Le but : ethan comprend sans aide. Il apprend, et il lit souvent sur son télép
 ## 3. Mettre à jour le manuel
 
 - Dans `docs/manuel/*.md`, une ligne `@@ fichier début fin` affiche le vrai code : corrige ses numéros.
+- Fichier ajouté, renommé ou retiré : sa ligne dans `fichiers.md` (ce qu'il fait, quand il sert).
+- Droit, clé, port ou réseau changé : `droits.md`, `cles.md` ou `portes.md`.
+- Nouvelle page : ajoute-la dans `ONGLETS`, en haut de `construire.py`. Lien vers un code : `#code:chemin/du/fichier`.
 - Sous un bloc : **Effet**, **À la main**, **Vérifier**, **À savoir**. Seulement ceux qui sont utiles.
-- Lance `python3 docs/manuel/construire.py`. Il signale les lignes de code que rien n'explique.
+- Lance `python3 docs/manuel/construire.py`. Il signale les lignes de code que rien n'explique, les fichiers
+  absents de `fichiers.md`, et refuse un lien mort.
 
 ## 4. Vérifier
 

@@ -1,8 +1,8 @@
 /* Apparence des schémas. Quand : inséré dans la page par construire.py.
    Reprend les couleurs de la doc (modele.html). Chaque état a une couleur ET un mot. */
-:root{--panneau:#f1f3f4;--case:#fff;--bord:#79838f;--neuf:#8a4b00;--fond-neuf:#fdf0dc;--ko:#a8230f;--fond-ko:#fdebe7;--sur-accent:#fff;--fond-lie:#dff1ee}
-@media(prefers-color-scheme:dark){:root{--panneau:#1d2228;--case:#262c34;--bord:#77838f;--neuf:#f2c17d;--fond-neuf:#3a2d17;--ko:#ff9d88;--fond-ko:#40211b;--sur-accent:#0c201c;--fond-lie:#1c3a36}}
-.schema{scroll-margin-top:8rem;margin:1.2rem 0 2.5rem;padding:1.1rem;border-radius:12px;background:var(--panneau)}
+:root{--panneau:#eaeff8;--case:#fff;--bord:#79838f;--neuf:#8a4b00;--fond-neuf:#fdf0dc;--ko:#a8230f;--fond-ko:#fdebe7;--sur-accent:#fff;--fond-lie:#dcf0f5}
+@media(prefers-color-scheme:dark){:root{--panneau:#101a36;--case:#17234a;--bord:#7f92bd;--neuf:#f2c17d;--fond-neuf:#3a2d17;--ko:#ff9d88;--fond-ko:#40211b;--sur-accent:#060a18;--fond-lie:#123a52}}
+.schema{scroll-margin-top:1rem;margin:1.2rem 0 2.5rem;padding:1.1rem;border-radius:12px;background:var(--panneau)}
 .schema h4{margin:0;font-size:1.05rem}
 .schema p{margin:.25rem 0 0}
 .schema [hidden]{display:none!important}

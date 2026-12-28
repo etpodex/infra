@@ -1,0 +1,10 @@
+# Le chemin de Paperclip vers l'atelier. Lu à chaque lancement de l'agent Recherche.
+Host atelier
+  User node
+  Port 2222
+  IdentityFile /cles/cle
+  UserKnownHostsFile /cles/known_hosts
+  # Refuse une machine qui se ferait passer pour l'atelier, et ne pose jamais de question
+  StrictHostKeyChecking yes
+  BatchMode yes
+  SendEnv PAPERCLIP_API_KEY PAPERCLIP_RUN_ID PAPERCLIP_AGENT_ID PAPERCLIP_COMPANY_ID

@@ -2,7 +2,7 @@
 
 - **Statut** : Proposé
 - **Date** : 2026-12-28
-- **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`
+- **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`
 
 ## Contexte
 
@@ -31,6 +31,7 @@ Option 2, réglée par ethan le 28 décembre, un choix à la fois :
 | Skills | Aucun |
 | Rythme | Sur l'ordre d'ethan, qui valide chaque résultat |
 | Hermes et Tâches | Rien ne change |
+| Isolation (29 décembre) | Les agents travaillent dans un conteneur à part, l'« atelier » |
 
 Les protections qui vont avec : pas de root, aucun droit Linux en plus, ni socket Docker, ni dossier du
 serveur, mémoire limitée, image figée par son empreinte, statistiques coupées. Les secrets sont tirés au
@@ -43,11 +44,16 @@ sort sur le serveur, comme le veut l'ADR 0002, mais par Ansible et non par `inst
 - **Positives** : un seul endroit pour suivre les agents, et l'IA se choisit plus tard, agent par agent.
 - **Négatives** : environ 11 Go sur le disque, 700 Mo de mémoire au repos, et un deuxième tableau de
   tâches à côté de Tâches.
-- **Les droits de Paperclip sont une consigne filtrée, pas un mur.** Ses agents tournent dans son
-  conteneur, sous le même compte que lui : un agent qui lance des commandes peut y lire le mot de passe
-  de la base et la clé des secrets, donc contourner ses droits. Le vrai mur est le conteneur.
-  Sans importance pour le faux agent, dont le code est dans ce dépôt. **À régler avant d'y brancher une vraie IA.**
-- **La « confiance basse » (*Low-trust*) ne marche pas ici** : elle exige un bac à sable distant. Les droits
+- **Les agents sont isolés.** Par défaut, Paperclip lance ses agents chez lui, où ils peuvent lire le mot
+  de passe de la base et la clé des secrets, donc contourner leurs droits. Ici, il les lance par SSH dans
+  l'atelier (`paperclip-atelier`) : aucun secret de Paperclip, ni base, ni Internet, ni accès au serveur,
+  et un seul dossier où écrire. L'agent n'y reçoit que sa propre clé, valable pour sa tâche.
+- **Ce que l'isolation ne fait pas** : un agent créé à la main avec le lieu « Local » retourne chez
+  Paperclip. Tous les agents partagent le même atelier. La fonction « Environments » de Paperclip, qui
+  fait de l'atelier le lieu par défaut, est encore expérimentale.
+- **Une vraie IA** devra joindre son fournisseur : il faudra ouvrir une sortie à l'atelier, et essayer.
+  Avec le faux agent, tout le trajet est essayé ; avec une vraie IA, non.
+- **La « confiance basse » (*Low-trust*) ne marche pas ici** : elle exige un bac à sable en ligne, pas un atelier SSH. Les droits
   de Recherche sont donc fermés un par un. Il peut encore créer un skill et lire les autres tâches.
 - **Base de Paperclip en panne** : la sauvegarde copie quand même tout le reste, garde son dernier bon
   export et l'écrit dans le journal. Les tâches de Claude démarrent donc aussi (nuance à l'ADR 0006) :
@@ -73,5 +79,6 @@ sudo cat "$copie/srv/data/paperclip-base.dump" \
 sudo docker start paperclip
 ```
 
-Sur une machine neuve, remets d'abord `/etc/infra/secrets/stack/paperclip.env`, avant la première
-installation : la base est créée avec le mot de passe qu'il contient.
+Sur une machine neuve, remets d'abord `/etc/infra/secrets/stack/paperclip.env` et le dossier
+`/etc/infra/secrets/paperclip`, avant la première installation : la base est créée avec le mot de passe
+du premier, et Paperclip a gardé une copie de la clé du second.

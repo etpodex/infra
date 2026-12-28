@@ -1,0 +1,16 @@
+# La porte de l'atelier. Lue au démarrage du conteneur paperclip-atelier.
+Port 2222
+HostKey /cles/hote
+AuthorizedKeysFile /cles/authorized_keys
+# Une clé, jamais un mot de passe
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+# Pas de tunnel : la porte sert à lancer un agent, rien d'autre
+DisableForwarding yes
+# Ce que Paperclip a le droit de transmettre : l'identité de l'agent et sa clé, valable pour lui seul
+AcceptEnv PAPERCLIP_API_KEY PAPERCLIP_RUN_ID PAPERCLIP_AGENT_ID PAPERCLIP_COMPANY_ID
+SetEnv HOME=/travail
+PidFile none
+# Les clés sont montées en lecture seule et appartiennent déjà au bon compte
+StrictModes no

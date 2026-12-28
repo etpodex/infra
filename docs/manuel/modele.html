@@ -3,74 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doc du code</title>
+<title>Nexus · Doc</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--fond:#fbfbfa;--texte:#22272e;--doux:#5d6672;--trait:#dfe2e6;--accent:#0b6b5d;--surligne:#ffe08a;--code:#eceeef;color-scheme:light;--haut:6.4rem}
-@media(prefers-color-scheme:dark){:root{--fond:#16191d;--texte:#dfe3e8;--doux:#98a2ae;--trait:#2d333b;--accent:#5cc9b5;--surligne:#7a5c00;--code:#262b32;color-scheme:dark}}
+/* Mêmes couleurs que le tableau de bord (stack/dashboard/homepage/custom.css) : cyan et violet sur bleu nuit.
+   Un thème clair prend le relais si ton appareil est réglé en clair. */
+:root{--fond:#f7f9fd;--carte:#fff;--texte:#17213a;--doux:#4d5b78;--trait:#d5dcea;--accent:#0b6c80;--violet:#6340c9;--surligne:#ffe08a;--code:#e8edf6;--oui:#0f6b45;--limite:#8a4b00;--non:#5a6680;--halo:none;color-scheme:light;--haut:7rem}
+@media(prefers-color-scheme:dark){:root{--fond:#060a18;--carte:#101a36;--texte:#e6f1ff;--doux:#a9bbd8;--trait:#26365f;--accent:#22d3ee;--violet:#a78bfa;--surligne:#6b5200;--code:#17234a;--oui:#6ee7b7;--limite:#fdba74;--non:#a9bbd8;--halo:radial-gradient(ellipse 60% 45% at 10% 0,rgba(34,211,238,.13),transparent 70%),radial-gradient(ellipse 55% 45% at 95% 100%,rgba(167,139,250,.14),transparent 70%);color-scheme:dark}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--haut) + .9rem)}
-body{margin:0;background:var(--fond);color:var(--texte);font:1rem/1.6 system-ui,sans-serif}
-a{color:var(--accent)}
+body{margin:0;background-color:var(--fond);background-image:var(--halo);background-attachment:fixed;color:var(--texte);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.saut{position:absolute;left:-99rem}.saut:focus{left:1rem;top:.6rem;z-index:3;padding:.5rem 1rem;background:var(--fond)}
+
 header{position:sticky;top:0;z-index:2;height:var(--haut);background:var(--fond);border-bottom:1px solid var(--trait)}
-.barre{display:flex;gap:.6rem;align-items:center;height:3.6rem;padding:0 1rem}
-#onglets{position:relative;display:flex;gap:.2rem;height:calc(var(--haut) - 3.6rem - 1px);padding:0 .5rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-#onglets a{flex:none;display:flex;align-items:center;padding:0 .8rem;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;color:var(--doux);font-size:.92rem;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s,border-color .15s}
-#onglets a:hover{color:var(--texte);background:var(--code)}
-#onglets a:focus-visible{outline-offset:-2px}
-#onglets a[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
-.pied{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:3rem}
-.pied a{padding:.6rem .9rem;border:1px solid var(--trait);border-radius:8px;text-decoration:none}
-.pied a:hover{border-color:var(--accent);background:var(--code)}
-.suivant{margin-left:auto;text-align:right}
-header strong{white-space:nowrap}
-#menu-bouton{display:none}
-button{font:inherit;padding:.45rem .8rem;border:1px solid var(--trait);border-radius:6px;background:var(--fond);color:var(--texte);cursor:pointer}
-#q{flex:1;min-width:0;max-width:34rem;font:inherit;padding:.45rem .8rem;border:1px solid var(--trait);border-radius:6px;background:var(--fond);color:var(--texte)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.page{display:grid;grid-template-columns:18rem minmax(0,1fr)}
-nav{position:sticky;top:var(--haut);height:calc(100vh - var(--haut));overflow:auto;padding:1rem;border-right:1px solid var(--trait);font-size:.92rem}
-nav ul{list-style:none;margin:0;padding:0}
-nav ul ul{padding-left:.8rem;margin:.1rem 0 .7rem}
-nav>ul>li:not(.ici)>ul{display:none}
-nav a{display:block;padding:.18rem 0;color:var(--texte);text-decoration:none;overflow-wrap:anywhere}
-nav>ul>li>a{font-weight:600}
-nav ul ul a{color:var(--doux)}
-nav a:hover,nav li.ici>a{color:var(--accent)}
-main{padding:1rem clamp(1rem,4vw,3rem) 6rem;max-width:62rem;min-width:0}
-h1{font-size:1.8rem;line-height:1.25}h2{font-size:1.35rem;margin-top:2.4rem}h3{font-size:1.08rem;margin-top:2rem}
+.barre{display:flex;gap:.8rem;align-items:center;height:3.9rem;padding:0 1.2rem}
+.nom{font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--accent);background:linear-gradient(90deg,var(--accent),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+button{font:inherit;padding:.5rem .9rem;border:1px solid var(--trait);border-radius:8px;background:var(--carte);color:var(--texte);cursor:pointer}
+#menu-bouton{display:none;min-height:2.75rem}
+input[type=search]{font:inherit;min-width:0;padding:.55rem .9rem;border:1px solid var(--doux);border-radius:8px;background:var(--carte);color:var(--texte)}
+::placeholder{color:var(--doux);opacity:1}
+#q{flex:1;max-width:32rem;margin-left:auto}
+#onglets{display:flex;gap:.4rem;height:calc(var(--haut) - 3.9rem - 1px);padding:0 .8rem;overflow-x:auto;scrollbar-width:none}
+#onglets a{flex:none;display:flex;align-items:center;padding:0 1rem;border-bottom:3px solid transparent;color:var(--doux);font-weight:600;white-space:nowrap;text-decoration:none}
+#onglets a:hover{color:var(--texte)}
+#onglets a:focus-visible{outline-offset:-3px}
+#onglets a[aria-current]{color:var(--texte);border-bottom-color:var(--accent)}
+
+.page{display:grid;grid-template-columns:17rem minmax(0,1fr)}
+#menu{position:sticky;top:var(--haut);height:calc(100vh - var(--haut));overflow:auto;padding:1.2rem 1rem;border-right:1px solid var(--trait);font-size:.93rem}
+#menu ul{list-style:none;margin:0;padding:0}
+#menu ul ul{padding-left:.8rem;margin:.1rem 0 .7rem .75rem;border-left:1px solid var(--trait)}
+#menu>ul>li:not(.ici)>ul{display:none}
+#menu a{display:block;padding:.28rem .3rem;color:var(--doux);text-decoration:none;overflow-wrap:anywhere}
+#menu>ul>li>a{padding:.5rem .75rem;border-radius:8px;font-weight:600;color:var(--texte)}
+#menu a:hover{color:var(--accent)}
+#menu .ici>a{background:var(--code);box-shadow:inset 3px 0 var(--accent)}
+
+main{padding:1.5rem clamp(1rem,4vw,3rem) 6rem;max-width:66rem;min-width:0}
+h1{font-size:2.1rem;line-height:1.2;margin:.4rem 0 1rem}
+h2{font-size:1.4rem;line-height:1.3;margin:3rem 0 .8rem;padding-top:1.4rem;border-top:1px solid var(--trait)}
+h3{font-size:1.1rem;margin:2.1rem 0 .5rem}
 h1,h2,h3{overflow-wrap:anywhere}
-code{font:.88em ui-monospace,Consolas,monospace;background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
-pre{background:#1d2228;color:#dfe3e8;padding:.9rem 1rem;border-radius:8px;overflow-x:auto;line-height:1.5}
+main p,main li{max-width:46rem}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--code);padding:.12em .35em;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0d1530;color:#e6f1ff;padding:1rem 1.1rem;border:1px solid var(--trait);border-radius:10px;overflow-x:auto;line-height:1.5}
 pre code{background:none;padding:0;overflow-wrap:normal;font-size:.84rem}
-pre code a{display:none}
-.co{color:#8fa1b3;font-style:italic}.st,.vs,.ss,.ch{color:#a5d6a7}.kw,.cf{color:#82b7ff}.at,.fu,.bu,.ex{color:#8bd5ca}.va,.dt{color:#f2c17d}.dv,.fl,.bn,.cn{color:#f5a97f}
-table{border-collapse:collapse;display:block;overflow-x:auto}
-th,td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--trait)}
-mark{background:var(--surligne);color:inherit;border-radius:2px}
+.co{color:#9fb2d4;font-style:italic}.st,.vs,.ss,.ch{color:#a5e3b5}.kw,.cf{color:#c4b5fd}.at,.fu,.bu,.ex{color:#67e8f9}.va,.dt{color:#fcd38a}.dv,.fl,.bn,.cn{color:#fdba9a}
+.fiche{padding:.8rem 1rem;border-left:3px solid var(--violet);border-radius:0 10px 10px 0;background:var(--carte)}
+
+table{width:100%;margin:1rem 0 1.6rem;border-spacing:0;border:1px solid var(--trait);border-radius:10px;background:var(--carte);overflow:hidden;font-size:.95rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:.6rem .9rem}
+th{background:var(--code);font-size:.88rem}
+td{border-top:1px solid var(--trait)}
+td.oui{color:var(--oui);font-weight:600}td.limite{color:var(--limite);font-weight:600}td.non{color:var(--non)}
+#fichiers table{table-layout:fixed}#fichiers th:first-child{width:36%}#fichiers th:last-child{width:26%}
+#fichiers td:last-child{color:var(--doux)}
+.filtre{display:block;max-width:32rem}.filtre input{display:block;width:100%;margin-top:.3rem}
+
+/* Les trois grandes portes de l'accueil */
+#accueil h1+p+ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.4rem 0;padding:0}
+#accueil h1+p+ul a{display:block;height:100%;padding:1.2rem;border:1px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--doux);text-decoration:none}
+#accueil h1+p+ul a:hover{border-color:var(--accent);box-shadow:0 0 18px rgba(34,211,238,.22)}
+#accueil h1+p+ul strong{display:block;margin-bottom:.3rem;color:var(--accent);font-size:1.2rem}
+
+.pied{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:3.5rem}
+.pied a{padding:.7rem 1rem;border:1px solid var(--trait);border-radius:10px;background:var(--carte);text-decoration:none}
+.pied a:hover{border-color:var(--accent)}
+.suivant{margin-left:auto;text-align:right}
+mark{background:var(--surligne);color:inherit;border-radius:3px}
 #resultats{list-style:none;padding:0}
-#resultats li{padding:.8rem 0;border-bottom:1px solid var(--trait)}
-#resultats small{color:var(--doux)}
-#resultats p{margin:.2rem 0 0;color:var(--doux);overflow-wrap:anywhere}
-@media(max-width:55rem){
-  .page{display:block}#menu-bouton{display:block}header strong{display:none}
-  nav{display:none;position:fixed;inset:var(--haut) 0 0;height:auto;background:var(--fond);border:0;z-index:1}
-  nav.ouvert{display:block}nav a{padding:.4rem 0}
+#resultats li{padding:.9rem 0;border-bottom:1px solid var(--trait)}
+#resultats small,#resultats p{color:var(--doux)}
+#resultats p{margin:.2rem 0 0;overflow-wrap:anywhere}
+
+@media(max-width:62rem){
+  .page{display:block}#menu-bouton{display:block}
+  #menu{display:none;position:fixed;inset:var(--haut) 0 0;height:auto;background:var(--fond);border:0;z-index:1}
+  #menu.ouvert{display:block}#menu a{padding:.6rem .5rem}
+}
+/* Sur téléphone, chaque ligne d'un tableau devient une carte : rien ne sort de l'écran */
+@media(max-width:44rem){
+  .nom{display:none}.barre{padding:0 .8rem;gap:.6rem}#onglets{padding:0;gap:0;justify-content:space-between}#onglets a{padding:0 .65rem;font-size:.95rem}
+  h1{font-size:1.7rem}
+  main table:not(.schema table),main table:not(.schema table) :is(tbody,tr,td){display:block;width:auto}
+  main table:not(.schema table){border:0;background:none;border-radius:0}
+  main table:not(.schema table) thead{display:none}
+  main table:not(.schema table) tr{margin-bottom:.8rem;padding:.7rem .9rem;border:1px solid var(--trait);border-radius:10px;background:var(--carte)}
+  main table:not(.schema table) td{padding:.15rem 0;border:0}
+  main table:not(.schema table) td:empty{display:none}
+  main table:not(.schema table) td:first-child{margin-bottom:.2rem;font-size:1.02rem;font-weight:600}
+  main table:not(.schema table) td:not(:first-child)::before{content:attr(data-titre) " : ";color:var(--doux);font-weight:400}
 }
 /*SCHEMAS-STYLE*/</style>
 </head>
 <body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 <header>
  <div class="barre">
   <button id="menu-bouton" aria-expanded="false" aria-controls="menu">Sommaire</button>
-  <strong>Doc du code</strong>
-  <input id="q" type="search" placeholder="Chercher : demander, ufw, .env…" aria-label="Chercher dans la doc" autocomplete="off">
+  <a class="nom" href="#accueil">Nexus · Doc</a>
+  <input id="q" type="search" placeholder="Chercher partout" aria-label="Chercher dans toute la doc" autocomplete="off">
  </div>
- <div id="onglets" role="tablist" aria-label="Chapitres"></div>
+ <nav id="onglets" aria-label="Parties de la doc"><!--ONGLETS--></nav>
 </header>
 <div class="page">
-<nav id="menu" aria-label="Sommaire"><ul><!--MENU--></ul></nav>
-<main>
+<nav id="menu" aria-label="Sommaire de cette partie"><ul><!--MENU--></ul></nav>
+<main id="contenu" tabindex="-1">
 <div id="recherche" hidden><p id="compte" role="status"></p><ul id="resultats"></ul></div>
 <div id="doc"><!--CORPS--></div>
 </main>
@@ -134,61 +175,72 @@ function menu(ouvert) {
 }
 $('menu-bouton').addEventListener('click', () => menu(!$('menu').classList.contains('ouvert')));
 
-// Onglets : un par chapitre, un seul chapitre affiché à la fois
-const chapitres = [...document.querySelectorAll('#doc>section')];
-const onglets = chapitres.map((s, n) => {
-  const a = document.createElement('a');
-  a.id = 'onglet' + n; a.href = '#' + s.id; a.textContent = s.dataset.titre;
-  a.setAttribute('role', 'tab'); a.setAttribute('aria-controls', s.id);
-  s.setAttribute('role', 'tabpanel'); s.setAttribute('aria-labelledby', a.id);
-  $('onglets').append(a);
-  return a;
-});
+// Une page affichée à la fois. Le sommaire ne montre que les pages de l'onglet ouvert.
+const pages = [...document.querySelectorAll('#doc>section')];
+const onglets = [...$('onglets').children], entrees = [...document.querySelector('#menu>ul').children];
 // Précédent / Suivant (ajoutés après l'index, pour que la recherche les ignore)
-chapitres.forEach((s, n) => {
+pages.forEach((s, n) => {
   const pied = document.createElement('p');
   pied.className = 'pied';
   for (const [i, classe, avant, apres] of [[n - 1, 'precedent', '← ', ''], [n + 1, 'suivant', '', ' →']]) {
-    if (!chapitres[i]) continue;
+    if (!pages[i]) continue;
     const a = document.createElement('a');
-    a.href = '#' + chapitres[i].id; a.className = classe;
-    a.textContent = avant + chapitres[i].dataset.titre + apres;
+    a.href = '#' + pages[i].id; a.className = classe;
+    a.textContent = avant + pages[i].dataset.titre + apres;
     pied.append(a);
   }
   s.append(pied);
 });
 
-// L'adresse (#...) décide du chapitre affiché : liens directs et bouton Retour compris
+// L'adresse (#...) décide de la page affichée : liens directs et bouton Retour compris
 function afficher() {
   let ancre = location.hash.slice(1);
   try { ancre = decodeURIComponent(ancre); } catch {}   // adresse mal formée : gardée telle quelle
+  if (ancre === 'contenu') return;   // lien « Aller au contenu » : on reste sur la page
   const cible = document.getElementById(ancre);
-  const actif = cible?.closest('#doc>section') || chapitres[0];
-  chapitres.forEach((s, n) => {
-    const ici = s === actif;
-    s.hidden = !ici;
-    onglets[n].setAttribute('aria-selected', ici);
-    onglets[n].tabIndex = ici ? 0 : -1;
-    document.querySelector('nav>ul').children[n].classList.toggle('ici', ici);
-    if (ici) $('onglets').scrollLeft = onglets[n].offsetLeft - ($('onglets').clientWidth - onglets[n].offsetWidth) / 2;
+  const active = cible?.closest('#doc>section') || pages[0];
+  pages.forEach((s, n) => {
+    s.hidden = s !== active;
+    entrees[n].hidden = s.dataset.onglet !== active.dataset.onglet;
+    entrees[n].classList.toggle('ici', s === active);
+    if (s === active) entrees[n].firstElementChild.setAttribute('aria-current', 'page');
+    else entrees[n].firstElementChild.removeAttribute('aria-current');
   });
-  if (cible && cible !== actif) cible.scrollIntoView();
+  for (const a of onglets) {
+    const ici = a.textContent === active.dataset.onglet;
+    if (ici) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    if (ici) $('onglets').scrollLeft = a.offsetLeft - ($('onglets').clientWidth - a.offsetWidth) / 2;
+  }
+  document.title = active.dataset.titre + ' · Nexus Doc';
+  if (cible && cible !== active) cible.scrollIntoView();
   else scrollTo(0, 0);
 }
 addEventListener('hashchange', afficher);
 afficher();
 
-$('onglets').addEventListener('keydown', e => {
-  const n = onglets.indexOf(e.target), total = onglets.length;
-  const vers = {ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: total - 1}[e.key];
-  // avec Alt, Ctrl, Cmd ou Maj, la touche reste au navigateur (Alt+← = Retour)
-  if (n < 0 || vers === undefined || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  const a = onglets[(vers + total) % total];
-  a.focus({preventScroll: true});
-  history.pushState(null, '', a.hash);   // changer location.hash ferait perdre le focus
-  afficher();
-});
+// « Tous les fichiers » : le filtre ne garde que les lignes qui contiennent le mot tapé
+{
+  const etiquette = document.createElement('label'), champ = document.createElement('input'), etat = document.createElement('p');
+  etiquette.className = 'filtre'; etiquette.textContent = 'Filtrer les fichiers';
+  champ.type = 'search'; champ.placeholder = 'Exemple : sauvegarde, pare-feu, .yml'; champ.autocomplete = 'off';
+  etat.setAttribute('role', 'status');
+  etiquette.append(champ); $('filtre-fichiers').append(etiquette, etat);
+  champ.addEventListener('input', () => {
+    const mot = simple(champ.value.trim());
+    let total = 0;
+    for (const tableau of document.querySelectorAll('#fichiers table')) {
+      let ici = 0;
+      for (const l of tableau.tBodies[0].rows) { l.hidden = !simple(l.textContent).includes(mot); ici += !l.hidden; }
+      total += ici;
+      // Le titre du dossier et sa phrase disparaissent avec leur tableau vide
+      for (let e = tableau; e && !/^H1$/.test(e.tagName) && e.id !== 'filtre-fichiers'; e = e.previousElementSibling) {
+        e.hidden = !ici;
+        if (e.tagName === 'H2') break;
+      }
+    }
+    etat.textContent = !mot ? '' : total ? total + (total > 1 ? ' fichiers' : ' fichier') : 'Aucun fichier. Essaie un mot plus court.';
+  });
+}
 
 // Un lien (onglet, sommaire ou résultat) ferme la recherche, puis va au passage
 document.addEventListener('click', e => {
@@ -198,7 +250,7 @@ document.addEventListener('click', e => {
   if (a.hash === location.hash) afficher();   // même adresse : pas de "hashchange"
 });
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
+  if (e.key === '/' && !e.target.closest('input')) { e.preventDefault(); $('q').focus(); }
   if (e.key === 'Escape') { $('q').value = ''; chercher(); menu(false); }
 });
 </script>
