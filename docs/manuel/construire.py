@@ -59,8 +59,8 @@ def main():
     for n, fichier in enumerate(sorted(ICI.glob("[0-9]*.md"))):
         page = pandoc(inserer_code(fichier.read_text(encoding="utf-8"), montrees),
                       f"--id-prefix=c{n}-", "--wrap=none")
-        # pandoc préfixe aussi les liens vers les schémas, qui eux n'ont pas de préfixe
-        page = page.replace(f'href="#c{n}-schema-', 'href="#schema-')
+        # pandoc préfixe aussi les liens vers les schémas et vers les autres chapitres (« c7-… ») : on l'enlève
+        page = re.sub(rf'href="#c{n}-(schema-|c\d+-)', r'href="#\1', page)
         titre = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)[1]
         titre = html.escape(html.unescape(re.sub(r"<[^>]+>", "", titre)))
         sous = "".join(f'<li><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>'
