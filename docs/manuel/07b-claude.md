@@ -90,10 +90,12 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 | `securite/SKILL.md` | Un secret, un droit, un port, une image à ajouter |
 | `architecture/SKILL.md` | Un nouveau service, un choix entre plusieurs solutions |
 | `accessibilite/SKILL.md` | Tout ce qui s'affiche à l'écran |
+| `accessibilite/capture.sh` | Pour prendre une page en photo, en 3 tailles (voir plus bas) |
 | `documentation/SKILL.md` | Une doc, une ADR, une explication |
 | `relecture/SKILL.md` | Avant d'annoncer « fini » |
 
 - En haut, entre les deux `---`, la `description` décide **quand** la fiche s'ouvre. Le reste dit **comment** travailler.
 - **Compléter une fiche** : écris une ligne pour Claude dans l'appli Tâches, par exemple « Ajoute à la fiche securite : toujours vérifier la date de la dernière version d'une image ». Il ouvre une PR, et la règle s'applique après ton clic sur « Installer ».
 - **À la main** : la section « Ajouts d'ethan », en bas de chaque fiche, est faite pour toi. Modifie-la dans le dépôt (`stack/claude/skills/`), pas sur le serveur : le prochain clic effacerait ton ajout.
+- **Captures d'écran** : `capture.sh` lance deux petits conteneurs verrouillés, effacés à la fin. Le premier contient Chrome sans fenêtre (image `chromedp/headless-shell`, 833 Mo, cinq fois moins lourde que l'ancienne image Playwright). Le second, Node, lui dit quelle page ouvrir et à quelle taille, avec `capture.mjs`, sans rien installer. Rien n'est installé sur le serveur lui-même. Pour récupérer la place : `sudo docker rmi chromedp/headless-shell:160.0.8195.45`.
 - Elles sont publiques, comme tout le dépôt : n'y mets ni secret ni donnée personnelle.
