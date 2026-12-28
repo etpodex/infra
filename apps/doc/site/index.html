@@ -1252,7 +1252,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c3-cb11-7"><a href="#c3-cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&quot;Arrêter tous les conteneurs du serveur d&#39;agents ? (oui/non) : &quot;</span> <span class="va">ok</span></span>
 <span id="c3-cb11-8"><a href="#c3-cb11-8" aria-hidden="true" tabindex="-1"></a><span class="kw">[[</span> <span class="st">&quot;</span><span class="va">$ok</span><span class="st">&quot;</span> <span class="ot">==</span> oui <span class="kw">]]</span> <span class="kw">||</span> <span class="bu">exit</span> 0</span>
 <span id="c3-cb11-9"><a href="#c3-cb11-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb11-10"><a href="#c3-cb11-10" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> disable <span class="at">--now</span> infra-sync.path claude-taches sauvegarde.timer <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="c3-cb11-10"><a href="#c3-cb11-10" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> disable <span class="at">--now</span> infra-sync.path claude-taches sauvegarde.timer carte-tailscale.timer <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="fu">true</span></span>
 <span id="c3-cb11-11"><a href="#c3-cb11-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dossier <span class="kw">in</span> /opt/infra/apps/<span class="pp">*</span> /opt/infra/stack/<span class="pp">*</span><span class="kw">;</span> <span class="cf">do</span></span>
 <span id="c3-cb11-12"><a href="#c3-cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="kw">[[</span> <span class="ot">-f</span> <span class="st">&quot;</span><span class="va">$dossier</span><span class="st">/compose.yaml&quot;</span> <span class="kw">]];</span> <span class="cf">then</span></span>
 <span id="c3-cb11-13"><a href="#c3-cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">docker</span> compose <span class="at">--project-directory</span> <span class="st">&quot;</span><span class="va">$dossier</span><span class="st">&quot;</span> down <span class="kw">||</span> <span class="fu">true</span></span>
@@ -3965,7 +3965,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p><em>stack/dashboard/compose.yaml, lignes 22 à 39</em></p>
 <div class="sourceCode" id="c7-cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb2-1"><a href="#c7-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">  # Page d&#39;accueil qui liste toutes les applis grâce à leurs labels &quot;homepage.*&quot;</span></span>
 <span id="c7-cb2-2"><a href="#c7-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tableau-de-bord</span><span class="kw">:</span></span>
-<span id="c7-cb2-3"><a href="#c7-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/gethomepage/homepage:v1.4.0</span><span class="co">          # [À VÉRIFIER] dernière version</span></span>
+<span id="c7-cb2-3"><a href="#c7-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/gethomepage/homepage:v2.11.0</span><span class="co">         # version vérifiée le 28/12/2026</span></span>
 <span id="c7-cb2-4"><a href="#c7-cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> tableau-de-bord</span></span>
 <span id="c7-cb2-5"><a href="#c7-cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
 <span id="c7-cb2-6"><a href="#c7-cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">filtre-docker</span><span class="kw">]</span></span>
@@ -4015,37 +4015,37 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c7-lignes-61-à-95--bouton-synchroniser-et-les-réseaux">Lignes 61 à 95 : bouton-synchroniser et les réseaux</h3>
 <p><em>stack/dashboard/compose.yaml, lignes 61 à 95</em></p>
-<div class="sourceCode" id="c7-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb4-1"><a href="#c7-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">  # Le bouton « Synchroniser », affiché dans une carte de Homepage. Son code est dans bouton/.</span></span>
-<span id="c7-cb4-2"><a href="#c7-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # Un conteneur à part, car Homepage ne sait pas lancer d&#39;action. Celui-ci ne sait que</span></span>
-<span id="c7-cb4-3"><a href="#c7-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">  # « sonner » : il écrit un fichier, et c&#39;est systemd, sur le serveur, qui lance la</span></span>
-<span id="c7-cb4-4"><a href="#c7-cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">  # synchronisation. Il n&#39;a ni Docker, ni root, ni secret.</span></span>
-<span id="c7-cb4-5"><a href="#c7-cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">bouton-synchroniser</span><span class="kw">:</span></span>
-<span id="c7-cb4-6"><a href="#c7-cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./bouton</span></span>
-<span id="c7-cb4-7"><a href="#c7-cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> local/bouton:latest</span></span>
-<span id="c7-cb4-8"><a href="#c7-cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> bouton-synchroniser</span></span>
-<span id="c7-cb4-9"><a href="#c7-cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="c7-cb4-10"><a href="#c7-cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
-<span id="c7-cb4-11"><a href="#c7-cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c7-cb4-12"><a href="#c7-cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="c7-cb4-13"><a href="#c7-cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
-<span id="c7-cb4-14"><a href="#c7-cb4-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span></span>
-<span id="c7-cb4-15"><a href="#c7-cb4-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pids_limit</span><span class="kw">:</span><span class="at"> </span><span class="dv">64</span></span>
-<span id="c7-cb4-16"><a href="#c7-cb4-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="c7-cb4-17"><a href="#c7-cb4-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /srv/data/bouton:/sonnette</span><span class="co">           # le seul dossier où il peut écrire</span></span>
-<span id="c7-cb4-18"><a href="#c7-cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /var/lib/infra-sync:/suivi:ro</span><span class="co">        # version installée et état, en lecture seule</span></span>
-<span id="c7-cb4-19"><a href="#c7-cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">    # Publié par &quot;tailscale serve&quot; à /sync/ : c&#39;est là que la carte va chercher son contenu</span></span>
-<span id="c7-cb4-20"><a href="#c7-cb4-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8083:8080&quot;</span><span class="kw">]</span></span>
-<span id="c7-cb4-21"><a href="#c7-cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co">    # Pas de &quot;networks&quot; : Docker lui donne un réseau à lui, séparé des trois autres conteneurs</span></span>
-<span id="c7-cb4-22"><a href="#c7-cb4-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c7-cb4-23"><a href="#c7-cb4-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mises à jour</span><span class="co">     # affiché sur les deux pages (voir homepage/settings.yaml)</span></span>
-<span id="c7-cb4-24"><a href="#c7-cb4-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Synchroniser</span></span>
-<span id="c7-cb4-25"><a href="#c7-cb4-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-sync</span></span>
-<span id="c7-cb4-26"><a href="#c7-cb4-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Installer les changements de GitHub</span></span>
-<span id="c7-cb4-27"><a href="#c7-cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">      # Affiche le bouton directement dans la carte</span></span>
-<span id="c7-cb4-28"><a href="#c7-cb4-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.type</span><span class="kw">:</span><span class="at"> iframe</span></span>
-<span id="c7-cb4-29"><a href="#c7-cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.name</span><span class="kw">:</span><span class="at"> synchroniser</span></span>
-<span id="c7-cb4-30"><a href="#c7-cb4-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.src</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
-<span id="c7-cb4-31"><a href="#c7-cb4-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.classes</span><span class="kw">:</span><span class="at"> h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72</span></span>
+<div class="sourceCode" id="c7-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb4-1"><a href="#c7-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">  # Le bouton « Synchroniser », sur une ligne en haut à droite du tableau de bord. Son code est</span></span>
+<span id="c7-cb4-2"><a href="#c7-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # dans bouton/, sa place dans homepage/custom.css.</span></span>
+<span id="c7-cb4-3"><a href="#c7-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">  # Un conteneur à part, car Homepage ne sait pas lancer d&#39;action. Celui-ci ne sait que</span></span>
+<span id="c7-cb4-4"><a href="#c7-cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">  # « sonner » : il écrit un fichier, et c&#39;est systemd, sur le serveur, qui lance la</span></span>
+<span id="c7-cb4-5"><a href="#c7-cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">  # synchronisation. Il n&#39;a ni Docker, ni root, ni secret.</span></span>
+<span id="c7-cb4-6"><a href="#c7-cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">bouton-synchroniser</span><span class="kw">:</span></span>
+<span id="c7-cb4-7"><a href="#c7-cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./bouton</span></span>
+<span id="c7-cb4-8"><a href="#c7-cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> local/bouton:latest</span></span>
+<span id="c7-cb4-9"><a href="#c7-cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> bouton-synchroniser</span></span>
+<span id="c7-cb4-10"><a href="#c7-cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="c7-cb4-11"><a href="#c7-cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
+<span id="c7-cb4-12"><a href="#c7-cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c7-cb4-13"><a href="#c7-cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="c7-cb4-14"><a href="#c7-cb4-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
+<span id="c7-cb4-15"><a href="#c7-cb4-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span></span>
+<span id="c7-cb4-16"><a href="#c7-cb4-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pids_limit</span><span class="kw">:</span><span class="at"> </span><span class="dv">64</span></span>
+<span id="c7-cb4-17"><a href="#c7-cb4-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="c7-cb4-18"><a href="#c7-cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /srv/data/bouton:/sonnette</span><span class="co">           # le seul dossier où il peut écrire</span></span>
+<span id="c7-cb4-19"><a href="#c7-cb4-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /var/lib/infra-sync:/suivi:ro</span><span class="co">        # version installée et état, en lecture seule</span></span>
+<span id="c7-cb4-20"><a href="#c7-cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">    # Publié par &quot;tailscale serve&quot; à /sync/ : c&#39;est là que la carte va chercher son contenu</span></span>
+<span id="c7-cb4-21"><a href="#c7-cb4-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8083:8080&quot;</span><span class="kw">]</span></span>
+<span id="c7-cb4-22"><a href="#c7-cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co">    # Pas de &quot;networks&quot; : Docker lui donne un réseau à lui, séparé des trois autres conteneurs</span></span>
+<span id="c7-cb4-23"><a href="#c7-cb4-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="c7-cb4-24"><a href="#c7-cb4-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mises à jour</span><span class="co">     # affiché sur les deux pages (voir homepage/settings.yaml)</span></span>
+<span id="c7-cb4-25"><a href="#c7-cb4-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Synchroniser</span><span class="co">       # homepage/custom.css le retrouve par ce nom</span></span>
+<span id="c7-cb4-26"><a href="#c7-cb4-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-sync</span></span>
+<span id="c7-cb4-27"><a href="#c7-cb4-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Installer les changements de GitHub</span></span>
+<span id="c7-cb4-28"><a href="#c7-cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">      # Affiche le bouton directement dans la carte. Sa hauteur : homepage/custom.css et page.js.</span></span>
+<span id="c7-cb4-29"><a href="#c7-cb4-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.type</span><span class="kw">:</span><span class="at"> iframe</span></span>
+<span id="c7-cb4-30"><a href="#c7-cb4-30" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.name</span><span class="kw">:</span><span class="at"> synchroniser</span></span>
+<span id="c7-cb4-31"><a href="#c7-cb4-31" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.widget.src</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}/sync/</span></span>
 <span id="c7-cb4-32"><a href="#c7-cb4-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c7-cb4-33"><a href="#c7-cb4-33" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
 <span id="c7-cb4-34"><a href="#c7-cb4-34" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">socket</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="at"> </span><span class="kw">}</span></span>
@@ -4053,7 +4053,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <ul>
 <li><code>build: ./bouton</code> : l'image est construite sur le serveur, à partir du dossier <code>bouton/</code>.</li>
 <li>Deux volumes, deux sens : <code>/sonnette</code> est écrit par le bouton, <code>/suivi</code> est seulement lu (<code>:ro</code>). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.</li>
-<li><code>homepage.widget.type: iframe</code> affiche la page du bouton <strong>dans</strong> la carte du tableau de bord. Sans <code>homepage.href</code>, la carte n'ouvre rien d'autre.</li>
+<li><code>homepage.widget.type: iframe</code> affiche la page du bouton <strong>dans</strong> la carte du tableau de bord. Sans <code>homepage.href</code>, la carte n'ouvre rien d'autre. <code>homepage/custom.css</code> en fait une ligne, en haut à droite.</li>
 </ul>
 <h2 id="c7-stackdashboardbouton">stack/dashboard/bouton/</h2>
 <p><strong>Rôle global</strong> : le code du bouton « Synchroniser », qui montre ce qui attend dans <code>main</code>. <strong>Quand</strong> : le conteneur tourne en permanence, avec le reste du tableau de bord.</p>
@@ -4142,44 +4142,52 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>lire</code> et <code>etat</code> sont des <strong>définitions de fonctions</strong>, <code>Bouton</code> une <strong>définition de classe</strong>. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.</li>
 <li><code>do_GET</code> est appelée quand le navigateur <strong>demande</strong> quelque chose, <code>do_POST</code> quand il <strong>envoie</strong> une action, donc le clic.</li>
 <li><code>Sec-Fetch-Site</code> est ajouté par le navigateur, et une page web ne peut pas le falsifier.</li>
-<li>Les trois fichiers de <code>site/</code>, non repris ici, sont exécutés par ton navigateur : <code>index.html</code> contient les éléments, <code>style.css</code> leur apparence, et <code>page.js</code> compare ta version à <code>main</code> sur GitHub puis choisit quoi afficher.</li>
+<li>Les trois fichiers de <code>site/</code>, non repris ici, sont exécutés par ton navigateur : <code>index.html</code> contient les éléments, <code>style.css</code> leur apparence, et <code>page.js</code> compare ta version à <code>main</code> sur GitHub puis choisit quoi afficher. La liste des changements reste repliée : « Voir les N changements » la déplie, Échap la replie.</li>
 </ul>
 <h2 id="c7-stackdashboardhomepage">stack/dashboard/homepage/</h2>
 <p><strong>Rôle global</strong> : l'apparence et les sources du tableau de bord. <strong>Quand</strong> : lus par le conteneur <code>tableau-de-bord</code>.</p>
-<p><code>settings.yaml</code> : titre, langue, thème et disposition. Les noms sous <code>layout</code> doivent correspondre aux <code>homepage.group</code> des labels, et <code>tab</code> range chaque groupe sur une page. Sans <code>tab</code>, le groupe est sur les deux.</p>
-<p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 32</em></p>
+<p><code>settings.yaml</code> : titre, langue, thème et disposition. Les noms sous <code>layout</code> doivent correspondre aux <code>homepage.group</code> des labels, et <code>tab</code> range chaque groupe sur une page. Sans <code>tab</code>, le groupe est sur les deux : c'est voulu pour le bouton « Synchroniser ».</p>
+<p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 35</em></p>
 <div class="sourceCode" id="c7-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb7-1"><a href="#c7-cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Réglages généraux de Homepage. Quand : relu à l&#39;ouverture du tableau de bord, si un fichier a changé.</span></span>
 <span id="c7-cb7-2"><a href="#c7-cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.</span></span>
-<span id="c7-cb7-3"><a href="#c7-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Mon serveur</span></span>
+<span id="c7-cb7-3"><a href="#c7-cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> Nexus</span><span class="co">         # onglet du navigateur (et en grand en haut, voir widgets.yaml)</span></span>
 <span id="c7-cb7-4"><a href="#c7-cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
 <span id="c7-cb7-5"><a href="#c7-cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
 <span id="c7-cb7-6"><a href="#c7-cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
 <span id="c7-cb7-7"><a href="#c7-cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
-<span id="c7-cb7-8"><a href="#c7-cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb7-9"><a href="#c7-cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
-<span id="c7-cb7-10"><a href="#c7-cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
-<span id="c7-cb7-11"><a href="#c7-cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Un groupe sans &quot;tab&quot; s&#39;affiche sur les deux pages.</span></span>
-<span id="c7-cb7-12"><a href="#c7-cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span><span class="kw">:</span></span>
-<span id="c7-cb7-13"><a href="#c7-cb7-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mises à jour</span><span class="kw">:</span><span class="co">       # le bouton « Synchroniser », toujours visible en premier</span></span>
-<span id="c7-cb7-14"><a href="#c7-cb7-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # la carte porte déjà son nom</span></span>
-<span id="c7-cb7-15"><a href="#c7-cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c7-cb7-16"><a href="#c7-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c7-cb7-17"><a href="#c7-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
-<span id="c7-cb7-18"><a href="#c7-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
-<span id="c7-cb7-19"><a href="#c7-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c7-cb7-20"><a href="#c7-cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c7-cb7-21"><a href="#c7-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Appareils</span><span class="kw">:</span><span class="co">          # la carte Tailscale (voir services.yaml)</span></span>
-<span id="c7-cb7-22"><a href="#c7-cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
-<span id="c7-cb7-23"><a href="#c7-cb7-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c7-cb7-24"><a href="#c7-cb7-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c7-cb7-25"><a href="#c7-cb7-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
-<span id="c7-cb7-26"><a href="#c7-cb7-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
-<span id="c7-cb7-27"><a href="#c7-cb7-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c7-cb7-28"><a href="#c7-cb7-28" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="c7-cb7-29"><a href="#c7-cb7-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
-<span id="c7-cb7-30"><a href="#c7-cb7-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
-<span id="c7-cb7-31"><a href="#c7-cb7-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="c7-cb7-32"><a href="#c7-cb7-32" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
+<span id="c7-cb7-8"><a href="#c7-cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hideVersion</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">     # le numéro de version de Homepage, en bas, ne sert pas au quotidien</span></span>
+<span id="c7-cb7-9"><a href="#c7-cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Couleurs « néon » : dans custom.css, lu par Homepage dans ce même dossier.</span></span>
+<span id="c7-cb7-10"><a href="#c7-cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb7-11"><a href="#c7-cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
+<span id="c7-cb7-12"><a href="#c7-cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
+<span id="c7-cb7-13"><a href="#c7-cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Un groupe sans &quot;tab&quot; s&#39;affiche sur les deux pages.</span></span>
+<span id="c7-cb7-14"><a href="#c7-cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span><span class="kw">:</span></span>
+<span id="c7-cb7-15"><a href="#c7-cb7-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mises à jour</span><span class="kw">:</span><span class="co">       # le bouton « Synchroniser », en haut à droite (voir custom.css)</span></span>
+<span id="c7-cb7-16"><a href="#c7-cb7-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # la ligne dit déjà ce qu&#39;elle fait</span></span>
+<span id="c7-cb7-17"><a href="#c7-cb7-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c7-cb7-18"><a href="#c7-cb7-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c7-cb7-19"><a href="#c7-cb7-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
+<span id="c7-cb7-20"><a href="#c7-cb7-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
+<span id="c7-cb7-21"><a href="#c7-cb7-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # le titre répéterait le nom de la page</span></span>
+<span id="c7-cb7-22"><a href="#c7-cb7-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c7-cb7-23"><a href="#c7-cb7-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c7-cb7-24"><a href="#c7-cb7-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Appareils</span><span class="kw">:</span><span class="co">          # la carte Tailscale (voir services.yaml)</span></span>
+<span id="c7-cb7-25"><a href="#c7-cb7-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
+<span id="c7-cb7-26"><a href="#c7-cb7-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c7-cb7-27"><a href="#c7-cb7-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c7-cb7-28"><a href="#c7-cb7-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
+<span id="c7-cb7-29"><a href="#c7-cb7-29" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="c7-cb7-30"><a href="#c7-cb7-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c7-cb7-31"><a href="#c7-cb7-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="c7-cb7-32"><a href="#c7-cb7-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
+<span id="c7-cb7-33"><a href="#c7-cb7-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="c7-cb7-34"><a href="#c7-cb7-34" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="c7-cb7-35"><a href="#c7-cb7-35" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
+<ul>
+<li><code>title</code> est le nom de l'onglet du navigateur. Le même nom s'affiche en grand grâce au widget <code>greeting</code> de <code>widgets.yaml</code>.</li>
+<li><code>header: false</code> cache le titre d'un groupe, quand il répéterait le nom de la page ou de la carte.</li>
+<li><strong>À savoir</strong> : Homepage garde la page prête d'avance. Après un changement de ces fichiers, clique sur ↻ en bas de la page pour la voir à jour.</li>
+</ul>
 <p><code>docker.yaml</code> : où trouver la liste des conteneurs. <code>local</code> est un nom libre.</p>
 <p><em>stack/dashboard/homepage/docker.yaml, lignes 1 à 5</em></p>
 <div class="sourceCode" id="c7-cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb8-1"><a href="#c7-cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Où Homepage lit la liste des conteneurs : via filtre-docker (lecture seule),</span></span>
@@ -4213,13 +4221,26 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>display: dynamic-list</code> : une ligne par élément de la liste <code>appareils</code>, avec <code>nom</code> à gauche et <code>acces</code> à droite.</li>
 <li><strong>Vérifier</strong> : la dernière ligne, « Mis à jour », donne une heure de moins d'une minute.</li>
 </ul>
-<p><code>widgets.yaml</code> : processeur, mémoire et disque en haut de page.</p>
-<p><em>stack/dashboard/homepage/widgets.yaml, lignes 1 à 5</em></p>
-<div class="sourceCode" id="c7-cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb10-1"><a href="#c7-cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Petits indicateurs en haut de la page : charge du serveur.</span></span>
-<span id="c7-cb10-2"><a href="#c7-cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">resources</span><span class="kw">:</span></span>
-<span id="c7-cb10-3"><a href="#c7-cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c7-cb10-4"><a href="#c7-cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c7-cb10-5"><a href="#c7-cb10-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">disk</span><span class="kw">:</span><span class="at"> /</span></span></code></pre></div>
+<p><code>widgets.yaml</code> : le nom « Nexus », puis processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.</p>
+<p><em>stack/dashboard/homepage/widgets.yaml, lignes 1 à 18</em></p>
+<div class="sourceCode" id="c7-cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb10-1"><a href="#c7-cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Haut de la page : le nom « Nexus », la charge et la température du serveur, puis date et heure.</span></span>
+<span id="c7-cb10-2"><a href="#c7-cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">greeting</span><span class="kw">:</span></span>
+<span id="c7-cb10-3"><a href="#c7-cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Nexus</span></span>
+<span id="c7-cb10-4"><a href="#c7-cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">text_size</span><span class="kw">:</span><span class="at"> 3xl</span><span class="co">      # mis en couleur par custom.css</span></span>
+<span id="c7-cb10-5"><a href="#c7-cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">resources</span><span class="kw">:</span></span>
+<span id="c7-cb10-6"><a href="#c7-cb10-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c7-cb10-7"><a href="#c7-cb10-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c7-cb10-8"><a href="#c7-cb10-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">disk</span><span class="kw">:</span><span class="at"> /</span></span>
+<span id="c7-cb10-9"><a href="#c7-cb10-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cputemp</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">       # lu dans /sys, visible depuis le conteneur sans droit en plus</span></span>
+<span id="c7-cb10-10"><a href="#c7-cb10-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">units</span><span class="kw">:</span><span class="at"> metric</span><span class="co">       # en °C</span></span>
+<span id="c7-cb10-11"><a href="#c7-cb10-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uptime</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">        # depuis quand le serveur est allumé</span></span>
+<span id="c7-cb10-12"><a href="#c7-cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculées par le navigateur : c&#39;est l&#39;heure de l&#39;appareil qui affiche la page.</span></span>
+<span id="c7-cb10-13"><a href="#c7-cb10-13" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">datetime</span><span class="kw">:</span></span>
+<span id="c7-cb10-14"><a href="#c7-cb10-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">text_size</span><span class="kw">:</span><span class="at"> md</span></span>
+<span id="c7-cb10-15"><a href="#c7-cb10-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">format</span><span class="kw">:</span></span>
+<span id="c7-cb10-16"><a href="#c7-cb10-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">dateStyle</span><span class="kw">:</span><span class="at"> long</span><span class="co">   # 28 décembre 2026</span></span>
+<span id="c7-cb10-17"><a href="#c7-cb10-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">timeStyle</span><span class="kw">:</span><span class="at"> short</span><span class="co">  # 14:05</span></span>
+<span id="c7-cb10-18"><a href="#c7-cb10-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">hourCycle</span><span class="kw">:</span><span class="at"> h23</span></span></code></pre></div>
 <p><code>bookmarks.yaml</code> : des liens simples. L'imbrication est groupe, puis nom, puis adresse.</p>
 <p><em>stack/dashboard/homepage/bookmarks.yaml, lignes 1 à 14</em></p>
 <div class="sourceCode" id="c7-cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb11-1"><a href="#c7-cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raccourcis vers GitHub, affichés sur la page &quot;Code&quot; (voir settings.yaml).</span></span>
@@ -4236,35 +4257,174 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c7-cb11-12"><a href="#c7-cb11-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/actions</span></span>
 <span id="c7-cb11-13"><a href="#c7-cb11-13" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-check-decagram-outline</span></span>
 <span id="c7-cb11-14"><a href="#c7-cb11-14" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les vérifications de chaque PR</span></span></code></pre></div>
+<p><code>custom.css</code> : le style « néon », chargé par ton navigateur en plus de celui de Homepage. Chaque règle choisit des éléments de la page (avant l'accolade), puis leur donne une apparence.</p>
+<p><em>stack/dashboard/homepage/custom.css, lignes 1 à 123</em></p>
+<pre><code>/* custom.css : le style « néon » du tableau de bord (Homepage).
+   Quand : chargé par le navigateur à chaque ouverture de la page. Homepage le lit dans ce dossier.
+   Homepage n&#39;a pas de réglage pour cela : on vise ses éléments par leurs noms (version v2.11.0).
+   Après une mise à jour de Homepage, regarde la page avant de fusionner.
+   Palette : cyan et violet sur bleu nuit. Contraste sur une carte (WCAG AA demande 4,5 pour 1) :
+   texte 15,6 pour 1, description 9,2, cyan 9,9, violet 6,6. Aucun ne descend sous 5 sur un halo. */
+
+:root {
+  --nuit: #060a18;
+  --carte: rgba(17, 27, 58, 0.72);
+  --texte: #e6f1ff;
+  --doux: #a9bbd8;
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+}
+
+/* Fond : bleu nuit, deux halos de couleur et une grille fine, comme un écran de contrôle. */
+#page_wrapper {
+  background-color: var(--nuit) !important;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 10% 0%, rgba(34, 211, 238, 0.18), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 95% 100%, rgba(167, 139, 250, 0.20), transparent 70%),
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px) !important;
+  background-size: auto, auto, 40px 40px, 40px 40px !important;
+  background-attachment: fixed;
+  color: var(--texte);
+}
+
+/* Le nom « Nexus », en haut : dégradé cyan vers violet (les deux sont lisibles sur le fond). */
+.information-widget-greeting span {
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan) !important;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
+}
+
+/* Onglets Applis / Code. L&#39;onglet ouvert est souligné : pas seulement une couleur. */
+#myTab {
+  background: var(--carte) !important;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+#myTab button {
+  color: var(--texte);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+#myTab button[aria-selected=&quot;true&quot;] {
+  background: rgba(34, 211, 238, 0.16) !important;
+  box-shadow: inset 0 -3px 0 var(--cyan);
+  color: #ffffff;
+}
+
+/* Titres de groupe (Administration, GitHub). */
+.service-group-name, .bookmark-group-name {
+  color: var(--violet) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+/* Cartes des applis et des liens : verre teinté, bord lumineux qui s&#39;allume au survol. */
+.service-card, .bookmark a &gt; div {
+  background: var(--carte) !important;
+  border: 1px solid rgba(34, 211, 238, 0.30);
+  border-radius: 0.75rem !important;
+  box-shadow: 0 0 0 transparent;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.service-card:hover, .service-card:focus-within,
+.bookmark a:hover &gt; div, .bookmark a:focus-visible &gt; div {
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), 0 0 32px rgba(167, 139, 250, 0.20);
+}
+.service-name, .bookmark-name { color: var(--texte) !important; font-weight: 600; }
+.service-description, .bookmark-description { color: var(--doux) !important; }
+.service-icon, .bookmark-icon { background: transparent !important; }
+/* Les icônes « mdi-… » sont une forme découpée (mask) dans un fond : on colore ce fond. */
+.service-icon [style*=&quot;mask&quot;], .bookmark-icon [style*=&quot;mask&quot;] {
+  background: linear-gradient(135deg, var(--cyan), var(--violet)) !important;
+}
+
+/* Indicateurs du haut (charge, température, date) : en cyan doux. */
+#information-widgets { color: var(--texte); }
+#information-widgets .widget-inner-icon { color: var(--cyan); }
+
+/* Clavier : l&#39;élément choisi est toujours entouré d&#39;un trait bien visible.
+   Dessiné à l&#39;intérieur, car Homepage coupe ce qui dépasse des cartes. */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--cyan) !important;
+  outline-offset: -3px;
+  border-radius: 0.5rem;
+}
+
+/* Pas d&#39;animation pour qui l&#39;a désactivée dans son appareil. */
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .bookmark a &gt; div { transition: none; }
+}
+
+/* Le bouton « Synchroniser » tient sur une ligne : sans titre ni pastille « Démarré »,
+   car sa page dit déjà ce qu&#39;il fait. La hauteur suit la page (page.js) : 3rem au chargement. */
+li.service[data-name=&quot;Synchroniser&quot;] .service-title { display: none; }
+li.service[data-name=&quot;Synchroniser&quot;] iframe { height: 3rem; }
+.services-list:has(&gt; li.service[data-name=&quot;Synchroniser&quot;]) { grid-template-columns: 1fr; }
+
+/* Écran large : en haut à droite, sur sa propre ligne, au-dessus des indicateurs et de l&#39;heure.
+   Plus étroit (téléphone), il reste en haut de la page, sur toute la largeur. */
+@media (min-width: 1024px) {
+  #layout-groups &gt; .services-group:has(li.service[data-name=&quot;Synchroniser&quot;]) {
+    position: absolute; top: 1rem; right: 2.25rem; z-index: 30;
+    width: 36rem; flex: none; padding: 0;
+  }
+  /* La place de cette ligne : sans elle, le bouton couvrirait la date et l&#39;heure */
+  body:has(li.service[data-name=&quot;Synchroniser&quot;]) #information-widgets { margin-top: 5.75rem; }
+  /* Fond opaque : la liste dépliée passe par-dessus ce qui est dessous */
+  li.service[data-name=&quot;Synchroniser&quot;] &gt; div { margin: 0; background: #0d1530 !important; }
+}</code></pre>
+<ul>
+<li><code>:root</code> définit les couleurs une seule fois, sous un nom (<code>--cyan</code>). Les règles suivantes les reprennent avec <code>var(--cyan)</code>.</li>
+<li><code>!important</code> est nécessaire pour passer devant les couleurs prévues par Homepage.</li>
+<li>L'onglet ouvert est souligné : on le reconnaît même sans voir les couleurs.</li>
+<li><strong>Vérifier</strong> : ouvre la page, puis appuie sur Tab. Chaque lien choisi est entouré d'un trait cyan.</li>
+<li><strong>À savoir</strong> : les noms comme <code>.service-card</code> viennent de Homepage v2.11.0. Une nouvelle version peut les changer : regarde alors la page avant de fusionner.</li>
+</ul>
+<p>La fin du fichier place le bouton « Synchroniser » : une ligne, en haut à droite sur un écran large, en haut de la page sur un téléphone.</p>
+<ul>
+<li><code>li.service[data-name="Synchroniser"]</code> : la carte, retrouvée par son nom (<code>homepage.name</code>). Renommer la carte casserait ces règles.</li>
+<li><code>:has(...)</code> : « le groupe qui contient cette carte ». Homepage ne donne pas de nom aux groupes.</li>
+<li><code>@media (min-width: 1024px)</code> : seulement sur un écran large. Le bouton y a sa propre ligne, au-dessus des indicateurs et de l'heure (<code>margin-top</code> lui réserve la place).</li>
+<li><code>position: absolute</code> : la ligne sort du flux de la page. Elle passe par-dessus ce qui est dessous, d'où le fond opaque pour la liste dépliée.</li>
+</ul>
 <h2 id="c7-appsmodeleyaml">apps/modele.yaml</h2>
 <p><strong>Rôle global</strong> : le modèle à copier pour créer une appli. <strong>Quand</strong> : jamais lancé. Ansible ne cherche que les fichiers nommés <code>compose.yaml</code>, dans un dossier d'<code>apps/</code>.</p>
 <p><em>apps/modele.yaml, lignes 1 à 26</em></p>
-<div class="sourceCode" id="c7-cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb12-1"><a href="#c7-cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># MODÈLE d&#39;appli. Jamais lancé : Ansible ne lance que les fichiers apps/&lt;nom&gt;/compose.yaml.</span></span>
-<span id="c7-cb12-2"><a href="#c7-cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pour créer une appli : copie ce fichier dans apps/&lt;nom&gt;/compose.yaml, puis remplace</span></span>
-<span id="c7-cb12-3"><a href="#c7-cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># « mon-appli », l&#39;image et les textes.</span></span>
-<span id="c7-cb12-4"><a href="#c7-cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb12-5"><a href="#c7-cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
-<span id="c7-cb12-6"><a href="#c7-cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">mon-appli</span><span class="kw">:</span></span>
-<span id="c7-cb12-7"><a href="#c7-cb12-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> traefik/whoami:v1.10.4</span><span class="co">      # version figée : jamais &quot;latest&quot; en production</span></span>
-<span id="c7-cb12-8"><a href="#c7-cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> mon-appli</span><span class="co">          # sinon Docker invente « dossier-service-numéro »</span></span>
-<span id="c7-cb12-9"><a href="#c7-cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="c7-cb12-10"><a href="#c7-cb12-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                    # système de fichiers en lecture seule</span></span>
-<span id="c7-cb12-11"><a href="#c7-cb12-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="c7-cb12-12"><a href="#c7-cb12-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span><span class="co">                    # aucun privilège Linux superflu</span></span>
-<span id="c7-cb12-13"><a href="#c7-cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span><span class="co">                     # plafond de RAM</span></span>
-<span id="c7-cb12-14"><a href="#c7-cb12-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
-<span id="c7-cb12-15"><a href="#c7-cb12-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c7-cb12-16"><a href="#c7-cb12-16" aria-hidden="true" tabindex="-1"></a><span class="co">      # --- Affichage dans Homepage ---</span></span>
-<span id="c7-cb12-17"><a href="#c7-cb12-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
-<span id="c7-cb12-18"><a href="#c7-cb12-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Mon appli</span></span>
-<span id="c7-cb12-19"><a href="#c7-cb12-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-hand-wave</span></span>
-<span id="c7-cb12-20"><a href="#c7-cb12-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> À quoi elle sert</span></span>
-<span id="c7-cb12-21"><a href="#c7-cb12-21" aria-hidden="true" tabindex="-1"></a><span class="co">      # Pour une adresse privée : publier le port (voir apps/doc/), l&#39;ajouter dans</span></span>
-<span id="c7-cb12-22"><a href="#c7-cb12-22" aria-hidden="true" tabindex="-1"></a><span class="co">      # ansible/acces/adresses-web.yml, puis indiquer cette adresse dans homepage.href.</span></span>
-<span id="c7-cb12-23"><a href="#c7-cb12-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb12-24"><a href="#c7-cb12-24" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
-<span id="c7-cb12-25"><a href="#c7-cb12-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
-<span id="c7-cb12-26"><a href="#c7-cb12-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c7-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb13-1"><a href="#c7-cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># MODÈLE d&#39;appli. Jamais lancé : Ansible ne lance que les fichiers apps/&lt;nom&gt;/compose.yaml.</span></span>
+<span id="c7-cb13-2"><a href="#c7-cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pour créer une appli : copie ce fichier dans apps/&lt;nom&gt;/compose.yaml, puis remplace</span></span>
+<span id="c7-cb13-3"><a href="#c7-cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># « mon-appli », l&#39;image et les textes.</span></span>
+<span id="c7-cb13-4"><a href="#c7-cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb13-5"><a href="#c7-cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="c7-cb13-6"><a href="#c7-cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">mon-appli</span><span class="kw">:</span></span>
+<span id="c7-cb13-7"><a href="#c7-cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> traefik/whoami:v1.10.4</span><span class="co">      # version figée : jamais &quot;latest&quot; en production</span></span>
+<span id="c7-cb13-8"><a href="#c7-cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> mon-appli</span><span class="co">          # sinon Docker invente « dossier-service-numéro »</span></span>
+<span id="c7-cb13-9"><a href="#c7-cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="c7-cb13-10"><a href="#c7-cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                    # système de fichiers en lecture seule</span></span>
+<span id="c7-cb13-11"><a href="#c7-cb13-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="c7-cb13-12"><a href="#c7-cb13-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span><span class="co">                    # aucun privilège Linux superflu</span></span>
+<span id="c7-cb13-13"><a href="#c7-cb13-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span><span class="co">                     # plafond de RAM</span></span>
+<span id="c7-cb13-14"><a href="#c7-cb13-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="c7-cb13-15"><a href="#c7-cb13-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="c7-cb13-16"><a href="#c7-cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">      # --- Affichage dans Homepage ---</span></span>
+<span id="c7-cb13-17"><a href="#c7-cb13-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
+<span id="c7-cb13-18"><a href="#c7-cb13-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Mon appli</span></span>
+<span id="c7-cb13-19"><a href="#c7-cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-hand-wave</span></span>
+<span id="c7-cb13-20"><a href="#c7-cb13-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> À quoi elle sert</span></span>
+<span id="c7-cb13-21"><a href="#c7-cb13-21" aria-hidden="true" tabindex="-1"></a><span class="co">      # Pour une adresse privée : publier le port (voir apps/doc/), l&#39;ajouter dans</span></span>
+<span id="c7-cb13-22"><a href="#c7-cb13-22" aria-hidden="true" tabindex="-1"></a><span class="co">      # ansible/acces/adresses-web.yml, puis indiquer cette adresse dans homepage.href.</span></span>
+<span id="c7-cb13-23"><a href="#c7-cb13-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb13-24"><a href="#c7-cb13-24" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="c7-cb13-25"><a href="#c7-cb13-25" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="c7-cb13-26"><a href="#c7-cb13-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><code>read_only: true</code> : un attaquant ne peut pas écrire de fichier dans le conteneur.</li>
 <li>La carte n'a pas de lien, car le modèle n'a pas d'adresse. Les deux dernières lignes de commentaire disent comment lui en donner une.</li>
@@ -4272,36 +4432,36 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c7-appsdoccomposeyaml">apps/doc/compose.yaml</h2>
 <p><strong>Rôle global</strong> : la doc que tu es en train de lire. <strong>Quand</strong> : lancée par Ansible, comme toutes les applis.</p>
 <p><em>apps/doc/compose.yaml, lignes 1 à 30</em></p>
-<div class="sourceCode" id="c7-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb13-1"><a href="#c7-cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).</span></span>
-<span id="c7-cb13-2"><a href="#c7-cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8444, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
-<span id="c7-cb13-3"><a href="#c7-cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb13-4"><a href="#c7-cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
-<span id="c7-cb13-5"><a href="#c7-cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">doc-du-code</span><span class="kw">:</span></span>
-<span id="c7-cb13-6"><a href="#c7-cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
-<span id="c7-cb13-7"><a href="#c7-cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> doc-du-code</span></span>
-<span id="c7-cb13-8"><a href="#c7-cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
-<span id="c7-cb13-9"><a href="#c7-cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
-<span id="c7-cb13-10"><a href="#c7-cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="c7-cb13-11"><a href="#c7-cb13-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c7-cb13-12"><a href="#c7-cb13-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="c7-cb13-13"><a href="#c7-cb13-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
-<span id="c7-cb13-14"><a href="#c7-cb13-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
-<span id="c7-cb13-15"><a href="#c7-cb13-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="c7-cb13-16"><a href="#c7-cb13-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # la page, en lecture seule</span></span>
-<span id="c7-cb13-17"><a href="#c7-cb13-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
-<span id="c7-cb13-18"><a href="#c7-cb13-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
-<span id="c7-cb13-19"><a href="#c7-cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8081:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
-<span id="c7-cb13-20"><a href="#c7-cb13-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
-<span id="c7-cb13-21"><a href="#c7-cb13-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c7-cb13-22"><a href="#c7-cb13-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
-<span id="c7-cb13-23"><a href="#c7-cb13-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Doc du code</span></span>
-<span id="c7-cb13-24"><a href="#c7-cb13-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-book-open-variant</span></span>
-<span id="c7-cb13-25"><a href="#c7-cb13-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8444</span></span>
-<span id="c7-cb13-26"><a href="#c7-cb13-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Le code expliqué bloc par bloc</span></span>
-<span id="c7-cb13-27"><a href="#c7-cb13-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb13-28"><a href="#c7-cb13-28" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
-<span id="c7-cb13-29"><a href="#c7-cb13-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
-<span id="c7-cb13-30"><a href="#c7-cb13-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c7-cb14"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb14-1"><a href="#c7-cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).</span></span>
+<span id="c7-cb14-2"><a href="#c7-cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8444, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
+<span id="c7-cb14-3"><a href="#c7-cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb14-4"><a href="#c7-cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="c7-cb14-5"><a href="#c7-cb14-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">doc-du-code</span><span class="kw">:</span></span>
+<span id="c7-cb14-6"><a href="#c7-cb14-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
+<span id="c7-cb14-7"><a href="#c7-cb14-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> doc-du-code</span></span>
+<span id="c7-cb14-8"><a href="#c7-cb14-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
+<span id="c7-cb14-9"><a href="#c7-cb14-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
+<span id="c7-cb14-10"><a href="#c7-cb14-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="c7-cb14-11"><a href="#c7-cb14-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c7-cb14-12"><a href="#c7-cb14-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="c7-cb14-13"><a href="#c7-cb14-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
+<span id="c7-cb14-14"><a href="#c7-cb14-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
+<span id="c7-cb14-15"><a href="#c7-cb14-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="c7-cb14-16"><a href="#c7-cb14-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # la page, en lecture seule</span></span>
+<span id="c7-cb14-17"><a href="#c7-cb14-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
+<span id="c7-cb14-18"><a href="#c7-cb14-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
+<span id="c7-cb14-19"><a href="#c7-cb14-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8081:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
+<span id="c7-cb14-20"><a href="#c7-cb14-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="c7-cb14-21"><a href="#c7-cb14-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="c7-cb14-22"><a href="#c7-cb14-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
+<span id="c7-cb14-23"><a href="#c7-cb14-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Doc du code</span></span>
+<span id="c7-cb14-24"><a href="#c7-cb14-24" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-book-open-variant</span></span>
+<span id="c7-cb14-25"><a href="#c7-cb14-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8444</span></span>
+<span id="c7-cb14-26"><a href="#c7-cb14-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Le code expliqué bloc par bloc</span></span>
+<span id="c7-cb14-27"><a href="#c7-cb14-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb14-28"><a href="#c7-cb14-28" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="c7-cb14-29"><a href="#c7-cb14-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="c7-cb14-30"><a href="#c7-cb14-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><code>nginx</code> est un serveur web : il envoie au navigateur les fichiers de <code>site/</code>. L'étiquette <code>alpine-slim</code> désigne sa version la plus légère.</li>
 <li><code>tmpfs: [/tmp]</code> : un dossier gardé en mémoire vive. Le reste du conteneur est en lecture seule.</li>
@@ -4341,65 +4501,65 @@ http {
 <h2 id="c7-appstaches">apps/taches/</h2>
 <p><strong>Rôle global</strong> : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. <strong>Quand</strong> : le conteneur est lancé par Ansible ; les fichiers de <code>site/</code> sont exécutés par le navigateur du téléphone à chaque ouverture.</p>
 <p><em>apps/taches/compose.yaml, lignes 1 à 33</em></p>
-<div class="sourceCode" id="c7-cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb15-1"><a href="#c7-cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.</span></span>
-<span id="c7-cb15-2"><a href="#c7-cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
-<span id="c7-cb15-3"><a href="#c7-cb15-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="c7-cb15-4"><a href="#c7-cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Claude et à Hermes, avec</span></span>
-<span id="c7-cb15-5"><a href="#c7-cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
-<span id="c7-cb15-6"><a href="#c7-cb15-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb15-7"><a href="#c7-cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
-<span id="c7-cb15-8"><a href="#c7-cb15-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">taches</span><span class="kw">:</span></span>
-<span id="c7-cb15-9"><a href="#c7-cb15-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
-<span id="c7-cb15-10"><a href="#c7-cb15-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> taches</span></span>
-<span id="c7-cb15-11"><a href="#c7-cb15-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
-<span id="c7-cb15-12"><a href="#c7-cb15-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
-<span id="c7-cb15-13"><a href="#c7-cb15-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="c7-cb15-14"><a href="#c7-cb15-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c7-cb15-15"><a href="#c7-cb15-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="c7-cb15-16"><a href="#c7-cb15-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
-<span id="c7-cb15-17"><a href="#c7-cb15-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
-<span id="c7-cb15-18"><a href="#c7-cb15-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="c7-cb15-19"><a href="#c7-cb15-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # les pages, en lecture seule</span></span>
-<span id="c7-cb15-20"><a href="#c7-cb15-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
-<span id="c7-cb15-21"><a href="#c7-cb15-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
-<span id="c7-cb15-22"><a href="#c7-cb15-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8082:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
-<span id="c7-cb15-23"><a href="#c7-cb15-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
-<span id="c7-cb15-24"><a href="#c7-cb15-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c7-cb15-25"><a href="#c7-cb15-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
-<span id="c7-cb15-26"><a href="#c7-cb15-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Tâches</span></span>
-<span id="c7-cb15-27"><a href="#c7-cb15-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-checkbox-marked-circle-outline</span></span>
-<span id="c7-cb15-28"><a href="#c7-cb15-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/</span></span>
-<span id="c7-cb15-29"><a href="#c7-cb15-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Ta todo list, réalisée par Claude ou Hermes</span></span>
-<span id="c7-cb15-30"><a href="#c7-cb15-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb15-31"><a href="#c7-cb15-31" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
-<span id="c7-cb15-32"><a href="#c7-cb15-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
-<span id="c7-cb15-33"><a href="#c7-cb15-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c7-cb16"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb16-1"><a href="#c7-cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.</span></span>
+<span id="c7-cb16-2"><a href="#c7-cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
+<span id="c7-cb16-3"><a href="#c7-cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="c7-cb16-4"><a href="#c7-cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Claude et à Hermes, avec</span></span>
+<span id="c7-cb16-5"><a href="#c7-cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
+<span id="c7-cb16-6"><a href="#c7-cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb16-7"><a href="#c7-cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="c7-cb16-8"><a href="#c7-cb16-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">taches</span><span class="kw">:</span></span>
+<span id="c7-cb16-9"><a href="#c7-cb16-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
+<span id="c7-cb16-10"><a href="#c7-cb16-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> taches</span></span>
+<span id="c7-cb16-11"><a href="#c7-cb16-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
+<span id="c7-cb16-12"><a href="#c7-cb16-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
+<span id="c7-cb16-13"><a href="#c7-cb16-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="c7-cb16-14"><a href="#c7-cb16-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c7-cb16-15"><a href="#c7-cb16-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="c7-cb16-16"><a href="#c7-cb16-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
+<span id="c7-cb16-17"><a href="#c7-cb16-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
+<span id="c7-cb16-18"><a href="#c7-cb16-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="c7-cb16-19"><a href="#c7-cb16-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # les pages, en lecture seule</span></span>
+<span id="c7-cb16-20"><a href="#c7-cb16-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
+<span id="c7-cb16-21"><a href="#c7-cb16-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
+<span id="c7-cb16-22"><a href="#c7-cb16-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8082:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
+<span id="c7-cb16-23"><a href="#c7-cb16-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="c7-cb16-24"><a href="#c7-cb16-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="c7-cb16-25"><a href="#c7-cb16-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
+<span id="c7-cb16-26"><a href="#c7-cb16-26" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Tâches</span></span>
+<span id="c7-cb16-27"><a href="#c7-cb16-27" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-checkbox-marked-circle-outline</span></span>
+<span id="c7-cb16-28"><a href="#c7-cb16-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/</span></span>
+<span id="c7-cb16-29"><a href="#c7-cb16-29" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Ta todo list, réalisée par Claude ou Hermes</span></span>
+<span id="c7-cb16-30"><a href="#c7-cb16-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb16-31"><a href="#c7-cb16-31" aria-hidden="true" tabindex="-1"></a><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="c7-cb16-32"><a href="#c7-cb16-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="c7-cb16-33"><a href="#c7-cb16-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li>Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle à aucune IA : c'est ton navigateur qui le fait.</li>
 </ul>
 <p>Le cœur de <code>site/app.js</code> est la <strong>définition de la fonction</strong> <code>appeler</code>, utilisée par toutes les autres pour parler à l'une des deux IA :</p>
 <p><em>apps/taches/site/app.js, lignes 39 à 59</em></p>
-<div class="sourceCode" id="c7-cb16"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c7-cb16-1"><a href="#c7-cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Appelle une IA. Pour Hermes, le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
-<span id="c7-cb16-2"><a href="#c7-cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">// Pour Claude, Tailscale ajoute ton nom.</span></span>
-<span id="c7-cb16-3"><a href="#c7-cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(ia<span class="op">,</span> chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
-<span id="c7-cb16-4"><a href="#c7-cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> { nom<span class="op">,</span> api } <span class="op">=</span> IAS[ia]<span class="op">;</span></span>
-<span id="c7-cb16-5"><a href="#c7-cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(api <span class="op">+</span> chemin<span class="op">,</span> {</span>
-<span id="c7-cb16-6"><a href="#c7-cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">method</span><span class="op">:</span> methode<span class="op">,</span></span>
-<span id="c7-cb16-7"><a href="#c7-cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">headers</span><span class="op">:</span> corps <span class="op">?</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> } <span class="op">:</span> {}<span class="op">,</span></span>
-<span id="c7-cb16-8"><a href="#c7-cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">body</span><span class="op">:</span> corps <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(corps) <span class="op">:</span> <span class="kw">undefined</span><span class="op">,</span></span>
-<span id="c7-cb16-9"><a href="#c7-cb16-9" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="c7-cb16-10"><a href="#c7-cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (ia <span class="op">===</span> <span class="st">&#39;hermes&#39;</span> <span class="op">&amp;&amp;</span> reponse<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">401</span>) {   <span class="co">// pas connecté : page de connexion d&#39;Hermes, puis retour ici</span></span>
-<span id="c7-cb16-11"><a href="#c7-cb16-11" aria-hidden="true" tabindex="-1"></a>    location<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">&#39;/login?next=&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(<span class="st">&#39;/taches/&#39;</span>)<span class="op">;</span></span>
-<span id="c7-cb16-12"><a href="#c7-cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;Connexion à Hermes nécessaire.&#39;</span>)<span class="op">;</span></span>
-<span id="c7-cb16-13"><a href="#c7-cb16-13" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="c7-cb16-14"><a href="#c7-cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> donnees <span class="op">=</span> <span class="cf">await</span> reponse<span class="op">.</span><span class="fu">json</span>()<span class="op">.</span><span class="fu">catch</span>(() <span class="kw">=&gt;</span> ({}))<span class="op">;</span></span>
-<span id="c7-cb16-15"><a href="#c7-cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (reponse<span class="op">.</span><span class="at">status</span> <span class="op">&gt;=</span> <span class="dv">500</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> ne répond pas. Il redémarre peut-être : réessaie dans une minute.`</span>)<span class="op">;</span></span>
-<span id="c7-cb16-16"><a href="#c7-cb16-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>reponse<span class="op">.</span><span class="at">ok</span>) {</span>
-<span id="c7-cb16-17"><a href="#c7-cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> detail <span class="op">=</span> <span class="kw">typeof</span> donnees<span class="op">.</span><span class="at">detail</span> <span class="op">===</span> <span class="st">&#39;string&#39;</span> <span class="op">?</span> <span class="vs">` (</span><span class="sc">${</span>donnees<span class="op">.</span><span class="at">detail</span><span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
-<span id="c7-cb16-18"><a href="#c7-cb16-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> a refusé la demande</span><span class="sc">${</span>detail<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
-<span id="c7-cb16-19"><a href="#c7-cb16-19" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="c7-cb16-20"><a href="#c7-cb16-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> donnees<span class="op">;</span></span>
-<span id="c7-cb16-21"><a href="#c7-cb16-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="c7-cb17"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c7-cb17-1"><a href="#c7-cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Appelle une IA. Pour Hermes, le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
+<span id="c7-cb17-2"><a href="#c7-cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">// Pour Claude, Tailscale ajoute ton nom.</span></span>
+<span id="c7-cb17-3"><a href="#c7-cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(ia<span class="op">,</span> chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
+<span id="c7-cb17-4"><a href="#c7-cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> { nom<span class="op">,</span> api } <span class="op">=</span> IAS[ia]<span class="op">;</span></span>
+<span id="c7-cb17-5"><a href="#c7-cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(api <span class="op">+</span> chemin<span class="op">,</span> {</span>
+<span id="c7-cb17-6"><a href="#c7-cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">method</span><span class="op">:</span> methode<span class="op">,</span></span>
+<span id="c7-cb17-7"><a href="#c7-cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">headers</span><span class="op">:</span> corps <span class="op">?</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> } <span class="op">:</span> {}<span class="op">,</span></span>
+<span id="c7-cb17-8"><a href="#c7-cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">body</span><span class="op">:</span> corps <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(corps) <span class="op">:</span> <span class="kw">undefined</span><span class="op">,</span></span>
+<span id="c7-cb17-9"><a href="#c7-cb17-9" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="c7-cb17-10"><a href="#c7-cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (ia <span class="op">===</span> <span class="st">&#39;hermes&#39;</span> <span class="op">&amp;&amp;</span> reponse<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">401</span>) {   <span class="co">// pas connecté : page de connexion d&#39;Hermes, puis retour ici</span></span>
+<span id="c7-cb17-11"><a href="#c7-cb17-11" aria-hidden="true" tabindex="-1"></a>    location<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">&#39;/login?next=&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(<span class="st">&#39;/taches/&#39;</span>)<span class="op">;</span></span>
+<span id="c7-cb17-12"><a href="#c7-cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;Connexion à Hermes nécessaire.&#39;</span>)<span class="op">;</span></span>
+<span id="c7-cb17-13"><a href="#c7-cb17-13" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="c7-cb17-14"><a href="#c7-cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> donnees <span class="op">=</span> <span class="cf">await</span> reponse<span class="op">.</span><span class="fu">json</span>()<span class="op">.</span><span class="fu">catch</span>(() <span class="kw">=&gt;</span> ({}))<span class="op">;</span></span>
+<span id="c7-cb17-15"><a href="#c7-cb17-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (reponse<span class="op">.</span><span class="at">status</span> <span class="op">&gt;=</span> <span class="dv">500</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> ne répond pas. Il redémarre peut-être : réessaie dans une minute.`</span>)<span class="op">;</span></span>
+<span id="c7-cb17-16"><a href="#c7-cb17-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>reponse<span class="op">.</span><span class="at">ok</span>) {</span>
+<span id="c7-cb17-17"><a href="#c7-cb17-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> detail <span class="op">=</span> <span class="kw">typeof</span> donnees<span class="op">.</span><span class="at">detail</span> <span class="op">===</span> <span class="st">&#39;string&#39;</span> <span class="op">?</span> <span class="vs">` (</span><span class="sc">${</span>donnees<span class="op">.</span><span class="at">detail</span><span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="c7-cb17-18"><a href="#c7-cb17-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> a refusé la demande</span><span class="sc">${</span>detail<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
+<span id="c7-cb17-19"><a href="#c7-cb17-19" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="c7-cb17-20"><a href="#c7-cb17-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> donnees<span class="op">;</span></span>
+<span id="c7-cb17-21"><a href="#c7-cb17-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <ul>
 <li><code>ia</code> vaut <code>claude</code> ou <code>hermes</code>. <code>IAS[ia]</code> donne l'adresse à appeler.</li>
 <li><code>fetch</code> envoie la demande. Pour Hermes, le navigateur joint le <strong>cookie de session</strong> d'Hermes, parce que la page a la même adresse : c'est la règle de la <strong>même origine</strong>.</li>
@@ -4407,27 +4567,27 @@ http {
 </ul>
 <p>Cocher une case appelle <code>confier</code> :</p>
 <p><em>apps/taches/site/app.js, lignes 96 à 116</em></p>
-<div class="sourceCode" id="c7-cb17"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c7-cb17-1"><a href="#c7-cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> adresse <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(tache<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
-<span id="c7-cb17-2"><a href="#c7-cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> changer <span class="op">=</span> (tache<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(tache<span class="op">.</span><span class="at">ia</span><span class="op">,</span> <span class="fu">adresse</span>(tache)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
-<span id="c7-cb17-3"><a href="#c7-cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">// « assignee » : sans agent désigné, une tâche d&#39;Hermes attendrait pour toujours. Claude l&#39;ignore.</span></span>
-<span id="c7-cb17-4"><a href="#c7-cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> lancer <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;ready&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span> })<span class="op">;</span></span>
-<span id="c7-cb17-5"><a href="#c7-cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Sans onglet, « tenant » n&#39;est pas envoyé : la ligne va dans « Principale ».</span></span>
-<span id="c7-cb17-6"><a href="#c7-cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> creer <span class="op">=</span> (ia<span class="op">,</span> title<span class="op">,</span> body<span class="op">,</span> tenant) <span class="kw">=&gt;</span></span>
-<span id="c7-cb17-7"><a href="#c7-cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">appeler</span>(ia<span class="op">,</span> <span class="st">&#39;/tasks&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { title<span class="op">,</span> <span class="dt">body</span><span class="op">:</span> body <span class="op">||</span> <span class="st">&#39;&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span><span class="op">,</span> <span class="dt">triage</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>(tenant <span class="op">?</span> { tenant } <span class="op">:</span> {}) })<span class="op">;</span></span>
-<span id="c7-cb17-8"><a href="#c7-cb17-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c7-cb17-9"><a href="#c7-cb17-9" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
-<span id="c7-cb17-10"><a href="#c7-cb17-10" aria-hidden="true" tabindex="-1"></a>  coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="c7-cb17-11"><a href="#c7-cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
-<span id="c7-cb17-12"><a href="#c7-cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">lancer</span>(tache)<span class="op">;</span></span>
-<span id="c7-cb17-13"><a href="#c7-cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annoncer</span>(<span class="vs">`« </span><span class="sc">${</span>tache<span class="op">.</span><span class="at">title</span><span class="sc">}</span><span class="vs"> » est confiée à </span><span class="sc">${</span>IAS[tache<span class="op">.</span><span class="at">ia</span>]<span class="op">.</span><span class="at">nom</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;triage&#39;</span> }))<span class="op">;</span></span>
-<span id="c7-cb17-14"><a href="#c7-cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span></span>
-<span id="c7-cb17-15"><a href="#c7-cb17-15" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (e) {</span>
-<span id="c7-cb17-16"><a href="#c7-cb17-16" aria-hidden="true" tabindex="-1"></a>    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="c7-cb17-17"><a href="#c7-cb17-17" aria-hidden="true" tabindex="-1"></a>    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="c7-cb17-18"><a href="#c7-cb17-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
-<span id="c7-cb17-19"><a href="#c7-cb17-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
-<span id="c7-cb17-20"><a href="#c7-cb17-20" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="c7-cb17-21"><a href="#c7-cb17-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="c7-cb18"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="c7-cb18-1"><a href="#c7-cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> adresse <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(tache<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="c7-cb18-2"><a href="#c7-cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> changer <span class="op">=</span> (tache<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(tache<span class="op">.</span><span class="at">ia</span><span class="op">,</span> <span class="fu">adresse</span>(tache)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
+<span id="c7-cb18-3"><a href="#c7-cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">// « assignee » : sans agent désigné, une tâche d&#39;Hermes attendrait pour toujours. Claude l&#39;ignore.</span></span>
+<span id="c7-cb18-4"><a href="#c7-cb18-4" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> lancer <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;ready&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span> })<span class="op">;</span></span>
+<span id="c7-cb18-5"><a href="#c7-cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Sans onglet, « tenant » n&#39;est pas envoyé : la ligne va dans « Principale ».</span></span>
+<span id="c7-cb18-6"><a href="#c7-cb18-6" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> creer <span class="op">=</span> (ia<span class="op">,</span> title<span class="op">,</span> body<span class="op">,</span> tenant) <span class="kw">=&gt;</span></span>
+<span id="c7-cb18-7"><a href="#c7-cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">appeler</span>(ia<span class="op">,</span> <span class="st">&#39;/tasks&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { title<span class="op">,</span> <span class="dt">body</span><span class="op">:</span> body <span class="op">||</span> <span class="st">&#39;&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span><span class="op">,</span> <span class="dt">triage</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>(tenant <span class="op">?</span> { tenant } <span class="op">:</span> {}) })<span class="op">;</span></span>
+<span id="c7-cb18-8"><a href="#c7-cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c7-cb18-9"><a href="#c7-cb18-9" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
+<span id="c7-cb18-10"><a href="#c7-cb18-10" aria-hidden="true" tabindex="-1"></a>  coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="c7-cb18-11"><a href="#c7-cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="c7-cb18-12"><a href="#c7-cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">lancer</span>(tache)<span class="op">;</span></span>
+<span id="c7-cb18-13"><a href="#c7-cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annoncer</span>(<span class="vs">`« </span><span class="sc">${</span>tache<span class="op">.</span><span class="at">title</span><span class="sc">}</span><span class="vs"> » est confiée à </span><span class="sc">${</span>IAS[tache<span class="op">.</span><span class="at">ia</span>]<span class="op">.</span><span class="at">nom</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;triage&#39;</span> }))<span class="op">;</span></span>
+<span id="c7-cb18-14"><a href="#c7-cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span></span>
+<span id="c7-cb18-15"><a href="#c7-cb18-15" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (e) {</span>
+<span id="c7-cb18-16"><a href="#c7-cb18-16" aria-hidden="true" tabindex="-1"></a>    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="c7-cb18-17"><a href="#c7-cb18-17" aria-hidden="true" tabindex="-1"></a>    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="c7-cb18-18"><a href="#c7-cb18-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
+<span id="c7-cb18-19"><a href="#c7-cb18-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
+<span id="c7-cb18-20"><a href="#c7-cb18-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="c7-cb18-21"><a href="#c7-cb18-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <ul>
 <li><code>changer</code> envoie un <code>PATCH</code>, c'est-à-dire « modifie seulement ces champs ». La ligne passe de l'état <code>triage</code> à <code>ready</code>. Claude démarre 10 secondes après, Hermes dans la minute.</li>
 <li>Chaque ligne n'existe qu'à un endroit : le tableau d'Hermes (<code>/srv/data/hermes</code>) ou la file de Claude (<code>/home/claude/taches.json</code>). Changer d'IA crée la ligne d'un côté et la retire de l'autre.</li>
@@ -4634,11 +4794,11 @@ http {
 <span id="c9-cb1-19"><a href="#c9-cb1-19" aria-hidden="true" tabindex="-1"></a>Lis <span class="co">[</span><span class="ot">docs/adr/README.md</span><span class="co">](docs/adr/README.md)</span>, puis écris un seul de ces statuts dans la PR, seul</span>
 <span id="c9-cb1-20"><a href="#c9-cb1-20" aria-hidden="true" tabindex="-1"></a>sur sa ligne :</span>
 <span id="c9-cb1-21"><a href="#c9-cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Statut <span class="pp">|</span> Quand <span class="pp">|</span> Ce que tu fais <span class="pp">|</span></span>
-<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">|</span></span>
-<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[PAS D&#39;IMPACT ADR]`</span> <span class="pp">|</span> Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> <span class="pp">|</span> Tu avances <span class="pp">|</span></span>
-<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[MISE À JOUR ADR-XXXX]`</span> <span class="pp">|</span> Le changement modifie ou contredit une ADR <span class="pp">|</span> Tu modifies l&#39;ADR dans la même PR <span class="pp">|</span></span>
-<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[NOUVEL ADR-XXXX]`</span> <span class="pp">|</span> Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets <span class="pp">|</span> Tu écris l&#39;ADR dans la même PR <span class="pp">|</span></span>
+<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a>| Statut | Quand | Ce que tu fais |</span>
+<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a>| --- | --- | --- |</span>
+<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[PAS D&#39;IMPACT ADR]`</span> | Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> | Tu avances |</span>
+<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[MISE À JOUR ADR-XXXX]`</span> | Le changement modifie ou contredit une ADR | Tu modifies l&#39;ADR dans la même PR |</span>
+<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[NOUVEL ADR-XXXX]`</span> | Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets | Tu écris l&#39;ADR dans la même PR |</span>
 <span id="c9-cb1-27"><a href="#c9-cb1-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c9-cb1-28"><a href="#c9-cb1-28" aria-hidden="true" tabindex="-1"></a>Pour les deux derniers, l&#39;ADR reste au statut « Proposé » et **rien n&#39;est fusionné** avant</span>
 <span id="c9-cb1-29"><a href="#c9-cb1-29" aria-hidden="true" tabindex="-1"></a>l&#39;accord d&#39;ethan sur cette décision. Une autorisation générale de fusionner ne suffit pas.</span>
@@ -4759,8 +4919,7 @@ rules:
 <h3 id="c9-la-clé-api-tailscale--il-ny-en-a-pas">La clé API Tailscale : il n'y en a pas</h3>
 <p>Une clé API (elle commence par <code>tskey-api-</code>) permet à un programme de piloter ton réseau Tailscale. Elle peut tout faire : supprimer un appareil, changer les règles d'accès. Elle dure 90 jours au plus.</p>
 <ul>
-<li><strong>À quoi elle servait</strong> : une clé a été créée le 23/12/2026 pour une carte Tailscale de Homepage (les appareils et la date où leur accès expire). Cette carte n'en a plus besoin.</li>
-<li><strong>Où elle est rangée</strong> : nulle part. ethan a choisi de n'avoir <strong>aucune clé API Tailscale sur le serveur</strong> : si Homepage était piraté, elle permettrait de couper l'accès au serveur. Cette clé est à révoquer dans la console Tailscale, page Settings → Keys.</li>
+<li><strong>Pourquoi aucune sur le serveur</strong> : c'est le choix d'ethan. Si le tableau de bord était piraté, elle permettrait de couper l'accès au serveur.</li>
 <li><strong>À la place</strong> : un programme qui veut la liste des appareils lit <code>tailscale status --json</code>. Le serveur sait déjà ce qu'il y a dedans, sans clé.</li>
 <li><strong>À ne pas confondre</strong> : la clé d'inscription (<code>tskey-auth-</code>, demandée une seule fois par <code>install.sh</code>) et la clé de machine, qui prouve que le serveur fait partie du réseau. Ni l'une ni l'autre n'est une clé API.</li>
 </ul>
