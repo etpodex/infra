@@ -1,0 +1,101 @@
+/* custom.css : le style « néon » du tableau de bord (Homepage).
+   Quand : chargé par le navigateur à chaque ouverture de la page. Homepage le lit dans ce dossier.
+   Palette : cyan et violet sur bleu nuit. Contraste sur une carte (WCAG AA demande 4,5 pour 1) :
+   texte 15,6 pour 1, description 9,2, cyan 9,9, violet 6,6. Aucun ne descend sous 5 sur un halo. */
+
+:root {
+  --nuit: #060a18;
+  --carte: rgba(17, 27, 58, 0.72);
+  --texte: #e6f1ff;
+  --doux: #a9bbd8;
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+}
+
+/* Fond : bleu nuit, deux halos de couleur et une grille fine, comme un écran de contrôle. */
+#page_container {
+  background-color: var(--nuit) !important;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 10% 0%, rgba(34, 211, 238, 0.18), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 95% 100%, rgba(167, 139, 250, 0.20), transparent 70%),
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px) !important;
+  background-size: auto, auto, 40px 40px, 40px 40px !important;
+  background-attachment: fixed;
+  color: var(--texte);
+}
+
+/* Le nom « Nexus », en haut : dégradé cyan vers violet (les deux sont lisibles sur le fond). */
+.information-widget-greeting span {
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan) !important;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
+}
+
+/* Onglets Applis / Code. L'onglet ouvert est souligné : pas seulement une couleur. */
+#myTab {
+  background: var(--carte) !important;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+#myTab button {
+  color: var(--texte);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+#myTab button[aria-selected="true"] {
+  background: rgba(34, 211, 238, 0.16) !important;
+  box-shadow: inset 0 -3px 0 var(--cyan);
+  color: #ffffff;
+}
+
+/* Titres de groupe (Administration, GitHub). */
+.service-group-name, .bookmark-group-name {
+  color: var(--violet) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+/* Cartes des applis et des liens : verre teinté, bord lumineux qui s'allume au survol. */
+.service-card, .bookmark a > div {
+  background: var(--carte) !important;
+  border: 1px solid rgba(34, 211, 238, 0.30);
+  border-radius: 0.75rem !important;
+  box-shadow: 0 0 0 transparent;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.service-card:hover, .service-card:focus-within,
+.bookmark a:hover > div, .bookmark a:focus-visible > div {
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35), 0 0 32px rgba(167, 139, 250, 0.20);
+}
+.service-name, .bookmark-name { color: var(--texte) !important; font-weight: 600; }
+.service-description, .bookmark-description { color: var(--doux) !important; }
+.service-icon, .bookmark-icon { background: transparent !important; }
+/* Les icônes « mdi-… » sont une forme découpée (mask) dans un fond : on colore ce fond. */
+.service-icon [style*="mask"], .bookmark-icon [style*="mask"] {
+  background: linear-gradient(135deg, var(--cyan), var(--violet)) !important;
+}
+
+/* Indicateurs du haut (charge, température, date) : en cyan doux. */
+#information-widgets { color: var(--texte); }
+#information-widgets .widget-inner-icon { color: var(--cyan); }
+
+/* Clavier : l'élément choisi est toujours entouré d'un trait bien visible. */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--cyan) !important;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Pas d'animation pour qui l'a désactivée dans son appareil. */
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .bookmark a > div { transition: none; }
+}

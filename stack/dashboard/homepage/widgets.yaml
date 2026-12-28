@@ -1,4 +1,7 @@
-# Petits indicateurs en haut de la page : charge et température du serveur, puis date et heure.
+# Haut de la page : le nom « Nexus », la charge et la température du serveur, puis date et heure.
+- greeting:
+    text: Nexus
+    text_size: 3xl      # mis en couleur par custom.css
 - resources:
     cpu: true
     memory: true

@@ -67,7 +67,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | --- | --- | --- |
 | **Hermes** | Agent IA permanent, sur l'abonnement Claude Pro, avec ECC | `https://vps.<ton-réseau>.ts.net:8443` |
 | **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
-| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
+| **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut de la page Code |
 | **Tâches** | Ta todo list : cocher une ligne la confie à Claude ou à Hermes | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Claude** | Réalise les tâches cochées pour lui, en administrateur | Dans l'appli Tâches |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |

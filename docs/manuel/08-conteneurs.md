@@ -62,9 +62,13 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 **Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `tableau-de-bord`.
 
-`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux.
+`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe serait sur les deux, en double : chaque groupe en a donc un.
 
-@@ stack/dashboard/homepage/settings.yaml 1 28
+@@ stack/dashboard/homepage/settings.yaml 1 32
+
+- `title` est le nom de l'onglet du navigateur. Le même nom s'affiche en grand grâce au widget `greeting` de `widgets.yaml`.
+- `header: false` cache le titre d'un groupe, quand il répéterait le nom de la page ou de la carte.
+- **À savoir** : Homepage garde la page prête d'avance. Après un changement de ces fichiers, clique sur ↻ en bas de la page pour la voir à jour.
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 
@@ -74,13 +78,23 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 @@ stack/dashboard/homepage/services.yaml 1 3
 
-`widgets.yaml` : processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.
+`widgets.yaml` : le nom « Nexus », puis processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.
 
-@@ stack/dashboard/homepage/widgets.yaml 1 15
+@@ stack/dashboard/homepage/widgets.yaml 1 18
 
 `bookmarks.yaml` : des liens simples. L'imbrication est groupe, puis nom, puis adresse.
 
 @@ stack/dashboard/homepage/bookmarks.yaml 1 14
+
+`custom.css` : le style « néon », chargé par ton navigateur en plus de celui de Homepage. Chaque règle choisit des éléments de la page (avant l'accolade), puis leur donne une apparence.
+
+@@ stack/dashboard/homepage/custom.css 1 101
+
+- `:root` définit les couleurs une seule fois, sous un nom (`--cyan`). Les règles suivantes les reprennent avec `var(--cyan)`.
+- `!important` est nécessaire pour passer devant les couleurs prévues par Homepage.
+- L'onglet ouvert est souligné : on le reconnaît même sans voir les couleurs.
+- **Vérifier** : ouvre la page, puis appuie sur Tab. Chaque lien choisi est entouré d'un trait cyan.
+- **À savoir** : les noms comme `.service-card` viennent de Homepage v1.4.0. Une nouvelle version peut les changer : regarde alors la page avant de fusionner.
 
 ## apps/modele.yaml
 

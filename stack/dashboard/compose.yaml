@@ -78,7 +78,7 @@ services:
     ports: ["127.0.0.1:8083:8080"]
     # Pas de "networks" : Docker lui donne un réseau à lui, séparé des trois autres conteneurs
     labels:
-      homepage.group: Mises à jour     # affiché sur les deux pages (voir homepage/settings.yaml)
+      homepage.group: Mises à jour     # en haut de la page Code (voir homepage/settings.yaml)
       homepage.name: Synchroniser
       homepage.icon: mdi-sync
       homepage.description: Installer les changements de GitHub
