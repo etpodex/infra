@@ -74,9 +74,9 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 @@ stack/dashboard/homepage/services.yaml 1 3
 
-`widgets.yaml` : processeur, mémoire et disque en haut de page.
+`widgets.yaml` : processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.
 
-@@ stack/dashboard/homepage/widgets.yaml 1 5
+@@ stack/dashboard/homepage/widgets.yaml 1 15
 
 `bookmarks.yaml` : des liens simples. L'imbrication est groupe, puis nom, puis adresse.
 
