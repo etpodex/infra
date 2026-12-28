@@ -1,6 +1,6 @@
 # ADR 0004 : Hermes propose, il ne déploie pas
 
-- **Statut** : Proposé (modifie la version approuvée du 2026-12-03, où Hermes ne fusionnait jamais)
+- **Statut** : Approuvé (modifie la version approuvée du 2026-12-03, où Hermes ne fusionnait jamais)
 - **Date** : 2026-12-28
 - **Fichiers concernés** : `stack/hermes/`, `.github/workflows/check.yml`, `.github/verifier-hermes.py`
 
