@@ -13,6 +13,8 @@
     - { dossier: /srv/data/hermes/claude, a: "{{ hermes_uid }}", droits: "0700" }
     - { dossier: /srv/data/hermes/projets, a: "{{ hermes_uid }}", droits: "0700" }
     - { dossier: /srv/data/hermes/skills, a: "{{ hermes_uid }}", droits: "0700" }
+    - { dossier: /srv/data/paperclip, a: "{{ paperclip_uid }}", droits: "0700" }
+    - { dossier: /srv/data/paperclip-base, a: "{{ paperclip_base_uid }}", droits: "0700" }
     - { dossier: /srv/data/bouton, a: "65534", droits: "0700" }     # le bouton écrit ici
     - { dossier: /var/lib/infra-sync, a: root, droits: "0755" }     # le bouton lit ici
   loop_control:

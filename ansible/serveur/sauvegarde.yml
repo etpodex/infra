@@ -5,12 +5,14 @@
     content: |
       [Unit]
       Description=Copie les données et les secrets dans /var/backups/infra
+      After=docker.service
 
       [Service]
       Type=oneshot
       ExecStart=/usr/local/sbin/sauvegarder
-      # Réveille Hermes même si la copie a été tuée
+      # Réveille-les même si la copie a été tuée
       ExecStopPost=-/usr/bin/docker unpause hermes
+      ExecStopPost=-/usr/bin/docker unpause paperclip
       TimeoutStartSec=1h
     mode: "0644"
   notify: Relire les services systemd

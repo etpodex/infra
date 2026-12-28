@@ -20,6 +20,9 @@
     - name: Installer Docker
       ansible.builtin.import_tasks: conteneurs/installer-docker.yml
 
+    - name: Créer les secrets de Paperclip
+      ansible.builtin.import_tasks: conteneurs/secrets-paperclip.yml
+
     - name: Copier les fichiers du dépôt
       ansible.builtin.import_tasks: conteneurs/copier-les-fichiers.yml
 

@@ -87,14 +87,15 @@ Six petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 **Rôle global** : garder les 20 dernières copies des données et des secrets, plus la première de chacun des 7 derniers jours. **Quand** : chaque nuit à 3 h, et avant chaque nouvelle tâche de Claude. **Lancé par** : root, via `sauvegarde.service`.
 
-@@ scripts/sauvegarder.sh 1 40
+@@ scripts/sauvegarder.sh 1 56
 
 - `rsync --link-dest` compare avec la copie précédente. Un fichier identique n'est pas recopié : les deux copies pointent vers le même contenu sur le disque (un **lien physique**). Ces copies prennent donc à peine plus de place qu'une.
-- `docker pause` fige Hermes sans l'arrêter, le temps de la copie. `trap … EXIT` le réveille à la fin, même en cas d'erreur.
+- `docker pause` fige Hermes et Paperclip sans les arrêter, le temps de la copie. `trap … EXIT` les réveille à la fin, même en cas d'erreur.
+- `pg_dump` demande à PostgreSQL d'écrire toute la base de Paperclip dans un seul fichier, `paperclip-base.dump`. C'est une photo nette, alors que copier les fichiers d'une base en marche donnerait une photo floue, inutilisable. Si la base est en panne, le reste est copié quand même, et une ligne « ATTENTION » apparaît dans `journalctl -u sauvegarde`.
 - La copie se fait dans `.en-cours`, renommé à la fin : un dossier daté est toujours complet.
 - `${derniere:+…}` : n'ajoute l'option que si une copie précédente existe.
 - **À savoir** : même disque, donc aucune protection contre une panne ou un vol. Une copie ailleurs reste à prévoir.
-- **Remettre des données** : les commandes sont en haut du script.
+- **Remettre des données** : les commandes sont en haut du script. Pour Paperclip, elles sont dans l'ADR 0007.
 
 ## scripts/carte-tailscale.py
 

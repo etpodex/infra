@@ -26,7 +26,8 @@ infra/
 ├── stack/               services de base
 │   ├── dashboard/       le tableau de bord, avec son bouton « Synchroniser »
 │   ├── claude/          Claude sur le serveur : file de tâches, consignes, limites, fiches de méthode
-│   └── hermes/
+│   ├── hermes/
+│   └── paperclip/       le bureau des agents, sa base et le faux agent
 ├── apps/                tes applis (un dossier chacune)
 │   ├── doc/
 │   ├── taches/
@@ -52,5 +53,7 @@ infra/
 | `bouton-synchroniser` | Installer ce qui attend dans `main` | dans Homepage |
 | `tableau-de-bord` | Homepage, en deux pages : les applis, et le code | `https://<serveur>` |
 | `hermes` | L'agent (interface web) | `https://<serveur>:8443` |
+| `paperclip` | Le bureau des agents : tâches, consignes et droits de chacun | `https://<serveur>:8445` |
+| `paperclip-base` | La base de données de Paperclip | aucune |
 | `journaux` | Dozzle : les journaux des conteneurs | `https://<serveur>:10000` |
 | `filtre-docker` | Accès à Docker en lecture seule | aucune |

@@ -70,6 +70,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
 | **Tâches** | Ta todo list : cocher une ligne la confie à Claude ou à Hermes | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
 | **Claude** | Réalise les tâches cochées pour lui, en administrateur | Dans l'appli Tâches |
+| **Paperclip** | Le bureau des agents : tâches, consignes et droits de chacun | `https://vps.<ton-réseau>.ts.net:8445` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
 | **filtre-docker** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
 
@@ -92,6 +93,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, statut ADR) | À chaque pull request |
 | `.github/verifier-hermes.py` | Dit si Hermes peut fusionner la PR, ou si elle t'attend | Par `check.yml`, sauf sur les PR de Claude |
 | `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (`conteneurs/lancer.yml`) |
+| `stack/paperclip/outils/recherche.mjs` | Le faux agent « Recherche », pour apprendre Paperclip | Une fois à la main (`creer`), puis par Paperclip à chaque tâche |
 | `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (`conteneurs/lancer.yml`) |
 | `stack/hermes/config.yaml` | Configuration d'Hermes (modèle Claude, préparation multi-IA) | Copié sur le serveur puis lu au démarrage d'Hermes |
 | `stack/hermes/SOUL.md` | Les règles de travail d'Hermes | Lu par Hermes |

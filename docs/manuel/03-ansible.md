@@ -96,7 +96,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### La liste des étapes
 
-@@ ansible/installer.yml 9 49
+@@ ansible/installer.yml 9 52
 
 - **Effet** : `import_tasks` insère les tâches de chaque fichier à cet endroit, au chargement. Ansible voit donc une seule longue liste, exécutée de haut en bas.
 - `serveur/pc-toujours-allume.yml` dépend de `server_type`. `install.sh` l'a trouvé avec `systemd-detect-virt` : `homelab` sur un vrai PC, `vps` dans une machine virtuelle.
@@ -105,13 +105,13 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les redémarrages
 
-@@ ansible/installer.yml 51 53
+@@ ansible/installer.yml 54 56
 
 - **Effet** : charge `redemarrages.yml` sans rien lancer. Ces tâches attendent qu'un `notify` les appelle.
 
 ## reglages.yml
 
-@@ ansible/reglages.yml 1 29
+@@ ansible/reglages.yml 1 32
 
 - **Effet** : crée des variables en mémoire, le temps de l'exécution. Rien n'est écrit sur le serveur.
 
@@ -318,11 +318,23 @@ Sous chaque bloc de code, tu trouves :
 - **À la main** : `sudo docker network create apps`, et `sudo docker network create --internal socket`
 - **Vérifier** : `sudo docker network inspect apps` montre les conteneurs qui y sont branchés
 
+## conteneurs/secrets-paperclip.yml
+
+**Rôle global** : créer les mots de passe dont Paperclip a besoin, sans te les demander. **Quand** : à chaque passage d'Ansible, mais il n'agit que la première fois.
+
+@@ ansible/conteneurs/secrets-paperclip.yml 1 28
+
+- `openssl rand -hex 32` tire au sort 64 caractères. Tu n'as jamais à les connaître.
+- `umask 077` : le fichier naît lisible par root seulement. Le nom en `.tmp`, puis `mv` : un fichier à moitié écrit ne passe jamais pour le vrai.
+- `creates` : si `paperclip.env` existe, la tâche est sautée. **À savoir** : ne l'efface pas. La base garde l'ancien mot de passe, et Paperclip ne pourrait plus l'ouvrir.
+- `DATABASE_URL` se lit « type://compte:mot de passe@conteneur:port/base ».
+- **Vérifier** : `sudo ls -l /etc/infra/secrets/stack/paperclip.env`
+
 ## conteneurs/copier-les-fichiers.yml
 
 ### Les dossiers
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 1 19
+@@ ansible/conteneurs/copier-les-fichiers.yml 1 21
 
 - **Effet** : crée les dossiers absents et corrige le propriétaire ou les droits s'ils ont changé.
 - Lire les droits : trois chiffres pour le propriétaire, le groupe, les autres. 7 = tout, 5 = lire et entrer, 0 = rien. `0750` ferme donc le dossier aux autres utilisateurs.
@@ -333,7 +345,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Arrêter ce qui a été supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 21 36
+@@ ansible/conteneurs/copier-les-fichiers.yml 23 38
 
 - **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/taches/compose.yaml` devient `/home/ethan/infra/apps/taches/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
 - `register` garde la liste trouvée. `depth: 2` limite la recherche à `stack/<nom>/` et `apps/<nom>/`.
@@ -342,7 +354,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Copier le dépôt
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 38 44
+@@ ansible/conteneurs/copier-les-fichiers.yml 40 46
 
 - **Effet** : `rsync` compare la taille et la date de chaque fichier, envoie seulement les différences, et supprime ce qui n'est plus dans Git.
 - **Utilité** : le dépôt dans `~/infra` appartient à ton compte. `/opt/infra` est fermé aux autres par root, car il contient les secrets.
@@ -352,7 +364,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les secrets
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 46 64
+@@ ansible/conteneurs/copier-les-fichiers.yml 48 66
 
 - **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
 - `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
@@ -363,7 +375,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Retirer un secret supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 66 85
+@@ ansible/conteneurs/copier-les-fichiers.yml 68 87
 
 - **Effet** : cherche chaque `.env` dans `/opt/infra/stack/<nom>/` et `/opt/infra/apps/<nom>/`, puis l'efface si son secret n'est plus dans `/etc/infra/secrets`. Sans cela, la vieille copie resterait pour toujours, car `rsync` ne touche pas aux `.env`.
 - Le calcul inverse celui de la tâche d'avant : `/opt/infra/stack/dashboard/.env` donne le dossier `/opt/infra/stack/dashboard`, puis `/etc/infra/secrets/stack/dashboard` et enfin `…/dashboard.env`.
@@ -374,7 +386,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### L'adresse du serveur
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 87 92
+@@ ansible/conteneurs/copier-les-fichiers.yml 89 94
 
 - **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
 - **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.
@@ -383,16 +395,16 @@ Sous chaque bloc de code, tu trouves :
 
 ### Le service
 
-@@ ansible/serveur/sauvegarde.yml 1 16
+@@ ansible/serveur/sauvegarde.yml 1 18
 
 - **Effet** : crée une unité systemd qui lance le script expliqué dans [Les scripts](#c4-scriptssauvegardersh), en root.
-- `ExecStopPost` s'exécute à la fin, même si la copie a échoué ou a été tuée. Le `-` devant ignore son erreur quand Hermes n'était pas figé.
+- `ExecStopPost` s'exécute à la fin, même si la copie a échoué ou a été tuée. Le `-` devant ignore son erreur quand le conteneur n'était pas figé.
 - **À la main** : `sudo systemctl start sauvegarde`
 - **Vérifier** : `sudo ls /var/backups/infra`
 
 ### Chaque nuit
 
-@@ ansible/serveur/sauvegarde.yml 18 33
+@@ ansible/serveur/sauvegarde.yml 20 36
 
 - **Effet** : un `.timer` est le réveil de systemd. Il lance le `.service` du même nom.
 - `Persistent=true` : si le PC était sous Windows ou éteint à 3 h, la copie se fait au démarrage suivant de Debian.
@@ -400,7 +412,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Installer et démarrer
 
-@@ ansible/serveur/sauvegarde.yml 35 49
+@@ ansible/serveur/sauvegarde.yml 37 51
 
 - **Effet** : copie le script dans un dossier qui appartient à root, puis met le réveil en route.
 - **Utilité de la copie** : un programme lancé en root ne doit pas pouvoir être modifié par un compte qui ne l'est pas.
@@ -540,7 +552,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les adresses
 
-@@ ansible/acces/adresses-web.yml 8 24
+@@ ansible/acces/adresses-web.yml 8 25
 
 - **Effet** : fait de Tailscale un *reverse proxy*. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.
 
@@ -552,13 +564,13 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - Tailscale obtient et renouvelle le certificat HTTPS tout seul. Rien n'est ouvert sur Internet : seul un appareil de ton réseau Tailscale peut se connecter.
 - `--bg` enregistre le réglage : il survit à un redémarrage. `timeout 30` abandonne après 30 secondes, car la commande attendrait sans fin si HTTPS n'était pas activé dans ton compte.
 - `chemin` range deux applis sous la même adresse, comme `/sync`. Pour le navigateur, c'est alors le **même site** : l'appli Tâches réutilise ton cookie de connexion à Hermes.
-- **Ajouter une appli** : `- { appli: Notes, adresse: 8445, conteneur: 8085 }`, avec `ports: ["127.0.0.1:8085:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
-- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8445 off`.
+- **Ajouter une appli** : `- { appli: Notes, adresse: 8446, conteneur: 8085 }`, avec `ports: ["127.0.0.1:8085:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
+- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8446 off`.
 - **Vérifier** : `tailscale serve status`
 
 ### Le message d'aide
 
-@@ ansible/acces/adresses-web.yml 26 31
+@@ ansible/acces/adresses-web.yml 27 32
 
 - **Effet** : affiche un conseil dans le journal si au moins une adresse a échoué. `rc` est le code de retour de chaque commande, et `rejectattr` écarte celles qui valent 0.
 - **À savoir** : la tâche d'avant ne s'arrête jamais en erreur (`failed_when: false`). Tes conteneurs tournent donc même si une adresse manque.
