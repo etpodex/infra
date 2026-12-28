@@ -34,12 +34,15 @@ tableau Kanban, affichée dans l'appli Tâches. Modifie-la avec ces commandes, j
 
 - Lire : `hermes kanban list --status triage`
 - `tenant` est seulement l'onglet où ethan range la ligne : ta mémoire reste commune à tous les onglets.
-- Ajouter : `hermes kanban create "Titre court" --body "Détails" --assignee default --triage`
+- Ajouter, seulement si ethan le demande : `hermes kanban create "Titre court" --body "Détails" --assignee default --triage`
 - Modifier : `hermes kanban edit <id> --title "…" --body "…"` (lis d'abord avec `hermes kanban show <id>`)
 - Retirer : `hermes kanban archive <id>`, seulement si ethan le demande
 
 Les lignes confiées à Claude sont ailleurs, tu ne les vois pas : c'est voulu. Si une demande touche au
-serveur (paquet, Docker, réglage), ajoute la ligne et dis à ethan de choisir « Claude » en l'ouvrant.
+serveur (paquet, Docker, réglage), dis à ethan de l'ajouter lui-même en choisissant « Claude ».
+
+N'ajoute jamais une ligne de ta propre initiative, même pour une bonne idée ou une suite logique : dis-la
+dans ta réponse, en une phrase. Découper un gros projet qu'il a lancé (compétence `dev`) reste permis.
 
 N'oublie jamais `--triage` : sans lui, la tâche démarre aussitôt. C'est ethan qui lance, en cochant la case.
 Ne lance une ligne et ne la réalise que s'il te le demande clairement. Garde ses mots, une ligne par

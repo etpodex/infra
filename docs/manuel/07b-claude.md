@@ -17,29 +17,29 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Réglages et forme de la réponse
 
-@@ stack/claude/taches.py 1 51
+@@ stack/claude/taches.py 1 50
 
 - `REPONSE` est un **schéma JSON** : un formulaire que Claude doit remplir. Le programme sait donc toujours s'il a fini ou s'il attend une réponse, sans deviner dans le texte.
 - `verrou` : la page web et l'exécution tournent en même temps. Le verrou évite que les deux modifient la liste au même instant.
 
 ### Lire et écrire la file
 
-@@ stack/claude/taches.py 52 93
+@@ stack/claude/taches.py 51 92
 
 - Une tâche encore `running` au démarrage a été coupée net : elle attend que tu la relances, car la refaire toute seule pourrait répéter une action.
 
 ### Ce que l'appli peut demander
 
-@@ stack/claude/taches.py 94 166
+@@ stack/claude/taches.py 93 165
 
-- `tenant` : l'onglet de la ligne dans l'appli, vide pour « Principale ». Les idées proposées par Claude arrivent dans l'onglet de la tâche qui les a fait naître.
+- `tenant` : l'onglet de la ligne dans l'appli, vide pour « Principale ». Toi seul ajoutes des lignes : la réponse de Claude n'a aucun champ pour en créer.
 - `nommer_onglet` garde le nom affiché de chaque onglet dans `onglets.json`, pour que tous tes appareils voient le même.
 - `PASSAGES` est la liste des changements permis. Tout le reste est refusé : on ne peut pas modifier le texte d'une tâche déjà partie.
 - `SIGTERM` demande poliment l'arrêt, `SIGKILL` l'impose 15 secondes après. Une commande déjà lancée avec `sudo` va jusqu'au bout.
 
 ### Lancer Claude
 
-@@ stack/claude/taches.py 167 205
+@@ stack/claude/taches.py 166 204
 
 - `-p` : Claude reçoit une demande, travaille, répond et s'arrête, sans fenêtre.
 - `--permission-mode auto` : un second modèle juge chaque action. `--permission-prompts none` : ce qui demanderait ton accord est refusé, au lieu d'attendre pour toujours.
@@ -47,7 +47,7 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Une tâche, puis la suivante
 
-@@ stack/claude/taches.py 206 282
+@@ stack/claude/taches.py 205 278
 
 - Limite de l'abonnement atteinte : la tâche reprend sa place, et un nouvel essai a lieu toutes les 15 minutes.
 - Un message envoyé pendant qu'il travaille est lu dès qu'il a fini : la tâche reprend toute seule.
@@ -56,7 +56,7 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 ### Le serveur web
 
-@@ stack/claude/taches.py 283 364
+@@ stack/claude/taches.py 279 360
 
 - `127.0.0.1` : invisible du Wi-Fi et des conteneurs. Seul `tailscale serve` y accède.
 - `Tailscale-User-Login` : Tailscale ajoute ton nom à chaque demande. Sans lui, refus.
