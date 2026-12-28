@@ -21,7 +21,7 @@ services:
 
   # Page d'accueil qui liste toutes les applis grâce à leurs labels "homepage.*"
   tableau-de-bord:
-    image: ghcr.io/gethomepage/homepage:v1.4.0          # [À VÉRIFIER] dernière version
+    image: ghcr.io/gethomepage/homepage:v2.11.0         # version vérifiée le 28/12/2026
     container_name: tableau-de-bord
     restart: unless-stopped
     depends_on: [filtre-docker]
