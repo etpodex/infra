@@ -61,7 +61,7 @@
   loop: "{{ secrets.files }}"
   loop_control:
     label: "{{ item.path }}"
-  when: dossier is directory   # ignorer le secret d'une appli supprimée
+  when: (dossier ~ "/compose.yaml") is file   # seulement un service ou une appli à lancer
 
 - name: Lister les .env déjà donnés aux services
   ansible.builtin.find:
