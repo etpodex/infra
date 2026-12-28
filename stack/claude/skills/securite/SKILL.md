@@ -27,7 +27,7 @@ Le but : si une pièce est piratée, le reste tient.
 ## 3. Vérifier
 
 - `sudo ss -tlnp` : aucun nouveau port sur `0.0.0.0` ou `[::]`.
-- `docker inspect <nom>` : ni `Privileged`, ni `docker.sock`, ni dossier système monté.
+- `sudo docker inspect <nom>` : ni `Privileged`, ni `docker.sock`, ni dossier système monté.
 - Essaie l'accès interdit et constate le refus. Une protection non essayée n'est pas une protection.
 - `git diff` : ni secret, ni adresse IP publique, ni donnée personnelle.
 

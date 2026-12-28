@@ -95,5 +95,5 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 - En haut, entre les deux `---`, la `description` décide **quand** la fiche s'ouvre. Le reste dit **comment** travailler.
 - **Compléter une fiche** : écris une ligne pour Claude dans l'appli Tâches, par exemple « Ajoute à la fiche securite : toujours vérifier la date de la dernière version d'une image ». Il ouvre une PR, et la règle s'applique après ton clic sur « Installer ».
-- **À la main** : la section « Ajouts d'ethan », en bas de chaque fiche, est faite pour toi.
+- **À la main** : la section « Ajouts d'ethan », en bas de chaque fiche, est faite pour toi. Modifie-la dans le dépôt (`stack/claude/skills/`), pas sur le serveur : le prochain clic effacerait ton ajout.
 - Elles sont publiques, comme tout le dépôt : n'y mets ni secret ni donnée personnelle.
