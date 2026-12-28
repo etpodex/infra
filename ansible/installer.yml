@@ -29,6 +29,9 @@
     - name: Régler Hermes
       ansible.builtin.import_tasks: hermes/configurer.yml
 
+    - name: Préparer la carte Tailscale du tableau de bord
+      ansible.builtin.import_tasks: serveur/carte-tailscale.yml
+
     - name: Lancer les conteneurs
       ansible.builtin.import_tasks: conteneurs/lancer.yml
 
