@@ -385,7 +385,7 @@ Sous chaque bloc de code, tu trouves :
 
 @@ ansible/serveur/sauvegarde.yml 1 16
 
-- **Effet** : crée une unité systemd qui lance le script expliqué dans [Les scripts](#c3-scriptssauvegardersh), en root.
+- **Effet** : crée une unité systemd qui lance le script expliqué dans [Les scripts](#c4-scriptssauvegardersh), en root.
 - `ExecStopPost` s'exécute à la fin, même si la copie a échoué ou a été tuée. Le `-` devant ignore son erreur quand Hermes n'était pas figé.
 - **À la main** : `sudo systemctl start sauvegarde`
 - **Vérifier** : `sudo ls /var/backups/infra`
@@ -413,7 +413,7 @@ Sous chaque bloc de code, tu trouves :
 
 @@ ansible/serveur/carte-tailscale.yml 1 36
 
-- **Effet** : copie le script expliqué dans [Les scripts](#c3-scriptscarte-tailscalepy), puis crée le service qui le lance.
+- **Effet** : copie le script expliqué dans [Les scripts](#c4-scriptscarte-tailscalepy), puis crée le service qui le lance.
 - `DynamicUser=yes` : systemd invente un utilisateur pour la durée du lancement, puis l'oublie. Il n'a aucun droit sur le reste du serveur.
 - `StateDirectory=carte-tailscale` : le seul dossier où il peut écrire, `/var/lib/carte-tailscale`. Systemd le crée et le garde d'une fois sur l'autre.
 - `ProtectSystem=strict` et `ProtectHome=yes` : tout le reste du disque est en lecture seule, et les dossiers personnels sont cachés.
@@ -628,7 +628,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 @@ ansible/serveur/claude.yml 43 60
 
-- **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#c6-claude-sur-le-serveur). Ils appartiennent à root.
+- **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#c7-claude-sur-le-serveur). Ils appartiennent à root.
 
 @@ ansible/serveur/claude.yml 62 67
 
