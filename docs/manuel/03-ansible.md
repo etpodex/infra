@@ -358,9 +358,20 @@ Sous chaque bloc de code, tu trouves :
 - Le conteneur ne reçoit ces valeurs, en variables d'environnement, que si son `compose.yaml` contient `env_file: [{ path: .env, required: false }]`.
 - **Vérifier** : `sudo ls -l /opt/infra/stack/hermes/.env` montre les droits sans afficher le contenu
 
+### Retirer un secret supprimé
+
+@@ ansible/conteneurs/copier-les-fichiers.yml 66 85
+
+- **Effet** : cherche chaque `.env` dans `/opt/infra/stack/<nom>/` et `/opt/infra/apps/<nom>/`, puis l'efface si son secret n'est plus dans `/etc/infra/secrets`. Sans cela, la vieille copie resterait pour toujours, car `rsync` ne touche pas aux `.env`.
+- Le calcul inverse celui de la tâche d'avant : `/opt/infra/stack/dashboard/.env` donne le dossier `/opt/infra/stack/dashboard`, puis `/etc/infra/secrets/stack/dashboard` et enfin `…/dashboard.env`.
+- `is not file` est vrai quand ce fichier n'existe pas : seul ce `.env`-là est effacé.
+- **À savoir** : au lancement des conteneurs, Compose voit que la configuration a changé et recrée le conteneur, qui perd ces variables. Un `.env` posé à la main dans `/opt/infra`, sans secret dans `/etc/infra/secrets`, est effacé aussi.
+- **À la main** : `sudo rm /opt/infra/stack/dashboard/.env`
+- **Vérifier** : `sudo ls -a /opt/infra/stack/dashboard` ne montre plus de `.env`
+
 ### L'adresse du serveur
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 66 71
+@@ ansible/conteneurs/copier-les-fichiers.yml 87 92
 
 - **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
 - **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.
