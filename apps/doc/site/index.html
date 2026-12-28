@@ -3974,7 +3974,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c7-cb11-13"><a href="#c7-cb11-13" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-check-decagram-outline</span></span>
 <span id="c7-cb11-14"><a href="#c7-cb11-14" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les vérifications de chaque PR</span></span></code></pre></div>
 <p><code>custom.css</code> : le style « néon », chargé par ton navigateur en plus de celui de Homepage. Chaque règle choisit des éléments de la page (avant l'accolade), puis leur donne une apparence.</p>
-<p><em>stack/dashboard/homepage/custom.css, lignes 1 à 101</em></p>
+<p><em>stack/dashboard/homepage/custom.css, lignes 1 à 102</em></p>
 <pre><code>/* custom.css : le style « néon » du tableau de bord (Homepage).
    Quand : chargé par le navigateur à chaque ouverture de la page. Homepage le lit dans ce dossier.
    Palette : cyan et violet sur bleu nuit. Contraste sur une carte (WCAG AA demande 4,5 pour 1) :
@@ -4065,10 +4065,11 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 #information-widgets { color: var(--texte); }
 #information-widgets .widget-inner-icon { color: var(--cyan); }
 
-/* Clavier : l&#39;élément choisi est toujours entouré d&#39;un trait bien visible. */
+/* Clavier : l&#39;élément choisi est toujours entouré d&#39;un trait bien visible.
+   Dessiné à l&#39;intérieur, car Homepage coupe ce qui dépasse des cartes. */
 a:focus-visible, button:focus-visible {
   outline: 3px solid var(--cyan) !important;
-  outline-offset: 2px;
+  outline-offset: -3px;
   border-radius: 0.5rem;
 }
 

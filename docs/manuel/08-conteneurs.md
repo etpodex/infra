@@ -88,7 +88,7 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 `custom.css` : le style « néon », chargé par ton navigateur en plus de celui de Homepage. Chaque règle choisit des éléments de la page (avant l'accolade), puis leur donne une apparence.
 
-@@ stack/dashboard/homepage/custom.css 1 101
+@@ stack/dashboard/homepage/custom.css 1 102
 
 - `:root` définit les couleurs une seule fois, sous un nom (`--cyan`). Les règles suivantes les reprennent avec `var(--cyan)`.
 - `!important` est nécessaire pour passer devant les couleurs prévues par Homepage.
