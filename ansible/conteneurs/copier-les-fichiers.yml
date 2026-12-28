@@ -63,6 +63,27 @@
     label: "{{ item.path }}"
   when: dossier is directory   # ignorer le secret d'une appli supprimée
 
+- name: Lister les .env déjà donnés aux services
+  ansible.builtin.find:
+    paths: [/opt/infra/stack, /opt/infra/apps]
+    patterns: .env
+    hidden: true   # find ignore sinon les noms qui commencent par un point
+    recurse: true
+    depth: 2
+  register: env_donnes
+
+# Exemple : /opt/infra/stack/dashboard/.env est effacé si /etc/infra/secrets/stack/dashboard.env n'existe plus
+- name: Retirer le .env d'un service dont le secret a été supprimé
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  vars:
+    secret: "{{ item.path | dirname | replace('/opt/infra', '/etc/infra/secrets') }}.env"
+  loop: "{{ env_donnes.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  when: secret is not file
+
 - name: Écrire l'adresse du serveur, utilisée par les compose.yaml
   ansible.builtin.copy:
     dest: /opt/infra/common.env
