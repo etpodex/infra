@@ -1,10 +1,13 @@
 /* Apparence de la carte « Synchroniser ». Quand : chargé par index.html à chaque ouverture.
-   Couleurs du tableau de bord (Homepage, thème sombre "slate"). Textes : contraste d'au moins 4,5. */
+   Style « néon » du tableau de bord : mêmes couleurs que homepage/custom.css (cyan et violet sur
+   bleu nuit). Contraste sur la carte (WCAG AA demande 4,5 pour 1) : texte 15,6, détail 9,2,
+   lien 9,9, vert 11,7, orange 10,6, jamais sous 8 sur un halo. Bouton : 10,9 sur cyan, 7,3 sur violet. */
 :root {
-  --trait: #475569;
-  --texte: #f1f5f9; --doux: #b6c2d2; --lien: #93c5fd;
-  --bouton: #2563eb; --survol: #1d4ed8;
-  --ok: #6ee7b7; --nouveau: #93c5fd; --alerte: #fdba74;
+  --nuit: #060a18;
+  --trait: rgba(34, 211, 238, 0.28);
+  --texte: #e6f1ff; --doux: #a9bbd8; --lien: #22d3ee;
+  --bouton: #22d3ee; --survol: #a78bfa;
+  --ok: #6ee7b7; --nouveau: #22d3ee; --alerte: #fdba74;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -14,7 +17,8 @@ main { padding: .5rem; }
 p { margin: 0; }
 a { color: var(--lien); text-underline-offset: 3px; }
 code { font: .875em/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; border-radius: 4px; }
+/* Trait de focus clair : un trait cyan se confondrait avec le bouton cyan */
+:focus-visible { outline: 3px solid var(--texte); outline-offset: 2px; border-radius: 4px; }
 
 /* L'état : une icône, un titre, un détail, puis l'action */
 #panneau { display: grid; grid-template-columns: 2rem 1fr; gap: .625rem .75rem;
@@ -23,7 +27,8 @@ code { font: .875em/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 #detail { font-size: 13px; color: var(--doux); }
 #etat { outline: 0; min-width: 0; }
 #commande, #barre, #lancer { grid-column: 1 / -1; }
-#commande { padding: .5rem .75rem; border-radius: 8px; background: #0f172a; user-select: all; }
+#commande { padding: .5rem .75rem; border: 1px solid var(--trait); border-radius: 8px;
+  background: var(--nuit); user-select: all; }
 
 svg { fill: none; stroke: var(--doux); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 svg circle { fill: currentColor; fill-opacity: .14; stroke: none; }
@@ -34,9 +39,16 @@ svg path { display: none; }
 [data-genre=ok] .ok, [data-genre=nouveau] .nouveau,
 [data-genre=alerte] .alerte, [data-genre=attente] .attente { display: inline; }
 
-button { min-height: 40px; padding: 0 1.25rem; border: 0; border-radius: 8px;
-  font: inherit; font-weight: 600; color: #fff; background: var(--bouton); cursor: pointer; }
-button:hover { background: var(--survol); }
+/* Bouton lumineux : texte bleu nuit sur cyan, halo cyan et violet comme les cartes au survol */
+button { min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 8px;
+  font: inherit; font-weight: 700; letter-spacing: .03em; color: var(--nuit);
+  background: var(--bouton); cursor: pointer;
+  box-shadow: 0 0 12px rgba(34, 211, 238, .45), 0 0 28px rgba(167, 139, 250, .25); }
+button:hover { background: var(--survol);
+  box-shadow: 0 0 16px rgba(167, 139, 250, .55), 0 0 32px rgba(34, 211, 238, .25); }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color .2s, box-shadow .2s; }
+}
 
 /* Barre qui défile : on sait que ça travaille, pas combien il reste */
 #barre { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--trait) 35%, var(--nouveau) 50%, var(--trait) 65%) 0 0 / 300% 100%; }
