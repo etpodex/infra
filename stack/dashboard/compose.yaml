@@ -56,7 +56,8 @@ services:
       homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:10000
       homepage.description: Logs en direct des conteneurs
 
-  # Le bouton « Synchroniser », affiché dans une carte de Homepage. Son code est dans bouton/.
+  # Le bouton « Synchroniser », sur une ligne en haut à droite du tableau de bord. Son code est
+  # dans bouton/, sa place dans homepage/custom.css.
   # Un conteneur à part, car Homepage ne sait pas lancer d'action. Celui-ci ne sait que
   # « sonner » : il écrit un fichier, et c'est systemd, sur le serveur, qui lance la
   # synchronisation. Il n'a ni Docker, ni root, ni secret.
@@ -79,14 +80,13 @@ services:
     # Pas de "networks" : Docker lui donne un réseau à lui, séparé des trois autres conteneurs
     labels:
       homepage.group: Mises à jour     # affiché sur les deux pages (voir homepage/settings.yaml)
-      homepage.name: Synchroniser
+      homepage.name: Synchroniser       # homepage/custom.css le retrouve par ce nom
       homepage.icon: mdi-sync
       homepage.description: Installer les changements de GitHub
-      # Affiche le bouton directement dans la carte
+      # Affiche le bouton directement dans la carte. Sa hauteur : homepage/custom.css et page.js.
       homepage.widget.type: iframe
       homepage.widget.name: synchroniser
       homepage.widget.src: https://${SERVER_FQDN:-vps.example.ts.net}/sync/
-      homepage.widget.classes: h-60 sm:h-60 md:h-60 lg:h-60 xl:h-60 2xl:h-72
 
 networks:
   socket: { external: true }
