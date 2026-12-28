@@ -95,17 +95,26 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 **Rôle global** : la doc que tu es en train de lire. **Quand** : lancée par Ansible, comme toutes les applis.
 
-@@ apps/doc/compose.yaml 1 28
+@@ apps/doc/compose.yaml 1 30
 
-- `busybox` est une image minuscule qui contient un petit serveur web. La page est un simple fichier, donc rien de plus n'est nécessaire.
+- `nginx` est un serveur web : il envoie au navigateur les fichiers de `site/`. L'étiquette `alpine-slim` désigne sa version la plus légère.
+- `tmpfs: [/tmp]` : un dossier gardé en mémoire vive. Le reste du conteneur est en lecture seule.
 - `127.0.0.1:8081:8080` se lit « adresse du serveur, port du serveur, port du conteneur ». C'est `tailscale serve` qui la publie ensuite en HTTPS sur le port 8444.
 - La page est fabriquée par `docs/manuel/construire.py`, à partir des fichiers `.md` voisins.
+
+`apps/doc/nginx.conf` (et sa copie pour Tâches) règle ce serveur web. **Quand** : lu au démarrage du conteneur.
+
+@@ apps/doc/nginx.conf 1 23
+
+- Un navigateur garde une copie des fichiers, son **cache**, pour aller plus vite. Sans consigne, il décide seul combien de temps : ton téléphone peut alors mélanger une page récente et un ancien programme.
+- `Cache-Control: no-cache` ne veut pas dire « ne garde rien », mais « demande-moi d'abord si ça a changé ». Si non, nginx répond `304` et rien n'est retéléchargé.
+- **Vérifier** : `curl -sI http://127.0.0.1:8081/ | grep -i cache` affiche `Cache-Control: no-cache`.
 
 ## apps/taches/
 
 **Rôle global** : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. **Quand** : le conteneur est lancé par Ansible ; les fichiers de `site/` sont exécutés par le navigateur du téléphone à chaque ouverture.
 
-@@ apps/taches/compose.yaml 1 31
+@@ apps/taches/compose.yaml 1 33
 
 - Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle à aucune IA : c'est ton navigateur qui le fait.
 
