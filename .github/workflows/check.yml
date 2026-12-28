@@ -4,6 +4,7 @@ name: check
 
 on:
   pull_request:
+    branches: [main]   # sinon une PR vers une autre branche donnerait un faux vert
     # "edited" : relancer si seule la description change (elle contient le statut ADR)
     types: [opened, synchronize, reopened, edited]
 
@@ -11,6 +12,28 @@ permissions:
   contents: read
 
 jobs:
+  # Hermes peut-il fusionner cette PR lui-même ? Rouge : elle attend ethan (ADR 0004).
+  accord-ethan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tout l'historique, pour comparer avec main
+
+      # Sauté seulement pour une PR d'etpodex, touchée en dernier par lui, sur une branche claude/ :
+      # Hermes ne peut pas pousser sur ces branches (README.md). Ailleurs, il pourrait ajouter un commit.
+      - name: Zones réservées et droits des applis
+        if: >-
+          github.event.pull_request.user.login != 'etpodex' || github.actor != 'etpodex'
+          || !startsWith(github.head_ref, 'claude/')
+        run: |
+          # GitHub teste la fusion de la PR avec main : HEAD^1 est main, HEAD le résultat.
+          # On lance la version de main : une PR ne peut pas modifier le contrôle qui la juge.
+          git show HEAD^1:.github/verifier-hermes.py > "$RUNNER_TEMP/verifier-hermes.py"
+          python3 "$RUNNER_TEMP/verifier-hermes.py"
+
+  # La PR est-elle correcte ? S'applique à tout le monde.
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -19,22 +42,7 @@ jobs:
         with:
           fetch-depth: 0   # tout l'historique, pour comparer avec main
 
-      # 1. Zones réservées : seul ton compte peut modifier le pipeline, Ansible, les secrets,
-      #    les services du socle et les règles données aux agents
-      - name: Zones réservées
-        if: github.event.pull_request.user.login != 'etpodex'
-        run: |
-          # GitHub teste la fusion de la PR avec main : HEAD^1 est main, HEAD le résultat.
-          # --no-renames : un fichier déplacé hors d'une zone reste visible sous son ancien nom.
-          # quotePath=off : sinon un nom accentué commence par un guillemet et échappe au motif.
-          interdits=$(git -c core.quotePath=off diff --no-renames --name-only HEAD^1 HEAD | grep -E '^(\.github/|ansible/|secrets/|scripts/|stack/|tailscale/|install\.sh|\.sops\.yaml|AGENTS\.md|CLAUDE\.md)' || true)
-          if [ -n "$interdits" ]; then
-            echo "::error::Cette PR modifie des fichiers réservés à etpodex :"
-            echo "$interdits"
-            exit 1
-          fi
-
-      # 2. Impact sur l'architecture : un statut dans la description (voir AGENTS.md)
+      # 1. Impact sur l'architecture : un statut dans la description (voir AGENTS.md)
       - name: Statut ADR
         env:
           DESCRIPTION: ${{ github.event.pull_request.body }}
@@ -59,7 +67,7 @@ jobs:
             exit 1
           fi
 
-      # 3. Les secrets restent sur le serveur (ADR 0002) : aucun fichier .env dans Git
+      # 2. Les secrets restent sur le serveur (ADR 0002) : aucun fichier .env dans Git
       - name: Aucun fichier de secrets
         run: |
           if git ls-files | grep -E '\.env$'; then
@@ -67,21 +75,21 @@ jobs:
             exit 1
           fi
 
-      # 4. Aucun mot de passe ou jeton en clair ailleurs dans le dépôt
+      # 3. Aucun mot de passe ou jeton en clair ailleurs dans le dépôt
       - name: Recherche de secrets en clair (gitleaks)
         run: |
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.2 \
             detect --source /repo --no-banner --redact
 
-      # 5. Scripts shell (install.sh, scripts/) : erreurs classiques de bash
+      # 4. Scripts shell (install.sh, scripts/) : erreurs classiques de bash
       - name: shellcheck
         run: shellcheck install.sh scripts/*.sh
 
-      # 6. Syntaxe des fichiers YAML
+      # 5. Syntaxe des fichiers YAML
       - name: yamllint
         run: pipx run yamllint .
 
-      # 7. Bonnes pratiques Ansible
+      # 6. Bonnes pratiques Ansible
       - name: ansible-lint
         run: |
           pipx install ansible-core
@@ -89,7 +97,7 @@ jobs:
           ansible-galaxy collection install -r ansible/modules.yml
           cd ansible && ansible-lint installer.yml
 
-      # 8. Chaque compose.yaml doit être valide
+      # 7. Chaque compose.yaml doit être valide
       - name: docker compose config
         env:
           SERVER_FQDN: vps.exemple.ts.net

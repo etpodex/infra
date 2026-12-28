@@ -11,6 +11,7 @@ infra/
 ├── AGENTS.md            règles communes à tous les agents
 ├── CLAUDE.md            les mêmes, plus celles propres à Claude
 ├── .github/pull_request_template.md
+├── .github/verifier-hermes.py  ce qu'Hermes peut fusionner
 ├── .github/workflows/   vérifications
 │   └── check.yml
 ├── ansible/             configuration du serveur

@@ -11,7 +11,7 @@ de défaire dans six mois une décision dont on a oublié la raison.
 | [0001](0001-gitops-pull.md) | Le serveur vient chercher ses changements sur GitHub, quand ethan clique | Approuvé |
 | [0002](0002-secrets-hors-git.md) | Les secrets restent sur le serveur, hors de Git | Approuvé |
 | [0003](0003-acces-tailscale.md) | Aucun accès public : tout passe par Tailscale | Approuvé |
-| [0004](0004-hermes-sans-docker.md) | Hermes propose, il ne déploie pas | Approuvé |
+| [0004](0004-hermes-sans-docker.md) | Hermes propose, il ne déploie pas | Proposé (modification) |
 | [0005](0005-regles-des-agents.md) | Mêmes règles pour tous les agents | Approuvé |
 | [0006](0006-claude-sur-le-serveur.md) | Claude administre le serveur, quand ethan coche | Approuvé |
 

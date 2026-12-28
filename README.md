@@ -54,8 +54,8 @@ Où sont les choses sur le serveur : secrets et réponses dans `/etc/infra/` (ro
 
 **Sécurité de ce mode** : rien n'est ouvert sur Internet (sauf SSH si tu choisis de le
 garder), aucun secret dans GitHub. Ton clic applique tout ce qui est dans `main` :
-active la **protection de branche** sur `main` (*Settings > Branches* : PR obligatoire,
-1 approbation) pour que le compte robot d'Hermes ne puisse jamais y pousser directement.
+la **protection de `main`** (voir « Compte robot GitHub ») empêche le compte d'Hermes d'y pousser
+directement, ou de fusionner ce qui touche au système.
 
 Document de conception complet : *Architecture du serveur d'agents IA autonomes* (Claude Docs).
 
@@ -89,7 +89,8 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `ansible/reglages.yml` | **Les réglages** que tu peux changer | À chaque exécution d'Ansible |
 | `docs/serveur-maison.md` | Guide : réinstaller un ancien PC en serveur | Avant `install.sh`, sur un PC à la maison |
 | `stack/dashboard/bouton/` | Le bouton « Synchroniser » du tableau de bord | En permanence |
-| `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, zones réservées, statut ADR) | À chaque pull request |
+| `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, statut ADR) | À chaque pull request |
+| `.github/verifier-hermes.py` | Dit si Hermes peut fusionner la PR, ou si elle t'attend | Par `check.yml`, sauf sur les PR de Claude |
 | `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (`conteneurs/lancer.yml`) |
 | `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (`conteneurs/lancer.yml`) |
 | `stack/hermes/config.yaml` | Configuration d'Hermes (modèle Claude, préparation multi-IA) | Copié sur le serveur puis lu au démarrage d'Hermes |
@@ -100,12 +101,25 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 
 ## Compte robot GitHub pour Hermes (facultatif)
 
-Pour que les actions d'Hermes soient tracées à part, et qu'il ne puisse pas déployer :
+Pour qu'Hermes ouvre des PR, et fusionne les applis et la doc après ton oui
+([ADR 0004](docs/adr/0004-hermes-sans-docker.md)). L'ordre compte : la protection d'abord.
 
-1. Créer un second compte GitHub (ex. `etpodex-hermes`), l'inviter en **collaborateur** (droit *Write*) sur ce dépôt.
-2. Avec ce compte : *Settings > Developer settings > Personal access tokens (classic)*, cocher **uniquement `repo`**
+1. **Protéger `main`** : *Settings > Rules > Rulesets > New branch ruleset*, état *Active*, cible *Default branch*.
+   - *Bypass list* : *Repository admin*, avec *For pull requests only*. Toi seul pourras passer outre.
+   - *Restrict deletions* et *Block force pushes*.
+   - *Require a pull request before merging*, avec 0 approbation.
+   - *Require status checks to pass* : `check` et `accord-ethan`, source *GitHub Actions*, avec
+     *Require branches to be up to date before merging*.
+2. **Protéger les branches de Claude** : un second ruleset, cible `claude/**`, même *Bypass list* mais avec
+   *Always allow*, et *Restrict creations*, *Restrict updates*, *Restrict deletions*. Hermes ne pourra rien
+   ajouter à une PR de Claude.
+3. Créer un second compte GitHub (ex. `etpodex-hermes`), l'inviter en **collaborateur** (droit *Write*) sur ce dépôt.
+4. Avec ce compte : *Settings > Developer settings > Personal access tokens (classic)*, cocher **uniquement `repo`**
    (surtout pas `workflow` : sans lui, GitHub refuse toute modification de `.github/workflows/`).
-3. Donner le jeton au serveur : `sudo ./install.sh`.
+5. Donner le jeton au serveur : `sudo ./install.sh`.
+
+**`accord-ethan` rouge sur une PR d'Hermes** : elle touche au système. Lis-la, puis fusionne-la toi-même sur le
+site de GitHub, en cochant la case qui permet de passer outre. Vérifie que `check`, lui, est vert.
 
 ---
 
@@ -114,7 +128,8 @@ Pour que les actions d'Hermes soient tracées à part, et qu'il ne puisse pas d�
 1. Tu demandes à Hermes (Telegram) : « installe-moi un Vaultwarden ».
 2. Hermes crée `apps/vaultwarden/compose.yaml` sur une branche et ouvre une PR.
 3. `check.yml` vérifie la PR.
-4. Tu relis, tu fusionnes : tu cliques sur « Synchroniser », l'appli apparaît dans Homepage.
+4. Hermes te donne le lien. Tu lui dis oui, il fusionne.
+5. Tu cliques sur « Synchroniser » : l'appli apparaît dans Homepage.
 
 ## Donner des tâches depuis le téléphone
 
