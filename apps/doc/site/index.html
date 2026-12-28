@@ -4035,22 +4035,22 @@ li.service[data-name=&quot;Synchroniser&quot;] .service-title { display: none; }
 li.service[data-name=&quot;Synchroniser&quot;] iframe { height: 3rem; }
 .services-list:has(&gt; li.service[data-name=&quot;Synchroniser&quot;]) { grid-template-columns: 1fr; }
 
-/* Écran large : en haut à droite, sur la ligne des indicateurs CPU, mémoire et disque.
+/* Écran large : en haut à droite, sur sa propre ligne, au-dessus des indicateurs et de l&#39;heure.
    Plus étroit (téléphone), il reste en haut de la page, sur toute la largeur. */
 @media (min-width: 1024px) {
   #layout-groups &gt; .services-group:has(li.service[data-name=&quot;Synchroniser&quot;]) {
-    position: absolute; top: 1.25rem; right: 2.25rem; z-index: 30;
-    width: 30rem; flex: none; padding: 0;
+    position: absolute; top: 1rem; right: 2.25rem; z-index: 30;
+    width: 36rem; flex: none; padding: 0;
   }
-  /* Un peu d&#39;air sous la ligne, pour qu&#39;elle ne touche pas les onglets Applis / Code */
-  body:has(li.service[data-name=&quot;Synchroniser&quot;]) #tabs { margin-top: 2rem; }
-  /* Fond opaque : la liste dépliée passe par-dessus les cartes du dessous */
+  /* La place de cette ligne : sans elle, le bouton couvrirait la date et l&#39;heure */
+  body:has(li.service[data-name=&quot;Synchroniser&quot;]) #information-widgets { margin-top: 5.75rem; }
+  /* Fond opaque : la liste dépliée passe par-dessus ce qui est dessous */
   li.service[data-name=&quot;Synchroniser&quot;] &gt; div { margin: 0; background: #283244; }
 }</code></pre>
 <ul>
 <li><code>li.service[data-name="Synchroniser"]</code> : la carte, retrouvée par son nom (<code>homepage.name</code>). Renommer la carte casserait ces règles.</li>
 <li><code>:has(...)</code> : « le groupe qui contient cette carte ». Homepage ne donne pas de nom aux groupes.</li>
-<li><code>@media (min-width: 1024px)</code> : seulement sur un écran large. Plus étroit, la place manque à côté des indicateurs.</li>
+<li><code>@media (min-width: 1024px)</code> : seulement sur un écran large. Le bouton y a sa propre ligne, au-dessus des indicateurs et de l'heure (<code>margin-top</code> lui réserve la place).</li>
 <li><code>position: absolute</code> : la ligne sort du flux de la page. Elle passe par-dessus ce qui est dessous, d'où le fond opaque pour la liste dépliée.</li>
 </ul>
 <h2 id="c7-appsmodeleyaml">apps/modele.yaml</h2>

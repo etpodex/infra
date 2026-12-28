@@ -8,15 +8,15 @@ li.service[data-name="Synchroniser"] .service-title { display: none; }
 li.service[data-name="Synchroniser"] iframe { height: 3rem; }
 .services-list:has(> li.service[data-name="Synchroniser"]) { grid-template-columns: 1fr; }
 
-/* Écran large : en haut à droite, sur la ligne des indicateurs CPU, mémoire et disque.
+/* Écran large : en haut à droite, sur sa propre ligne, au-dessus des indicateurs et de l'heure.
    Plus étroit (téléphone), il reste en haut de la page, sur toute la largeur. */
 @media (min-width: 1024px) {
   #layout-groups > .services-group:has(li.service[data-name="Synchroniser"]) {
-    position: absolute; top: 1.25rem; right: 2.25rem; z-index: 30;
-    width: 30rem; flex: none; padding: 0;
+    position: absolute; top: 1rem; right: 2.25rem; z-index: 30;
+    width: 36rem; flex: none; padding: 0;
   }
-  /* Un peu d'air sous la ligne, pour qu'elle ne touche pas les onglets Applis / Code */
-  body:has(li.service[data-name="Synchroniser"]) #tabs { margin-top: 2rem; }
-  /* Fond opaque : la liste dépliée passe par-dessus les cartes du dessous */
+  /* La place de cette ligne : sans elle, le bouton couvrirait la date et l'heure */
+  body:has(li.service[data-name="Synchroniser"]) #information-widgets { margin-top: 5.75rem; }
+  /* Fond opaque : la liste dépliée passe par-dessus ce qui est dessous */
   li.service[data-name="Synchroniser"] > div { margin: 0; background: #283244; }
 }

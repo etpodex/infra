@@ -88,7 +88,7 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 - `li.service[data-name="Synchroniser"]` : la carte, retrouvée par son nom (`homepage.name`). Renommer la carte casserait ces règles.
 - `:has(...)` : « le groupe qui contient cette carte ». Homepage ne donne pas de nom aux groupes.
-- `@media (min-width: 1024px)` : seulement sur un écran large. Plus étroit, la place manque à côté des indicateurs.
+- `@media (min-width: 1024px)` : seulement sur un écran large. Le bouton y a sa propre ligne, au-dessus des indicateurs et de l'heure (`margin-top` lui réserve la place).
 - `position: absolute` : la ligne sort du flux de la page. Elle passe par-dessus ce qui est dessous, d'où le fond opaque pour la liste dépliée.
 
 ## apps/modele.yaml
