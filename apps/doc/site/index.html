@@ -3990,8 +3990,8 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c7-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</h2>
 <p><strong>Rôle global</strong> : le tableau de bord, en quatre conteneurs. <strong>Quand</strong> : premier projet lancé par Ansible.</p>
 <p>Chaque service porte le même nom que son conteneur (<code>container_name</code>). Sans cette ligne, Compose invente « dossier-service-numéro », par exemple <code>doc-doc-1</code>.</p>
-<h3 id="c7-lignes-1-à-20--filtre-docker">Lignes 1 à 20 : filtre-docker</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 1 à 20</em></p>
+<h3 id="c7-lignes-1-à-22--filtre-docker">Lignes 1 à 22 : filtre-docker</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 1 à 22</em></p>
 <div class="sourceCode" id="c7-cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb1-1"><a href="#c7-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tableau de bord : le filtre Docker, Homepage, Dozzle et le bouton « Synchroniser ».</span></span>
 <span id="c7-cb1-2"><a href="#c7-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Lancé par Ansible (ansible/conteneurs/lancer.yml).</span></span>
 <span id="c7-cb1-3"><a href="#c7-cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3999,27 +3999,30 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c7-cb1-5"><a href="#c7-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  # Filtre devant le socket Docker : n&#39;autorise QUE la lecture (GET).</span></span>
 <span id="c7-cb1-6"><a href="#c7-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  # Les autres services n&#39;ont jamais le vrai socket, qui équivaut à un accès root.</span></span>
 <span id="c7-cb1-7"><a href="#c7-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">filtre-docker</span><span class="kw">:</span></span>
-<span id="c7-cb1-8"><a href="#c7-cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/tecnativa/docker-socket-proxy:3.4</span><span class="co">   # [À VÉRIFIER] tag au déploiement</span></span>
-<span id="c7-cb1-9"><a href="#c7-cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> filtre-docker</span></span>
-<span id="c7-cb1-10"><a href="#c7-cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="c7-cb1-11"><a href="#c7-cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">privileged</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">            # exigé par l&#39;image pour lire le socket (cf. sa doc)</span></span>
-<span id="c7-cb1-12"><a href="#c7-cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
-<span id="c7-cb1-13"><a href="#c7-cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">CONTAINERS</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="co">             # lire la liste et les logs des conteneurs</span></span>
-<span id="c7-cb1-14"><a href="#c7-cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">NETWORKS</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="co">               # lire les réseaux</span></span>
-<span id="c7-cb1-15"><a href="#c7-cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">INFO</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
-<span id="c7-cb1-16"><a href="#c7-cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">POST</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span><span class="co">                   # aucune écriture : impossible de lancer ou arrêter un conteneur</span></span>
-<span id="c7-cb1-17"><a href="#c7-cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="c7-cb1-18"><a href="#c7-cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /var/run/docker.sock:/var/run/docker.sock:ro</span></span>
-<span id="c7-cb1-19"><a href="#c7-cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">socket</span><span class="kw">]</span><span class="co">          # réseau interne, sans accès Internet</span></span>
-<span id="c7-cb1-20"><a href="#c7-cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span></span></code></pre></div>
+<span id="c7-cb1-8"><a href="#c7-cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    # L&#39;éditeur ne publie plus de numéro de version : « 3.4 » est reconstruite chaque semaine.</span></span>
+<span id="c7-cb1-9"><a href="#c7-cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    # L&#39;empreinte (sha256) fige une image précise, vérifiée le 28/12/2026. Mise à jour : la changer.</span></span>
+<span id="c7-cb1-10"><a href="#c7-cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2</span></span>
+<span id="c7-cb1-11"><a href="#c7-cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> filtre-docker</span></span>
+<span id="c7-cb1-12"><a href="#c7-cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="c7-cb1-13"><a href="#c7-cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">privileged</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">            # exigé par l&#39;image pour lire le socket (cf. sa doc)</span></span>
+<span id="c7-cb1-14"><a href="#c7-cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="c7-cb1-15"><a href="#c7-cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">CONTAINERS</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="co">             # lire la liste et les logs des conteneurs</span></span>
+<span id="c7-cb1-16"><a href="#c7-cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">NETWORKS</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="co">               # lire les réseaux</span></span>
+<span id="c7-cb1-17"><a href="#c7-cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">INFO</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="c7-cb1-18"><a href="#c7-cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">POST</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span><span class="co">                   # aucune écriture : impossible de lancer ou arrêter un conteneur</span></span>
+<span id="c7-cb1-19"><a href="#c7-cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="c7-cb1-20"><a href="#c7-cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> /var/run/docker.sock:/var/run/docker.sock:ro</span></span>
+<span id="c7-cb1-21"><a href="#c7-cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">socket</span><span class="kw">]</span><span class="co">          # réseau interne, sans accès Internet</span></span>
+<span id="c7-cb1-22"><a href="#c7-cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span></span></code></pre></div>
 <ul>
 <li><code>/var/run/docker.sock</code> est la porte de commande de Docker. Qui la contrôle contrôle le serveur.</li>
 <li>Le proxy ouvre des familles de requêtes avec <code>1</code> et les ferme avec <code>0</code>. <code>POST: 0</code> interdit toute modification.</li>
 <li>Le <code>:ro</code> du volume ne suffit pas : il protège le <strong>fichier</strong> socket, pas les ordres qui passent dedans. C'est <code>POST: 0</code> qui protège.</li>
 <li><code>privileged: true</code> est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.</li>
+<li><code>3.4@sha256:…</code> : l'éditeur ne publie plus de numéro de version, et l'étiquette <code>3.4</code> change chaque semaine. L'<strong>empreinte</strong> (<code>sha256:…</code>, un code calculé sur le contenu de l'image) désigne une seule image : c'est elle que Docker télécharge. <strong>Mettre à jour</strong> : prends l'empreinte du moment avec <code>docker buildx imagetools inspect ghcr.io/tecnativa/docker-socket-proxy:3.4</code> (ligne <code>Digest</code>), puis remplace-la.</li>
 </ul>
-<h3 id="c7-lignes-22-à-39--tableau-de-bord-homepage">Lignes 22 à 39 : tableau-de-bord (Homepage)</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 22 à 39</em></p>
+<h3 id="c7-lignes-24-à-41--tableau-de-bord-homepage">Lignes 24 à 41 : tableau-de-bord (Homepage)</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 24 à 41</em></p>
 <div class="sourceCode" id="c7-cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb2-1"><a href="#c7-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">  # Page d&#39;accueil qui liste toutes les applis grâce à leurs labels &quot;homepage.*&quot;</span></span>
 <span id="c7-cb2-2"><a href="#c7-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tableau-de-bord</span><span class="kw">:</span></span>
 <span id="c7-cb2-3"><a href="#c7-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/gethomepage/homepage:v2.11.0</span><span class="co">         # version vérifiée le 28/12/2026</span></span>
@@ -4045,33 +4048,35 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Deux réseaux : <code>socket</code> pour lire Docker, <code>admin</code> pour être joint.</li>
 <li><code>/var/lib/carte-tailscale</code> est monté en lecture seule (<code>:ro</code>) dans <code>/app/public/tailscale</code>. Homepage sert ce qui s'y trouve à l'adresse <code>/tailscale/…</code>, et va lui-même y lire la liste des appareils (voir <code>services.yaml</code>).</li>
 </ul>
-<h3 id="c7-lignes-41-à-59--journaux-dozzle">Lignes 41 à 59 : journaux (Dozzle)</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 41 à 59</em></p>
+<h3 id="c7-lignes-43-à-62--journaux-dozzle">Lignes 43 à 62 : journaux (Dozzle)</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 43 à 62</em></p>
 <div class="sourceCode" id="c7-cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb3-1"><a href="#c7-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">  # Logs en direct de tous les conteneurs, dans le navigateur</span></span>
 <span id="c7-cb3-2"><a href="#c7-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">journaux</span><span class="kw">:</span></span>
-<span id="c7-cb3-3"><a href="#c7-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> amir20/dozzle:v8.12.0</span><span class="co">                        # [À VÉRIFIER] dernière version</span></span>
+<span id="c7-cb3-3"><a href="#c7-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> amir20/dozzle:v11.6.7</span><span class="co">                        # version vérifiée le 28/12/2026</span></span>
 <span id="c7-cb3-4"><a href="#c7-cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> journaux</span></span>
 <span id="c7-cb3-5"><a href="#c7-cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
 <span id="c7-cb3-6"><a href="#c7-cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">filtre-docker</span><span class="kw">]</span></span>
 <span id="c7-cb3-7"><a href="#c7-cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
 <span id="c7-cb3-8"><a href="#c7-cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">DOCKER_HOST</span><span class="kw">:</span><span class="at"> tcp://filtre-docker:2375</span></span>
 <span id="c7-cb3-9"><a href="#c7-cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">DOZZLE_NO_ANALYTICS</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;true&quot;</span></span>
-<span id="c7-cb3-10"><a href="#c7-cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    # Boucle locale seulement : publié par &quot;tailscale serve&quot; (port 10000)</span></span>
-<span id="c7-cb3-11"><a href="#c7-cb3-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8080:8080&quot;</span><span class="kw">]</span></span>
-<span id="c7-cb3-12"><a href="#c7-cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">socket</span><span class="kw">,</span><span class="at"> admin</span><span class="kw">]</span></span>
-<span id="c7-cb3-13"><a href="#c7-cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 128m</span></span>
-<span id="c7-cb3-14"><a href="#c7-cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="c7-cb3-15"><a href="#c7-cb3-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
-<span id="c7-cb3-16"><a href="#c7-cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Logs (Dozzle)</span></span>
-<span id="c7-cb3-17"><a href="#c7-cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> dozzle.png</span></span>
-<span id="c7-cb3-18"><a href="#c7-cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:10000</span></span>
-<span id="c7-cb3-19"><a href="#c7-cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Logs en direct des conteneurs</span></span></code></pre></div>
+<span id="c7-cb3-10"><a href="#c7-cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">DOZZLE_DISABLE_SETUP_WIZARD</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;true&quot;</span><span class="co">   # pas d&#39;assistant de réglage à chaque recréation (aucun /data gardé)</span></span>
+<span id="c7-cb3-11"><a href="#c7-cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">    # Boucle locale seulement : publié par &quot;tailscale serve&quot; (port 10000)</span></span>
+<span id="c7-cb3-12"><a href="#c7-cb3-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8080:8080&quot;</span><span class="kw">]</span></span>
+<span id="c7-cb3-13"><a href="#c7-cb3-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">socket</span><span class="kw">,</span><span class="at"> admin</span><span class="kw">]</span></span>
+<span id="c7-cb3-14"><a href="#c7-cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 128m</span></span>
+<span id="c7-cb3-15"><a href="#c7-cb3-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="c7-cb3-16"><a href="#c7-cb3-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
+<span id="c7-cb3-17"><a href="#c7-cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Logs (Dozzle)</span></span>
+<span id="c7-cb3-18"><a href="#c7-cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> dozzle.png</span></span>
+<span id="c7-cb3-19"><a href="#c7-cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:10000</span></span>
+<span id="c7-cb3-20"><a href="#c7-cb3-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Logs en direct des conteneurs</span></span></code></pre></div>
 <ul>
 <li><code>tcp://filtre-docker:2375</code> : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.</li>
+<li><code>DOZZLE_DISABLE_SETUP_WIZARD</code> : depuis la version 11, Dozzle ouvre un assistant de réglage au premier lancement. Ici, rien n'est gardé dans <code>/data</code> : il reviendrait à chaque recréation du conteneur. Le filtre refuse de toute façon les actions (arrêter, redémarrer).</li>
 <li>Les <code>labels</code> ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.</li>
 </ul>
-<h3 id="c7-lignes-61-à-95--bouton-synchroniser-et-les-réseaux">Lignes 61 à 95 : bouton-synchroniser et les réseaux</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 61 à 95</em></p>
+<h3 id="c7-lignes-64-à-98--bouton-synchroniser-et-les-réseaux">Lignes 64 à 98 : bouton-synchroniser et les réseaux</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 64 à 98</em></p>
 <div class="sourceCode" id="c7-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c7-cb4-1"><a href="#c7-cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">  # Le bouton « Synchroniser », sur une ligne en haut à droite du tableau de bord. Son code est</span></span>
 <span id="c7-cb4-2"><a href="#c7-cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">  # dans bouton/, sa place dans homepage/custom.css.</span></span>
 <span id="c7-cb4-3"><a href="#c7-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">  # Un conteneur à part, car Homepage ne sait pas lancer d&#39;action. Celui-ci ne sait que</span></span>
@@ -4851,11 +4856,11 @@ http {
 <span id="c9-cb1-19"><a href="#c9-cb1-19" aria-hidden="true" tabindex="-1"></a>Lis <span class="co">[</span><span class="ot">docs/adr/README.md</span><span class="co">](docs/adr/README.md)</span>, puis écris un seul de ces statuts dans la PR, seul</span>
 <span id="c9-cb1-20"><a href="#c9-cb1-20" aria-hidden="true" tabindex="-1"></a>sur sa ligne :</span>
 <span id="c9-cb1-21"><a href="#c9-cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a>| Statut | Quand | Ce que tu fais |</span>
-<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a>| --- | --- | --- |</span>
-<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[PAS D&#39;IMPACT ADR]`</span> | Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> | Tu avances |</span>
-<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[MISE À JOUR ADR-XXXX]`</span> | Le changement modifie ou contredit une ADR | Tu modifies l&#39;ADR dans la même PR |</span>
-<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[NOUVEL ADR-XXXX]`</span> | Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets | Tu écris l&#39;ADR dans la même PR |</span>
+<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Statut <span class="pp">|</span> Quand <span class="pp">|</span> Ce que tu fais <span class="pp">|</span></span>
+<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">|</span></span>
+<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[PAS D&#39;IMPACT ADR]`</span> <span class="pp">|</span> Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> <span class="pp">|</span> Tu avances <span class="pp">|</span></span>
+<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[MISE À JOUR ADR-XXXX]`</span> <span class="pp">|</span> Le changement modifie ou contredit une ADR <span class="pp">|</span> Tu modifies l&#39;ADR dans la même PR <span class="pp">|</span></span>
+<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[NOUVEL ADR-XXXX]`</span> <span class="pp">|</span> Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets <span class="pp">|</span> Tu écris l&#39;ADR dans la même PR <span class="pp">|</span></span>
 <span id="c9-cb1-27"><a href="#c9-cb1-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c9-cb1-28"><a href="#c9-cb1-28" aria-hidden="true" tabindex="-1"></a>Pour les deux derniers, l&#39;ADR reste au statut « Proposé » et **rien n&#39;est fusionné** avant</span>
 <span id="c9-cb1-29"><a href="#c9-cb1-29" aria-hidden="true" tabindex="-1"></a>l&#39;accord d&#39;ethan sur cette décision. Une autorisation générale de fusionner ne suffit pas.</span>

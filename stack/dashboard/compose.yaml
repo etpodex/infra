@@ -5,7 +5,9 @@ services:
   # Filtre devant le socket Docker : n'autorise QUE la lecture (GET).
   # Les autres services n'ont jamais le vrai socket, qui équivaut à un accès root.
   filtre-docker:
-    image: ghcr.io/tecnativa/docker-socket-proxy:3.4   # [À VÉRIFIER] tag au déploiement
+    # L'éditeur ne publie plus de numéro de version : « 3.4 » est reconstruite chaque semaine.
+    # L'empreinte (sha256) fige une image précise, vérifiée le 28/12/2026. Mise à jour : la changer.
+    image: ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2
     container_name: filtre-docker
     restart: unless-stopped
     privileged: true            # exigé par l'image pour lire le socket (cf. sa doc)
@@ -40,13 +42,14 @@ services:
 
   # Logs en direct de tous les conteneurs, dans le navigateur
   journaux:
-    image: amir20/dozzle:v8.12.0                        # [À VÉRIFIER] dernière version
+    image: amir20/dozzle:v11.6.7                        # version vérifiée le 28/12/2026
     container_name: journaux
     restart: unless-stopped
     depends_on: [filtre-docker]
     environment:
       DOCKER_HOST: tcp://filtre-docker:2375
       DOZZLE_NO_ANALYTICS: "true"
+      DOZZLE_DISABLE_SETUP_WIZARD: "true"   # pas d'assistant de réglage à chaque recréation (aucun /data gardé)
     # Boucle locale seulement : publié par "tailscale serve" (port 10000)
     ports: ["127.0.0.1:8080:8080"]
     networks: [socket, admin]

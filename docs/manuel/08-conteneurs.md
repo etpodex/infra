@@ -8,18 +8,19 @@
 
 Chaque service porte le même nom que son conteneur (`container_name`). Sans cette ligne, Compose invente « dossier-service-numéro », par exemple `doc-doc-1`.
 
-### Lignes 1 à 20 : filtre-docker
+### Lignes 1 à 22 : filtre-docker
 
-@@ stack/dashboard/compose.yaml 1 20
+@@ stack/dashboard/compose.yaml 1 22
 
 - `/var/run/docker.sock` est la porte de commande de Docker. Qui la contrôle contrôle le serveur.
 - Le proxy ouvre des familles de requêtes avec `1` et les ferme avec `0`. `POST: 0` interdit toute modification.
 - Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est `POST: 0` qui protège.
 - `privileged: true` est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.
+- `3.4@sha256:…` : l'éditeur ne publie plus de numéro de version, et l'étiquette `3.4` change chaque semaine. L'**empreinte** (`sha256:…`, un code calculé sur le contenu de l'image) désigne une seule image : c'est elle que Docker télécharge. **Mettre à jour** : prends l'empreinte du moment avec `docker buildx imagetools inspect ghcr.io/tecnativa/docker-socket-proxy:3.4` (ligne `Digest`), puis remplace-la.
 
-### Lignes 22 à 39 : tableau-de-bord (Homepage)
+### Lignes 24 à 41 : tableau-de-bord (Homepage)
 
-@@ stack/dashboard/compose.yaml 22 39
+@@ stack/dashboard/compose.yaml 24 41
 
 - `depends_on` règle l'ordre de démarrage, sans attendre que l'autre soit vraiment prêt.
 - `HOMEPAGE_ALLOWED_HOSTS` : la page refuse un nom d'hôte inconnu. Une adresse absente de cette liste donne une erreur.
@@ -27,16 +28,17 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
 - `/var/lib/carte-tailscale` est monté en lecture seule (`:ro`) dans `/app/public/tailscale`. Homepage sert ce qui s'y trouve à l'adresse `/tailscale/…`, et va lui-même y lire la liste des appareils (voir `services.yaml`).
 
-### Lignes 41 à 59 : journaux (Dozzle)
+### Lignes 43 à 62 : journaux (Dozzle)
 
-@@ stack/dashboard/compose.yaml 41 59
+@@ stack/dashboard/compose.yaml 43 62
 
 - `tcp://filtre-docker:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
+- `DOZZLE_DISABLE_SETUP_WIZARD` : depuis la version 11, Dozzle ouvre un assistant de réglage au premier lancement. Ici, rien n'est gardé dans `/data` : il reviendrait à chaque recréation du conteneur. Le filtre refuse de toute façon les actions (arrêter, redémarrer).
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-### Lignes 61 à 95 : bouton-synchroniser et les réseaux
+### Lignes 64 à 98 : bouton-synchroniser et les réseaux
 
-@@ stack/dashboard/compose.yaml 61 95
+@@ stack/dashboard/compose.yaml 64 98
 
 - `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
