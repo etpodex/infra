@@ -45,6 +45,15 @@
 - `"dst": ["*:*"]` se lit « toutes les machines, tous les ports ».
 - Il n'existe pas de règle « refuser » : ce qui n'est pas écrit est interdit.
 
+### La clé API Tailscale : il n'y en a pas
+
+Une clé API (elle commence par `tskey-api-`) permet à un programme de piloter ton réseau Tailscale. Elle peut tout faire : supprimer un appareil, changer les règles d'accès. Elle dure 90 jours au plus.
+
+- **À quoi elle servait** : une clé a été créée le 23/12/2026 pour une carte Tailscale de Homepage (les appareils et la date où leur accès expire). Cette carte n'en a plus besoin.
+- **Où elle est rangée** : nulle part. ethan a choisi de n'avoir **aucune clé API Tailscale sur le serveur** : si Homepage était piraté, elle permettrait de couper l'accès au serveur. Cette clé est à révoquer dans la console Tailscale, page Settings → Keys.
+- **À la place** : un programme qui veut la liste des appareils lit `tailscale status --json`. Le serveur sait déjà ce qu'il y a dedans, sans clé.
+- **À ne pas confondre** : la clé d'inscription (`tskey-auth-`, demandée une seule fois par `install.sh`) et la clé de machine, qui prouve que le serveur fait partie du réseau. Ni l'une ni l'autre n'est une clé API.
+
 ## README.md et docs/serveur-maison.md
 
 **Rôle global** : la documentation. **Quand** : lue par des humains, jamais exécutée. Je ne les reprends pas ligne par ligne, ce sont déjà des explications.

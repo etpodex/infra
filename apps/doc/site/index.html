@@ -4756,6 +4756,14 @@ rules:
 <li><code>"dst": ["*:*"]</code> se lit « toutes les machines, tous les ports ».</li>
 <li>Il n'existe pas de règle « refuser » : ce qui n'est pas écrit est interdit.</li>
 </ul>
+<h3 id="c9-la-clé-api-tailscale--il-ny-en-a-pas">La clé API Tailscale : il n'y en a pas</h3>
+<p>Une clé API (elle commence par <code>tskey-api-</code>) permet à un programme de piloter ton réseau Tailscale. Elle peut tout faire : supprimer un appareil, changer les règles d'accès. Elle dure 90 jours au plus.</p>
+<ul>
+<li><strong>À quoi elle servait</strong> : une clé a été créée le 23/12/2026 pour une carte Tailscale de Homepage (les appareils et la date où leur accès expire). Cette carte n'en a plus besoin.</li>
+<li><strong>Où elle est rangée</strong> : nulle part. ethan a choisi de n'avoir <strong>aucune clé API Tailscale sur le serveur</strong> : si Homepage était piraté, elle permettrait de couper l'accès au serveur. Cette clé est à révoquer dans la console Tailscale, page Settings → Keys.</li>
+<li><strong>À la place</strong> : un programme qui veut la liste des appareils lit <code>tailscale status --json</code>. Le serveur sait déjà ce qu'il y a dedans, sans clé.</li>
+<li><strong>À ne pas confondre</strong> : la clé d'inscription (<code>tskey-auth-</code>, demandée une seule fois par <code>install.sh</code>) et la clé de machine, qui prouve que le serveur fait partie du réseau. Ni l'une ni l'autre n'est une clé API.</li>
+</ul>
 <h2 id="c9-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</h2>
 <p><strong>Rôle global</strong> : la documentation. <strong>Quand</strong> : lue par des humains, jamais exécutée. Je ne les reprends pas ligne par ligne, ce sont déjà des explications.</p>
 <table>
