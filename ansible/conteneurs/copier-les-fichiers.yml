@@ -40,7 +40,7 @@
     src: "{{ depot }}/{{ item }}/"
     dest: "/opt/infra/{{ item }}/"
     delete: true
-    rsync_opts: ["--exclude=.env"]   # ne pas effacer les secrets
+    rsync_opts: ["--filter=-p_.env"]   # garder les secrets, sauf dans un dossier retiré du dépôt
   loop: [stack, apps]
 
 - name: Lister les secrets

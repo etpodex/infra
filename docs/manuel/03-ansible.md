@@ -346,7 +346,8 @@ Sous chaque bloc de code, tu trouves :
 
 - **Effet** : `rsync` compare la taille et la date de chaque fichier, envoie seulement les différences, et supprime ce qui n'est plus dans Git.
 - **Utilité** : le dépôt dans `~/infra` appartient à ton compte. `/opt/infra` est fermé aux autres par root, car il contient les secrets.
-- **À la main** : `sudo rsync -a --delete --exclude=.env ~/infra/apps/ /opt/infra/apps/`
+- **À la main** : `sudo rsync -a --delete --filter=-p_.env ~/infra/apps/ /opt/infra/apps/`
+- `--filter=-p_.env` : ne copie ni n'efface les `.env`, car ce sont les secrets. Le `_` remplace l'espace entre la règle `-p` et le nom `.env` : Ansible couperait l'option à l'espace. Le `p` (pour *perishable*, « périssable ») annule cette règle dans un dossier retiré du dépôt : si `apps/meteo/` disparaît de ton clone `~/infra`, tout `/opt/infra/apps/meteo/` est effacé, son `.env` compris. Un fichier ignoré par Git, laissé dans `~/infra/apps/meteo/`, garde ce dossier : efface-le aussi. Avec un simple `--exclude=.env`, ce `.env` empêchait d'effacer le dossier, et la tâche suivante y remettait le secret.
 - **À savoir** : le `/` final de la source veut dire « le contenu du dossier ». Une modification faite à la main dans `/opt/infra` est écrasée au prochain passage.
 
 ### Les secrets
