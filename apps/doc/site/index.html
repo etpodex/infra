@@ -1552,7 +1552,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Effet</strong> : charge <code>redemarrages.yml</code> sans rien lancer. Ces tâches attendent qu'un <code>notify</code> les appelle.</li>
 </ul>
 <h2 id="c4-reglagesyml">reglages.yml</h2>
-<p><em>ansible/reglages.yml, lignes 1 à 27</em></p>
+<p><em>ansible/reglages.yml, lignes 1 à 29</em></p>
 <div class="sourceCode" id="c4-cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb5-1"><a href="#c4-cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Les réglages que tu peux changer. Lus par installer.yml avant la première étape.</span></span>
 <span id="c4-cb5-2"><a href="#c4-cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
 <span id="c4-cb5-3"><a href="#c4-cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Tes réponses à install.sh n&#39;y sont pas, car ce dépôt est public. Elles sont sur le serveur,</span></span>
@@ -1565,21 +1565,23 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb5-10"><a href="#c4-cb5-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb5-11"><a href="#c4-cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Dossiers de stack/ à lancer, dans cet ordre</span></span>
 <span id="c4-cb5-12"><a href="#c4-cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">services_de_base</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">dashboard</span><span class="kw">,</span><span class="at"> hermes</span><span class="kw">]</span></span>
-<span id="c4-cb5-13"><a href="#c4-cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-14"><a href="#c4-cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Compétences d&#39;Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.</span></span>
-<span id="c4-cb5-15"><a href="#c4-cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_competences</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">dev</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">]</span></span>
-<span id="c4-cb5-16"><a href="#c4-cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Installer ECC : des agents et commandes en plus pour Claude Code (code tiers)</span></span>
-<span id="c4-cb5-17"><a href="#c4-cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_ecc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb5-18"><a href="#c4-cb5-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-19"><a href="#c4-cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Claude réalise les lignes cochées pour lui dans l&#39;appli Tâches. false : son service est arrêté.</span></span>
-<span id="c4-cb5-20"><a href="#c4-cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">claude_sur_le_serveur</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb5-21"><a href="#c4-cb5-21" aria-hidden="true" tabindex="-1"></a><span class="co"># true : il a sudo, il peut presque tout faire. false : il code dans son dossier, sans toucher au serveur.</span></span>
-<span id="c4-cb5-22"><a href="#c4-cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">claude_administrateur</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb5-23"><a href="#c4-cb5-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb5-24"><a href="#c4-cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Dossier du dépôt sur le serveur : celui qui contient ansible/</span></span>
-<span id="c4-cb5-25"><a href="#c4-cb5-25" aria-hidden="true" tabindex="-1"></a><span class="fu">depot</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ playbook_dir | dirname }}&quot;</span></span>
-<span id="c4-cb5-26"><a href="#c4-cb5-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Numéro de l&#39;utilisateur « hermes » dans son conteneur, imposé par l&#39;image officielle</span></span>
-<span id="c4-cb5-27"><a href="#c4-cb5-27" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_uid</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;10000&quot;</span></span></code></pre></div>
+<span id="c4-cb5-13"><a href="#c4-cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Taille maximale du cache de construction des images, vérifiée après chaque construction</span></span>
+<span id="c4-cb5-14"><a href="#c4-cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cache_de_construction_max</span><span class="kw">:</span><span class="at"> 5GB</span></span>
+<span id="c4-cb5-15"><a href="#c4-cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-16"><a href="#c4-cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Compétences d&#39;Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.</span></span>
+<span id="c4-cb5-17"><a href="#c4-cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_competences</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">dev</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">]</span></span>
+<span id="c4-cb5-18"><a href="#c4-cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Installer ECC : des agents et commandes en plus pour Claude Code (code tiers)</span></span>
+<span id="c4-cb5-19"><a href="#c4-cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_ecc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb5-20"><a href="#c4-cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-21"><a href="#c4-cb5-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Claude réalise les lignes cochées pour lui dans l&#39;appli Tâches. false : son service est arrêté.</span></span>
+<span id="c4-cb5-22"><a href="#c4-cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">claude_sur_le_serveur</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb5-23"><a href="#c4-cb5-23" aria-hidden="true" tabindex="-1"></a><span class="co"># true : il a sudo, il peut presque tout faire. false : il code dans son dossier, sans toucher au serveur.</span></span>
+<span id="c4-cb5-24"><a href="#c4-cb5-24" aria-hidden="true" tabindex="-1"></a><span class="fu">claude_administrateur</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb5-25"><a href="#c4-cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb5-26"><a href="#c4-cb5-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Dossier du dépôt sur le serveur : celui qui contient ansible/</span></span>
+<span id="c4-cb5-27"><a href="#c4-cb5-27" aria-hidden="true" tabindex="-1"></a><span class="fu">depot</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ playbook_dir | dirname }}&quot;</span></span>
+<span id="c4-cb5-28"><a href="#c4-cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Numéro de l&#39;utilisateur « hermes » dans son conteneur, imposé par l&#39;image officielle</span></span>
+<span id="c4-cb5-29"><a href="#c4-cb5-29" aria-hidden="true" tabindex="-1"></a><span class="fu">hermes_uid</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;10000&quot;</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : crée des variables en mémoire, le temps de l'exécution. Rien n'est écrit sur le serveur.</li>
 </ul>
@@ -1613,21 +1615,26 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td>Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner tant que son dossier est dans <code>stack/</code></td>
 </tr>
 <tr class="odd">
+<td><code>cache_de_construction_max</code></td>
+<td><code>conteneurs/lancer.yml</code></td>
+<td>Plus petit : plus de place libre, mais des reconstructions plus lentes. <code>GB</code> et <code>MB</code> sont acceptés, par exemple <code>2GB</code></td>
+</tr>
+<tr class="even">
 <td><code>hermes_competences</code></td>
 <td>les deux fichiers de <code>hermes/</code></td>
 <td>La compétence est ajoutée ou retirée, avec son rapport planifié pour le gardien</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>hermes_ecc</code></td>
 <td><code>hermes/extensions.yml</code></td>
 <td><code>false</code> empêche l'installation, sans désinstaller</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>claude_sur_le_serveur</code></td>
 <td><code>serveur/claude.yml</code></td>
 <td><code>false</code> arrête son service, sans désinstaller</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>claude_administrateur</code></td>
 <td><code>serveur/claude.yml</code></td>
 <td><code>false</code> lui retire <code>sudo</code> : il ne peut plus que coder dans son dossier</td>
@@ -1984,7 +1991,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>cat /etc/apt/sources.list.d/docker.sources</code></li>
 </ul>
 <h3 id="c4-linstallation">L'installation</h3>
-<p><em>ansible/conteneurs/installer-docker.yml, lignes 11 à 20</em></p>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 11 à 21</em></p>
 <div class="sourceCode" id="c4-cb21"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb21-1"><a href="#c4-cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer Docker</span></span>
 <span id="c4-cb21-2"><a href="#c4-cb21-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
 <span id="c4-cb21-3"><a href="#c4-cb21-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
@@ -1992,16 +1999,17 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb21-5"><a href="#c4-cb21-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> docker-ce-cli</span></span>
 <span id="c4-cb21-6"><a href="#c4-cb21-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> containerd.io</span></span>
 <span id="c4-cb21-7"><a href="#c4-cb21-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> docker-compose-plugin</span></span>
-<span id="c4-cb21-8"><a href="#c4-cb21-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> python3-requests</span><span class="co">   # les deux derniers servent à Ansible</span></span>
-<span id="c4-cb21-9"><a href="#c4-cb21-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> python3-yaml</span></span>
-<span id="c4-cb21-10"><a href="#c4-cb21-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<span id="c4-cb21-8"><a href="#c4-cb21-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> docker-buildx-plugin</span><span class="co">   # construit les images et vide leur cache</span></span>
+<span id="c4-cb21-9"><a href="#c4-cb21-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> python3-requests</span><span class="co">   # les deux derniers servent à Ansible</span></span>
+<span id="c4-cb21-10"><a href="#c4-cb21-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> python3-yaml</span></span>
+<span id="c4-cb21-11"><a href="#c4-cb21-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
-<li><code>docker-ce</code> est le service <code>dockerd</code>, qui reçoit les ordres. <code>docker-ce-cli</code> est la commande <code>docker</code>. <code>containerd.io</code> gère l'exécution des conteneurs. <code>docker-compose-plugin</code> ajoute <code>docker compose</code>.</li>
+<li><code>docker-ce</code> est le service <code>dockerd</code>, qui reçoit les ordres. <code>docker-ce-cli</code> est la commande <code>docker</code>. <code>containerd.io</code> gère l'exécution des conteneurs. <code>docker-compose-plugin</code> ajoute <code>docker compose</code>. <code>docker-buildx-plugin</code> ajoute <code>docker buildx</code>, l'outil qui construit les images et gère leur cache.</li>
 <li><code>update_cache</code> relit les dépôts juste avant, car celui de Docker vient d'être ajouté.</li>
 <li><strong>Vérifier</strong> : <code>docker --version</code> et <code>docker compose version</code></li>
 </ul>
 <h3 id="c4-les-réglages-de-docker">Les réglages de Docker</h3>
-<p><em>ansible/conteneurs/installer-docker.yml, lignes 22 à 39</em></p>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 23 à 40</em></p>
 <div class="sourceCode" id="c4-cb22"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb22-1"><a href="#c4-cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Régler Docker (journaux limités, aucun droit en plus)</span></span>
 <span id="c4-cb22-2"><a href="#c4-cb22-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
 <span id="c4-cb22-3"><a href="#c4-cb22-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/docker/daemon.json</span></span>
@@ -2047,7 +2055,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>sudo docker info</code></li>
 </ul>
 <h3 id="c4-les-réseaux">Les réseaux</h3>
-<p><em>ansible/conteneurs/installer-docker.yml, lignes 41 à 53</em></p>
+<p><em>ansible/conteneurs/installer-docker.yml, lignes 42 à 54</em></p>
 <div class="sourceCode" id="c4-cb23"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb23-1"><a href="#c4-cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Deux conteneurs ne se voient que s&#39;ils partagent un réseau.</span></span>
 <span id="c4-cb23-2"><a href="#c4-cb23-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer un réseau par usage</span></span>
 <span id="c4-cb23-3"><a href="#c4-cb23-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.docker.docker_network</span><span class="kw">:</span></span>
@@ -2401,33 +2409,50 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>À la main</strong> : <code>sudo docker compose --project-directory /opt/infra/stack/hermes --env-file /opt/infra/common.env up -d --build --remove-orphans</code></li>
 <li><strong>Vérifier</strong> : <code>sudo docker ps</code>, colonne « CREATED » pour voir ce qui a été recréé</li>
 </ul>
+<h3 id="c4-le-cache-de-construction">Le cache de construction</h3>
+<p><em>ansible/conteneurs/lancer.yml, lignes 10 à 15</em></p>
+<div class="sourceCode" id="c4-cb38"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb38-1"><a href="#c4-cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Le cache sert à reconstruire plus vite. Au-delà de la taille choisie, le plus ancien est effacé.</span></span>
+<span id="c4-cb38-2"><a href="#c4-cb38-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Limiter le cache de construction des images</span></span>
+<span id="c4-cb38-3"><a href="#c4-cb38-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span></span>
+<span id="c4-cb38-4"><a href="#c4-cb38-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">argv</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">docker</span><span class="kw">,</span><span class="at"> buildx</span><span class="kw">,</span><span class="at"> prune</span><span class="kw">,</span><span class="at"> --force</span><span class="kw">,</span><span class="at"> --max-used-space</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;{{ cache_de_construction_max }}&quot;</span><span class="kw">]</span></span>
+<span id="c4-cb38-5"><a href="#c4-cb38-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> menage_du_cache</span></span>
+<span id="c4-cb38-6"><a href="#c4-cb38-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> menage_du_cache.stdout is not search(&#39;Total:\\s+0B&#39;)</span></span></code></pre></div>
+<ul>
+<li><strong>Effet</strong> : le <strong>cache de construction</strong>, ce sont les étapes d'images déjà construites, gardées pour aller plus vite la fois suivante. Sans limite, il grossit à chaque construction. Cette tâche efface les morceaux les plus anciens jusqu'à repasser sous <code>cache_de_construction_max</code> (5 Go, dans <code>reglages.yml</code>).</li>
+<li>Rien d'utile n'est perdu : une étape effacée est simplement refaite à la prochaine construction, un peu plus lentement.</li>
+<li><code>--force</code> évite la question « Are you sure? », à laquelle personne ne répondrait.</li>
+<li><code>changed_when</code> : la commande finit par <code>Total: 0B</code> quand elle n'a rien effacé. Ansible affiche alors « ok », sinon « changed ».</li>
+<li><strong>À la main</strong> : <code>sudo docker buildx prune --force --max-used-space 5GB</code></li>
+<li><strong>Vérifier</strong> : <code>sudo docker buildx du</code>, dernière ligne <code>Total</code></li>
+<li><strong>À savoir</strong> : un morceau plus gros que la limite est effacé en entier.</li>
+</ul>
 <h3 id="c4-les-redémarrages-en-attente">Les redémarrages en attente</h3>
-<p><em>ansible/conteneurs/lancer.yml, lignes 10 à 11</em></p>
-<div class="sourceCode" id="c4-cb38"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb38-1"><a href="#c4-cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
-<span id="c4-cb38-2"><a href="#c4-cb38-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span></code></pre></div>
+<p><em>ansible/conteneurs/lancer.yml, lignes 17 à 18</em></p>
+<div class="sourceCode" id="c4-cb39"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb39-1"><a href="#c4-cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
+<span id="c4-cb39-2"><a href="#c4-cb39-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : exécute tout de suite les redémarrages demandés depuis le début, au lieu d'attendre la fin.</li>
 <li><strong>Utilité</strong> : <code>hermes/extensions.yml</code> parle à Hermes. Il doit avoir relu sa configuration avant.</li>
 </ul>
 <h3 id="c4-tes-applis">Tes applis</h3>
-<p><em>ansible/conteneurs/lancer.yml, lignes 13 à 29</em></p>
-<div class="sourceCode" id="c4-cb39"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb39-1"><a href="#c4-cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lister les applis</span></span>
-<span id="c4-cb39-2"><a href="#c4-cb39-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.find</span><span class="kw">:</span></span>
-<span id="c4-cb39-3"><a href="#c4-cb39-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span><span class="at"> /opt/infra/apps</span></span>
-<span id="c4-cb39-4"><a href="#c4-cb39-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">patterns</span><span class="kw">:</span><span class="at"> compose.yaml</span></span>
-<span id="c4-cb39-5"><a href="#c4-cb39-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">recurse</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb39-6"><a href="#c4-cb39-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depth</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
-<span id="c4-cb39-7"><a href="#c4-cb39-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> applis</span></span>
-<span id="c4-cb39-8"><a href="#c4-cb39-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb39-9"><a href="#c4-cb39-9" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lancer les applis</span></span>
-<span id="c4-cb39-10"><a href="#c4-cb39-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.docker.docker_compose_v2</span><span class="kw">:</span></span>
-<span id="c4-cb39-11"><a href="#c4-cb39-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">project_src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.path | dirname }}&quot;</span></span>
-<span id="c4-cb39-12"><a href="#c4-cb39-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">env_files</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/opt/infra/common.env</span><span class="kw">]</span></span>
-<span id="c4-cb39-13"><a href="#c4-cb39-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pull</span><span class="kw">:</span><span class="at"> missing</span></span>
-<span id="c4-cb39-14"><a href="#c4-cb39-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">remove_orphans</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb39-15"><a href="#c4-cb39-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ applis.files }}&quot;</span></span>
-<span id="c4-cb39-16"><a href="#c4-cb39-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
-<span id="c4-cb39-17"><a href="#c4-cb39-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.path }}&quot;</span></span></code></pre></div>
+<p><em>ansible/conteneurs/lancer.yml, lignes 20 à 36</em></p>
+<div class="sourceCode" id="c4-cb40"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb40-1"><a href="#c4-cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lister les applis</span></span>
+<span id="c4-cb40-2"><a href="#c4-cb40-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.find</span><span class="kw">:</span></span>
+<span id="c4-cb40-3"><a href="#c4-cb40-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span><span class="at"> /opt/infra/apps</span></span>
+<span id="c4-cb40-4"><a href="#c4-cb40-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">patterns</span><span class="kw">:</span><span class="at"> compose.yaml</span></span>
+<span id="c4-cb40-5"><a href="#c4-cb40-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">recurse</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb40-6"><a href="#c4-cb40-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depth</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="c4-cb40-7"><a href="#c4-cb40-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> applis</span></span>
+<span id="c4-cb40-8"><a href="#c4-cb40-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb40-9"><a href="#c4-cb40-9" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lancer les applis</span></span>
+<span id="c4-cb40-10"><a href="#c4-cb40-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">community.docker.docker_compose_v2</span><span class="kw">:</span></span>
+<span id="c4-cb40-11"><a href="#c4-cb40-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">project_src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.path | dirname }}&quot;</span></span>
+<span id="c4-cb40-12"><a href="#c4-cb40-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">env_files</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/opt/infra/common.env</span><span class="kw">]</span></span>
+<span id="c4-cb40-13"><a href="#c4-cb40-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pull</span><span class="kw">:</span><span class="at"> missing</span></span>
+<span id="c4-cb40-14"><a href="#c4-cb40-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">remove_orphans</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb40-15"><a href="#c4-cb40-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ applis.files }}&quot;</span></span>
+<span id="c4-cb40-16"><a href="#c4-cb40-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
+<span id="c4-cb40-17"><a href="#c4-cb40-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.path }}&quot;</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : cherche chaque <code>apps/&lt;nom&gt;/compose.yaml</code> et le lance. C'est pour cela qu'ajouter un dossier dans Git suffit à installer une appli.</li>
 <li><code>pull: missing</code> télécharge l'image seulement si le serveur ne l'a pas. Pour mettre à jour une appli, il faut donc changer le numéro de version dans son <code>compose.yaml</code>.</li>
@@ -2436,14 +2461,14 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c4-hermesextensionsyml">hermes/extensions.yml</h2>
 <h3 id="c4-le-plugin-claude">Le plugin Claude</h3>
 <p><em>ansible/hermes/extensions.yml, lignes 1 à 8</em></p>
-<div class="sourceCode" id="c4-cb40"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb40-1"><a href="#c4-cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ce qui s&#39;installe dans Hermes une fois son conteneur lancé.</span></span>
-<span id="c4-cb40-2"><a href="#c4-cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co"># « ignore_errors » : une extension en panne ne bloque pas le reste.</span></span>
-<span id="c4-cb40-3"><a href="#c4-cb40-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer le plugin qui relie Hermes à ton abonnement Claude</span></span>
-<span id="c4-cb40-4"><a href="#c4-cb40-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec hermes hermes plugins install claude-subscription-directsdk</span></span>
-<span id="c4-cb40-5"><a href="#c4-cb40-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">args</span><span class="kw">:</span></span>
-<span id="c4-cb40-6"><a href="#c4-cb40-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">creates</span><span class="kw">:</span><span class="at"> /srv/data/hermes/plugins/claude-subscription-directsdk*</span></span>
-<span id="c4-cb40-7"><a href="#c4-cb40-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> plugin</span></span>
-<span id="c4-cb40-8"><a href="#c4-cb40-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> plugin.rc != 0 and &#39;already exists&#39; not in plugin.stdout</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb41"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb41-1"><a href="#c4-cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ce qui s&#39;installe dans Hermes une fois son conteneur lancé.</span></span>
+<span id="c4-cb41-2"><a href="#c4-cb41-2" aria-hidden="true" tabindex="-1"></a><span class="co"># « ignore_errors » : une extension en panne ne bloque pas le reste.</span></span>
+<span id="c4-cb41-3"><a href="#c4-cb41-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer le plugin qui relie Hermes à ton abonnement Claude</span></span>
+<span id="c4-cb41-4"><a href="#c4-cb41-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec hermes hermes plugins install claude-subscription-directsdk</span></span>
+<span id="c4-cb41-5"><a href="#c4-cb41-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">args</span><span class="kw">:</span></span>
+<span id="c4-cb41-6"><a href="#c4-cb41-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">creates</span><span class="kw">:</span><span class="at"> /srv/data/hermes/plugins/claude-subscription-directsdk*</span></span>
+<span id="c4-cb41-7"><a href="#c4-cb41-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> plugin</span></span>
+<span id="c4-cb41-8"><a href="#c4-cb41-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> plugin.rc != 0 and &#39;already exists&#39; not in plugin.stdout</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : lance la commande <code>hermes plugins install</code> <strong>dans</strong> le conteneur. Le plugin permet à Hermes d'utiliser ton abonnement Claude, par le programme Claude Code, sans clé d'API payante.</li>
 <li>Il est rangé dans <code>/srv/data/hermes/plugins</code>, donc il survit quand le conteneur est recréé.</li>
@@ -2453,26 +2478,26 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-le-rapport-du-gardien">Le rapport du gardien</h3>
 <p><em>ansible/hermes/extensions.yml, lignes 10 à 29</em></p>
-<div class="sourceCode" id="c4-cb41"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb41-1"><a href="#c4-cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lire les tâches planifiées d&#39;Hermes</span></span>
-<span id="c4-cb41-2"><a href="#c4-cb41-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec -u {{ hermes_uid }} hermes hermes cron list</span></span>
-<span id="c4-cb41-3"><a href="#c4-cb41-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> planning</span></span>
-<span id="c4-cb41-4"><a href="#c4-cb41-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="c4-cb41-5"><a href="#c4-cb41-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb41-6"><a href="#c4-cb41-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb41-7"><a href="#c4-cb41-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Planifier le rapport du gardien, tous les jours à 8 h</span></span>
-<span id="c4-cb41-8"><a href="#c4-cb41-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span></span>
-<span id="c4-cb41-9"><a href="#c4-cb41-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">argv</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">docker</span><span class="kw">,</span><span class="at"> exec</span><span class="kw">,</span><span class="at"> -u</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;{{ hermes_uid }}&quot;</span><span class="kw">,</span><span class="at"> hermes</span><span class="kw">,</span><span class="at"> hermes</span><span class="kw">,</span><span class="at"> cron</span><span class="kw">,</span><span class="at"> create</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;0 8 * * *&quot;</span><span class="kw">,</span></span>
-<span id="c4-cb41-10"><a href="#c4-cb41-10" aria-hidden="true" tabindex="-1"></a><span class="at">           </span><span class="st">&quot;Fais le rapport du gardien.&quot;</span><span class="kw">,</span><span class="at"> --name</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">,</span><span class="at"> --skill</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">,</span></span>
-<span id="c4-cb41-11"><a href="#c4-cb41-11" aria-hidden="true" tabindex="-1"></a><span class="at">           --deliver</span><span class="kw">,</span><span class="at"> local</span><span class="kw">,</span><span class="at"> --timezone</span><span class="kw">,</span><span class="at"> Europe/Paris</span><span class="kw">]</span></span>
-<span id="c4-cb41-12"><a href="#c4-cb41-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> planning.rc == 0 and &#39;gardien&#39; in hermes_competences and &#39;gardien&#39; not in planning.stdout</span></span>
-<span id="c4-cb41-13"><a href="#c4-cb41-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> planification</span></span>
-<span id="c4-cb41-14"><a href="#c4-cb41-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> planification.rc == 0</span></span>
-<span id="c4-cb41-15"><a href="#c4-cb41-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb41-16"><a href="#c4-cb41-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb41-17"><a href="#c4-cb41-17" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Retirer le rapport du gardien</span></span>
-<span id="c4-cb41-18"><a href="#c4-cb41-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec -u {{ hermes_uid }} hermes hermes cron remove gardien</span></span>
-<span id="c4-cb41-19"><a href="#c4-cb41-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&#39;gardien&#39; not in hermes_competences and &#39;gardien&#39; in planning.stdout&quot;</span></span>
-<span id="c4-cb41-20"><a href="#c4-cb41-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb42"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb42-1"><a href="#c4-cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lire les tâches planifiées d&#39;Hermes</span></span>
+<span id="c4-cb42-2"><a href="#c4-cb42-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec -u {{ hermes_uid }} hermes hermes cron list</span></span>
+<span id="c4-cb42-3"><a href="#c4-cb42-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> planning</span></span>
+<span id="c4-cb42-4"><a href="#c4-cb42-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="c4-cb42-5"><a href="#c4-cb42-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb42-6"><a href="#c4-cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb42-7"><a href="#c4-cb42-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Planifier le rapport du gardien, tous les jours à 8 h</span></span>
+<span id="c4-cb42-8"><a href="#c4-cb42-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span></span>
+<span id="c4-cb42-9"><a href="#c4-cb42-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">argv</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">docker</span><span class="kw">,</span><span class="at"> exec</span><span class="kw">,</span><span class="at"> -u</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;{{ hermes_uid }}&quot;</span><span class="kw">,</span><span class="at"> hermes</span><span class="kw">,</span><span class="at"> hermes</span><span class="kw">,</span><span class="at"> cron</span><span class="kw">,</span><span class="at"> create</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;0 8 * * *&quot;</span><span class="kw">,</span></span>
+<span id="c4-cb42-10"><a href="#c4-cb42-10" aria-hidden="true" tabindex="-1"></a><span class="at">           </span><span class="st">&quot;Fais le rapport du gardien.&quot;</span><span class="kw">,</span><span class="at"> --name</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">,</span><span class="at"> --skill</span><span class="kw">,</span><span class="at"> gardien</span><span class="kw">,</span></span>
+<span id="c4-cb42-11"><a href="#c4-cb42-11" aria-hidden="true" tabindex="-1"></a><span class="at">           --deliver</span><span class="kw">,</span><span class="at"> local</span><span class="kw">,</span><span class="at"> --timezone</span><span class="kw">,</span><span class="at"> Europe/Paris</span><span class="kw">]</span></span>
+<span id="c4-cb42-12"><a href="#c4-cb42-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> planning.rc == 0 and &#39;gardien&#39; in hermes_competences and &#39;gardien&#39; not in planning.stdout</span></span>
+<span id="c4-cb42-13"><a href="#c4-cb42-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> planification</span></span>
+<span id="c4-cb42-14"><a href="#c4-cb42-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> planification.rc == 0</span></span>
+<span id="c4-cb42-15"><a href="#c4-cb42-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb42-16"><a href="#c4-cb42-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb42-17"><a href="#c4-cb42-17" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Retirer le rapport du gardien</span></span>
+<span id="c4-cb42-18"><a href="#c4-cb42-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker exec -u {{ hermes_uid }} hermes hermes cron remove gardien</span></span>
+<span id="c4-cb42-19"><a href="#c4-cb42-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&#39;gardien&#39; not in hermes_competences and &#39;gardien&#39; in planning.stdout&quot;</span></span>
+<span id="c4-cb42-20"><a href="#c4-cb42-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : lit les tâches planifiées d'Hermes, puis ajoute le rapport s'il manque, ou le retire si tu as enlevé <code>gardien</code> des réglages.</li>
 <li><code>0 8 * * *</code> est une date <strong>cron</strong> : minute 0, heure 8, puis chaque jour du mois, chaque mois, chaque jour de la semaine.</li>
@@ -2484,23 +2509,23 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-ecc">ECC</h3>
 <p><em>ansible/hermes/extensions.yml, lignes 31 à 47</em></p>
-<div class="sourceCode" id="c4-cb42"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb42-1"><a href="#c4-cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lire les plugins de Claude Code</span></span>
-<span id="c4-cb42-2"><a href="#c4-cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
-<span id="c4-cb42-3"><a href="#c4-cb42-3" aria-hidden="true" tabindex="-1"></a>    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data</span>
-<span id="c4-cb42-4"><a href="#c4-cb42-4" aria-hidden="true" tabindex="-1"></a>    hermes claude plugin list</span>
-<span id="c4-cb42-5"><a href="#c4-cb42-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> hermes_ecc</span></span>
-<span id="c4-cb42-6"><a href="#c4-cb42-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> plugins_claude</span></span>
-<span id="c4-cb42-7"><a href="#c4-cb42-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="c4-cb42-8"><a href="#c4-cb42-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb42-9"><a href="#c4-cb42-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb42-10"><a href="#c4-cb42-10" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer ECC</span></span>
-<span id="c4-cb42-11"><a href="#c4-cb42-11" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
-<span id="c4-cb42-12"><a href="#c4-cb42-12" aria-hidden="true" tabindex="-1"></a>    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes</span>
-<span id="c4-cb42-13"><a href="#c4-cb42-13" aria-hidden="true" tabindex="-1"></a>    sh -c &#39;claude plugin marketplace add affaan-m/ECC &amp;&amp; claude plugin install ecc@ecc&#39;</span>
-<span id="c4-cb42-14"><a href="#c4-cb42-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> hermes_ecc and &#39;ecc&#39; not in plugins_claude.stdout</span></span>
-<span id="c4-cb42-15"><a href="#c4-cb42-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> ecc</span></span>
-<span id="c4-cb42-16"><a href="#c4-cb42-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> ecc.rc == 0</span></span>
-<span id="c4-cb42-17"><a href="#c4-cb42-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb43"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb43-1"><a href="#c4-cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lire les plugins de Claude Code</span></span>
+<span id="c4-cb43-2"><a href="#c4-cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="c4-cb43-3"><a href="#c4-cb43-3" aria-hidden="true" tabindex="-1"></a>    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data</span>
+<span id="c4-cb43-4"><a href="#c4-cb43-4" aria-hidden="true" tabindex="-1"></a>    hermes claude plugin list</span>
+<span id="c4-cb43-5"><a href="#c4-cb43-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> hermes_ecc</span></span>
+<span id="c4-cb43-6"><a href="#c4-cb43-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> plugins_claude</span></span>
+<span id="c4-cb43-7"><a href="#c4-cb43-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="c4-cb43-8"><a href="#c4-cb43-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb43-9"><a href="#c4-cb43-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb43-10"><a href="#c4-cb43-10" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer ECC</span></span>
+<span id="c4-cb43-11"><a href="#c4-cb43-11" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="c4-cb43-12"><a href="#c4-cb43-12" aria-hidden="true" tabindex="-1"></a>    docker exec -u {{ hermes_uid }} -e CLAUDE_CONFIG_DIR=/opt/data/claude -e HOME=/opt/data hermes</span>
+<span id="c4-cb43-13"><a href="#c4-cb43-13" aria-hidden="true" tabindex="-1"></a>    sh -c &#39;claude plugin marketplace add affaan-m/ECC &amp;&amp; claude plugin install ecc@ecc&#39;</span>
+<span id="c4-cb43-14"><a href="#c4-cb43-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> hermes_ecc and &#39;ecc&#39; not in plugins_claude.stdout</span></span>
+<span id="c4-cb43-15"><a href="#c4-cb43-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> ecc</span></span>
+<span id="c4-cb43-16"><a href="#c4-cb43-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> ecc.rc == 0</span></span>
+<span id="c4-cb43-17"><a href="#c4-cb43-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ignore_errors</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : ajoute le catalogue <code>affaan-m/ECC</code> à Claude Code, puis installe le plugin <code>ecc</code>, seulement s'il est absent.</li>
 <li>Les deux <code>-e</code> indiquent où Claude Code range ses fichiers. <code>/opt/data/claude</code> est dans le volume, donc ta connexion et tes plugins sont conservés.</li>
@@ -2510,35 +2535,35 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c4-accesadresses-webyml">acces/adresses-web.yml</h2>
 <h3 id="c4-démarrer-tailscale">Démarrer Tailscale</h3>
 <p><em>ansible/acces/adresses-web.yml, lignes 1 à 6</em></p>
-<div class="sourceCode" id="c4-cb43"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb43-1"><a href="#c4-cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.</span></span>
-<span id="c4-cb43-2"><a href="#c4-cb43-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer Tailscale</span></span>
-<span id="c4-cb43-3"><a href="#c4-cb43-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
-<span id="c4-cb43-4"><a href="#c4-cb43-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> tailscaled</span></span>
-<span id="c4-cb43-5"><a href="#c4-cb43-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
-<span id="c4-cb43-6"><a href="#c4-cb43-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb44"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb44-1"><a href="#c4-cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Une adresse HTTPS par appli, visible seulement de tes appareils Tailscale.</span></span>
+<span id="c4-cb44-2"><a href="#c4-cb44-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer Tailscale</span></span>
+<span id="c4-cb44-3"><a href="#c4-cb44-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="c4-cb44-4"><a href="#c4-cb44-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> tailscaled</span></span>
+<span id="c4-cb44-5"><a href="#c4-cb44-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
+<span id="c4-cb44-6"><a href="#c4-cb44-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : garantit que <code>tailscaled</code> tourne, maintenant et au prochain démarrage. C'est <code>install.sh</code> qui l'a installé et connecté à ton compte.</li>
 <li><strong>Vérifier</strong> : <code>tailscale status</code></li>
 </ul>
 <h3 id="c4-les-adresses">Les adresses</h3>
 <p><em>ansible/acces/adresses-web.yml, lignes 8 à 24</em></p>
-<div class="sourceCode" id="c4-cb44"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb44-1"><a href="#c4-cb44-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relier chaque adresse à son conteneur</span></span>
-<span id="c4-cb44-2"><a href="#c4-cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
-<span id="c4-cb44-3"><a href="#c4-cb44-3" aria-hidden="true" tabindex="-1"></a>    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin | default(&#39;/&#39;) }}</span>
-<span id="c4-cb44-4"><a href="#c4-cb44-4" aria-hidden="true" tabindex="-1"></a>    http://127.0.0.1:{{ item.conteneur }}</span>
-<span id="c4-cb44-5"><a href="#c4-cb44-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
-<span id="c4-cb44-6"><a href="#c4-cb44-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tableau de bord</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb44-7"><a href="#c4-cb44-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Bouton Synchroniser</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /sync</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8083</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb44-8"><a href="#c4-cb44-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Hermes</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">9120</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb44-9"><a href="#c4-cb44-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tâches</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /taches</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8082</span><span class="at"> </span><span class="kw">}</span><span class="co">   # même adresse qu&#39;Hermes : même connexion</span></span>
-<span id="c4-cb44-10"><a href="#c4-cb44-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tâches de Claude</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /claude</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8084</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb44-11"><a href="#c4-cb44-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Doc du code</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8444</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb44-12"><a href="#c4-cb44-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Logs</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="c4-cb44-13"><a href="#c4-cb44-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
-<span id="c4-cb44-14"><a href="#c4-cb44-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.appli }}&quot;</span></span>
-<span id="c4-cb44-15"><a href="#c4-cb44-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> adresses</span></span>
-<span id="c4-cb44-16"><a href="#c4-cb44-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="c4-cb44-17"><a href="#c4-cb44-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb45"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb45-1"><a href="#c4-cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relier chaque adresse à son conteneur</span></span>
+<span id="c4-cb45-2"><a href="#c4-cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
+<span id="c4-cb45-3"><a href="#c4-cb45-3" aria-hidden="true" tabindex="-1"></a>    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin | default(&#39;/&#39;) }}</span>
+<span id="c4-cb45-4"><a href="#c4-cb45-4" aria-hidden="true" tabindex="-1"></a>    http://127.0.0.1:{{ item.conteneur }}</span>
+<span id="c4-cb45-5"><a href="#c4-cb45-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
+<span id="c4-cb45-6"><a href="#c4-cb45-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tableau de bord</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">3000</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb45-7"><a href="#c4-cb45-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Bouton Synchroniser</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /sync</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8083</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb45-8"><a href="#c4-cb45-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Hermes</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">9120</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb45-9"><a href="#c4-cb45-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tâches</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /taches</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8082</span><span class="at"> </span><span class="kw">}</span><span class="co">   # même adresse qu&#39;Hermes : même connexion</span></span>
+<span id="c4-cb45-10"><a href="#c4-cb45-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tâches de Claude</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /claude</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8084</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb45-11"><a href="#c4-cb45-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Doc du code</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8444</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb45-12"><a href="#c4-cb45-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Logs</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="c4-cb45-13"><a href="#c4-cb45-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
+<span id="c4-cb45-14"><a href="#c4-cb45-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.appli }}&quot;</span></span>
+<span id="c4-cb45-15"><a href="#c4-cb45-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> adresses</span></span>
+<span id="c4-cb45-16"><a href="#c4-cb45-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="c4-cb45-17"><a href="#c4-cb45-17" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : fait de Tailscale un <em>reverse proxy</em>. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.</li>
 </ul>
@@ -2554,12 +2579,12 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-le-message-daide">Le message d'aide</h3>
 <p><em>ansible/acces/adresses-web.yml, lignes 26 à 31</em></p>
-<div class="sourceCode" id="c4-cb46"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb46-1"><a href="#c4-cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Dire quoi faire si une adresse n&#39;a pas pu être créée</span></span>
-<span id="c4-cb46-2"><a href="#c4-cb46-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.debug</span><span class="kw">:</span></span>
-<span id="c4-cb46-3"><a href="#c4-cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">    msg</span><span class="kw">: </span><span class="ch">&gt;-</span></span>
-<span id="c4-cb46-4"><a href="#c4-cb46-4" aria-hidden="true" tabindex="-1"></a>      Dans la console Tailscale, onglet DNS, active MagicDNS et « HTTPS Certificates »,</span>
-<span id="c4-cb46-5"><a href="#c4-cb46-5" aria-hidden="true" tabindex="-1"></a>      puis relance sudo ./install.sh --apply.</span>
-<span id="c4-cb46-6"><a href="#c4-cb46-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> adresses.results | rejectattr(&#39;rc&#39;, &#39;equalto&#39;, 0) | length &gt; 0</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb47"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb47-1"><a href="#c4-cb47-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Dire quoi faire si une adresse n&#39;a pas pu être créée</span></span>
+<span id="c4-cb47-2"><a href="#c4-cb47-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.debug</span><span class="kw">:</span></span>
+<span id="c4-cb47-3"><a href="#c4-cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">    msg</span><span class="kw">: </span><span class="ch">&gt;-</span></span>
+<span id="c4-cb47-4"><a href="#c4-cb47-4" aria-hidden="true" tabindex="-1"></a>      Dans la console Tailscale, onglet DNS, active MagicDNS et « HTTPS Certificates »,</span>
+<span id="c4-cb47-5"><a href="#c4-cb47-5" aria-hidden="true" tabindex="-1"></a>      puis relance sudo ./install.sh --apply.</span>
+<span id="c4-cb47-6"><a href="#c4-cb47-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> adresses.results | rejectattr(&#39;rc&#39;, &#39;equalto&#39;, 0) | length &gt; 0</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : affiche un conseil dans le journal si au moins une adresse a échoué. <code>rc</code> est le code de retour de chaque commande, et <code>rejectattr</code> écarte celles qui valent 0.</li>
 <li><strong>À savoir</strong> : la tâche d'avant ne s'arrête jamais en erreur (<code>failed_when: false</code>). Tes conteneurs tournent donc même si une adresse manque.</li>
@@ -2567,25 +2592,25 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c4-accesbouton-synchroniseryml">acces/bouton-synchroniser.yml</h2>
 <h3 id="c4-le-service-1">Le service</h3>
 <p><em>ansible/acces/bouton-synchroniser.yml, lignes 1 à 19</em></p>
-<div class="sourceCode" id="c4-cb47"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb47-1"><a href="#c4-cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit</span></span>
-<span id="c4-cb47-2"><a href="#c4-cb47-2" aria-hidden="true" tabindex="-1"></a><span class="co"># et lance scripts/infra-sync.sh.</span></span>
-<span id="c4-cb47-3"><a href="#c4-cb47-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le service qui installe les nouveautés</span></span>
-<span id="c4-cb47-4"><a href="#c4-cb47-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
-<span id="c4-cb47-5"><a href="#c4-cb47-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/infra-sync.service</span></span>
-<span id="c4-cb47-6"><a href="#c4-cb47-6" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="c4-cb47-7"><a href="#c4-cb47-7" aria-hidden="true" tabindex="-1"></a>      [Unit]</span>
-<span id="c4-cb47-8"><a href="#c4-cb47-8" aria-hidden="true" tabindex="-1"></a>      Description=Installe la branche main du dépôt infra</span>
-<span id="c4-cb47-9"><a href="#c4-cb47-9" aria-hidden="true" tabindex="-1"></a>      After=network-online.target docker.service</span>
-<span id="c4-cb47-10"><a href="#c4-cb47-10" aria-hidden="true" tabindex="-1"></a>      Wants=network-online.target</span>
-<span id="c4-cb47-11"><a href="#c4-cb47-11" aria-hidden="true" tabindex="-1"></a>      # Sans cette ligne, cliquer trop vite bloquerait le bouton</span>
-<span id="c4-cb47-12"><a href="#c4-cb47-12" aria-hidden="true" tabindex="-1"></a>      StartLimitIntervalSec=0</span>
-<span id="c4-cb47-13"><a href="#c4-cb47-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb47-14"><a href="#c4-cb47-14" aria-hidden="true" tabindex="-1"></a>      [Service]</span>
-<span id="c4-cb47-15"><a href="#c4-cb47-15" aria-hidden="true" tabindex="-1"></a>      Type=oneshot</span>
-<span id="c4-cb47-16"><a href="#c4-cb47-16" aria-hidden="true" tabindex="-1"></a>      ExecStart={{ depot }}/scripts/infra-sync.sh {{ depot }}</span>
-<span id="c4-cb47-17"><a href="#c4-cb47-17" aria-hidden="true" tabindex="-1"></a>      TimeoutStartSec=30min</span>
-<span id="c4-cb47-18"><a href="#c4-cb47-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
-<span id="c4-cb47-19"><a href="#c4-cb47-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Relire les services systemd</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb48"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb48-1"><a href="#c4-cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Quand tu cliques, le bouton écrit le fichier « clic ». Le serveur le voit</span></span>
+<span id="c4-cb48-2"><a href="#c4-cb48-2" aria-hidden="true" tabindex="-1"></a><span class="co"># et lance scripts/infra-sync.sh.</span></span>
+<span id="c4-cb48-3"><a href="#c4-cb48-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le service qui installe les nouveautés</span></span>
+<span id="c4-cb48-4"><a href="#c4-cb48-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="c4-cb48-5"><a href="#c4-cb48-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/infra-sync.service</span></span>
+<span id="c4-cb48-6"><a href="#c4-cb48-6" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="c4-cb48-7"><a href="#c4-cb48-7" aria-hidden="true" tabindex="-1"></a>      [Unit]</span>
+<span id="c4-cb48-8"><a href="#c4-cb48-8" aria-hidden="true" tabindex="-1"></a>      Description=Installe la branche main du dépôt infra</span>
+<span id="c4-cb48-9"><a href="#c4-cb48-9" aria-hidden="true" tabindex="-1"></a>      After=network-online.target docker.service</span>
+<span id="c4-cb48-10"><a href="#c4-cb48-10" aria-hidden="true" tabindex="-1"></a>      Wants=network-online.target</span>
+<span id="c4-cb48-11"><a href="#c4-cb48-11" aria-hidden="true" tabindex="-1"></a>      # Sans cette ligne, cliquer trop vite bloquerait le bouton</span>
+<span id="c4-cb48-12"><a href="#c4-cb48-12" aria-hidden="true" tabindex="-1"></a>      StartLimitIntervalSec=0</span>
+<span id="c4-cb48-13"><a href="#c4-cb48-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb48-14"><a href="#c4-cb48-14" aria-hidden="true" tabindex="-1"></a>      [Service]</span>
+<span id="c4-cb48-15"><a href="#c4-cb48-15" aria-hidden="true" tabindex="-1"></a>      Type=oneshot</span>
+<span id="c4-cb48-16"><a href="#c4-cb48-16" aria-hidden="true" tabindex="-1"></a>      ExecStart={{ depot }}/scripts/infra-sync.sh {{ depot }}</span>
+<span id="c4-cb48-17"><a href="#c4-cb48-17" aria-hidden="true" tabindex="-1"></a>      TimeoutStartSec=30min</span>
+<span id="c4-cb48-18"><a href="#c4-cb48-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
+<span id="c4-cb48-19"><a href="#c4-cb48-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Relire les services systemd</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : crée une <strong>unité systemd</strong>, c'est-à-dire la fiche d'un programme que systemd sait lancer et surveiller.</li>
 </ul>
@@ -2626,20 +2651,20 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-le-déclencheur">Le déclencheur</h3>
 <p><em>ansible/acces/bouton-synchroniser.yml, lignes 21 à 34</em></p>
-<div class="sourceCode" id="c4-cb48"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb48-1"><a href="#c4-cb48-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Le lancer à chaque clic</span></span>
-<span id="c4-cb48-2"><a href="#c4-cb48-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
-<span id="c4-cb48-3"><a href="#c4-cb48-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/infra-sync.path</span></span>
-<span id="c4-cb48-4"><a href="#c4-cb48-4" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="c4-cb48-5"><a href="#c4-cb48-5" aria-hidden="true" tabindex="-1"></a>      [Unit]</span>
-<span id="c4-cb48-6"><a href="#c4-cb48-6" aria-hidden="true" tabindex="-1"></a>      Description=Attend un clic sur le bouton Synchroniser</span>
-<span id="c4-cb48-7"><a href="#c4-cb48-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb48-8"><a href="#c4-cb48-8" aria-hidden="true" tabindex="-1"></a>      [Path]</span>
-<span id="c4-cb48-9"><a href="#c4-cb48-9" aria-hidden="true" tabindex="-1"></a>      PathChanged=/srv/data/bouton/clic</span>
-<span id="c4-cb48-10"><a href="#c4-cb48-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb48-11"><a href="#c4-cb48-11" aria-hidden="true" tabindex="-1"></a>      [Install]</span>
-<span id="c4-cb48-12"><a href="#c4-cb48-12" aria-hidden="true" tabindex="-1"></a>      WantedBy=paths.target</span>
-<span id="c4-cb48-13"><a href="#c4-cb48-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
-<span id="c4-cb48-14"><a href="#c4-cb48-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Relire les services systemd</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb49"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb49-1"><a href="#c4-cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Le lancer à chaque clic</span></span>
+<span id="c4-cb49-2"><a href="#c4-cb49-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="c4-cb49-3"><a href="#c4-cb49-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/infra-sync.path</span></span>
+<span id="c4-cb49-4"><a href="#c4-cb49-4" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="c4-cb49-5"><a href="#c4-cb49-5" aria-hidden="true" tabindex="-1"></a>      [Unit]</span>
+<span id="c4-cb49-6"><a href="#c4-cb49-6" aria-hidden="true" tabindex="-1"></a>      Description=Attend un clic sur le bouton Synchroniser</span>
+<span id="c4-cb49-7"><a href="#c4-cb49-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb49-8"><a href="#c4-cb49-8" aria-hidden="true" tabindex="-1"></a>      [Path]</span>
+<span id="c4-cb49-9"><a href="#c4-cb49-9" aria-hidden="true" tabindex="-1"></a>      PathChanged=/srv/data/bouton/clic</span>
+<span id="c4-cb49-10"><a href="#c4-cb49-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb49-11"><a href="#c4-cb49-11" aria-hidden="true" tabindex="-1"></a>      [Install]</span>
+<span id="c4-cb49-12"><a href="#c4-cb49-12" aria-hidden="true" tabindex="-1"></a>      WantedBy=paths.target</span>
+<span id="c4-cb49-13"><a href="#c4-cb49-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
+<span id="c4-cb49-14"><a href="#c4-cb49-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Relire les services systemd</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : le noyau prévient systemd quand un programme a fini d'écrire dans <code>clic</code>. systemd lance alors le <code>.service</code> du même nom.</li>
 <li><strong>Utilité</strong> : le conteneur du bouton n'a ni root, ni Docker, ni accès au serveur. Il peut seulement écrire ce fichier, et systemd n'en lit jamais le contenu. Un bouton piraté pourrait donc déclencher une installation de <code>main</code>, rien d'autre.</li>
@@ -2647,14 +2672,14 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-lactivation">L'activation</h3>
 <p><em>ansible/acces/bouton-synchroniser.yml, lignes 36 à 43</em></p>
-<div class="sourceCode" id="c4-cb49"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb49-1"><a href="#c4-cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
-<span id="c4-cb49-2"><a href="#c4-cb49-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
-<span id="c4-cb49-3"><a href="#c4-cb49-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb49-4"><a href="#c4-cb49-4" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Commencer à surveiller le bouton</span></span>
-<span id="c4-cb49-5"><a href="#c4-cb49-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
-<span id="c4-cb49-6"><a href="#c4-cb49-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> infra-sync.path</span></span>
-<span id="c4-cb49-7"><a href="#c4-cb49-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
-<span id="c4-cb49-8"><a href="#c4-cb49-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb50"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb50-1"><a href="#c4-cb50-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
+<span id="c4-cb50-2"><a href="#c4-cb50-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
+<span id="c4-cb50-3"><a href="#c4-cb50-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb50-4"><a href="#c4-cb50-4" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Commencer à surveiller le bouton</span></span>
+<span id="c4-cb50-5"><a href="#c4-cb50-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
+<span id="c4-cb50-6"><a href="#c4-cb50-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> infra-sync.path</span></span>
+<span id="c4-cb50-7"><a href="#c4-cb50-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span>
+<span id="c4-cb50-8"><a href="#c4-cb50-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : fait relire ses fichiers à systemd (<code>daemon-reload</code>), puis commence la surveillance. Sans cette relecture, il garderait l'ancienne version d'une unité modifiée.</li>
 <li><strong>À la main</strong> : <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl enable --now infra-sync.path</code></li>
@@ -2663,23 +2688,23 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="c4-serveurclaudeyml">serveur/claude.yml</h2>
 <h3 id="c4-installer-claude-code">Installer Claude Code</h3>
 <p><em>ansible/serveur/claude.yml, lignes 1 à 17</em></p>
-<div class="sourceCode" id="c4-cb50"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb50-1"><a href="#c4-cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Claude Code sur le serveur : il réalise les lignes de la todo list que tu coches pour lui.</span></span>
-<span id="c4-cb50-2"><a href="#c4-cb50-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Ajouter le dépôt officiel de Claude Code</span></span>
-<span id="c4-cb50-3"><a href="#c4-cb50-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.deb822_repository</span><span class="kw">:</span></span>
-<span id="c4-cb50-4"><a href="#c4-cb50-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude-code</span></span>
-<span id="c4-cb50-5"><a href="#c4-cb50-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">types</span><span class="kw">:</span><span class="at"> deb</span></span>
-<span id="c4-cb50-6"><a href="#c4-cb50-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uris</span><span class="kw">:</span><span class="at"> https://downloads.claude.ai/claude-code/apt/stable</span></span>
-<span id="c4-cb50-7"><a href="#c4-cb50-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">suites</span><span class="kw">:</span><span class="at"> stable</span></span>
-<span id="c4-cb50-8"><a href="#c4-cb50-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">components</span><span class="kw">:</span><span class="at"> main</span></span>
-<span id="c4-cb50-9"><a href="#c4-cb50-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">signed_by</span><span class="kw">:</span><span class="at"> https://downloads.claude.ai/keys/claude-code.asc</span></span>
-<span id="c4-cb50-10"><a href="#c4-cb50-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb50-11"><a href="#c4-cb50-11" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer Claude Code et ses outils</span></span>
-<span id="c4-cb50-12"><a href="#c4-cb50-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
-<span id="c4-cb50-13"><a href="#c4-cb50-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
-<span id="c4-cb50-14"><a href="#c4-cb50-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> claude-code</span></span>
-<span id="c4-cb50-15"><a href="#c4-cb50-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> gh</span><span class="co">       # ouvrir et suivre une PR</span></span>
-<span id="c4-cb50-16"><a href="#c4-cb50-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> pandoc</span><span class="co">   # reconstruire le manuel</span></span>
-<span id="c4-cb50-17"><a href="#c4-cb50-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb51"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb51-1"><a href="#c4-cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Claude Code sur le serveur : il réalise les lignes de la todo list que tu coches pour lui.</span></span>
+<span id="c4-cb51-2"><a href="#c4-cb51-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Ajouter le dépôt officiel de Claude Code</span></span>
+<span id="c4-cb51-3"><a href="#c4-cb51-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.deb822_repository</span><span class="kw">:</span></span>
+<span id="c4-cb51-4"><a href="#c4-cb51-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude-code</span></span>
+<span id="c4-cb51-5"><a href="#c4-cb51-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">types</span><span class="kw">:</span><span class="at"> deb</span></span>
+<span id="c4-cb51-6"><a href="#c4-cb51-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uris</span><span class="kw">:</span><span class="at"> https://downloads.claude.ai/claude-code/apt/stable</span></span>
+<span id="c4-cb51-7"><a href="#c4-cb51-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">suites</span><span class="kw">:</span><span class="at"> stable</span></span>
+<span id="c4-cb51-8"><a href="#c4-cb51-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">components</span><span class="kw">:</span><span class="at"> main</span></span>
+<span id="c4-cb51-9"><a href="#c4-cb51-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">signed_by</span><span class="kw">:</span><span class="at"> https://downloads.claude.ai/keys/claude-code.asc</span></span>
+<span id="c4-cb51-10"><a href="#c4-cb51-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb51-11"><a href="#c4-cb51-11" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer Claude Code et ses outils</span></span>
+<span id="c4-cb51-12"><a href="#c4-cb51-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
+<span id="c4-cb51-13"><a href="#c4-cb51-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span></span>
+<span id="c4-cb51-14"><a href="#c4-cb51-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> claude-code</span></span>
+<span id="c4-cb51-15"><a href="#c4-cb51-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> gh</span><span class="co">       # ouvrir et suivre une PR</span></span>
+<span id="c4-cb51-16"><a href="#c4-cb51-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> pandoc</span><span class="co">   # reconstruire le manuel</span></span>
+<span id="c4-cb51-17"><a href="#c4-cb51-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : ajoute le dépôt d'Anthropic à <code>apt</code>, puis installe la commande <code>claude</code> et deux outils pour elle : <code>gh</code> (les PR GitHub) et <code>pandoc</code> (ce manuel). <code>signed_by</code> : <code>apt</code> refuse un paquet qui n'est pas signé avec cette clé.</li>
 <li><strong>À savoir</strong> : le canal <code>stable</code> a environ une semaine de retard sur la dernière version, pour éviter les gros défauts. Les mises à jour arrivent avec celles du système, à chaque clic.</li>
@@ -2687,34 +2712,34 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-son-compte-et-ses-dossiers">Son compte et ses dossiers</h3>
 <p><em>ansible/serveur/claude.yml, lignes 19 à 33</em></p>
-<div class="sourceCode" id="c4-cb51"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb51-1"><a href="#c4-cb51-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer son compte, sans mot de passe</span></span>
-<span id="c4-cb51-2"><a href="#c4-cb51-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.user</span><span class="kw">:</span></span>
-<span id="c4-cb51-3"><a href="#c4-cb51-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude</span></span>
-<span id="c4-cb51-4"><a href="#c4-cb51-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">shell</span><span class="kw">:</span><span class="at"> /bin/bash</span></span>
-<span id="c4-cb51-5"><a href="#c4-cb51-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">password</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;!&quot;</span><span class="co">   # personne ne peut se connecter avec</span></span>
-<span id="c4-cb51-6"><a href="#c4-cb51-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb51-7"><a href="#c4-cb51-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer ses dossiers</span></span>
-<span id="c4-cb51-8"><a href="#c4-cb51-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
-<span id="c4-cb51-9"><a href="#c4-cb51-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;/home/claude/{{ item }}&quot;</span></span>
-<span id="c4-cb51-10"><a href="#c4-cb51-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> directory</span></span>
-<span id="c4-cb51-11"><a href="#c4-cb51-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> claude</span></span>
-<span id="c4-cb51-12"><a href="#c4-cb51-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> claude</span></span>
-<span id="c4-cb51-13"><a href="#c4-cb51-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0700&quot;</span></span>
-<span id="c4-cb51-14"><a href="#c4-cb51-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">follow</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">   # ne jamais donner à Claude le dossier visé par un lien</span></span>
-<span id="c4-cb51-15"><a href="#c4-cb51-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;.&quot;</span><span class="kw">,</span><span class="at"> .claude</span><span class="kw">,</span><span class="at"> travail</span><span class="kw">]</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb52"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb52-1"><a href="#c4-cb52-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer son compte, sans mot de passe</span></span>
+<span id="c4-cb52-2"><a href="#c4-cb52-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.user</span><span class="kw">:</span></span>
+<span id="c4-cb52-3"><a href="#c4-cb52-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude</span></span>
+<span id="c4-cb52-4"><a href="#c4-cb52-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">shell</span><span class="kw">:</span><span class="at"> /bin/bash</span></span>
+<span id="c4-cb52-5"><a href="#c4-cb52-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">password</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;!&quot;</span><span class="co">   # personne ne peut se connecter avec</span></span>
+<span id="c4-cb52-6"><a href="#c4-cb52-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb52-7"><a href="#c4-cb52-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer ses dossiers</span></span>
+<span id="c4-cb52-8"><a href="#c4-cb52-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
+<span id="c4-cb52-9"><a href="#c4-cb52-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;/home/claude/{{ item }}&quot;</span></span>
+<span id="c4-cb52-10"><a href="#c4-cb52-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> directory</span></span>
+<span id="c4-cb52-11"><a href="#c4-cb52-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">owner</span><span class="kw">:</span><span class="at"> claude</span></span>
+<span id="c4-cb52-12"><a href="#c4-cb52-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">group</span><span class="kw">:</span><span class="at"> claude</span></span>
+<span id="c4-cb52-13"><a href="#c4-cb52-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0700&quot;</span></span>
+<span id="c4-cb52-14"><a href="#c4-cb52-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">follow</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">   # ne jamais donner à Claude le dossier visé par un lien</span></span>
+<span id="c4-cb52-15"><a href="#c4-cb52-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;.&quot;</span><span class="kw">,</span><span class="at"> .claude</span><span class="kw">,</span><span class="at"> travail</span><span class="kw">]</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : crée l'utilisateur Linux <code>claude</code>. Un mot de passe <code>!</code> n'est le résultat d'aucune saisie possible, et SSH n'accepte que ton compte : personne ne peut se connecter sous ce nom.</li>
 <li><code>0700</code> : lui seul, et root, lisent son dossier. Ta connexion Claude y est rangée.</li>
 </ul>
 <h3 id="c4-ses-droits">Ses droits</h3>
 <p><em>ansible/serveur/claude.yml, lignes 35 à 41</em></p>
-<div class="sourceCode" id="c4-cb52"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb52-1"><a href="#c4-cb52-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Choisir ses droits</span></span>
-<span id="c4-cb52-2"><a href="#c4-cb52-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
-<span id="c4-cb52-3"><a href="#c4-cb52-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/sudoers.d/claude</span></span>
-<span id="c4-cb52-4"><a href="#c4-cb52-4" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="c4-cb52-5"><a href="#c4-cb52-5" aria-hidden="true" tabindex="-1"></a>      claude ALL=(root) NOPASSWD: {{ &#39;ALL&#39; if claude_administrateur else &#39;/usr/bin/systemctl start sauvegarde.service&#39; }}</span>
-<span id="c4-cb52-6"><a href="#c4-cb52-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0440&quot;</span></span>
-<span id="c4-cb52-7"><a href="#c4-cb52-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">validate</span><span class="kw">:</span><span class="at"> visudo -cf %s</span><span class="co">   # une erreur ici casserait sudo pour tout le monde</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb53"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb53-1"><a href="#c4-cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Choisir ses droits</span></span>
+<span id="c4-cb53-2"><a href="#c4-cb53-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="c4-cb53-3"><a href="#c4-cb53-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/sudoers.d/claude</span></span>
+<span id="c4-cb53-4"><a href="#c4-cb53-4" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="c4-cb53-5"><a href="#c4-cb53-5" aria-hidden="true" tabindex="-1"></a>      claude ALL=(root) NOPASSWD: {{ &#39;ALL&#39; if claude_administrateur else &#39;/usr/bin/systemctl start sauvegarde.service&#39; }}</span>
+<span id="c4-cb53-6"><a href="#c4-cb53-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0440&quot;</span></span>
+<span id="c4-cb53-7"><a href="#c4-cb53-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">validate</span><span class="kw">:</span><span class="at"> visudo -cf %s</span><span class="co">   # une erreur ici casserait sudo pour tout le monde</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : écrit une règle <code>sudo</code>. Elle se lit « le compte claude, sur toute machine, peut agir comme root, sans mot de passe, pour : tout ». Avec <code>claude_administrateur: false</code>, « tout » devient une seule commande, lancer la sauvegarde.</li>
 <li><code>validate</code> fait vérifier le fichier par <code>visudo</code> avant de le poser. Une faute ici bloquerait <code>sudo</code> pour toi aussi.</li>
@@ -2722,34 +2747,34 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-ses-fichiers">Ses fichiers</h3>
 <p><em>ansible/serveur/claude.yml, lignes 43 à 60</em></p>
-<div class="sourceCode" id="c4-cb53"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb53-1"><a href="#c4-cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le dossier de ses limites</span></span>
-<span id="c4-cb53-2"><a href="#c4-cb53-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
-<span id="c4-cb53-3"><a href="#c4-cb53-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /etc/claude-code</span></span>
-<span id="c4-cb53-4"><a href="#c4-cb53-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> directory</span></span>
-<span id="c4-cb53-5"><a href="#c4-cb53-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0755&quot;</span></span>
-<span id="c4-cb53-6"><a href="#c4-cb53-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb53-7"><a href="#c4-cb53-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer ses limites, ses consignes et sa file de tâches</span></span>
-<span id="c4-cb53-8"><a href="#c4-cb53-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
-<span id="c4-cb53-9"><a href="#c4-cb53-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/stack/claude/{{ item.fichier }}&quot;</span></span>
-<span id="c4-cb53-10"><a href="#c4-cb53-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.vers }}&quot;</span></span>
-<span id="c4-cb53-11"><a href="#c4-cb53-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
-<span id="c4-cb53-12"><a href="#c4-cb53-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
-<span id="c4-cb53-13"><a href="#c4-cb53-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">fichier</span><span class="kw">:</span><span class="at"> managed-settings.json</span><span class="kw">,</span><span class="at"> </span><span class="fu">vers</span><span class="kw">:</span><span class="at"> /etc/claude-code/managed-settings.json </span><span class="kw">}</span></span>
-<span id="c4-cb53-14"><a href="#c4-cb53-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">fichier</span><span class="kw">:</span><span class="at"> CLAUDE.md</span><span class="kw">,</span><span class="at"> </span><span class="fu">vers</span><span class="kw">:</span><span class="at"> /home/claude/.claude/CLAUDE.md </span><span class="kw">}</span></span>
-<span id="c4-cb53-15"><a href="#c4-cb53-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">fichier</span><span class="kw">:</span><span class="at"> taches.py</span><span class="kw">,</span><span class="at"> </span><span class="fu">vers</span><span class="kw">:</span><span class="at"> /usr/local/lib/claude-taches.py </span><span class="kw">}</span></span>
-<span id="c4-cb53-16"><a href="#c4-cb53-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
-<span id="c4-cb53-17"><a href="#c4-cb53-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.fichier }}&quot;</span></span>
-<span id="c4-cb53-18"><a href="#c4-cb53-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Redémarrer la file de Claude</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb54"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb54-1"><a href="#c4-cb54-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer le dossier de ses limites</span></span>
+<span id="c4-cb54-2"><a href="#c4-cb54-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.file</span><span class="kw">:</span></span>
+<span id="c4-cb54-3"><a href="#c4-cb54-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /etc/claude-code</span></span>
+<span id="c4-cb54-4"><a href="#c4-cb54-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> directory</span></span>
+<span id="c4-cb54-5"><a href="#c4-cb54-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0755&quot;</span></span>
+<span id="c4-cb54-6"><a href="#c4-cb54-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb54-7"><a href="#c4-cb54-7" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer ses limites, ses consignes et sa file de tâches</span></span>
+<span id="c4-cb54-8"><a href="#c4-cb54-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="c4-cb54-9"><a href="#c4-cb54-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/stack/claude/{{ item.fichier }}&quot;</span></span>
+<span id="c4-cb54-10"><a href="#c4-cb54-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.vers }}&quot;</span></span>
+<span id="c4-cb54-11"><a href="#c4-cb54-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
+<span id="c4-cb54-12"><a href="#c4-cb54-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop</span><span class="kw">:</span></span>
+<span id="c4-cb54-13"><a href="#c4-cb54-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">fichier</span><span class="kw">:</span><span class="at"> managed-settings.json</span><span class="kw">,</span><span class="at"> </span><span class="fu">vers</span><span class="kw">:</span><span class="at"> /etc/claude-code/managed-settings.json </span><span class="kw">}</span></span>
+<span id="c4-cb54-14"><a href="#c4-cb54-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">fichier</span><span class="kw">:</span><span class="at"> CLAUDE.md</span><span class="kw">,</span><span class="at"> </span><span class="fu">vers</span><span class="kw">:</span><span class="at"> /home/claude/.claude/CLAUDE.md </span><span class="kw">}</span></span>
+<span id="c4-cb54-15"><a href="#c4-cb54-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">fichier</span><span class="kw">:</span><span class="at"> taches.py</span><span class="kw">,</span><span class="at"> </span><span class="fu">vers</span><span class="kw">:</span><span class="at"> /usr/local/lib/claude-taches.py </span><span class="kw">}</span></span>
+<span id="c4-cb54-16"><a href="#c4-cb54-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
+<span id="c4-cb54-17"><a href="#c4-cb54-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.fichier }}&quot;</span></span>
+<span id="c4-cb54-18"><a href="#c4-cb54-18" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span><span class="at"> Redémarrer la file de Claude</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : pose les trois fichiers de <code>stack/claude/</code>, expliqués dans <a href="#c4-c6-claude-sur-le-serveur">Claude sur le serveur</a>. Ils appartiennent à root.</li>
 </ul>
 <p><em>ansible/serveur/claude.yml, lignes 62 à 67</em></p>
-<div class="sourceCode" id="c4-cb54"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb54-1"><a href="#c4-cb54-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer ses fiches de méthode</span></span>
-<span id="c4-cb54-2"><a href="#c4-cb54-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
-<span id="c4-cb54-3"><a href="#c4-cb54-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/stack/claude/skills&quot;</span></span>
-<span id="c4-cb54-4"><a href="#c4-cb54-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /home/claude/.claude/</span></span>
-<span id="c4-cb54-5"><a href="#c4-cb54-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">directory_mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0755&quot;</span></span>
-<span id="c4-cb54-6"><a href="#c4-cb54-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb55"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb55-1"><a href="#c4-cb55-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer ses fiches de méthode</span></span>
+<span id="c4-cb55-2"><a href="#c4-cb55-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="c4-cb55-3"><a href="#c4-cb55-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">src</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ depot }}/stack/claude/skills&quot;</span></span>
+<span id="c4-cb55-4"><a href="#c4-cb55-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /home/claude/.claude/</span></span>
+<span id="c4-cb55-5"><a href="#c4-cb55-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">directory_mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0755&quot;</span></span>
+<span id="c4-cb55-6"><a href="#c4-cb55-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : copie tout le dossier <code>stack/claude/skills/</code>. Aucun redémarrage : Claude relit ses fiches au début de chaque tâche.</li>
 <li><strong>À savoir</strong> : une fiche ajoutée ou modifiée arrive au prochain clic. Une fiche supprimée du dépôt reste sur le serveur : efface aussi son dossier.</li>
@@ -2757,32 +2782,32 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h3 id="c4-son-service">Son service</h3>
 <p><em>ansible/serveur/claude.yml, lignes 69 à 94</em></p>
-<div class="sourceCode" id="c4-cb55"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb55-1"><a href="#c4-cb55-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer son service</span></span>
-<span id="c4-cb55-2"><a href="#c4-cb55-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
-<span id="c4-cb55-3"><a href="#c4-cb55-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/claude-taches.service</span></span>
-<span id="c4-cb55-4"><a href="#c4-cb55-4" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="c4-cb55-5"><a href="#c4-cb55-5" aria-hidden="true" tabindex="-1"></a>      [Unit]</span>
-<span id="c4-cb55-6"><a href="#c4-cb55-6" aria-hidden="true" tabindex="-1"></a>      Description=Réalise les tâches confiées à Claude</span>
-<span id="c4-cb55-7"><a href="#c4-cb55-7" aria-hidden="true" tabindex="-1"></a>      After=network-online.target</span>
-<span id="c4-cb55-8"><a href="#c4-cb55-8" aria-hidden="true" tabindex="-1"></a>      Wants=network-online.target</span>
-<span id="c4-cb55-9"><a href="#c4-cb55-9" aria-hidden="true" tabindex="-1"></a>      # Présent après « claude-serveur.sh couper » : le service refuse alors de démarrer</span>
-<span id="c4-cb55-10"><a href="#c4-cb55-10" aria-hidden="true" tabindex="-1"></a>      ConditionPathExists=!/etc/infra/claude-coupe</span>
-<span id="c4-cb55-11"><a href="#c4-cb55-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb55-12"><a href="#c4-cb55-12" aria-hidden="true" tabindex="-1"></a>      [Service]</span>
-<span id="c4-cb55-13"><a href="#c4-cb55-13" aria-hidden="true" tabindex="-1"></a>      User=claude</span>
-<span id="c4-cb55-14"><a href="#c4-cb55-14" aria-hidden="true" tabindex="-1"></a>      WorkingDirectory=/home/claude</span>
-<span id="c4-cb55-15"><a href="#c4-cb55-15" aria-hidden="true" tabindex="-1"></a>      ExecStart=/usr/bin/python3 -u /usr/local/lib/claude-taches.py</span>
-<span id="c4-cb55-16"><a href="#c4-cb55-16" aria-hidden="true" tabindex="-1"></a>      # Facultatif : GITHUB_TOKEN, pour que Claude ouvre des PR</span>
-<span id="c4-cb55-17"><a href="#c4-cb55-17" aria-hidden="true" tabindex="-1"></a>      EnvironmentFile=-/etc/infra/secrets/claude.env</span>
-<span id="c4-cb55-18"><a href="#c4-cb55-18" aria-hidden="true" tabindex="-1"></a>      Restart=always</span>
-<span id="c4-cb55-19"><a href="#c4-cb55-19" aria-hidden="true" tabindex="-1"></a>      RestartSec=5</span>
-<span id="c4-cb55-20"><a href="#c4-cb55-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb55-21"><a href="#c4-cb55-21" aria-hidden="true" tabindex="-1"></a>      [Install]</span>
-<span id="c4-cb55-22"><a href="#c4-cb55-22" aria-hidden="true" tabindex="-1"></a>      WantedBy=multi-user.target</span>
-<span id="c4-cb55-23"><a href="#c4-cb55-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
-<span id="c4-cb55-24"><a href="#c4-cb55-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span></span>
-<span id="c4-cb55-25"><a href="#c4-cb55-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> Relire les services systemd</span></span>
-<span id="c4-cb55-26"><a href="#c4-cb55-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> Redémarrer la file de Claude</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb56"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb56-1"><a href="#c4-cb56-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Créer son service</span></span>
+<span id="c4-cb56-2"><a href="#c4-cb56-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="c4-cb56-3"><a href="#c4-cb56-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /etc/systemd/system/claude-taches.service</span></span>
+<span id="c4-cb56-4"><a href="#c4-cb56-4" aria-hidden="true" tabindex="-1"></a><span class="fu">    content</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="c4-cb56-5"><a href="#c4-cb56-5" aria-hidden="true" tabindex="-1"></a>      [Unit]</span>
+<span id="c4-cb56-6"><a href="#c4-cb56-6" aria-hidden="true" tabindex="-1"></a>      Description=Réalise les tâches confiées à Claude</span>
+<span id="c4-cb56-7"><a href="#c4-cb56-7" aria-hidden="true" tabindex="-1"></a>      After=network-online.target</span>
+<span id="c4-cb56-8"><a href="#c4-cb56-8" aria-hidden="true" tabindex="-1"></a>      Wants=network-online.target</span>
+<span id="c4-cb56-9"><a href="#c4-cb56-9" aria-hidden="true" tabindex="-1"></a>      # Présent après « claude-serveur.sh couper » : le service refuse alors de démarrer</span>
+<span id="c4-cb56-10"><a href="#c4-cb56-10" aria-hidden="true" tabindex="-1"></a>      ConditionPathExists=!/etc/infra/claude-coupe</span>
+<span id="c4-cb56-11"><a href="#c4-cb56-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb56-12"><a href="#c4-cb56-12" aria-hidden="true" tabindex="-1"></a>      [Service]</span>
+<span id="c4-cb56-13"><a href="#c4-cb56-13" aria-hidden="true" tabindex="-1"></a>      User=claude</span>
+<span id="c4-cb56-14"><a href="#c4-cb56-14" aria-hidden="true" tabindex="-1"></a>      WorkingDirectory=/home/claude</span>
+<span id="c4-cb56-15"><a href="#c4-cb56-15" aria-hidden="true" tabindex="-1"></a>      ExecStart=/usr/bin/python3 -u /usr/local/lib/claude-taches.py</span>
+<span id="c4-cb56-16"><a href="#c4-cb56-16" aria-hidden="true" tabindex="-1"></a>      # Facultatif : GITHUB_TOKEN, pour que Claude ouvre des PR</span>
+<span id="c4-cb56-17"><a href="#c4-cb56-17" aria-hidden="true" tabindex="-1"></a>      EnvironmentFile=-/etc/infra/secrets/claude.env</span>
+<span id="c4-cb56-18"><a href="#c4-cb56-18" aria-hidden="true" tabindex="-1"></a>      Restart=always</span>
+<span id="c4-cb56-19"><a href="#c4-cb56-19" aria-hidden="true" tabindex="-1"></a>      RestartSec=5</span>
+<span id="c4-cb56-20"><a href="#c4-cb56-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb56-21"><a href="#c4-cb56-21" aria-hidden="true" tabindex="-1"></a>      [Install]</span>
+<span id="c4-cb56-22"><a href="#c4-cb56-22" aria-hidden="true" tabindex="-1"></a>      WantedBy=multi-user.target</span>
+<span id="c4-cb56-23"><a href="#c4-cb56-23" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;0644&quot;</span></span>
+<span id="c4-cb56-24"><a href="#c4-cb56-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">notify</span><span class="kw">:</span></span>
+<span id="c4-cb56-25"><a href="#c4-cb56-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> Relire les services systemd</span></span>
+<span id="c4-cb56-26"><a href="#c4-cb56-26" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> Redémarrer la file de Claude</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : garde <code>taches.py</code> en marche en permanence, sous le compte <code>claude</code>.</li>
 <li><code>ConditionPathExists=!…</code> : le <code>!</code> veut dire « n'existe pas ». Tant que <code>/etc/infra/claude-coupe</code> est là, le service ne démarre pas, même après un clic sur « Installer ».</li>
@@ -2790,59 +2815,59 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>Restart=always</code> : relancé 5 secondes après un plantage.</li>
 </ul>
 <p><em>ansible/serveur/claude.yml, lignes 96 à 103</em></p>
-<div class="sourceCode" id="c4-cb56"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb56-1"><a href="#c4-cb56-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
-<span id="c4-cb56-2"><a href="#c4-cb56-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
-<span id="c4-cb56-3"><a href="#c4-cb56-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb56-4"><a href="#c4-cb56-4" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer ou arrêter la file de Claude</span></span>
-<span id="c4-cb56-5"><a href="#c4-cb56-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
-<span id="c4-cb56-6"><a href="#c4-cb56-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude-taches</span></span>
-<span id="c4-cb56-7"><a href="#c4-cb56-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ &#39;started&#39; if claude_sur_le_serveur else &#39;stopped&#39; }}&quot;</span></span>
-<span id="c4-cb56-8"><a href="#c4-cb56-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ claude_sur_le_serveur }}&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb57"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb57-1"><a href="#c4-cb57-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Faire maintenant les redémarrages demandés</span></span>
+<span id="c4-cb57-2"><a href="#c4-cb57-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.meta</span><span class="kw">:</span><span class="at"> flush_handlers</span></span>
+<span id="c4-cb57-3"><a href="#c4-cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb57-4"><a href="#c4-cb57-4" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Démarrer ou arrêter la file de Claude</span></span>
+<span id="c4-cb57-5"><a href="#c4-cb57-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
+<span id="c4-cb57-6"><a href="#c4-cb57-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude-taches</span></span>
+<span id="c4-cb57-7"><a href="#c4-cb57-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ &#39;started&#39; if claude_sur_le_serveur else &#39;stopped&#39; }}&quot;</span></span>
+<span id="c4-cb57-8"><a href="#c4-cb57-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ claude_sur_le_serveur }}&quot;</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : applique les changements, puis démarre ou arrête selon <code>reglages.yml</code>.</li>
 <li><strong>Vérifier</strong> : <code>systemctl status claude-taches</code></li>
 </ul>
 <h2 id="c4-redemarragesyml">redemarrages.yml</h2>
 <p><em>ansible/redemarrages.yml, lignes 1 à 39</em></p>
-<div class="sourceCode" id="c4-cb57"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb57-1"><a href="#c4-cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Les redémarrages. Chacun n&#39;est lancé que si une étape a changé quelque chose</span></span>
-<span id="c4-cb57-2"><a href="#c4-cb57-2" aria-hidden="true" tabindex="-1"></a><span class="co"># et le demande par son nom, avec « notify ».</span></span>
-<span id="c4-cb57-3"><a href="#c4-cb57-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Recharger SSH</span></span>
-<span id="c4-cb57-4"><a href="#c4-cb57-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
-<span id="c4-cb57-5"><a href="#c4-cb57-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> ssh</span></span>
-<span id="c4-cb57-6"><a href="#c4-cb57-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> reloaded</span><span class="co">   # sans couper les connexions en cours</span></span>
-<span id="c4-cb57-7"><a href="#c4-cb57-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-8"><a href="#c4-cb57-8" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer les journaux</span></span>
-<span id="c4-cb57-9"><a href="#c4-cb57-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
-<span id="c4-cb57-10"><a href="#c4-cb57-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> systemd-journald</span></span>
-<span id="c4-cb57-11"><a href="#c4-cb57-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
-<span id="c4-cb57-12"><a href="#c4-cb57-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-13"><a href="#c4-cb57-13" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer la gestion de l&#39;écran et de la veille</span></span>
-<span id="c4-cb57-14"><a href="#c4-cb57-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
-<span id="c4-cb57-15"><a href="#c4-cb57-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> systemd-logind</span></span>
-<span id="c4-cb57-16"><a href="#c4-cb57-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
-<span id="c4-cb57-17"><a href="#c4-cb57-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-18"><a href="#c4-cb57-18" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refaire le menu de démarrage</span></span>
-<span id="c4-cb57-19"><a href="#c4-cb57-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> update-grub</span></span>
-<span id="c4-cb57-20"><a href="#c4-cb57-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb57-21"><a href="#c4-cb57-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-22"><a href="#c4-cb57-22" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer Docker</span></span>
-<span id="c4-cb57-23"><a href="#c4-cb57-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
-<span id="c4-cb57-24"><a href="#c4-cb57-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> docker</span></span>
-<span id="c4-cb57-25"><a href="#c4-cb57-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
-<span id="c4-cb57-26"><a href="#c4-cb57-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-27"><a href="#c4-cb57-27" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer Hermes</span></span>
-<span id="c4-cb57-28"><a href="#c4-cb57-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker restart hermes</span></span>
-<span id="c4-cb57-29"><a href="#c4-cb57-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb57-30"><a href="#c4-cb57-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-31"><a href="#c4-cb57-31" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relire les services systemd</span></span>
-<span id="c4-cb57-32"><a href="#c4-cb57-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
-<span id="c4-cb57-33"><a href="#c4-cb57-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">daemon_reload</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="c4-cb57-34"><a href="#c4-cb57-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb57-35"><a href="#c4-cb57-35" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer la file de Claude</span></span>
-<span id="c4-cb57-36"><a href="#c4-cb57-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
-<span id="c4-cb57-37"><a href="#c4-cb57-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude-taches</span></span>
-<span id="c4-cb57-38"><a href="#c4-cb57-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
-<span id="c4-cb57-39"><a href="#c4-cb57-39" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> claude_sur_le_serveur</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb58"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb58-1"><a href="#c4-cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Les redémarrages. Chacun n&#39;est lancé que si une étape a changé quelque chose</span></span>
+<span id="c4-cb58-2"><a href="#c4-cb58-2" aria-hidden="true" tabindex="-1"></a><span class="co"># et le demande par son nom, avec « notify ».</span></span>
+<span id="c4-cb58-3"><a href="#c4-cb58-3" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Recharger SSH</span></span>
+<span id="c4-cb58-4"><a href="#c4-cb58-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="c4-cb58-5"><a href="#c4-cb58-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> ssh</span></span>
+<span id="c4-cb58-6"><a href="#c4-cb58-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> reloaded</span><span class="co">   # sans couper les connexions en cours</span></span>
+<span id="c4-cb58-7"><a href="#c4-cb58-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-8"><a href="#c4-cb58-8" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer les journaux</span></span>
+<span id="c4-cb58-9"><a href="#c4-cb58-9" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="c4-cb58-10"><a href="#c4-cb58-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> systemd-journald</span></span>
+<span id="c4-cb58-11"><a href="#c4-cb58-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
+<span id="c4-cb58-12"><a href="#c4-cb58-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-13"><a href="#c4-cb58-13" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer la gestion de l&#39;écran et de la veille</span></span>
+<span id="c4-cb58-14"><a href="#c4-cb58-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="c4-cb58-15"><a href="#c4-cb58-15" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> systemd-logind</span></span>
+<span id="c4-cb58-16"><a href="#c4-cb58-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
+<span id="c4-cb58-17"><a href="#c4-cb58-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-18"><a href="#c4-cb58-18" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refaire le menu de démarrage</span></span>
+<span id="c4-cb58-19"><a href="#c4-cb58-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> update-grub</span></span>
+<span id="c4-cb58-20"><a href="#c4-cb58-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb58-21"><a href="#c4-cb58-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-22"><a href="#c4-cb58-22" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer Docker</span></span>
+<span id="c4-cb58-23"><a href="#c4-cb58-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="c4-cb58-24"><a href="#c4-cb58-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> docker</span></span>
+<span id="c4-cb58-25"><a href="#c4-cb58-25" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
+<span id="c4-cb58-26"><a href="#c4-cb58-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-27"><a href="#c4-cb58-27" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer Hermes</span></span>
+<span id="c4-cb58-28"><a href="#c4-cb58-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.command</span><span class="kw">:</span><span class="at"> docker restart hermes</span></span>
+<span id="c4-cb58-29"><a href="#c4-cb58-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb58-30"><a href="#c4-cb58-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-31"><a href="#c4-cb58-31" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relire les services systemd</span></span>
+<span id="c4-cb58-32"><a href="#c4-cb58-32" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
+<span id="c4-cb58-33"><a href="#c4-cb58-33" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">daemon_reload</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="c4-cb58-34"><a href="#c4-cb58-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c4-cb58-35"><a href="#c4-cb58-35" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Redémarrer la file de Claude</span></span>
+<span id="c4-cb58-36"><a href="#c4-cb58-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">ansible.builtin.systemd_service</span><span class="kw">:</span></span>
+<span id="c4-cb58-37"><a href="#c4-cb58-37" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> claude-taches</span></span>
+<span id="c4-cb58-38"><a href="#c4-cb58-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
+<span id="c4-cb58-39"><a href="#c4-cb58-39" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> claude_sur_le_serveur</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : ces tâches s'appellent des <em>handlers</em>. Un <code>notify</code> les met en attente, elles s'exécutent au prochain <code>flush_handlers</code> (il y en a un dans <code>serveur/sauvegarde.yml</code>, <code>serveur/carte-tailscale.yml</code>, <code>conteneurs/lancer.yml</code>, <code>acces/bouton-synchroniser.yml</code> et <code>serveur/claude.yml</code>) ou à la fin, dans l'ordre de ce fichier.</li>
 <li>Trois demandes du même redémarrage n'en font qu'un.</li>
@@ -2903,11 +2928,11 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h2 id="c4-modulesyml">modules.yml</h2>
 <p><em>ansible/modules.yml, lignes 1 à 5</em></p>
-<div class="sourceCode" id="c4-cb58"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb58-1"><a href="#c4-cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Les modules à télécharger en plus de ceux fournis avec Ansible. Lu par install.sh.</span></span>
-<span id="c4-cb58-2"><a href="#c4-cb58-2" aria-hidden="true" tabindex="-1"></a><span class="fu">collections</span><span class="kw">:</span></span>
-<span id="c4-cb58-3"><a href="#c4-cb58-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> community.general</span><span class="co">   # pare-feu, fuseau horaire</span></span>
-<span id="c4-cb58-4"><a href="#c4-cb58-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> community.docker</span><span class="co">    # conteneurs et réseaux</span></span>
-<span id="c4-cb58-5"><a href="#c4-cb58-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> ansible.posix</span><span class="co">       # copie de dossiers, swap</span></span></code></pre></div>
+<div class="sourceCode" id="c4-cb59"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="c4-cb59-1"><a href="#c4-cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Les modules à télécharger en plus de ceux fournis avec Ansible. Lu par install.sh.</span></span>
+<span id="c4-cb59-2"><a href="#c4-cb59-2" aria-hidden="true" tabindex="-1"></a><span class="fu">collections</span><span class="kw">:</span></span>
+<span id="c4-cb59-3"><a href="#c4-cb59-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> community.general</span><span class="co">   # pare-feu, fuseau horaire</span></span>
+<span id="c4-cb59-4"><a href="#c4-cb59-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> community.docker</span><span class="co">    # conteneurs et réseaux</span></span>
+<span id="c4-cb59-5"><a href="#c4-cb59-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> ansible.posix</span><span class="co">       # copie de dossiers, swap</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : <code>install.sh</code> télécharge ces trois <strong>collections</strong> depuis Ansible Galaxy, le catalogue officiel. Les modules <code>ansible.builtin.…</code> sont fournis d'office.</li>
 <li><strong>À la main</strong> : <code>sudo /opt/infra-tools/venv/bin/ansible-galaxy collection install -r ~/infra/ansible/modules.yml</code></li>
@@ -4796,11 +4821,11 @@ http {
 <span id="c9-cb1-19"><a href="#c9-cb1-19" aria-hidden="true" tabindex="-1"></a>Lis <span class="co">[</span><span class="ot">docs/adr/README.md</span><span class="co">](docs/adr/README.md)</span>, puis écris un seul de ces statuts dans la PR, seul</span>
 <span id="c9-cb1-20"><a href="#c9-cb1-20" aria-hidden="true" tabindex="-1"></a>sur sa ligne :</span>
 <span id="c9-cb1-21"><a href="#c9-cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a>| Statut | Quand | Ce que tu fais |</span>
-<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a>| --- | --- | --- |</span>
-<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[PAS D&#39;IMPACT ADR]`</span> | Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> | Tu avances |</span>
-<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[MISE À JOUR ADR-XXXX]`</span> | Le changement modifie ou contredit une ADR | Tu modifies l&#39;ADR dans la même PR |</span>
-<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[NOUVEL ADR-XXXX]`</span> | Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets | Tu écris l&#39;ADR dans la même PR |</span>
+<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Statut <span class="pp">|</span> Quand <span class="pp">|</span> Ce que tu fais <span class="pp">|</span></span>
+<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">|</span></span>
+<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[PAS D&#39;IMPACT ADR]`</span> <span class="pp">|</span> Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> <span class="pp">|</span> Tu avances <span class="pp">|</span></span>
+<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[MISE À JOUR ADR-XXXX]`</span> <span class="pp">|</span> Le changement modifie ou contredit une ADR <span class="pp">|</span> Tu modifies l&#39;ADR dans la même PR <span class="pp">|</span></span>
+<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[NOUVEL ADR-XXXX]`</span> <span class="pp">|</span> Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets <span class="pp">|</span> Tu écris l&#39;ADR dans la même PR <span class="pp">|</span></span>
 <span id="c9-cb1-27"><a href="#c9-cb1-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c9-cb1-28"><a href="#c9-cb1-28" aria-hidden="true" tabindex="-1"></a>Pour les deux derniers, l&#39;ADR reste au statut « Proposé » et **rien n&#39;est fusionné** avant</span>
 <span id="c9-cb1-29"><a href="#c9-cb1-29" aria-hidden="true" tabindex="-1"></a>l&#39;accord d&#39;ethan sur cette décision. Une autorisation générale de fusionner ne suffit pas.</span>

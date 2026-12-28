@@ -10,6 +10,8 @@ swap_en_mo: 2048
 
 # Dossiers de stack/ à lancer, dans cet ordre
 services_de_base: [dashboard, hermes]
+# Taille maximale du cache de construction des images, vérifiée après chaque construction
+cache_de_construction_max: 5GB
 
 # Compétences d'Hermes (stack/hermes/skills/). Enlever « dev » ou « gardien » le retire du serveur.
 hermes_competences: [dev, gardien]

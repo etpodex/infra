@@ -111,7 +111,7 @@ Sous chaque bloc de code, tu trouves :
 
 ## reglages.yml
 
-@@ ansible/reglages.yml 1 27
+@@ ansible/reglages.yml 1 29
 
 - **Effet** : crée des variables en mémoire, le temps de l'exécution. Rien n'est écrit sur le serveur.
 
@@ -121,6 +121,7 @@ Sous chaque bloc de code, tu trouves :
 | `fuseau_horaire` | `serveur/systeme.yml` | L'heure affichée dans les journaux change |
 | `swap_en_mo` | `serveur/systeme.yml` | Aucun effet si `/swapfile` existe déjà |
 | `services_de_base` | `conteneurs/lancer.yml` | Un nom retiré n'est plus lancé ni mis à jour, mais son conteneur actuel continue de tourner tant que son dossier est dans `stack/` |
+| `cache_de_construction_max` | `conteneurs/lancer.yml` | Plus petit : plus de place libre, mais des reconstructions plus lentes. `GB` et `MB` sont acceptés, par exemple `2GB` |
 | `hermes_competences` | les deux fichiers de `hermes/` | La compétence est ajoutée ou retirée, avec son rapport planifié pour le gardien |
 | `hermes_ecc` | `hermes/extensions.yml` | `false` empêche l'installation, sans désinstaller |
 | `claude_sur_le_serveur` | `serveur/claude.yml` | `false` arrête son service, sans désinstaller |
@@ -288,15 +289,15 @@ Sous chaque bloc de code, tu trouves :
 
 ### L'installation
 
-@@ ansible/conteneurs/installer-docker.yml 11 20
+@@ ansible/conteneurs/installer-docker.yml 11 21
 
-- `docker-ce` est le service `dockerd`, qui reçoit les ordres. `docker-ce-cli` est la commande `docker`. `containerd.io` gère l'exécution des conteneurs. `docker-compose-plugin` ajoute `docker compose`.
+- `docker-ce` est le service `dockerd`, qui reçoit les ordres. `docker-ce-cli` est la commande `docker`. `containerd.io` gère l'exécution des conteneurs. `docker-compose-plugin` ajoute `docker compose`. `docker-buildx-plugin` ajoute `docker buildx`, l'outil qui construit les images et gère leur cache.
 - `update_cache` relit les dépôts juste avant, car celui de Docker vient d'être ajouté.
 - **Vérifier** : `docker --version` et `docker compose version`
 
 ### Les réglages de Docker
 
-@@ ansible/conteneurs/installer-docker.yml 22 39
+@@ ansible/conteneurs/installer-docker.yml 23 40
 
 | Réglage | Effet |
 | --- | --- |
@@ -309,7 +310,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les réseaux
 
-@@ ansible/conteneurs/installer-docker.yml 41 53
+@@ ansible/conteneurs/installer-docker.yml 42 54
 
 - **Effet** : crée quatre commutateurs virtuels (*bridges*), chacun avec sa plage d'adresses. Docker bloque le trafic de l'un à l'autre. C'est de la **segmentation**, comme des VLAN.
 - Dans un même réseau, Docker fournit un DNS : Homepage joint le proxy en écrivant simplement `filtre-docker`.
@@ -455,16 +456,28 @@ Sous chaque bloc de code, tu trouves :
 - **À la main** : `sudo docker compose --project-directory /opt/infra/stack/hermes --env-file /opt/infra/common.env up -d --build --remove-orphans`
 - **Vérifier** : `sudo docker ps`, colonne « CREATED » pour voir ce qui a été recréé
 
+### Le cache de construction
+
+@@ ansible/conteneurs/lancer.yml 10 15
+
+- **Effet** : le **cache de construction**, ce sont les étapes d'images déjà construites, gardées pour aller plus vite la fois suivante. Sans limite, il grossit à chaque construction. Cette tâche efface les morceaux les plus anciens jusqu'à repasser sous `cache_de_construction_max` (5 Go, dans `reglages.yml`).
+- Rien d'utile n'est perdu : une étape effacée est simplement refaite à la prochaine construction, un peu plus lentement.
+- `--force` évite la question « Are you sure? », à laquelle personne ne répondrait.
+- `changed_when` : la commande finit par `Total: 0B` quand elle n'a rien effacé. Ansible affiche alors « ok », sinon « changed ».
+- **À la main** : `sudo docker buildx prune --force --max-used-space 5GB`
+- **Vérifier** : `sudo docker buildx du`, dernière ligne `Total`
+- **À savoir** : un morceau plus gros que la limite est effacé en entier.
+
 ### Les redémarrages en attente
 
-@@ ansible/conteneurs/lancer.yml 10 11
+@@ ansible/conteneurs/lancer.yml 17 18
 
 - **Effet** : exécute tout de suite les redémarrages demandés depuis le début, au lieu d'attendre la fin.
 - **Utilité** : `hermes/extensions.yml` parle à Hermes. Il doit avoir relu sa configuration avant.
 
 ### Tes applis
 
-@@ ansible/conteneurs/lancer.yml 13 29
+@@ ansible/conteneurs/lancer.yml 20 36
 
 - **Effet** : cherche chaque `apps/<nom>/compose.yaml` et le lance. C'est pour cela qu'ajouter un dossier dans Git suffit à installer une appli.
 - `pull: missing` télécharge l'image seulement si le serveur ne l'a pas. Pour mettre à jour une appli, il faut donc changer le numéro de version dans son `compose.yaml`.

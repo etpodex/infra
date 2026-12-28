@@ -7,6 +7,13 @@
     remove_orphans: true
   loop: "{{ services_de_base }}"
 
+# Le cache sert à reconstruire plus vite. Au-delà de la taille choisie, le plus ancien est effacé.
+- name: Limiter le cache de construction des images
+  ansible.builtin.command:
+    argv: [docker, buildx, prune, --force, --max-used-space, "{{ cache_de_construction_max }}"]
+  register: menage_du_cache
+  changed_when: menage_du_cache.stdout is not search('Total:\\s+0B')
+
 - name: Faire maintenant les redémarrages demandés
   ansible.builtin.meta: flush_handlers
 
