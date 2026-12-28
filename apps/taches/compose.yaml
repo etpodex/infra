@@ -6,9 +6,9 @@
 
 services:
   taches:
-    image: busybox:1.37.0              # contient un mini serveur web (httpd)
+    image: nginx:1.30.9-alpine-slim    # un serveur web, réglé par nginx.conf
     container_name: taches
-    command: httpd -f -p 8080 -h /www  # -f : reste au premier plan ; -h : dossier servi
+    entrypoint: [nginx]
     user: "65534:65534"                # "nobody" : aucun droit particulier
     restart: unless-stopped
     read_only: true
@@ -17,6 +17,8 @@ services:
     mem_limit: 32m
     volumes:
       - ./site:/www:ro                 # les pages, en lecture seule
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    tmpfs: [/tmp]                      # le seul dossier où il écrit, effacé à l'arrêt
     ports: ["127.0.0.1:8082:8080"]     # invisible du Wi-Fi, seul Tailscale la publie
     networks: [apps]
     labels:
