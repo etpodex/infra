@@ -30,6 +30,15 @@ Le but : lisible et utilisable par tous, joli dès la première version. Référ
 - Regarde-la en niveaux de gris : comprend-on encore tout ?
 - Si tu n'as pas pu l'ouvrir dans un navigateur, dis-le.
 
+## 4. Prendre des captures
+
+- Seule méthode : `bash ~/.claude/skills/accessibilite/capture.sh <réseau> <url> <dossier>`. Elle donne
+  `pc.png`, `tel.png` et `etroit.png`, et signale une page plus large que l'écran. Regarde les images.
+- `<réseau>` : un réseau Docker de la page visée (`sudo docker inspect <conteneur>`). Le premier lancement
+  télécharge l'image Chrome (833 Mo) : garde-la ensuite.
+- Jamais Chromium sur le serveur lui-même, ni l'image Playwright (3,4 Go) : ethan les a fait retirer.
+- Homepage refuse un nom inconnu (« Host validation failed ») : vise une adresse qu'il accepte.
+
 ## Ajouts d'ethan
 
 <!-- Écris ici tes propres règles, une par ligne. Elles passent avant le reste de cette fiche. -->
