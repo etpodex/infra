@@ -5,7 +5,12 @@ import { writeFileSync } from "node:fs";
 const [hote, url, sortie, attente = "6000"] = process.argv.slice(2);
 const TAILLES = [["pc", 1366, 900], ["tel", 360, 800], ["etroit", 320, 800]];
 
-const version = await (await fetch(`http://${hote}/json/version`)).json();
+// Chrome met quelques secondes à ouvrir son port de pilotage : on réessaie pendant 15 s.
+let version;
+for (let essai = 0; !version; essai++) {
+  try { version = await (await fetch(`http://${hote}/json/version`)).json(); }
+  catch (e) { if (essai >= 30) throw e; await new Promise((r) => setTimeout(r, 500)); }
+}
 const ws = new WebSocket(version.webSocketDebuggerUrl.replace(/\/\/[^/]+/, `//${hote}`));
 await new Promise((ok, ko) => { ws.onopen = ok; ws.onerror = ko; });
 
@@ -32,13 +37,14 @@ for (const [nom, largeur, hauteur] of TAILLES) {
   await s("Emulation.setDeviceMetricsOverride",
     { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile: largeur < 600 });
   await s("Emulation.setLocaleOverride", { locale: "fr-FR" });
-  await s("Page.navigate", { url });
+  const nav = await s("Page.navigate", { url });
+  if (nav.errorText) throw new Error(`${url} injoignable : ${nav.errorText}`);
   await pause(Number(attente));
   const { result } = await s("Runtime.evaluate", { returnByValue: true,
     expression: "[document.documentElement.scrollWidth, document.documentElement.scrollHeight]" });
   const [w, h] = result.value;
   const { data } = await s("Page.captureScreenshot", { format: "png", captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width: largeur, height: Math.min(h, 10000), scale: 1 } });
+    clip: { x: 0, y: 0, width: largeur, height: Math.max(1, Math.min(h, 10000)), scale: 1 } });
   writeFileSync(`${sortie}/${nom}.png`, Buffer.from(data, "base64"));
   console.log(`${nom} : ${largeur}px, largeur de la page ${w}px${w > largeur ? " (déborde !)" : ""}, hauteur ${h}px`);
   await cdp("Target.closeTarget", { targetId });
