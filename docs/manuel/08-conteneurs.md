@@ -17,25 +17,26 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 - Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est `POST: 0` qui protège.
 - `privileged: true` est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.
 
-### Lignes 22 à 37 : tableau-de-bord (Homepage)
+### Lignes 22 à 39 : tableau-de-bord (Homepage)
 
-@@ stack/dashboard/compose.yaml 22 37
+@@ stack/dashboard/compose.yaml 22 39
 
 - `depends_on` règle l'ordre de démarrage, sans attendre que l'autre soit vraiment prêt.
 - `HOMEPAGE_ALLOWED_HOSTS` : la page refuse un nom d'hôte inconnu. Une adresse absente de cette liste donne une erreur.
 - `${SERVER_FQDN:-vps.example.ts.net}` : la valeur de `common.env`, ou un exemple si elle manque.
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
+- `/var/lib/carte-tailscale` est monté en lecture seule (`:ro`) dans `/app/public/tailscale`. Homepage sert ce qui s'y trouve à l'adresse `/tailscale/…`, et va lui-même y lire la liste des appareils (voir `services.yaml`).
 
-### Lignes 39 à 57 : journaux (Dozzle)
+### Lignes 41 à 59 : journaux (Dozzle)
 
-@@ stack/dashboard/compose.yaml 39 57
+@@ stack/dashboard/compose.yaml 41 59
 
 - `tcp://filtre-docker:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-### Lignes 59 à 93 : bouton-synchroniser et les réseaux
+### Lignes 61 à 95 : bouton-synchroniser et les réseaux
 
-@@ stack/dashboard/compose.yaml 59 93
+@@ stack/dashboard/compose.yaml 61 95
 
 - `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
@@ -62,29 +63,45 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 **Rôle global** : l'apparence et les sources du tableau de bord. **Quand** : lus par le conteneur `tableau-de-bord`.
 
-`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux.
+`settings.yaml` : titre, langue, thème et disposition. Les noms sous `layout` doivent correspondre aux `homepage.group` des labels, et `tab` range chaque groupe sur une page. Sans `tab`, le groupe est sur les deux : c'est voulu pour le bouton « Synchroniser ».
 
-@@ stack/dashboard/homepage/settings.yaml 1 28
+@@ stack/dashboard/homepage/settings.yaml 1 35
+
+- `title` est le nom de l'onglet du navigateur. Le même nom s'affiche en grand grâce au widget `greeting` de `widgets.yaml`.
+- `header: false` cache le titre d'un groupe, quand il répéterait le nom de la page ou de la carte.
+- **À savoir** : Homepage garde la page prête d'avance. Après un changement de ces fichiers, clique sur ↻ en bas de la page pour la voir à jour.
 
 `docker.yaml` : où trouver la liste des conteneurs. `local` est un nom libre.
 
 @@ stack/dashboard/homepage/docker.yaml 1 5
 
-`services.yaml` : une liste vide (`[]`), car les applis se déclarent par leurs labels.
+`services.yaml` : les cartes qui ne sont pas des conteneurs. Les applis, elles, se déclarent par leurs labels. Ici, une seule carte, « Réseau Tailscale » : une ligne par appareil, avec son état et la date où son accès expire.
 
-@@ stack/dashboard/homepage/services.yaml 1 3
+@@ stack/dashboard/homepage/services.yaml 1 19
 
-`widgets.yaml` : processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.
+- `customapi` : un widget de Homepage qui lit un fichier JSON à une adresse. Ici, c'est Homepage lui-même qui sert le fichier écrit par `scripts/carte-tailscale.py`.
+- `display: dynamic-list` : une ligne par élément de la liste `appareils`, avec `nom` à gauche et `acces` à droite.
+- **Vérifier** : la dernière ligne, « Mis à jour », donne une heure de moins d'une minute.
 
-@@ stack/dashboard/homepage/widgets.yaml 1 15
+`widgets.yaml` : le nom « Nexus », puis processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.
+
+@@ stack/dashboard/homepage/widgets.yaml 1 18
 
 `bookmarks.yaml` : des liens simples. L'imbrication est groupe, puis nom, puis adresse.
 
 @@ stack/dashboard/homepage/bookmarks.yaml 1 14
 
-`custom.css` : des retouches que Homepage n'offre pas en réglage. Ici, le bouton « Synchroniser » devient une ligne, en haut à droite sur un écran large, en haut de la page sur un téléphone.
+`custom.css` : le style « néon », chargé par ton navigateur en plus de celui de Homepage. Chaque règle choisit des éléments de la page (avant l'accolade), puis leur donne une apparence.
 
-@@ stack/dashboard/homepage/custom.css 1 22
+@@ stack/dashboard/homepage/custom.css 1 123
+
+- `:root` définit les couleurs une seule fois, sous un nom (`--cyan`). Les règles suivantes les reprennent avec `var(--cyan)`.
+- `!important` est nécessaire pour passer devant les couleurs prévues par Homepage.
+- L'onglet ouvert est souligné : on le reconnaît même sans voir les couleurs.
+- **Vérifier** : ouvre la page, puis appuie sur Tab. Chaque lien choisi est entouré d'un trait cyan.
+- **À savoir** : les noms comme `.service-card` viennent de Homepage v2.11.0. Une nouvelle version peut les changer : regarde alors la page avant de fusionner.
+
+La fin du fichier place le bouton « Synchroniser » : une ligne, en haut à droite sur un écran large, en haut de la page sur un téléphone.
 
 - `li.service[data-name="Synchroniser"]` : la carte, retrouvée par son nom (`homepage.name`). Renommer la carte casserait ces règles.
 - `:has(...)` : « le groupe qui contient cette carte ». Homepage ne donne pas de nom aux groupes.

@@ -26,6 +26,9 @@
     - name: Sauvegarder les données
       ansible.builtin.import_tasks: serveur/sauvegarde.yml
 
+    - name: Préparer la carte Tailscale du tableau de bord
+      ansible.builtin.import_tasks: serveur/carte-tailscale.yml
+
     - name: Régler Hermes
       ansible.builtin.import_tasks: hermes/configurer.yml
 

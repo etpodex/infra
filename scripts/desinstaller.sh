@@ -7,7 +7,7 @@ set -euo pipefail
 read -r -p "Arrêter tous les conteneurs du serveur d'agents ? (oui/non) : " ok
 [[ "$ok" == oui ]] || exit 0
 
-systemctl disable --now infra-sync.path claude-taches sauvegarde.timer 2>/dev/null || true
+systemctl disable --now infra-sync.path claude-taches sauvegarde.timer carte-tailscale.timer 2>/dev/null || true
 for dossier in /opt/infra/apps/* /opt/infra/stack/*; do
   if [[ -f "$dossier/compose.yaml" ]]; then
     docker compose --project-directory "$dossier" down || true

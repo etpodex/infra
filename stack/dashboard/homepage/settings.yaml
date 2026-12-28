@@ -1,10 +1,12 @@
 # Réglages généraux de Homepage. Quand : relu à l'ouverture du tableau de bord, si un fichier a changé.
 # Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.
-title: Mon serveur
+title: Nexus         # onglet du navigateur (et en grand en haut, voir widgets.yaml)
 language: fr
 theme: dark
 color: slate
 headerStyle: clean
+hideVersion: true     # le numéro de version de Homepage, en bas, ne sert pas au quotidien
+# Couleurs « néon » : dans custom.css, lu par Homepage dans ce même dossier.
 
 # Deux pages, choisies en haut de l'écran. "tab" dit sur quelle page va chaque groupe.
 # Chaque page a son adresse, à mettre en favori : /#applis et /#code
@@ -15,6 +17,11 @@ layout:
     style: row
     columns: 3
   Mes applis:
+    tab: Applis
+    header: false     # le titre répéterait le nom de la page
+    style: row
+    columns: 3
+  Appareils:          # la carte Tailscale (voir services.yaml)
     tab: Applis
     style: row
     columns: 3
