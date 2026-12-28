@@ -39,7 +39,7 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 
 - `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
-- `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord. Sans `homepage.href`, la carte n'ouvre rien d'autre.
+- `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord. Sans `homepage.href`, la carte n'ouvre rien d'autre. `homepage/custom.css` en fait une ligne, en haut à droite.
 
 ## stack/dashboard/bouton/
 
@@ -56,7 +56,7 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 - `lire` et `etat` sont des **définitions de fonctions**, `Bouton` une **définition de classe**. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.
 - `do_GET` est appelée quand le navigateur **demande** quelque chose, `do_POST` quand il **envoie** une action, donc le clic.
 - `Sec-Fetch-Site` est ajouté par le navigateur, et une page web ne peut pas le falsifier.
-- Les trois fichiers de `site/`, non repris ici, sont exécutés par ton navigateur : `index.html` contient les éléments, `style.css` leur apparence, et `page.js` compare ta version à `main` sur GitHub puis choisit quoi afficher.
+- Les trois fichiers de `site/`, non repris ici, sont exécutés par ton navigateur : `index.html` contient les éléments, `style.css` leur apparence, et `page.js` compare ta version à `main` sur GitHub puis choisit quoi afficher. La liste des changements reste repliée : « Voir les N changements » la déplie, Échap la replie.
 
 ## stack/dashboard/homepage/
 
@@ -81,6 +81,15 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 `bookmarks.yaml` : des liens simples. L'imbrication est groupe, puis nom, puis adresse.
 
 @@ stack/dashboard/homepage/bookmarks.yaml 1 14
+
+`custom.css` : des retouches que Homepage n'offre pas en réglage. Ici, le bouton « Synchroniser » devient une ligne, en haut à droite sur un écran large, en haut de la page sur un téléphone.
+
+@@ stack/dashboard/homepage/custom.css 1 22
+
+- `li.service[data-name="Synchroniser"]` : la carte, retrouvée par son nom (`homepage.name`). Renommer la carte casserait ces règles.
+- `:has(...)` : « le groupe qui contient cette carte ». Homepage ne donne pas de nom aux groupes.
+- `@media (min-width: 1024px)` : seulement sur un écran large. Plus étroit, la place manque à côté des indicateurs.
+- `position: absolute` : la ligne sort du flux de la page. Elle passe par-dessus ce qui est dessous, d'où le fond opaque pour la liste dépliée.
 
 ## apps/modele.yaml
 

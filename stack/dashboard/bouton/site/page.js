@@ -1,11 +1,11 @@
-// Carte « Synchroniser » : montre ce qui attend sur GitHub, puis demande la synchronisation.
+// Bouton « Synchroniser » : montre ce qui attend sur GitHub, puis demande la synchronisation.
 // Quand : chargée par index.html à chaque ouverture.
 // Les textes venus de GitHub passent par textContent : ils s'affichent, sans jamais s'exécuter.
 'use strict';
 
 const DEPOT = 'etpodex/infra';
 const LIMITE = 30 * 60;      // au-delà de 30 minutes, systemd a arrêté la synchronisation
-const PLACE = 3;             // changements listés dans la carte, la suite est sur GitHub
+const PLACE = 3;             // changements listés sous la ligne, la suite est sur GitHub
 const $ = id => document.getElementById(id);
 let demande = 0;             // heure du dernier clic, 0 si aucun clic n'attend de réponse
 let dateAuClic = 0;          // date de l'état au moment du clic : si elle change, le serveur a réagi
@@ -13,6 +13,7 @@ let dernier = { version: '', date: 0 };   // dernier état reçu du serveur
 let aBouge = false;          // main a changé entre l'affichage et le clic
 let nouveautes = null;       // réponse de GitHub, null si inconnue
 let listeAffichee;           // réponse de GitHub déjà mise en liste
+let ouvert = false;          // liste des changements dépliée sous la ligne
 let versionComparee = '';
 let compareA = 0;            // heure de la dernière réponse de GitHub
 
@@ -57,13 +58,19 @@ function ilYA(date) {
   return `il y a ${Math.round(min / 1440)} jours`;
 }
 
+// La liste reste repliée : la ligne n'affiche que « Voir les N changements »
 function afficherListe() {
-  $('changements').hidden = !nouveautes?.ahead_by;
+  // Les commits de fusion répètent ce que disent les autres : on les saute
+  const commits = (nouveautes?.commits || []).filter(c => c.parents.length === 1).reverse();
+  if (!nouveautes?.ahead_by) ouvert = false;
+  const n = commits.length;
+  ecrire('voir', !nouveautes?.ahead_by ? '' : ouvert ? 'Masquer la liste'
+    : n > 1 ? `Voir les ${n} changements` : n ? 'Voir le changement' : 'Voir sur GitHub');
+  $('voir').setAttribute('aria-expanded', ouvert);
+  $('changements').hidden = !ouvert;
   if (listeAffichee === nouveautes) return;      // déjà à l'écran : on n'y touche pas
   listeAffichee = nouveautes;
   if (!nouveautes) return;
-  // Les commits de fusion répètent ce que disent les autres : on les saute
-  const commits = nouveautes.commits.filter(c => c.parents.length === 1).reverse();
   $('liste').replaceChildren(...commits.slice(0, PLACE).map(c => {
     const li = document.createElement('li');
     li.textContent = c.commit.message.split('\n')[0];
@@ -92,12 +99,12 @@ async function rafraichir(relireGithub) {
   if (enCours) return afficher('attente', 'Installation en cours', `Commencée ${ilYA(s.date)}. Compte quelques minutes.`, { barre: true });
   if (demande && maintenant() - demande < 60) return afficher('attente', 'Demande envoyée', 'Le serveur va démarrer.', { barre: true });
   if (demande) {
-    return afficher('alerte', "Le serveur n'a pas réagi", 'Pour voir pourquoi, en SSH :',
+    return afficher('alerte', "Le serveur n'a pas réagi", 'Pour voir pourquoi, tape en SSH la commande ci-dessous.',
       { commande: 'systemctl status infra-sync.path', bouton: 'Réessayer' });
   }
   if (s.etat === 'echec' || s.etat === 'en-cours') {
     const avis = !nouveautes ? 'GitHub ne répond pas : liste des changements indisponible. ' : aBouge ? 'La liste vient de changer, relis-la. ' : '';
-    return afficher('alerte', 'La dernière installation a échoué', avis + 'Pour voir pourquoi, en SSH :',
+    return afficher('alerte', 'La dernière installation a échoué', avis + 'Pour voir pourquoi, tape en SSH la commande ci-dessous.',
       { commande: 'sudo journalctl -u infra-sync -n 50', bouton: 'Réessayer' });
   }
   if (!s.version) {
@@ -121,7 +128,10 @@ $('lancer').addEventListener('click', async () => {
   const vue = tete();
   await comparer(dernier.version);
   aBouge = tete() !== vue;
-  if (aBouge) return rafraichir(false);
+  if (aBouge) {
+    ouvert = true;           // la liste a changé : on la montre, pour qu'elle soit relue
+    return rafraichir(false);
+  }
   dateAuClic = dernier.date;
   demande = maintenant();
   afficher('attente', 'Demande envoyée', 'Le serveur va démarrer.', { barre: true });
@@ -134,10 +144,19 @@ $('lancer').addEventListener('click', async () => {
   }
 });
 
+// Déplie ou replie la liste. Échap la replie et rend le clavier au lien.
+$('voir').addEventListener('click', () => { ouvert = !ouvert; afficherListe(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !ouvert) return;
+  ouvert = false;
+  afficherListe();
+  $('voir').focus();
+});
+
 // Ouverte hors du tableau de bord (un ancien favori, par exemple) : elle y renvoie
 if (window.self === window.top) location.replace('/');
 
-// La page donne sa hauteur à la carte, pour ne laisser ni vide ni barre de défilement
+// La page donne sa hauteur à son cadre, pour ne laisser ni vide ni barre de défilement
 const cadre = window.frameElement;
 if (cadre) new ResizeObserver(() => { cadre.style.height = `${document.body.offsetHeight}px`; }).observe(document.body);
 

@@ -1,5 +1,6 @@
-/* Apparence de la carte « Synchroniser ». Quand : chargé par index.html à chaque ouverture.
-   Couleurs du tableau de bord (Homepage, thème sombre "slate"). Textes : contraste d'au moins 4,5. */
+/* Apparence du bouton « Synchroniser ». Quand : chargé par index.html à chaque ouverture.
+   Couleurs du tableau de bord (Homepage, thème sombre "slate"). Textes : contraste d'au moins 4,5.
+   Une seule ligne : icône, état, bouton. Sa place, en haut à droite, est dans homepage/custom.css. */
 :root {
   --trait: #475569;
   --texte: #f1f5f9; --doux: #b6c2d2; --lien: #93c5fd;
@@ -9,23 +10,23 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 /* Pas de fond : on voit celui de la carte */
-body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: var(--texte); }
-main { padding: .5rem; }
+body { margin: 0; font: 13px/1.4 system-ui, sans-serif; color: var(--texte); }
+main { padding: .375rem .5rem; }
 p { margin: 0; }
 a { color: var(--lien); text-underline-offset: 3px; }
 code { font: .875em/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; border-radius: 4px; }
 
-/* L'état : une icône, un titre, un détail, puis l'action */
-#panneau { display: grid; grid-template-columns: 2rem 1fr; gap: .625rem .75rem;
-  align-items: center; padding: .25rem; }
-#titre { font-size: 15px; font-weight: 600; line-height: 1.3; }
-#detail { font-size: 13px; color: var(--doux); }
+/* La ligne : l'icône, le titre et son détail, puis le bouton à droite */
+#panneau { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: .375rem .625rem; align-items: center; }
+#titre { font-size: 14px; font-weight: 600; line-height: 1.3; }
+#detail { color: var(--doux); }
 #etat { outline: 0; min-width: 0; }
-#commande, #barre, #lancer { grid-column: 1 / -1; }
-#commande { padding: .5rem .75rem; border-radius: 8px; background: #0f172a; user-select: all; }
+#lancer { grid-row: 1; grid-column: 3; }   /* toujours au bout de la ligne */
+#commande, #barre { grid-column: 1 / -1; }
+#commande { padding: .375rem .625rem; border-radius: 6px; background: #0f172a; user-select: all; }
 
-svg { fill: none; stroke: var(--doux); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--doux); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 svg circle { fill: currentColor; fill-opacity: .14; stroke: none; }
 svg path { display: none; }
 [data-genre=ok] svg { stroke: var(--ok); color: var(--ok); }
@@ -34,9 +35,13 @@ svg path { display: none; }
 [data-genre=ok] .ok, [data-genre=nouveau] .nouveau,
 [data-genre=alerte] .alerte, [data-genre=attente] .attente { display: inline; }
 
-button { min-height: 40px; padding: 0 1.25rem; border: 0; border-radius: 8px;
+button { min-height: 36px; padding: 0 1rem; border: 0; border-radius: 6px;
   font: inherit; font-weight: 600; color: #fff; background: var(--bouton); cursor: pointer; }
 button:hover { background: var(--survol); }
+/* « Voir les changements » : un lien qui ouvre la liste sous la ligne */
+#voir { min-height: 24px; padding: 0; margin-left: .25rem; font-weight: 400; color: var(--lien);
+  background: none; text-decoration: underline; text-underline-offset: 3px; }
+#voir:hover { background: none; color: var(--texte); }
 
 /* Barre qui défile : on sait que ça travaille, pas combien il reste */
 #barre { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--trait) 35%, var(--nouveau) 50%, var(--trait) 65%) 0 0 / 300% 100%; }
@@ -45,8 +50,8 @@ button:hover { background: var(--survol); }
   @keyframes defile { from { background-position: 100% 0; } to { background-position: 0 0; } }
 }
 
-#changements { margin-top: .5rem; padding: 0 .25rem; }
+#changements { margin-top: .375rem; }
 #liste { margin: 0; padding: 0; list-style: none; }
 #liste li { padding: .375rem 0; border-top: 1px solid var(--trait); overflow-wrap: anywhere; }
-#liens { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-top: .5rem;
-  border-top: 1px solid var(--trait); font-size: 13px; }
+#liens { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-top: .375rem;
+  border-top: 1px solid var(--trait); }
