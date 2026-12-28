@@ -12,7 +12,7 @@ nom=capture-chrome-$$
 node=capture-node-$$
 
 # « host » ouvrirait le port de pilotage de Chrome (sans mot de passe) sur toutes les adresses du serveur.
-case $reseau in host|none) echo "Réseau « $reseau » refusé : donne un réseau Docker de la page." >&2; exit 1;; esac
+case $(sudo docker network inspect -f "{{.Driver}}" "$reseau") in host|null) echo "Réseau « $reseau » refusé : donne un réseau Docker de la page." >&2; exit 1;; esac
 
 mkdir -p "$sortie"
 trap 'sudo docker rm -f "$nom" "$node" >/dev/null 2>&1 || true' EXIT
