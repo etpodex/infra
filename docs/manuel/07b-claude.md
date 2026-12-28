@@ -77,6 +77,23 @@ Pourquoi une file à part, et pas le tableau d'Hermes ? Voir l'ADR 0006 : Hermes
 
 **Rôle global** : les consignes de travail de Claude sur ton serveur. **Quand** : lu au début de chaque tâche.
 
-@@ stack/claude/CLAUDE.md 1 58
+@@ stack/claude/CLAUDE.md 1 70
 
 - Une consigne oriente, elle ne bloque pas. Ce qui bloque, ce sont les droits du compte et le contrôle automatique.
+
+## stack/claude/skills/
+
+**Rôle global** : les fiches de méthode de Claude (des *skills*). Une consigne de `CLAUDE.md` est toujours lue. Une fiche ne s'ouvre que si le sujet s'y prête. **Quand** : au début de chaque tâche, Claude voit le nom et la description des fiches, puis ouvre celles qui servent. Installées dans `/home/claude/.claude/skills/`.
+
+| Fichier | Quand Claude l'ouvre |
+| --- | --- |
+| `securite/SKILL.md` | Un secret, un droit, un port, une image à ajouter |
+| `architecture/SKILL.md` | Un nouveau service, un choix entre plusieurs solutions |
+| `accessibilite/SKILL.md` | Tout ce qui s'affiche à l'écran |
+| `documentation/SKILL.md` | Une doc, une ADR, une explication |
+| `relecture/SKILL.md` | Avant d'annoncer « fini » |
+
+- En haut, entre les deux `---`, la `description` décide **quand** la fiche s'ouvre. Le reste dit **comment** travailler.
+- **Compléter une fiche** : écris une ligne pour Claude dans l'appli Tâches, par exemple « Ajoute à la fiche securite : toujours vérifier la date de la dernière version d'une image ». Il ouvre une PR, et la règle s'applique après ton clic sur « Installer ».
+- **À la main** : la section « Ajouts d'ethan », en bas de chaque fiche, est faite pour toi. Modifie-la dans le dépôt (`stack/claude/skills/`), pas sur le serveur : le prochain clic effacerait ton ajout.
+- Elles sont publiques, comme tout le dépôt : n'y mets ni secret ni donnée personnelle.
