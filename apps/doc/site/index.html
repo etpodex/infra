@@ -4411,11 +4411,11 @@ http {
 <span id="c9-cb1-19"><a href="#c9-cb1-19" aria-hidden="true" tabindex="-1"></a>Lis <span class="co">[</span><span class="ot">docs/adr/README.md</span><span class="co">](docs/adr/README.md)</span>, puis écris un seul de ces statuts dans la PR, seul</span>
 <span id="c9-cb1-20"><a href="#c9-cb1-20" aria-hidden="true" tabindex="-1"></a>sur sa ligne :</span>
 <span id="c9-cb1-21"><a href="#c9-cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a>| Statut | Quand | Ce que tu fais |</span>
-<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a>| --- | --- | --- |</span>
-<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[PAS D&#39;IMPACT ADR]`</span> | Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> | Tu avances |</span>
-<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[MISE À JOUR ADR-XXXX]`</span> | Le changement modifie ou contredit une ADR | Tu modifies l&#39;ADR dans la même PR |</span>
-<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a>| <span class="in">`[NOUVEL ADR-XXXX]`</span> | Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets | Tu écris l&#39;ADR dans la même PR |</span>
+<span id="c9-cb1-22"><a href="#c9-cb1-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Statut <span class="pp">|</span> Quand <span class="pp">|</span> Ce que tu fais <span class="pp">|</span></span>
+<span id="c9-cb1-23"><a href="#c9-cb1-23" aria-hidden="true" tabindex="-1"></a><span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">| ---</span> <span class="pp">|</span></span>
+<span id="c9-cb1-24"><a href="#c9-cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[PAS D&#39;IMPACT ADR]`</span> <span class="pp">|</span> Correctif, texte, ou changement conforme aux ADR, dont une appli copiée du modèle <span class="in">`apps/modele.yaml`</span> <span class="pp">|</span> Tu avances <span class="pp">|</span></span>
+<span id="c9-cb1-25"><a href="#c9-cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[MISE À JOUR ADR-XXXX]`</span> <span class="pp">|</span> Le changement modifie ou contredit une ADR <span class="pp">|</span> Tu modifies l&#39;ADR dans la même PR <span class="pp">|</span></span>
+<span id="c9-cb1-26"><a href="#c9-cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`[NOUVEL ADR-XXXX]`</span> <span class="pp">|</span> Nouveau service du socle, accès public, droit en plus, ou nouvelle façon de déployer ou de ranger les secrets <span class="pp">|</span> Tu écris l&#39;ADR dans la même PR <span class="pp">|</span></span>
 <span id="c9-cb1-27"><a href="#c9-cb1-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c9-cb1-28"><a href="#c9-cb1-28" aria-hidden="true" tabindex="-1"></a>Pour les deux derniers, l&#39;ADR reste au statut « Proposé » et **rien n&#39;est fusionné** avant</span>
 <span id="c9-cb1-29"><a href="#c9-cb1-29" aria-hidden="true" tabindex="-1"></a>l&#39;accord d&#39;ethan sur cette décision. Une autorisation générale de fusionner ne suffit pas.</span>
@@ -4532,6 +4532,14 @@ rules:
 <li>HuJSON est du JSON qui accepte les commentaires.</li>
 <li><code>"dst": ["*:*"]</code> se lit « toutes les machines, tous les ports ».</li>
 <li>Il n'existe pas de règle « refuser » : ce qui n'est pas écrit est interdit.</li>
+</ul>
+<h3 id="c9-la-clé-api-tailscale--il-ny-en-a-pas">La clé API Tailscale : il n'y en a pas</h3>
+<p>Une clé API (elle commence par <code>tskey-api-</code>) permet à un programme de piloter ton réseau Tailscale. Elle peut tout faire : supprimer un appareil, changer les règles d'accès. Elle dure 90 jours au plus.</p>
+<ul>
+<li><strong>À quoi elle servait</strong> : une clé a été créée le 23/12/2026 pour une carte Tailscale de Homepage (les appareils et la date où leur accès expire). Cette carte n'en a plus besoin.</li>
+<li><strong>Où elle est rangée</strong> : nulle part. ethan a choisi de n'avoir <strong>aucune clé API Tailscale sur le serveur</strong> : si Homepage était piraté, elle permettrait de couper l'accès au serveur. Cette clé est à révoquer dans la console Tailscale, page Settings → Keys.</li>
+<li><strong>À la place</strong> : un programme qui veut la liste des appareils lit <code>tailscale status --json</code>. Le serveur sait déjà ce qu'il y a dedans, sans clé.</li>
+<li><strong>À ne pas confondre</strong> : la clé d'inscription (<code>tskey-auth-</code>, demandée une seule fois par <code>install.sh</code>) et la clé de machine, qui prouve que le serveur fait partie du réseau. Ni l'une ni l'autre n'est une clé API.</li>
 </ul>
 <h2 id="c9-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</h2>
 <p><strong>Rôle global</strong> : la documentation. <strong>Quand</strong> : lue par des humains, jamais exécutée. Je ne les reprends pas ligne par ligne, ce sont déjà des explications.</p>
