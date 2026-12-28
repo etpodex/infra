@@ -416,9 +416,10 @@ Sous chaque bloc de code, tu trouves :
 
 ### Démarrer
 
-@@ ansible/serveur/carte-tailscale.yml 54 67
+@@ ansible/serveur/carte-tailscale.yml 54 70
 
 - **Effet** : applique les changements de systemd, écrit la liste une première fois, puis met le réveil en route.
+- `failed_when: false` : même si Tailscale ne répond pas à ce moment-là, l'installation continue. La carte affichera alors une erreur, et le réveil réessaiera une minute plus tard.
 - **À savoir** : si le fichier n'existait pas au démarrage du tableau de bord, la carte affiche une erreur. Redémarre-le : `docker restart tableau-de-bord`.
 
 ## hermes/configurer.yml

@@ -2,7 +2,7 @@
 
 **En schéma** : [le trajet d'un clic](#schema-clic).
 
-Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
+Six petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/infra-sync.sh
 
@@ -100,9 +100,10 @@ Cinq petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 **Rôle global** : écrire la liste des appareils Tailscale, avec leur état et la date où leur accès expire. **Quand** : chaque minute. **Lancé par** : `carte-tailscale.service`, sous un utilisateur jetable sans aucun droit.
 
-@@ scripts/carte-tailscale.py 1 69
+@@ scripts/carte-tailscale.py 1 80
 
 - **Exemple suivi de bout en bout** : pour ton téléphone, `tailscale status --json` donne `"HostName": "Pixel 6"`, `"Online": true` et `"KeyExpiry": "2027-06-22T17:31:06Z"`. `appareil()` en fait `{"nom": "Pixel 6 · en ligne", "acces": "expire le 22 juin 2027"}`. Homepage affiche « Pixel 6 · en ligne » à gauche et la date à droite.
+- Un appareil hors ligne affiche « vu à 02:40 » s'il a été vu aujourd'hui, sinon « vu le 27 déc. 2026 ».
 - `date()` : Tailscale écrit `0001-01-01…` quand il n'a pas de date. La fonction rend alors `None`, c'est-à-dire « rien ».
 - Moins de 30 jours avant la fin, la ligne devient « ⚠ expire dans 12 j ». Le symbole et les mots le disent, pas seulement une couleur.
 - La dernière ligne, « Mis à jour », donne l'heure de l'écriture. Si Tailscale ne répond plus, le script s'arrête en erreur sans toucher au fichier, et cette heure cesse d'avancer.

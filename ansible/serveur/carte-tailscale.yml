@@ -55,10 +55,13 @@
   ansible.builtin.meta: flush_handlers
 
 # Une première fois tout de suite, pour que le fichier existe avant le démarrage de Homepage
+# Si Tailscale ne répond pas à ce moment (mise à jour en cours…), on continue quand même :
+# la carte affichera une erreur, mais le reste de l'installation se fait.
 - name: Écrire la liste des appareils maintenant
   ansible.builtin.systemd_service:
     name: carte-tailscale.service
     state: started
+  failed_when: false
 
 - name: Mettre à jour la liste chaque minute
   ansible.builtin.systemd_service:

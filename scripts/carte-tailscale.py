@@ -34,18 +34,27 @@ def appareil(a, maintenant):
     if a.get("Online"):
         etat = "en ligne"
     elif date(a.get("LastSeen")):
-        etat = f"vu le {jour(date(a['LastSeen']))}"
+        vu = date(a["LastSeen"]).astimezone()
+        aujourdhui = vu.date() == maintenant.astimezone().date()
+        etat = f"vu à {vu:%H:%M}" if aujourdhui else f"vu le {jour(vu)}"
     else:
         etat = "hors ligne"
     fin = date(a.get("KeyExpiry"))
-    if fin is None:
-        acces = "accès sans fin"                 # expiration désactivée dans la console
-    elif fin <= maintenant or a.get("Expired"):
+    if a.get("Expired") or (fin and fin <= maintenant):
         acces = "⚠ accès expiré"
+    elif fin is None:
+        acces = "accès sans fin"                 # expiration désactivée dans la console
     else:
         reste = (fin - maintenant).days
-        acces = f"⚠ expire dans {reste} j" if reste < 30 else f"expire le {jour(fin)}"
-    return {"nom": f"{a.get('HostName', '?')} · {etat}", "acces": acces}
+        if reste < 1:
+            acces = "⚠ expire aujourd'hui"
+        else:
+            acces = f"⚠ expire dans {reste} j" if reste < 30 else f"expire le {jour(fin)}"
+    # Un iPhone se nomme souvent « localhost » : on prend alors son nom dans le réseau
+    nom = a.get("HostName") or ""
+    if nom in ("", "localhost"):
+        nom = (a.get("DNSName") or "?").split(".")[0]
+    return {"nom": f"{nom} · {etat}", "acces": acces}
 
 
 def main():
@@ -53,8 +62,10 @@ def main():
                             text=True, timeout=30, check=True).stdout
     etat = json.loads(sortie)
     maintenant = datetime.now(timezone.utc)
-    pairs = sorted(etat.get("Peer", {}).values(), key=lambda a: a.get("HostName", "").lower())
-    appareils = [appareil(a, maintenant) for a in [etat["Self"], *pairs]]   # le serveur d'abord
+    # Tailscale arrêté ou déconnecté : « Self » ou « Peer » peuvent valoir null
+    pairs = sorted((etat.get("Peer") or {}).values(), key=lambda a: (a.get("HostName") or "").lower())
+    moi = [etat["Self"]] if etat.get("Self") else []
+    appareils = [appareil(a, maintenant) for a in [*moi, *pairs]]   # le serveur d'abord
     # Si Tailscale ne répond plus, le fichier n'est plus réécrit : cette heure le montre
     appareils.append({"nom": "Mis à jour", "acces": maintenant.astimezone().strftime("%H:%M")})
     # Écrire à côté puis renommer : Homepage ne lit jamais un fichier à moitié écrit
