@@ -15,5 +15,5 @@
           display: dynamic-list       # une ligne par appareil
           mappings:
             items: appareils
-            name: nom                 # « Pixel 6 · en ligne »
+            name: nom                 # « telephone · en ligne »
             label: acces              # « expire le 22 juin 2027 »

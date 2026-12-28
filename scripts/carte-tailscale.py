@@ -8,6 +8,7 @@ Seulement le nom, en ligne ou non, et la fin de l'accès : ni adresse, ni clé.
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -21,7 +22,8 @@ def date(texte):
     """« 2027-06-21T22:45:31Z » -> datetime, ou None si Tailscale ne donne pas de date."""
     if not texte or texte.startswith("0001-"):
         return None
-    return datetime.fromisoformat(texte.replace("Z", "+00:00"))
+    # Sans les fractions de seconde : Python 3.10 n'en accepte que certaines longueurs
+    return datetime.fromisoformat(re.sub(r"\.\d+", "", texte).replace("Z", "+00:00"))
 
 
 def jour(d):

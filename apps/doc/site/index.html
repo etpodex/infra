@@ -1150,7 +1150,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <h2 id="c3-scriptscarte-tailscalepy">scripts/carte-tailscale.py</h2>
 <p><strong>Rôle global</strong> : écrire la liste des appareils Tailscale, avec leur état et la date où leur accès expire. <strong>Quand</strong> : chaque minute. <strong>Lancé par</strong> : <code>carte-tailscale.service</code>, sous un utilisateur jetable sans aucun droit.</p>
-<p><em>scripts/carte-tailscale.py, lignes 1 à 80</em></p>
+<p><em>scripts/carte-tailscale.py, lignes 1 à 82</em></p>
 <div class="sourceCode" id="c3-cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="c3-cb10-1"><a href="#c3-cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env python3</span></span>
 <span id="c3-cb10-2"><a href="#c3-cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;Écrit la liste des appareils Tailscale pour la carte « Réseau Tailscale » de Homepage.</span></span>
 <span id="c3-cb10-3"><a href="#c3-cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1161,78 +1161,80 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c3-cb10-8"><a href="#c3-cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;&quot;&quot;</span></span>
 <span id="c3-cb10-9"><a href="#c3-cb10-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="c3-cb10-10"><a href="#c3-cb10-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="c3-cb10-11"><a href="#c3-cb10-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
-<span id="c3-cb10-12"><a href="#c3-cb10-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
-<span id="c3-cb10-13"><a href="#c3-cb10-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
-<span id="c3-cb10-14"><a href="#c3-cb10-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-15"><a href="#c3-cb10-15" aria-hidden="true" tabindex="-1"></a>DOSSIER <span class="op">=</span> sys.argv[<span class="dv">1</span>] <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">&quot;/var/lib/carte-tailscale&quot;</span></span>
-<span id="c3-cb10-16"><a href="#c3-cb10-16" aria-hidden="true" tabindex="-1"></a>MOIS <span class="op">=</span> [<span class="st">&quot;janv.&quot;</span>, <span class="st">&quot;févr.&quot;</span>, <span class="st">&quot;mars&quot;</span>, <span class="st">&quot;avril&quot;</span>, <span class="st">&quot;mai&quot;</span>, <span class="st">&quot;juin&quot;</span>,</span>
-<span id="c3-cb10-17"><a href="#c3-cb10-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;juil.&quot;</span>, <span class="st">&quot;août&quot;</span>, <span class="st">&quot;sept.&quot;</span>, <span class="st">&quot;oct.&quot;</span>, <span class="st">&quot;nov.&quot;</span>, <span class="st">&quot;déc.&quot;</span>]</span>
-<span id="c3-cb10-18"><a href="#c3-cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-11"><a href="#c3-cb10-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="c3-cb10-12"><a href="#c3-cb10-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="c3-cb10-13"><a href="#c3-cb10-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="c3-cb10-14"><a href="#c3-cb10-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
+<span id="c3-cb10-15"><a href="#c3-cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-16"><a href="#c3-cb10-16" aria-hidden="true" tabindex="-1"></a>DOSSIER <span class="op">=</span> sys.argv[<span class="dv">1</span>] <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">&gt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">&quot;/var/lib/carte-tailscale&quot;</span></span>
+<span id="c3-cb10-17"><a href="#c3-cb10-17" aria-hidden="true" tabindex="-1"></a>MOIS <span class="op">=</span> [<span class="st">&quot;janv.&quot;</span>, <span class="st">&quot;févr.&quot;</span>, <span class="st">&quot;mars&quot;</span>, <span class="st">&quot;avril&quot;</span>, <span class="st">&quot;mai&quot;</span>, <span class="st">&quot;juin&quot;</span>,</span>
+<span id="c3-cb10-18"><a href="#c3-cb10-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;juil.&quot;</span>, <span class="st">&quot;août&quot;</span>, <span class="st">&quot;sept.&quot;</span>, <span class="st">&quot;oct.&quot;</span>, <span class="st">&quot;nov.&quot;</span>, <span class="st">&quot;déc.&quot;</span>]</span>
 <span id="c3-cb10-19"><a href="#c3-cb10-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-20"><a href="#c3-cb10-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> date(texte):</span>
-<span id="c3-cb10-21"><a href="#c3-cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;« 2027-06-21T22:45:31Z » -&gt; datetime, ou None si Tailscale ne donne pas de date.&quot;&quot;&quot;</span></span>
-<span id="c3-cb10-22"><a href="#c3-cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> texte <span class="kw">or</span> texte.startswith(<span class="st">&quot;0001-&quot;</span>):</span>
-<span id="c3-cb10-23"><a href="#c3-cb10-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="c3-cb10-24"><a href="#c3-cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> datetime.fromisoformat(texte.replace(<span class="st">&quot;Z&quot;</span>, <span class="st">&quot;+00:00&quot;</span>))</span>
-<span id="c3-cb10-25"><a href="#c3-cb10-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-26"><a href="#c3-cb10-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-27"><a href="#c3-cb10-27" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> jour(d):</span>
-<span id="c3-cb10-28"><a href="#c3-cb10-28" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> d.astimezone()                           <span class="co"># heure du serveur (Europe/Paris)</span></span>
-<span id="c3-cb10-29"><a href="#c3-cb10-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f&quot;</span><span class="sc">{</span>d<span class="sc">.</span>day<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>MOIS[d.month <span class="op">-</span> <span class="dv">1</span>]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>d<span class="sc">.</span>year<span class="sc">}</span><span class="ss">&quot;</span></span>
-<span id="c3-cb10-30"><a href="#c3-cb10-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-31"><a href="#c3-cb10-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-32"><a href="#c3-cb10-32" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> appareil(a, maintenant):</span>
-<span id="c3-cb10-33"><a href="#c3-cb10-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Le nom, puis l&#39;état en mots : jamais la couleur seule</span></span>
-<span id="c3-cb10-34"><a href="#c3-cb10-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a.get(<span class="st">&quot;Online&quot;</span>):</span>
-<span id="c3-cb10-35"><a href="#c3-cb10-35" aria-hidden="true" tabindex="-1"></a>        etat <span class="op">=</span> <span class="st">&quot;en ligne&quot;</span></span>
-<span id="c3-cb10-36"><a href="#c3-cb10-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> date(a.get(<span class="st">&quot;LastSeen&quot;</span>)):</span>
-<span id="c3-cb10-37"><a href="#c3-cb10-37" aria-hidden="true" tabindex="-1"></a>        vu <span class="op">=</span> date(a[<span class="st">&quot;LastSeen&quot;</span>]).astimezone()</span>
-<span id="c3-cb10-38"><a href="#c3-cb10-38" aria-hidden="true" tabindex="-1"></a>        aujourdhui <span class="op">=</span> vu.date() <span class="op">==</span> maintenant.astimezone().date()</span>
-<span id="c3-cb10-39"><a href="#c3-cb10-39" aria-hidden="true" tabindex="-1"></a>        etat <span class="op">=</span> <span class="ss">f&quot;vu à </span><span class="sc">{</span>vu<span class="sc">:</span><span class="op">%</span>H<span class="sc">:</span><span class="op">%</span>M<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">if</span> aujourdhui <span class="cf">else</span> <span class="ss">f&quot;vu le </span><span class="sc">{</span>jour(vu)<span class="sc">}</span><span class="ss">&quot;</span></span>
-<span id="c3-cb10-40"><a href="#c3-cb10-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="c3-cb10-41"><a href="#c3-cb10-41" aria-hidden="true" tabindex="-1"></a>        etat <span class="op">=</span> <span class="st">&quot;hors ligne&quot;</span></span>
-<span id="c3-cb10-42"><a href="#c3-cb10-42" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> date(a.get(<span class="st">&quot;KeyExpiry&quot;</span>))</span>
-<span id="c3-cb10-43"><a href="#c3-cb10-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a.get(<span class="st">&quot;Expired&quot;</span>) <span class="kw">or</span> (fin <span class="kw">and</span> fin <span class="op">&lt;=</span> maintenant):</span>
-<span id="c3-cb10-44"><a href="#c3-cb10-44" aria-hidden="true" tabindex="-1"></a>        acces <span class="op">=</span> <span class="st">&quot;⚠ accès expiré&quot;</span></span>
-<span id="c3-cb10-45"><a href="#c3-cb10-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> fin <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="c3-cb10-46"><a href="#c3-cb10-46" aria-hidden="true" tabindex="-1"></a>        acces <span class="op">=</span> <span class="st">&quot;accès sans fin&quot;</span>                 <span class="co"># expiration désactivée dans la console</span></span>
-<span id="c3-cb10-47"><a href="#c3-cb10-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="c3-cb10-48"><a href="#c3-cb10-48" aria-hidden="true" tabindex="-1"></a>        reste <span class="op">=</span> (fin <span class="op">-</span> maintenant).days</span>
-<span id="c3-cb10-49"><a href="#c3-cb10-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> reste <span class="op">&lt;</span> <span class="dv">1</span>:</span>
-<span id="c3-cb10-50"><a href="#c3-cb10-50" aria-hidden="true" tabindex="-1"></a>            acces <span class="op">=</span> <span class="st">&quot;⚠ expire aujourd&#39;hui&quot;</span></span>
-<span id="c3-cb10-51"><a href="#c3-cb10-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="c3-cb10-52"><a href="#c3-cb10-52" aria-hidden="true" tabindex="-1"></a>            acces <span class="op">=</span> <span class="ss">f&quot;⚠ expire dans </span><span class="sc">{</span>reste<span class="sc">}</span><span class="ss"> j&quot;</span> <span class="cf">if</span> reste <span class="op">&lt;</span> <span class="dv">30</span> <span class="cf">else</span> <span class="ss">f&quot;expire le </span><span class="sc">{</span>jour(fin)<span class="sc">}</span><span class="ss">&quot;</span></span>
-<span id="c3-cb10-53"><a href="#c3-cb10-53" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Un iPhone se nomme souvent « localhost » : on prend alors son nom dans le réseau</span></span>
-<span id="c3-cb10-54"><a href="#c3-cb10-54" aria-hidden="true" tabindex="-1"></a>    nom <span class="op">=</span> a.get(<span class="st">&quot;HostName&quot;</span>) <span class="kw">or</span> <span class="st">&quot;&quot;</span></span>
-<span id="c3-cb10-55"><a href="#c3-cb10-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> nom <span class="kw">in</span> (<span class="st">&quot;&quot;</span>, <span class="st">&quot;localhost&quot;</span>):</span>
-<span id="c3-cb10-56"><a href="#c3-cb10-56" aria-hidden="true" tabindex="-1"></a>        nom <span class="op">=</span> (a.get(<span class="st">&quot;DNSName&quot;</span>) <span class="kw">or</span> <span class="st">&quot;?&quot;</span>).split(<span class="st">&quot;.&quot;</span>)[<span class="dv">0</span>]</span>
-<span id="c3-cb10-57"><a href="#c3-cb10-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;nom&quot;</span>: <span class="ss">f&quot;</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> · </span><span class="sc">{</span>etat<span class="sc">}</span><span class="ss">&quot;</span>, <span class="st">&quot;acces&quot;</span>: acces}</span>
-<span id="c3-cb10-58"><a href="#c3-cb10-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-59"><a href="#c3-cb10-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-60"><a href="#c3-cb10-60" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
-<span id="c3-cb10-61"><a href="#c3-cb10-61" aria-hidden="true" tabindex="-1"></a>    sortie <span class="op">=</span> subprocess.run([<span class="st">&quot;tailscale&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;--json&quot;</span>], capture_output<span class="op">=</span><span class="va">True</span>,</span>
-<span id="c3-cb10-62"><a href="#c3-cb10-62" aria-hidden="true" tabindex="-1"></a>                            text<span class="op">=</span><span class="va">True</span>, timeout<span class="op">=</span><span class="dv">30</span>, check<span class="op">=</span><span class="va">True</span>).stdout</span>
-<span id="c3-cb10-63"><a href="#c3-cb10-63" aria-hidden="true" tabindex="-1"></a>    etat <span class="op">=</span> json.loads(sortie)</span>
-<span id="c3-cb10-64"><a href="#c3-cb10-64" aria-hidden="true" tabindex="-1"></a>    maintenant <span class="op">=</span> datetime.now(timezone.utc)</span>
-<span id="c3-cb10-65"><a href="#c3-cb10-65" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Tailscale arrêté ou déconnecté : « Self » ou « Peer » peuvent valoir null</span></span>
-<span id="c3-cb10-66"><a href="#c3-cb10-66" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> <span class="bu">sorted</span>((etat.get(<span class="st">&quot;Peer&quot;</span>) <span class="kw">or</span> {}).values(), key<span class="op">=</span><span class="kw">lambda</span> a: (a.get(<span class="st">&quot;HostName&quot;</span>) <span class="kw">or</span> <span class="st">&quot;&quot;</span>).lower())</span>
-<span id="c3-cb10-67"><a href="#c3-cb10-67" aria-hidden="true" tabindex="-1"></a>    moi <span class="op">=</span> [etat[<span class="st">&quot;Self&quot;</span>]] <span class="cf">if</span> etat.get(<span class="st">&quot;Self&quot;</span>) <span class="cf">else</span> []</span>
-<span id="c3-cb10-68"><a href="#c3-cb10-68" aria-hidden="true" tabindex="-1"></a>    appareils <span class="op">=</span> [appareil(a, maintenant) <span class="cf">for</span> a <span class="kw">in</span> [<span class="op">*</span>moi, <span class="op">*</span>pairs]]   <span class="co"># le serveur d&#39;abord</span></span>
-<span id="c3-cb10-69"><a href="#c3-cb10-69" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Si Tailscale ne répond plus, le fichier n&#39;est plus réécrit : cette heure le montre</span></span>
-<span id="c3-cb10-70"><a href="#c3-cb10-70" aria-hidden="true" tabindex="-1"></a>    appareils.append({<span class="st">&quot;nom&quot;</span>: <span class="st">&quot;Mis à jour&quot;</span>, <span class="st">&quot;acces&quot;</span>: maintenant.astimezone().strftime(<span class="st">&quot;%H:%M&quot;</span>)})</span>
-<span id="c3-cb10-71"><a href="#c3-cb10-71" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Écrire à côté puis renommer : Homepage ne lit jamais un fichier à moitié écrit</span></span>
-<span id="c3-cb10-72"><a href="#c3-cb10-72" aria-hidden="true" tabindex="-1"></a>    temporaire <span class="op">=</span> os.path.join(DOSSIER, <span class="st">&quot;.appareils.json&quot;</span>)</span>
-<span id="c3-cb10-73"><a href="#c3-cb10-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(temporaire, <span class="st">&quot;w&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
-<span id="c3-cb10-74"><a href="#c3-cb10-74" aria-hidden="true" tabindex="-1"></a>        json.dump({<span class="st">&quot;appareils&quot;</span>: appareils}, f, ensure_ascii<span class="op">=</span><span class="va">False</span>)</span>
-<span id="c3-cb10-75"><a href="#c3-cb10-75" aria-hidden="true" tabindex="-1"></a>    os.chmod(temporaire, <span class="bn">0o644</span>)</span>
-<span id="c3-cb10-76"><a href="#c3-cb10-76" aria-hidden="true" tabindex="-1"></a>    os.replace(temporaire, os.path.join(DOSSIER, <span class="st">&quot;appareils.json&quot;</span>))</span>
-<span id="c3-cb10-77"><a href="#c3-cb10-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-78"><a href="#c3-cb10-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c3-cb10-79"><a href="#c3-cb10-79" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
-<span id="c3-cb10-80"><a href="#c3-cb10-80" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<span id="c3-cb10-20"><a href="#c3-cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-21"><a href="#c3-cb10-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> date(texte):</span>
+<span id="c3-cb10-22"><a href="#c3-cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;« 2027-06-21T22:45:31Z » -&gt; datetime, ou None si Tailscale ne donne pas de date.&quot;&quot;&quot;</span></span>
+<span id="c3-cb10-23"><a href="#c3-cb10-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> texte <span class="kw">or</span> texte.startswith(<span class="st">&quot;0001-&quot;</span>):</span>
+<span id="c3-cb10-24"><a href="#c3-cb10-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="c3-cb10-25"><a href="#c3-cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Sans les fractions de seconde : Python 3.10 n&#39;en accepte que certaines longueurs</span></span>
+<span id="c3-cb10-26"><a href="#c3-cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> datetime.fromisoformat(re.sub(<span class="vs">r&quot;\.\d+&quot;</span>, <span class="st">&quot;&quot;</span>, texte).replace(<span class="st">&quot;Z&quot;</span>, <span class="st">&quot;+00:00&quot;</span>))</span>
+<span id="c3-cb10-27"><a href="#c3-cb10-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-28"><a href="#c3-cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-29"><a href="#c3-cb10-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> jour(d):</span>
+<span id="c3-cb10-30"><a href="#c3-cb10-30" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> d.astimezone()                           <span class="co"># heure du serveur (Europe/Paris)</span></span>
+<span id="c3-cb10-31"><a href="#c3-cb10-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f&quot;</span><span class="sc">{</span>d<span class="sc">.</span>day<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>MOIS[d.month <span class="op">-</span> <span class="dv">1</span>]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>d<span class="sc">.</span>year<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="c3-cb10-32"><a href="#c3-cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-33"><a href="#c3-cb10-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-34"><a href="#c3-cb10-34" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> appareil(a, maintenant):</span>
+<span id="c3-cb10-35"><a href="#c3-cb10-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Le nom, puis l&#39;état en mots : jamais la couleur seule</span></span>
+<span id="c3-cb10-36"><a href="#c3-cb10-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a.get(<span class="st">&quot;Online&quot;</span>):</span>
+<span id="c3-cb10-37"><a href="#c3-cb10-37" aria-hidden="true" tabindex="-1"></a>        etat <span class="op">=</span> <span class="st">&quot;en ligne&quot;</span></span>
+<span id="c3-cb10-38"><a href="#c3-cb10-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> date(a.get(<span class="st">&quot;LastSeen&quot;</span>)):</span>
+<span id="c3-cb10-39"><a href="#c3-cb10-39" aria-hidden="true" tabindex="-1"></a>        vu <span class="op">=</span> date(a[<span class="st">&quot;LastSeen&quot;</span>]).astimezone()</span>
+<span id="c3-cb10-40"><a href="#c3-cb10-40" aria-hidden="true" tabindex="-1"></a>        aujourdhui <span class="op">=</span> vu.date() <span class="op">==</span> maintenant.astimezone().date()</span>
+<span id="c3-cb10-41"><a href="#c3-cb10-41" aria-hidden="true" tabindex="-1"></a>        etat <span class="op">=</span> <span class="ss">f&quot;vu à </span><span class="sc">{</span>vu<span class="sc">:</span><span class="op">%</span>H<span class="sc">:</span><span class="op">%</span>M<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">if</span> aujourdhui <span class="cf">else</span> <span class="ss">f&quot;vu le </span><span class="sc">{</span>jour(vu)<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="c3-cb10-42"><a href="#c3-cb10-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="c3-cb10-43"><a href="#c3-cb10-43" aria-hidden="true" tabindex="-1"></a>        etat <span class="op">=</span> <span class="st">&quot;hors ligne&quot;</span></span>
+<span id="c3-cb10-44"><a href="#c3-cb10-44" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> date(a.get(<span class="st">&quot;KeyExpiry&quot;</span>))</span>
+<span id="c3-cb10-45"><a href="#c3-cb10-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a.get(<span class="st">&quot;Expired&quot;</span>) <span class="kw">or</span> (fin <span class="kw">and</span> fin <span class="op">&lt;=</span> maintenant):</span>
+<span id="c3-cb10-46"><a href="#c3-cb10-46" aria-hidden="true" tabindex="-1"></a>        acces <span class="op">=</span> <span class="st">&quot;⚠ accès expiré&quot;</span></span>
+<span id="c3-cb10-47"><a href="#c3-cb10-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> fin <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="c3-cb10-48"><a href="#c3-cb10-48" aria-hidden="true" tabindex="-1"></a>        acces <span class="op">=</span> <span class="st">&quot;accès sans fin&quot;</span>                 <span class="co"># expiration désactivée dans la console</span></span>
+<span id="c3-cb10-49"><a href="#c3-cb10-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="c3-cb10-50"><a href="#c3-cb10-50" aria-hidden="true" tabindex="-1"></a>        reste <span class="op">=</span> (fin <span class="op">-</span> maintenant).days</span>
+<span id="c3-cb10-51"><a href="#c3-cb10-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> reste <span class="op">&lt;</span> <span class="dv">1</span>:</span>
+<span id="c3-cb10-52"><a href="#c3-cb10-52" aria-hidden="true" tabindex="-1"></a>            acces <span class="op">=</span> <span class="st">&quot;⚠ expire aujourd&#39;hui&quot;</span></span>
+<span id="c3-cb10-53"><a href="#c3-cb10-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="c3-cb10-54"><a href="#c3-cb10-54" aria-hidden="true" tabindex="-1"></a>            acces <span class="op">=</span> <span class="ss">f&quot;⚠ expire dans </span><span class="sc">{</span>reste<span class="sc">}</span><span class="ss"> j&quot;</span> <span class="cf">if</span> reste <span class="op">&lt;</span> <span class="dv">30</span> <span class="cf">else</span> <span class="ss">f&quot;expire le </span><span class="sc">{</span>jour(fin)<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="c3-cb10-55"><a href="#c3-cb10-55" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Un iPhone se nomme souvent « localhost » : on prend alors son nom dans le réseau</span></span>
+<span id="c3-cb10-56"><a href="#c3-cb10-56" aria-hidden="true" tabindex="-1"></a>    nom <span class="op">=</span> a.get(<span class="st">&quot;HostName&quot;</span>) <span class="kw">or</span> <span class="st">&quot;&quot;</span></span>
+<span id="c3-cb10-57"><a href="#c3-cb10-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> nom <span class="kw">in</span> (<span class="st">&quot;&quot;</span>, <span class="st">&quot;localhost&quot;</span>):</span>
+<span id="c3-cb10-58"><a href="#c3-cb10-58" aria-hidden="true" tabindex="-1"></a>        nom <span class="op">=</span> (a.get(<span class="st">&quot;DNSName&quot;</span>) <span class="kw">or</span> <span class="st">&quot;?&quot;</span>).split(<span class="st">&quot;.&quot;</span>)[<span class="dv">0</span>]</span>
+<span id="c3-cb10-59"><a href="#c3-cb10-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">&quot;nom&quot;</span>: <span class="ss">f&quot;</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> · </span><span class="sc">{</span>etat<span class="sc">}</span><span class="ss">&quot;</span>, <span class="st">&quot;acces&quot;</span>: acces}</span>
+<span id="c3-cb10-60"><a href="#c3-cb10-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-61"><a href="#c3-cb10-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-62"><a href="#c3-cb10-62" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="c3-cb10-63"><a href="#c3-cb10-63" aria-hidden="true" tabindex="-1"></a>    sortie <span class="op">=</span> subprocess.run([<span class="st">&quot;tailscale&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;--json&quot;</span>], capture_output<span class="op">=</span><span class="va">True</span>,</span>
+<span id="c3-cb10-64"><a href="#c3-cb10-64" aria-hidden="true" tabindex="-1"></a>                            text<span class="op">=</span><span class="va">True</span>, timeout<span class="op">=</span><span class="dv">30</span>, check<span class="op">=</span><span class="va">True</span>).stdout</span>
+<span id="c3-cb10-65"><a href="#c3-cb10-65" aria-hidden="true" tabindex="-1"></a>    etat <span class="op">=</span> json.loads(sortie)</span>
+<span id="c3-cb10-66"><a href="#c3-cb10-66" aria-hidden="true" tabindex="-1"></a>    maintenant <span class="op">=</span> datetime.now(timezone.utc)</span>
+<span id="c3-cb10-67"><a href="#c3-cb10-67" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Tailscale arrêté ou déconnecté : « Self » ou « Peer » peuvent valoir null</span></span>
+<span id="c3-cb10-68"><a href="#c3-cb10-68" aria-hidden="true" tabindex="-1"></a>    pairs <span class="op">=</span> <span class="bu">sorted</span>((etat.get(<span class="st">&quot;Peer&quot;</span>) <span class="kw">or</span> {}).values(), key<span class="op">=</span><span class="kw">lambda</span> a: (a.get(<span class="st">&quot;HostName&quot;</span>) <span class="kw">or</span> <span class="st">&quot;&quot;</span>).lower())</span>
+<span id="c3-cb10-69"><a href="#c3-cb10-69" aria-hidden="true" tabindex="-1"></a>    moi <span class="op">=</span> [etat[<span class="st">&quot;Self&quot;</span>]] <span class="cf">if</span> etat.get(<span class="st">&quot;Self&quot;</span>) <span class="cf">else</span> []</span>
+<span id="c3-cb10-70"><a href="#c3-cb10-70" aria-hidden="true" tabindex="-1"></a>    appareils <span class="op">=</span> [appareil(a, maintenant) <span class="cf">for</span> a <span class="kw">in</span> [<span class="op">*</span>moi, <span class="op">*</span>pairs]]   <span class="co"># le serveur d&#39;abord</span></span>
+<span id="c3-cb10-71"><a href="#c3-cb10-71" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Si Tailscale ne répond plus, le fichier n&#39;est plus réécrit : cette heure le montre</span></span>
+<span id="c3-cb10-72"><a href="#c3-cb10-72" aria-hidden="true" tabindex="-1"></a>    appareils.append({<span class="st">&quot;nom&quot;</span>: <span class="st">&quot;Mis à jour&quot;</span>, <span class="st">&quot;acces&quot;</span>: maintenant.astimezone().strftime(<span class="st">&quot;%H:%M&quot;</span>)})</span>
+<span id="c3-cb10-73"><a href="#c3-cb10-73" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Écrire à côté puis renommer : Homepage ne lit jamais un fichier à moitié écrit</span></span>
+<span id="c3-cb10-74"><a href="#c3-cb10-74" aria-hidden="true" tabindex="-1"></a>    temporaire <span class="op">=</span> os.path.join(DOSSIER, <span class="st">&quot;.appareils.json&quot;</span>)</span>
+<span id="c3-cb10-75"><a href="#c3-cb10-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(temporaire, <span class="st">&quot;w&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
+<span id="c3-cb10-76"><a href="#c3-cb10-76" aria-hidden="true" tabindex="-1"></a>        json.dump({<span class="st">&quot;appareils&quot;</span>: appareils}, f, ensure_ascii<span class="op">=</span><span class="va">False</span>)</span>
+<span id="c3-cb10-77"><a href="#c3-cb10-77" aria-hidden="true" tabindex="-1"></a>    os.chmod(temporaire, <span class="bn">0o644</span>)</span>
+<span id="c3-cb10-78"><a href="#c3-cb10-78" aria-hidden="true" tabindex="-1"></a>    os.replace(temporaire, os.path.join(DOSSIER, <span class="st">&quot;appareils.json&quot;</span>))</span>
+<span id="c3-cb10-79"><a href="#c3-cb10-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-80"><a href="#c3-cb10-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="c3-cb10-81"><a href="#c3-cb10-81" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="c3-cb10-82"><a href="#c3-cb10-82" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
 <ul>
-<li><strong>Exemple suivi de bout en bout</strong> : pour ton téléphone, <code>tailscale status --json</code> donne <code>"HostName": "Pixel 6"</code>, <code>"Online": true</code> et <code>"KeyExpiry": "2027-06-22T17:31:06Z"</code>. <code>appareil()</code> en fait <code>{"nom": "Pixel 6 · en ligne", "acces": "expire le 22 juin 2027"}</code>. Homepage affiche « Pixel 6 · en ligne » à gauche et la date à droite.</li>
+<li><strong>Exemple suivi de bout en bout</strong> : pour ton téléphone, <code>tailscale status --json</code> donne <code>"HostName": "telephone"</code>, <code>"Online": true</code> et <code>"KeyExpiry": "2027-06-22T12:00:00Z"</code>. <code>appareil()</code> en fait <code>{"nom": "telephone · en ligne", "acces": "expire le 22 juin 2027"}</code>. Homepage affiche « telephone · en ligne » à gauche et la date à droite.</li>
 <li>Un appareil hors ligne affiche « vu à 02:40 » s'il a été vu aujourd'hui, sinon « vu le 27 déc. 2026 ».</li>
 <li><code>date()</code> : Tailscale écrit <code>0001-01-01…</code> quand il n'a pas de date. La fonction rend alors <code>None</code>, c'est-à-dire « rien ».</li>
 <li>Moins de 30 jours avant la fin, la ligne devient « ⚠ expire dans 12 j ». Le symbole et les mots le disent, pas seulement une couleur.</li>
@@ -1339,7 +1341,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td></td>
 <td><code>carte-tailscale.yml</code></td>
 <td>La liste des appareils Tailscale, pour le tableau de bord</td>
-<td>8</td>
+<td>7</td>
 </tr>
 <tr class="even">
 <td></td>
@@ -1369,7 +1371,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td><strong><code>hermes/</code></strong> l'agent IA</td>
 <td><code>configurer.yml</code></td>
 <td>Configuration et compétences d'Hermes</td>
-<td>7</td>
+<td>8</td>
 </tr>
 <tr class="odd">
 <td></td>
@@ -1514,11 +1516,11 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb3-18"><a href="#c4-cb3-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Sauvegarder les données</span></span>
 <span id="c4-cb3-19"><a href="#c4-cb3-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> serveur/sauvegarde.yml</span></span>
 <span id="c4-cb3-20"><a href="#c4-cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb3-21"><a href="#c4-cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Régler Hermes</span></span>
-<span id="c4-cb3-22"><a href="#c4-cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> hermes/configurer.yml</span></span>
+<span id="c4-cb3-21"><a href="#c4-cb3-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Préparer la carte Tailscale du tableau de bord</span></span>
+<span id="c4-cb3-22"><a href="#c4-cb3-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> serveur/carte-tailscale.yml</span></span>
 <span id="c4-cb3-23"><a href="#c4-cb3-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="c4-cb3-24"><a href="#c4-cb3-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Préparer la carte Tailscale du tableau de bord</span></span>
-<span id="c4-cb3-25"><a href="#c4-cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> serveur/carte-tailscale.yml</span></span>
+<span id="c4-cb3-24"><a href="#c4-cb3-24" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Régler Hermes</span></span>
+<span id="c4-cb3-25"><a href="#c4-cb3-25" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> hermes/configurer.yml</span></span>
 <span id="c4-cb3-26"><a href="#c4-cb3-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="c4-cb3-27"><a href="#c4-cb3-27" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Lancer les conteneurs</span></span>
 <span id="c4-cb3-28"><a href="#c4-cb3-28" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.import_tasks</span><span class="kw">:</span><span class="at"> conteneurs/lancer.yml</span></span>
@@ -2842,7 +2844,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c4-cb57-38"><a href="#c4-cb57-38" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">state</span><span class="kw">:</span><span class="at"> restarted</span></span>
 <span id="c4-cb57-39"><a href="#c4-cb57-39" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> claude_sur_le_serveur</span></span></code></pre></div>
 <ul>
-<li><strong>Effet</strong> : ces tâches s'appellent des <em>handlers</em>. Un <code>notify</code> les met en attente, elles s'exécutent au prochain <code>flush_handlers</code> (il y en a un dans <code>serveur/sauvegarde.yml</code>, <code>conteneurs/lancer.yml</code>, <code>acces/bouton-synchroniser.yml</code> et <code>serveur/claude.yml</code>) ou à la fin, dans l'ordre de ce fichier.</li>
+<li><strong>Effet</strong> : ces tâches s'appellent des <em>handlers</em>. Un <code>notify</code> les met en attente, elles s'exécutent au prochain <code>flush_handlers</code> (il y en a un dans <code>serveur/sauvegarde.yml</code>, <code>serveur/carte-tailscale.yml</code>, <code>conteneurs/lancer.yml</code>, <code>acces/bouton-synchroniser.yml</code> et <code>serveur/claude.yml</code>) ou à la fin, dans l'ordre de ce fichier.</li>
 <li>Trois demandes du même redémarrage n'en font qu'un.</li>
 </ul>
 <table>
@@ -4214,7 +4216,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="c7-cb9-15"><a href="#c7-cb9-15" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">display</span><span class="kw">:</span><span class="at"> dynamic-list</span><span class="co">       # une ligne par appareil</span></span>
 <span id="c7-cb9-16"><a href="#c7-cb9-16" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">mappings</span><span class="kw">:</span></span>
 <span id="c7-cb9-17"><a href="#c7-cb9-17" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">items</span><span class="kw">:</span><span class="at"> appareils</span></span>
-<span id="c7-cb9-18"><a href="#c7-cb9-18" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nom</span><span class="co">                 # « Pixel 6 · en ligne »</span></span>
+<span id="c7-cb9-18"><a href="#c7-cb9-18" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nom</span><span class="co">                 # « telephone · en ligne »</span></span>
 <span id="c7-cb9-19"><a href="#c7-cb9-19" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">label</span><span class="kw">:</span><span class="at"> acces</span><span class="co">              # « expire le 22 juin 2027 »</span></span></code></pre></div>
 <ul>
 <li><code>customapi</code> : un widget de Homepage qui lit un fichier JSON à une adresse. Ici, c'est Homepage lui-même qui sert le fichier écrit par <code>scripts/carte-tailscale.py</code>.</li>

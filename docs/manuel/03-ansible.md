@@ -25,12 +25,12 @@ Puis un dossier par sujet :
 | | `ssh-et-pare-feu.yml` | Qui a le droit d'entrer | 2 |
 | | `pc-toujours-allume.yml` | Pas de veille, même écran fermé | 3 |
 | | `sauvegarde.yml` | Une copie des données chaque nuit | 6 |
-| | `carte-tailscale.yml` | La liste des appareils Tailscale, pour le tableau de bord | 8 |
+| | `carte-tailscale.yml` | La liste des appareils Tailscale, pour le tableau de bord | 7 |
 | | `claude.yml` | Installe Claude, qui réalise tes tâches cochées | 13 |
 | **`conteneurs/`** Docker et tes applis | `installer-docker.yml` | Installe Docker et crée les réseaux | 4 |
 | | `copier-les-fichiers.yml` | Copie le dépôt et les secrets à leur place | 5 |
 | | `lancer.yml` | Lance ce qui a changé | 9 |
-| **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 7 |
+| **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 8 |
 | | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 10 |
 | **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 11 |
 | | `bouton-synchroniser.yml` | Relie le bouton au serveur | 12 |
@@ -628,7 +628,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 @@ ansible/redemarrages.yml 1 39
 
-- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent au prochain `flush_handlers` (il y en a un dans `serveur/sauvegarde.yml`, `conteneurs/lancer.yml`, `acces/bouton-synchroniser.yml` et `serveur/claude.yml`) ou à la fin, dans l'ordre de ce fichier.
+- **Effet** : ces tâches s'appellent des *handlers*. Un `notify` les met en attente, elles s'exécutent au prochain `flush_handlers` (il y en a un dans `serveur/sauvegarde.yml`, `serveur/carte-tailscale.yml`, `conteneurs/lancer.yml`, `acces/bouton-synchroniser.yml` et `serveur/claude.yml`) ou à la fin, dans l'ordre de ce fichier.
 - Trois demandes du même redémarrage n'en font qu'un.
 
 | Redémarrage | À la main | Ce que tu perds pendant ce temps |
