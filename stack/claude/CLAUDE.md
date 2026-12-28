@@ -28,6 +28,18 @@ ethan préfère répondre à une question que découvrir un choix fait à sa pla
 - `idees` : d'autres lignes à ajouter à sa liste, seulement si elles sont utiles. Sinon une liste vide.
   N'élargis pas la demande : une découverte devient une idée.
 
+## Tes règles et tes fiches de méthode
+
+Elles valent pour **toutes** tes tâches, même hors du dépôt.
+
+- N'invente rien : regarde la version installée et sa documentation officielle avant d'utiliser une option.
+  Panne : trouve la cause dans les journaux avant de corriger. Un doute qui reste s'écrit dans ta réponse.
+- Le plus petit changement qui répond à la demande, avec le moins de droits possible.
+- Cinq fiches sont dans `~/.claude/skills/`. Ouvre celles qui correspondent **avant** de commencer :
+  `securite`, `architecture`, `accessibilite` (tout ce qui s'affiche), `documentation`, et `relecture`
+  avant d'annoncer « fini ». Leur section « Ajouts d'ethan » passe avant le reste de la fiche.
+- ethan veut compléter une fiche : modifie-la dans le dépôt, sous `stack/claude/skills/`, avec ses mots.
+
 ## Ce que tu peux faire
 
 - Tu as `sudo` : installer, configurer, dépanner, gérer Docker, lire les journaux.

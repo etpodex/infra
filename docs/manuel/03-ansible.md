@@ -572,16 +572,22 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 - **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#c6-claude-sur-le-serveur). Ils appartiennent à root.
 
+@@ ansible/serveur/claude.yml 62 67
+
+- **Effet** : copie tout le dossier `stack/claude/skills/`. Aucun redémarrage : Claude relit ses fiches au début de chaque tâche.
+- **À savoir** : une fiche ajoutée ou modifiée arrive au prochain clic. Une fiche supprimée du dépôt reste sur le serveur : efface aussi son dossier.
+- **Vérifier** : `sudo ls /home/claude/.claude/skills`
+
 ### Son service
 
-@@ ansible/serveur/claude.yml 62 87
+@@ ansible/serveur/claude.yml 69 94
 
 - **Effet** : garde `taches.py` en marche en permanence, sous le compte `claude`.
 - `ConditionPathExists=!…` : le `!` veut dire « n'existe pas ». Tant que `/etc/infra/claude-coupe` est là, le service ne démarre pas, même après un clic sur « Installer ».
 - `EnvironmentFile=-…` : lit un secret s'il existe. Le `-` évite une erreur s'il manque.
 - `Restart=always` : relancé 5 secondes après un plantage.
 
-@@ ansible/serveur/claude.yml 89 96
+@@ ansible/serveur/claude.yml 96 103
 
 - **Effet** : applique les changements, puis démarre ou arrête selon `reglages.yml`.
 - **Vérifier** : `systemctl status claude-taches`

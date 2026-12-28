@@ -50,6 +50,9 @@ l'accord d'ethan sur cette décision. Une autorisation générale de fusionner n
 - Code expliqué dans `docs/manuel/` : mets à jour le chapitre et ses numéros de lignes, puis
   lance `python3 docs/manuel/construire.py`. Sans `pandoc` (cas d'Hermes), signale-le dans la PR.
 
+- Une méthode détaillée existe par sujet dans `stack/claude/skills/` : `securite`, `architecture`,
+  `accessibilite`, `documentation`, `relecture`. Lis celle qui correspond. En cas de contradiction, ce fichier l'emporte.
+
 ## 5. Faire relire avant de publier
 
 Pour tout changement non trivial (tout sauf une faute de frappe ou un texte) :

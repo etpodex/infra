@@ -59,6 +59,13 @@
     label: "{{ item.fichier }}"
   notify: Redémarrer la file de Claude
 
+- name: Installer ses fiches de méthode
+  ansible.builtin.copy:
+    src: "{{ depot }}/stack/claude/skills"
+    dest: /home/claude/.claude/
+    directory_mode: "0755"
+    mode: "0644"
+
 - name: Créer son service
   ansible.builtin.copy:
     dest: /etc/systemd/system/claude-taches.service

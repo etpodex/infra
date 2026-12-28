@@ -24,7 +24,7 @@ infra/
 │   └── acces/           adresses web et bouton « Synchroniser »
 ├── stack/               services de base
 │   ├── dashboard/       le tableau de bord, avec son bouton « Synchroniser »
-│   ├── claude/          Claude sur le serveur : file de tâches, consignes, limites
+│   ├── claude/          Claude sur le serveur : file de tâches, consignes, limites, fiches de méthode
 │   └── hermes/
 ├── apps/                tes applis (un dossier chacune)
 │   ├── doc/
