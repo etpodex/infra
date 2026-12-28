@@ -357,6 +357,7 @@ Sous chaque bloc de code, tu trouves :
 - **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
 - `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
 - `remote_src: true` précise que le fichier source est déjà sur le serveur. Ici, Ansible tourne sur ce même serveur : la ligne rend surtout l'intention claire.
+- `when` est une condition : le secret est copié seulement si le dossier contient un `compose.yaml`, donc un conteneur à lancer. Exemple : un fichier `/etc/infra/secrets/stack/claude.env` ne serait pas copié, car `stack/claude/` ne contient que les fiches de Claude. Le vrai jeton de Claude, `/etc/infra/secrets/claude.env`, n'est pas concerné : cette tâche ne lit que `stack/` et `apps/`. Un secret n'a rien à faire dans un dossier qu'aucun conteneur ne lit.
 - Le conteneur ne reçoit ces valeurs, en variables d'environnement, que si son `compose.yaml` contient `env_file: [{ path: .env, required: false }]`.
 - **Vérifier** : `sudo ls -l /opt/infra/stack/hermes/.env` montre les droits sans afficher le contenu
 
