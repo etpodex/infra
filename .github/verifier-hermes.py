@@ -63,7 +63,8 @@ def controler_appli(nom):
     dossier = DEPOT / "apps" / nom
     if not dossier.exists():
         return   # appli retirée
-    if (DEPOT / "stack" / nom).exists() or nom in ("bouton", "claude"):
+    # Avec un tiret aussi : paperclip-base et paperclip-atelier ont leurs dossiers dans /srv/data
+    if any(nom == s or nom.startswith(f"{s}-") for s in ("bouton", "claude", *(d.name for d in (DEPOT / "stack").iterdir()))):
         yield f"le nom « {nom} » est celui d'un service du serveur"
     if any(f.is_symlink() for f in [dossier, *dossier.rglob("*")]):
         yield "un lien symbolique peut mener hors du dossier de l'appli"

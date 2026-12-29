@@ -24,16 +24,18 @@ Puis un dossier par sujet :
 | **`serveur/`** la machine | `systeme.yml` | Mises à jour, outils, heure, journaux | 1 |
 | | `ssh-et-pare-feu.yml` | Qui a le droit d'entrer | 2 |
 | | `pc-toujours-allume.yml` | Pas de veille, même écran fermé | 3 |
-| | `sauvegarde.yml` | Une copie des données chaque nuit | 6 |
-| | `carte-tailscale.yml` | La liste des appareils Tailscale, pour le tableau de bord | 7 |
-| | `claude.yml` | Installe Claude, qui réalise tes tâches cochées | 13 |
+| | `sauvegarde.yml` | Une copie des données chaque nuit | 8 |
+| | `carte-tailscale.yml` | La liste des appareils Tailscale, pour le tableau de bord | 9 |
+| | `claude.yml` | Installe Claude, qui réalise tes tâches cochées | 15 |
 | **`conteneurs/`** Docker et tes applis | `installer-docker.yml` | Installe Docker et crée les réseaux | 4 |
-| | `copier-les-fichiers.yml` | Copie le dépôt et les secrets à leur place | 5 |
-| | `lancer.yml` | Lance ce qui a changé | 9 |
-| **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 8 |
-| | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 10 |
-| **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 11 |
-| | `bouton-synchroniser.yml` | Relie le bouton au serveur | 12 |
+| | `secrets-paperclip.yml` | Tire au sort les mots de passe de Paperclip | 5 |
+| | `cles-atelier.yml` | Fabrique les clés de l'atelier des agents | 6 |
+| | `copier-les-fichiers.yml` | Copie le dépôt et les secrets à leur place | 7 |
+| | `lancer.yml` | Lance ce qui a changé | 11 |
+| **`hermes/`** l'agent IA | `configurer.yml` | Configuration et compétences d'Hermes | 10 |
+| | `extensions.yml` | Ce qui s'installe dans Hermes une fois lancé | 12 |
+| **`acces/`** comment tu y accèdes | `adresses-web.yml` | Une adresse HTTPS par appli | 13 |
+| | `bouton-synchroniser.yml` | Relie le bouton au serveur | 14 |
 
 Pourquoi `hermes/` passe entre deux fichiers de `conteneurs/` ? Hermes lit sa configuration au démarrage : elle doit être en place avant de lancer son conteneur, et ses extensions s'installent après. De même, `serveur/carte-tailscale.yml` écrit son fichier avant le démarrage du tableau de bord, qui ne sert que les fichiers déjà présents à ce moment-là. La suite de ce chapitre suit l'ordre d'exécution.
 
@@ -84,7 +86,7 @@ Sous chaque bloc de code, tu trouves :
 - **Vérifier** : une commande qui ne modifie rien, pour voir le résultat chez toi ;
 - **À savoir** : une limite, un piège ou une valeur par défaut utile.
 
-## installer.yml, le point de départ
+## ansible/installer.yml, le point de départ
 
 ### La cible et les droits
 
@@ -96,7 +98,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### La liste des étapes
 
-@@ ansible/installer.yml 9 49
+@@ ansible/installer.yml 9 55
 
 - **Effet** : `import_tasks` insère les tâches de chaque fichier à cet endroit, au chargement. Ansible voit donc une seule longue liste, exécutée de haut en bas.
 - `serveur/pc-toujours-allume.yml` dépend de `server_type`. `install.sh` l'a trouvé avec `systemd-detect-virt` : `homelab` sur un vrai PC, `vps` dans une machine virtuelle.
@@ -105,13 +107,13 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les redémarrages
 
-@@ ansible/installer.yml 51 53
+@@ ansible/installer.yml 57 59
 
 - **Effet** : charge `redemarrages.yml` sans rien lancer. Ces tâches attendent qu'un `notify` les appelle.
 
-## reglages.yml
+## ansible/reglages.yml
 
-@@ ansible/reglages.yml 1 29
+@@ ansible/reglages.yml 1 32
 
 - **Effet** : crée des variables en mémoire, le temps de l'exécution. Rien n'est écrit sur le serveur.
 
@@ -130,7 +132,7 @@ Sous chaque bloc de code, tu trouves :
 - `playbook_dir` est fourni par Ansible : le dossier de `installer.yml`. `dirname` remonte d'un cran, donc `depot` vaut `/home/ethan/infra`.
 - `hermes_uid` : Linux compare des **numéros** d'utilisateur, pas des noms. Un dossier du serveur qui appartient à 10000 est accessible à l'utilisateur 10000 du conteneur.
 
-## serveur/systeme.yml
+## ansible/serveur/systeme.yml
 
 ### Mises à jour
 
@@ -197,7 +199,7 @@ Sous chaque bloc de code, tu trouves :
 - La seconde tâche ajoute une ligne dans `/etc/fstab`, le fichier lu au démarrage pour monter les disques. Elle n'active rien elle-même.
 - **Vérifier** : `sudo swapon --show`
 
-## serveur/ssh-et-pare-feu.yml
+## ansible/serveur/ssh-et-pare-feu.yml
 
 ### SSH
 
@@ -245,7 +247,7 @@ Sous chaque bloc de code, tu trouves :
 - **À savoir** : Docker redirige le trafic de ses ports publiés **avant** les règles d'ufw. Un `ports: ["8080:80"]` serait donc visible depuis ton Wi-Fi, malgré le `deny`. Avec `127.0.0.1:8080:80`, seul le serveur lui-même peut le joindre.
 - **Vérifier** : `sudo ufw status verbose`
 
-## serveur/pc-toujours-allume.yml
+## ansible/serveur/pc-toujours-allume.yml
 
 ### Veille
 
@@ -276,7 +278,7 @@ Sous chaque bloc de code, tu trouves :
 - `fstrim.timer` indique au SSD, une fois par semaine, les blocs libérés par les fichiers effacés. Le SSD garde ainsi sa vitesse d'écriture.
 - **Vérifier** : `sudo smartctl -H /dev/nvme0` pour le disque, `sensors` pour les températures, `systemctl list-timers fstrim.timer` pour le prochain passage
 
-## conteneurs/installer-docker.yml
+## ansible/conteneurs/installer-docker.yml
 
 ### Le dépôt de Docker
 
@@ -318,11 +320,35 @@ Sous chaque bloc de code, tu trouves :
 - **À la main** : `sudo docker network create apps`, et `sudo docker network create --internal socket`
 - **Vérifier** : `sudo docker network inspect apps` montre les conteneurs qui y sont branchés
 
-## conteneurs/copier-les-fichiers.yml
+## ansible/conteneurs/secrets-paperclip.yml
+
+**Rôle global** : créer les mots de passe dont Paperclip a besoin, sans te les demander. **Quand** : à chaque passage d'Ansible, mais il n'agit que la première fois.
+
+@@ ansible/conteneurs/secrets-paperclip.yml 1 28
+
+- `openssl rand -hex 32` tire au sort 64 caractères. Tu n'as jamais à les connaître.
+- `umask 077` : le fichier naît lisible par root seulement. Le nom en `.tmp`, puis `mv` : un fichier à moitié écrit ne passe jamais pour le vrai.
+- `creates` : si `paperclip.env` existe, la tâche est sautée. **À savoir** : ne l'efface pas. La base garde l'ancien mot de passe, et Paperclip ne pourrait plus l'ouvrir.
+- `DATABASE_URL` se lit « type://compte:mot de passe@conteneur:port/base ».
+- **Vérifier** : `sudo ls -l /etc/infra/secrets/stack/paperclip.env`
+
+## ansible/conteneurs/cles-atelier.yml
+
+**Rôle global** : fabriquer les clés qui relient Paperclip à l'atelier de ses agents. **Quand** : à chaque passage d'Ansible, mais il n'agit que la première fois.
+
+@@ ansible/conteneurs/cles-atelier.yml 1 19
+
+- `ssh-keygen` fabrique une **paire** : une moitié privée, qui ouvre, et une moitié publique, qui reconnaît la première. Comme une clé et sa serrure.
+- Deux paires : l'une pour que Paperclip entre dans l'atelier, l'autre pour que l'atelier prouve son identité.
+- `known_hosts` est la liste des machines connues : Paperclip refuse de parler à une autre.
+- `creates` : si le dossier existe, la tâche est sautée. **À savoir** : ne l'efface pas. Paperclip garde une copie de la première clé, il faudrait la lui redonner.
+- **Vérifier** : `sudo ls -lR /etc/infra/secrets/paperclip`
+
+## ansible/conteneurs/copier-les-fichiers.yml
 
 ### Les dossiers
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 1 19
+@@ ansible/conteneurs/copier-les-fichiers.yml 1 22
 
 - **Effet** : crée les dossiers absents et corrige le propriétaire ou les droits s'ils ont changé.
 - Lire les droits : trois chiffres pour le propriétaire, le groupe, les autres. 7 = tout, 5 = lire et entrer, 0 = rien. `0750` ferme donc le dossier aux autres utilisateurs.
@@ -333,7 +359,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Arrêter ce qui a été supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 21 36
+@@ ansible/conteneurs/copier-les-fichiers.yml 24 39
 
 - **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/taches/compose.yaml` devient `/home/ethan/infra/apps/taches/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
 - `register` garde la liste trouvée. `depth: 2` limite la recherche à `stack/<nom>/` et `apps/<nom>/`.
@@ -342,7 +368,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Copier le dépôt
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 38 44
+@@ ansible/conteneurs/copier-les-fichiers.yml 41 47
 
 - **Effet** : `rsync` compare la taille et la date de chaque fichier, envoie seulement les différences, et supprime ce qui n'est plus dans Git.
 - **Utilité** : le dépôt dans `~/infra` appartient à ton compte. `/opt/infra` est fermé aux autres par root, car il contient les secrets.
@@ -352,7 +378,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les secrets
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 46 64
+@@ ansible/conteneurs/copier-les-fichiers.yml 49 67
 
 - **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
 - `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
@@ -363,7 +389,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Retirer un secret supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 66 85
+@@ ansible/conteneurs/copier-les-fichiers.yml 69 88
 
 - **Effet** : cherche chaque `.env` dans `/opt/infra/stack/<nom>/` et `/opt/infra/apps/<nom>/`, puis l'efface si son secret n'est plus dans `/etc/infra/secrets`. Sans cela, la vieille copie resterait pour toujours, car `rsync` ne touche pas aux `.env`.
 - Le calcul inverse celui de la tâche d'avant : `/opt/infra/stack/dashboard/.env` donne le dossier `/opt/infra/stack/dashboard`, puis `/etc/infra/secrets/stack/dashboard` et enfin `…/dashboard.env`.
@@ -374,25 +400,25 @@ Sous chaque bloc de code, tu trouves :
 
 ### L'adresse du serveur
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 87 92
+@@ ansible/conteneurs/copier-les-fichiers.yml 90 95
 
 - **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
 - **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.
 
-## serveur/sauvegarde.yml
+## ansible/serveur/sauvegarde.yml
 
 ### Le service
 
-@@ ansible/serveur/sauvegarde.yml 1 16
+@@ ansible/serveur/sauvegarde.yml 1 18
 
-- **Effet** : crée une unité systemd qui lance le script expliqué dans [Les scripts](#c4-scriptssauvegardersh), en root.
-- `ExecStopPost` s'exécute à la fin, même si la copie a échoué ou a été tuée. Le `-` devant ignore son erreur quand Hermes n'était pas figé.
+- **Effet** : crée une unité systemd qui lance le script expliqué dans [Les scripts](#code:scripts/sauvegarder.sh), en root.
+- `ExecStopPost` s'exécute à la fin, même si la copie a échoué ou a été tuée. Le `-` devant ignore son erreur quand le conteneur n'était pas figé.
 - **À la main** : `sudo systemctl start sauvegarde`
 - **Vérifier** : `sudo ls /var/backups/infra`
 
 ### Chaque nuit
 
-@@ ansible/serveur/sauvegarde.yml 18 33
+@@ ansible/serveur/sauvegarde.yml 20 36
 
 - **Effet** : un `.timer` est le réveil de systemd. Il lance le `.service` du même nom.
 - `Persistent=true` : si le PC était sous Windows ou éteint à 3 h, la copie se fait au démarrage suivant de Debian.
@@ -400,12 +426,12 @@ Sous chaque bloc de code, tu trouves :
 
 ### Installer et démarrer
 
-@@ ansible/serveur/sauvegarde.yml 35 49
+@@ ansible/serveur/sauvegarde.yml 37 51
 
 - **Effet** : copie le script dans un dossier qui appartient à root, puis met le réveil en route.
 - **Utilité de la copie** : un programme lancé en root ne doit pas pouvoir être modifié par un compte qui ne l'est pas.
 
-## serveur/carte-tailscale.yml
+## ansible/serveur/carte-tailscale.yml
 
 **Rôle global** : chaque minute, écrire la liste des appareils Tailscale pour la carte « Réseau Tailscale » du tableau de bord. Aucune clé API : `tailscale status` lit ce que le serveur sait déjà.
 
@@ -413,7 +439,7 @@ Sous chaque bloc de code, tu trouves :
 
 @@ ansible/serveur/carte-tailscale.yml 1 36
 
-- **Effet** : copie le script expliqué dans [Les scripts](#c4-scriptscarte-tailscalepy), puis crée le service qui le lance.
+- **Effet** : copie le script expliqué dans [Les scripts](#code:scripts/carte-tailscale.py), puis crée le service qui le lance.
 - `DynamicUser=yes` : systemd invente un utilisateur pour la durée du lancement, puis l'oublie. Il n'a aucun droit sur le reste du serveur.
 - `StateDirectory=carte-tailscale` : le seul dossier où il peut écrire, `/var/lib/carte-tailscale`. Systemd le crée et le garde d'une fois sur l'autre.
 - `ProtectSystem=strict` et `ProtectHome=yes` : tout le reste du disque est en lecture seule, et les dossiers personnels sont cachés.
@@ -436,7 +462,7 @@ Sous chaque bloc de code, tu trouves :
 - `failed_when: false` : même si Tailscale ne répond pas à ce moment-là, l'installation continue. La carte affichera alors une erreur, et le réveil réessaiera une minute plus tard.
 - **À savoir** : si le fichier n'existait pas au démarrage du tableau de bord, la carte affiche une erreur. Redémarre-le : `docker restart tableau-de-bord`.
 
-## hermes/configurer.yml
+## ansible/hermes/configurer.yml
 
 ### Configuration et règles
 
@@ -457,7 +483,7 @@ Sous chaque bloc de code, tu trouves :
 - **À savoir** : les autres compétences, créées par Hermes lui-même, ne sont pas touchées.
 - **Vérifier** : `sudo ls /srv/data/hermes/skills`
 
-## conteneurs/lancer.yml
+## ansible/conteneurs/lancer.yml
 
 ### Les services de base
 
@@ -496,7 +522,7 @@ Sous chaque bloc de code, tu trouves :
 - `pull: missing` télécharge l'image seulement si le serveur ne l'a pas. Pour mettre à jour une appli, il faut donc changer le numéro de version dans son `compose.yaml`.
 - **À savoir** : si une seule appli échoue, les autres sont quand même lancées, puis l'installation s'arrête en erreur.
 
-## hermes/extensions.yml
+## ansible/hermes/extensions.yml
 
 ### Le plugin Claude
 
@@ -529,7 +555,7 @@ Sous chaque bloc de code, tu trouves :
 - `sh -c '… && …'` : la seconde commande ne part que si la première a réussi.
 - **À savoir** : ECC ne sert que si tu lances `claude` toi-même. Quand Hermes répond, son plugin lance Claude Code sans ses propres plugins.
 
-## acces/adresses-web.yml
+## ansible/acces/adresses-web.yml
 
 ### Démarrer Tailscale
 
@@ -540,7 +566,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les adresses
 
-@@ ansible/acces/adresses-web.yml 8 24
+@@ ansible/acces/adresses-web.yml 8 25
 
 - **Effet** : fait de Tailscale un *reverse proxy*. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.
 
@@ -552,18 +578,18 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - Tailscale obtient et renouvelle le certificat HTTPS tout seul. Rien n'est ouvert sur Internet : seul un appareil de ton réseau Tailscale peut se connecter.
 - `--bg` enregistre le réglage : il survit à un redémarrage. `timeout 30` abandonne après 30 secondes, car la commande attendrait sans fin si HTTPS n'était pas activé dans ton compte.
 - `chemin` range deux applis sous la même adresse, comme `/sync`. Pour le navigateur, c'est alors le **même site** : l'appli Tâches réutilise ton cookie de connexion à Hermes.
-- **Ajouter une appli** : `- { appli: Notes, adresse: 8445, conteneur: 8085 }`, avec `ports: ["127.0.0.1:8085:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
-- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8445 off`.
+- **Ajouter une appli** : `- { appli: Notes, adresse: 8446, conteneur: 8085 }`, avec `ports: ["127.0.0.1:8085:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
+- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8446 off`.
 - **Vérifier** : `tailscale serve status`
 
 ### Le message d'aide
 
-@@ ansible/acces/adresses-web.yml 26 31
+@@ ansible/acces/adresses-web.yml 27 32
 
 - **Effet** : affiche un conseil dans le journal si au moins une adresse a échoué. `rc` est le code de retour de chaque commande, et `rejectattr` écarte celles qui valent 0.
 - **À savoir** : la tâche d'avant ne s'arrête jamais en erreur (`failed_when: false`). Tes conteneurs tournent donc même si une adresse manque.
 
-## acces/bouton-synchroniser.yml
+## ansible/acces/bouton-synchroniser.yml
 
 ### Le service
 
@@ -599,7 +625,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - **À la main** : `sudo systemctl daemon-reload && sudo systemctl enable --now infra-sync.path`
 - **Vérifier** : `systemctl is-active infra-sync.path` répond « active »
 
-## serveur/claude.yml
+## ansible/serveur/claude.yml
 
 ### Installer Claude Code
 
@@ -628,7 +654,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 @@ ansible/serveur/claude.yml 43 60
 
-- **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#c7-claude-sur-le-serveur). Ils appartiennent à root.
+- **Effet** : pose les trois fichiers de `stack/claude/`, expliqués dans [Claude sur le serveur](#claude). Ils appartiennent à root.
 
 @@ ansible/serveur/claude.yml 62 67
 
@@ -650,7 +676,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - **Effet** : applique les changements, puis démarre ou arrête selon `reglages.yml`.
 - **Vérifier** : `systemctl status claude-taches`
 
-## redemarrages.yml
+## ansible/redemarrages.yml
 
 @@ ansible/redemarrages.yml 1 39
 
@@ -670,7 +696,7 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 
 - **À savoir** : si l'installation échoue avant un `flush_handlers`, les redémarrages en attente sont perdus. Au clic suivant, le fichier est déjà bon, donc rien ne les redemande.
 
-## modules.yml
+## ansible/modules.yml
 
 @@ ansible/modules.yml 1 5
 

@@ -9,7 +9,7 @@ fuseau_horaire: Europe/Paris
 swap_en_mo: 2048
 
 # Dossiers de stack/ à lancer, dans cet ordre
-services_de_base: [dashboard, hermes]
+services_de_base: [dashboard, hermes, paperclip]
 # Taille maximale du cache de construction des images, vérifiée après chaque construction
 cache_de_construction_max: 5GB
 
@@ -27,3 +27,6 @@ claude_administrateur: true
 depot: "{{ playbook_dir | dirname }}"
 # Numéro de l'utilisateur « hermes » dans son conteneur, imposé par l'image officielle
 hermes_uid: "10000"
+# Pareil pour Paperclip, puis pour sa base de données
+paperclip_uid: "1000"
+paperclip_base_uid: "70"

@@ -8,6 +8,12 @@ Ce qui a été ajouté les **27 et 28 décembre 2026**, du plus visible au plus 
 - **Le tableau de bord s'appelle Nexus** : style néon, deux pages, et une carte de tes appareils.
 - **Le serveur se nettoie seul** : ce que tu retires du dépôt disparaît aussi du serveur.
 
+## Cette doc, refaite
+
+- **Fichiers** : une ligne par fichier, avec ce qu'il fait et quand il sert. Un clic mène à son code expliqué.
+- **Droits et clés** : qui peut faire quoi, où sont les clés et comment les changer, par où on entre.
+- **Apprendre** : les schémas, les bases et les exercices.
+
 ## Ce que tu vois
 
 | Nouveau | Où | Ce que ça change pour toi |
@@ -18,7 +24,7 @@ Ce qui a été ajouté les **27 et 28 décembre 2026**, du plus visible au plus 
 | Carte « Réseau Tailscale » | Page Applis | Quels appareils sont en ligne, et quand leur accès expire |
 | Todo list | Appli Tâches | Écrire une ligne ne lance rien. La cocher la confie à Claude ou à Hermes |
 | Onglets | Appli Tâches | Plusieurs listes, que tu peux renommer |
-| Onze schémas à manipuler | Cette doc | [Comprendre en schémas](#c2-comprendre-en-schémas) sans lire de code |
+| Onze schémas à manipuler | Cette doc | [Comprendre en schémas](#schemas) sans lire de code |
 
 ## Claude sur le serveur
 
@@ -28,7 +34,7 @@ Ce qui a été ajouté les **27 et 28 décembre 2026**, du plus visible au plus 
 - **Ta liste reste à toi** : il n'y ajoute plus de lignes. Hermes n'en ajoute que si tu le demandes.
 - **Captures d'écran** : il peut photographier une page en trois tailles pour vérifier son travail.
 
-Le détail : [Claude sur le serveur](#c7-claude-sur-le-serveur).
+Le détail : [Claude sur le serveur](#claude).
 
 ## Ménage et sécurité
 

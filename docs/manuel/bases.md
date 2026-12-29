@@ -1,24 +1,6 @@
-# Commencer ici
+# Les bases
 
-Cette doc montre le vrai code du dépôt, bloc par bloc, avec l'explication juste en dessous. Suis les chapitres : c'est l'ordre dans lequel le code s'exécute.
-
-| Chapitre | Ce que tu sauras faire après |
-| --- | --- |
-| Nouveautés | Dire ce qui a changé récemment, en une minute |
-| Comprendre en schémas | Raconter ce qui se passe quand tu cliques sur « Installer » |
-| install.sh | Suivre l'installation du début à la fin, et lire du Bash sérieux |
-| Scripts | Expliquer comment le serveur se met à jour |
-| Ansible, en clair | Dire ce que fait chaque étape de l'installation, et où la modifier |
-| Hermes | Lire un Dockerfile et un conteneur durci |
-| Autres conteneurs | Ajouter une appli toi-même |
-| GitHub Actions | Comprendre le check vert ou rouge |
-| Secrets et règles | Savoir ce qui ne doit jamais entrer dans Git |
-| Maîtriser | Relire une PR, éviter les pièges, faire les exercices |
-| Carte du dépôt et des applis | Retrouver un fichier, une appli ou son adresse |
-
-**Méthode conseillée** : lis le bloc de code, essaie de deviner ce qu'il fait, puis seulement après lis l'explication.
-
-**Tu préfères voir ?** Le chapitre « Comprendre en schémas » explique tout avec [onze schémas à manipuler](#schema-carte).
+Ce qu'il faut savoir lire pour suivre le code : les symboles, une fonction, le YAML, les conteneurs.
 
 ## Qui remplace quoi ?
 

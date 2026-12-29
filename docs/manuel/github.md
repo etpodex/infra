@@ -81,18 +81,18 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 - `--no-interpolate` garde les `${VARIABLE}` telles quelles : leur valeur sur GitHub peut différer de celle du serveur.
 - `ports_reserves` lit les ports déjà reliés à une adresse Tailscale : une appli qui en prendrait un se ferait passer pour un autre service.
 
-### Lignes 62 à 139 : contrôler une appli
+### Lignes 62 à 140 : contrôler une appli
 
-@@ .github/verifier-hermes.py 62 139
+@@ .github/verifier-hermes.py 62 140
 
 - `extends`, `include` et un second fichier compose sont refusés : ils iraient lire un autre fichier, qui pourrait changer plus tard.
 - `yield` renvoie une raison, puis continue : tu vois tous les problèmes d'un coup.
 - Un dossier du dépôt se monte en lecture seule. Pour écrire, l'appli a `/srv/data/<nom>` ou un volume Docker.
 - Une image construite ici s'appelle `local/<nom>` : sinon elle pourrait remplacer celle d'un autre service.
 
-### Lignes 140 à 158 : le verdict
+### Lignes 141 à 159 : le verdict
 
-@@ .github/verifier-hermes.py 140 158
+@@ .github/verifier-hermes.py 141 159
 
 - `--no-renames` montre aussi l'ancien nom d'un fichier déplacé. Sinon, sortir un fichier de `stack/` passerait inaperçu.
 - Code 1 = rouge. C'est le seul langage que GitHub Actions comprend : 0 réussi, le reste échoué.

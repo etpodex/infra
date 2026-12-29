@@ -1,0 +1,19 @@
+# Créer les clés entre Paperclip et l'atelier de ses agents, au premier passage.
+# « bureau » va dans le conteneur paperclip, « atelier » dans paperclip-atelier : chacun ne voit que les siennes.
+- name: Fabriquer les clés de l'atelier
+  ansible.builtin.shell:
+    cmd: |
+      set -eu
+      umask 077
+      rm -rf paperclip.tmp
+      mkdir -p paperclip.tmp/bureau paperclip.tmp/atelier
+      # La clé de Paperclip : elle ouvre l'atelier. L'atelier n'en reçoit que la moitié publique.
+      ssh-keygen -q -t ed25519 -N '' -C paperclip -f paperclip.tmp/bureau/cle
+      mv paperclip.tmp/bureau/cle.pub paperclip.tmp/atelier/authorized_keys
+      # La clé de l'atelier : elle prouve à Paperclip qu'il parle au bon conteneur.
+      ssh-keygen -q -t ed25519 -N '' -C atelier -f paperclip.tmp/atelier/hote
+      echo "[atelier]:2222 $(cut -d' ' -f1,2 paperclip.tmp/atelier/hote.pub)" > paperclip.tmp/bureau/known_hosts
+      chown -R {{ paperclip_uid }}:{{ paperclip_uid }} paperclip.tmp/bureau paperclip.tmp/atelier
+      mv paperclip.tmp paperclip
+    chdir: /etc/infra/secrets
+    creates: paperclip
