@@ -44,6 +44,7 @@ Le détail : [Claude sur le serveur](#claude).
 | Un secret supprimé voit aussi sa copie effacée | Un secret oublié est un risque |
 | Un secret n'est copié que vers un service qui a un `compose.yaml` | *Need to Know* : seul celui qui en a besoin le reçoit |
 | Le cache de construction de Docker est limité à 5 Go | Le disque ne se remplit plus en silence |
+| `filtre-docker` refuse les demandes qui montrent un mot de passe | Le tableau de bord et les journaux ne voient que ce qu'ils affichent |
 | `filtre-docker` est figé par son empreinte | L'image ne peut plus changer sans que tu le décides |
 | Dozzle passe en v11, Homepage en v2.11 | Versions récentes. N'active pas « Dozzle Cloud » : tes journaux partiraient sur Internet |
 

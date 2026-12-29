@@ -57,6 +57,8 @@ Lu à chaque « Synchroniser ». `installer.yml` donne l'ordre, chaque étape es
 | Fichier | Ce qu'il fait | Quand |
 | --- | --- | --- |
 | `stack/dashboard/compose.yaml` | Décrit le tableau de bord, le bouton, les journaux et le filtre Docker | À chaque « Synchroniser » |
+| `stack/dashboard/filtre-docker/Dockerfile` | La recette de l'image du filtre Docker | Quand elle a changé |
+| `stack/dashboard/filtre-docker/demandes-permises.cfg` | La liste de ce qu'on peut demander à Docker, sans les mots de passe | En permanence |
 | `stack/dashboard/homepage/` | L'apparence et le contenu du tableau de bord | À l'ouverture de la page |
 | `stack/dashboard/bouton/Dockerfile` | La recette de l'image du bouton | Quand elle a changé |
 | `stack/dashboard/bouton/serveur.py` | Écrit le fichier qui déclenche l'installation | En permanence |
