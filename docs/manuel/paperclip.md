@@ -39,12 +39,12 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ## Première ouverture
 
-1. Ouvre `https://<serveur>:8445` et crée ton compte. L'adresse e-mail sert seulement d'identifiant, rien n'est envoyé.
+1. Les inscriptions sont fermées. Sur une base vide, passe d'abord `PAPERCLIP_AUTH_DISABLE_SIGN_UP` à `"false"`, par une PR. Ouvre ensuite `https://<serveur>:8445` et crée ton compte. L'adresse e-mail sert seulement d'identifiant, rien n'est envoyé.
 2. Clique sur **Claim this instance** : tu deviens l'administrateur.
 3. Donne un nom à ton organisation. À l'étape suivante, « Create your first agent », arrête-toi là et ouvre à nouveau `https://<serveur>:8445` : aucune IA n'est nécessaire. Un agent « General » apparaît, en pause. Il ne fait rien tant que tu ne termines pas son réglage.
 4. Sur le serveur, crée le faux agent : `sudo docker exec -it paperclip node /outils/recherche.mjs creer`. Ouvre le lien affiché et accepte. Il fait aussi de l'atelier le lieu de travail de tous les agents.
 5. Dans Paperclip : **New task**, un titre, et confie-la à Recherche. Sa réponse arrive en quelques secondes, et la tâche revient dans ton **Inbox**. À toi de la passer à « Done ».
-6. Demande ensuite la fermeture des inscriptions : c'est une ligne à changer, par une PR.
+6. Remets ce réglage à `"true"`, par une PR : plus personne ne pourra s'inscrire.
 
 ## stack/paperclip/compose.yaml
 

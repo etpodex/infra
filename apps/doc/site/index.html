@@ -5401,12 +5401,12 @@ http {
 <span id="paperclip-cb2-2"><span class="fu">sudo</span> docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f463c365e251a331a5a0f31e69c098ecebaeda621f3494bb52470</span></code></pre></div>
 <h2 id="paperclip-première-ouverture">Première ouverture</h2>
 <ol type="1">
-<li>Ouvre <code>https://&lt;serveur&gt;:8445</code> et crée ton compte. L'adresse e-mail sert seulement d'identifiant, rien n'est envoyé.</li>
+<li>Les inscriptions sont fermées. Sur une base vide, passe d'abord <code>PAPERCLIP_AUTH_DISABLE_SIGN_UP</code> à <code>"false"</code>, par une PR. Ouvre ensuite <code>https://&lt;serveur&gt;:8445</code> et crée ton compte. L'adresse e-mail sert seulement d'identifiant, rien n'est envoyé.</li>
 <li>Clique sur <strong>Claim this instance</strong> : tu deviens l'administrateur.</li>
 <li>Donne un nom à ton organisation. À l'étape suivante, « Create your first agent », arrête-toi là et ouvre à nouveau <code>https://&lt;serveur&gt;:8445</code> : aucune IA n'est nécessaire. Un agent « General » apparaît, en pause. Il ne fait rien tant que tu ne termines pas son réglage.</li>
 <li>Sur le serveur, crée le faux agent : <code>sudo docker exec -it paperclip node /outils/recherche.mjs creer</code>. Ouvre le lien affiché et accepte. Il fait aussi de l'atelier le lieu de travail de tous les agents.</li>
 <li>Dans Paperclip : <strong>New task</strong>, un titre, et confie-la à Recherche. Sa réponse arrive en quelques secondes, et la tâche revient dans ton <strong>Inbox</strong>. À toi de la passer à « Done ».</li>
-<li>Demande ensuite la fermeture des inscriptions : c'est une ligne à changer, par une PR.</li>
+<li>Remets ce réglage à <code>"true"</code>, par une PR : plus personne ne pourra s'inscrire.</li>
 </ol>
 <h2 id="paperclip-stackpaperclipcomposeyaml">stack/paperclip/compose.yaml</h2>
 <p class="fiche"><strong>Rôle global</strong> : décrit les trois conteneurs. <strong>Quand</strong> : lu à chaque passage d'Ansible, par <code>conteneurs/lancer.yml</code>.</p>
@@ -5434,8 +5434,8 @@ http {
 <span id="paperclip-cb3-20"><span class="at">      </span><span class="fu">PAPERCLIP_DEPLOYMENT_EXPOSURE</span><span class="kw">:</span><span class="at"> private</span><span class="co">     # n&#39;accepte que l&#39;adresse ci-dessous</span></span>
 <span id="paperclip-cb3-21"><span class="at">      </span><span class="fu">PAPERCLIP_PUBLIC_URL</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8445</span></span>
 <span id="paperclip-cb3-22"><span class="at">      </span><span class="fu">PAPERCLIP_ALLOWED_HOSTNAMES</span><span class="kw">:</span><span class="at"> paperclip</span><span class="co">     # le nom par lequel l&#39;atelier l&#39;appelle</span></span>
-<span id="paperclip-cb3-23"><span class="co">      # &quot;false&quot; le temps qu&#39;ethan crée son compte, puis &quot;true&quot; : plus personne ne peut s&#39;inscrire</span></span>
-<span id="paperclip-cb3-24"><span class="at">      </span><span class="fu">PAPERCLIP_AUTH_DISABLE_SIGN_UP</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;false&quot;</span></span>
+<span id="paperclip-cb3-23"><span class="co">      # &quot;true&quot; : plus personne ne peut s&#39;inscrire. &quot;false&quot; le temps de créer un premier compte</span></span>
+<span id="paperclip-cb3-24"><span class="at">      </span><span class="fu">PAPERCLIP_AUTH_DISABLE_SIGN_UP</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;true&quot;</span></span>
 <span id="paperclip-cb3-25"><span class="co">      # Aucune statistique envoyée, aucune annonce téléchargée</span></span>
 <span id="paperclip-cb3-26"><span class="at">      </span><span class="fu">PAPERCLIP_TELEMETRY_DISABLED</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1&quot;</span></span>
 <span id="paperclip-cb3-27"><span class="at">      </span><span class="fu">DO_NOT_TRACK</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;1&quot;</span></span>

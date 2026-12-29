@@ -20,8 +20,8 @@ services:
       PAPERCLIP_DEPLOYMENT_EXPOSURE: private     # n'accepte que l'adresse ci-dessous
       PAPERCLIP_PUBLIC_URL: https://${SERVER_FQDN:-vps.example.ts.net}:8445
       PAPERCLIP_ALLOWED_HOSTNAMES: paperclip     # le nom par lequel l'atelier l'appelle
-      # "false" le temps qu'ethan crée son compte, puis "true" : plus personne ne peut s'inscrire
-      PAPERCLIP_AUTH_DISABLE_SIGN_UP: "false"
+      # "true" : plus personne ne peut s'inscrire. "false" le temps de créer un premier compte
+      PAPERCLIP_AUTH_DISABLE_SIGN_UP: "true"
       # Aucune statistique envoyée, aucune annonce téléchargée
       PAPERCLIP_TELEMETRY_DISABLED: "1"
       DO_NOT_TRACK: "1"
