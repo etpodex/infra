@@ -1,6 +1,6 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Proposé
+- **Statut** : Approuvé
 - **Date** : 2026-12-28
 - **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`
 
