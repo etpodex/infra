@@ -222,7 +222,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
  <nav id="onglets" aria-label="Parties de la doc"><a href="#accueil">Accueil</a><a href="#fichiers">Fichiers</a><a href="#droits">Droits et clés</a><a href="#schemas">Apprendre</a></nav>
 </header>
 <div class="page">
-<nav id="menu" aria-label="Sommaire de cette partie"><ul><li><a href="#accueil">Accueil</a><ul><li><a href="#accueil-comment-ça-marche-en-cinq-étapes">Comment ça marche, en cinq étapes</a></li><li><a href="#accueil-ce-qui-tourne">Ce qui tourne</a></li><li><a href="#accueil-je-veux">Je veux…</a></li></ul></li><li><a href="#nouveautes">Nouveautés</a><ul><li><a href="#nouveautes-en-dix-secondes">En dix secondes</a></li><li><a href="#nouveautes-cette-doc-refaite">Cette doc, refaite</a></li><li><a href="#nouveautes-ce-que-tu-vois">Ce que tu vois</a></li><li><a href="#nouveautes-claude-sur-le-serveur">Claude sur le serveur</a></li><li><a href="#nouveautes-ménage-et-sécurité">Ménage et sécurité</a></li><li><a href="#nouveautes-le-code-plus-simple-à-lire">Le code, plus simple à lire</a></li></ul></li><li><a href="#fichiers">Tous les fichiers</a><ul><li><a href="#fichiers-à-la-racine">À la racine</a></li><li><a href="#fichiers-ansible--ce-que-le-serveur-doit-être">ansible/ : ce que le serveur doit être</a></li><li><a href="#fichiers-scripts--les-petits-programmes">scripts/ : les petits programmes</a></li><li><a href="#fichiers-stack--les-services-de-base">stack/ : les services de base</a></li><li><a href="#fichiers-apps--tes-applis">apps/ : tes applis</a></li><li><a href="#fichiers-github--les-contrôles-sur-github">.github/ : les contrôles sur GitHub</a></li><li><a href="#fichiers-tailscale-et-docs">tailscale/ et docs/</a></li></ul></li><li><a href="#install">install.sh, ligne par ligne</a><ul><li><a href="#install-préparation">Préparation</a></li><li><a href="#install-étape-1--vérifier-le-système">Étape 1 : vérifier le système</a></li><li><a href="#install-étape-2--installer-ansible">Étape 2 : installer Ansible</a></li><li><a href="#install-étape-3--tailscale-installation-seulement">Étape 3 : Tailscale (installation seulement)</a></li><li><a href="#install-étape-4--questions-et-secrets-installation-seulement">Étape 4 : questions et secrets (installation seulement)</a></li><li><a href="#install-étapes-5-à-7">Étapes 5 à 7</a></li></ul></li><li><a href="#scripts">Les scripts, ligne par ligne</a><ul><li><a href="#scripts-scriptsinfra-syncsh">scripts/infra-sync.sh</a></li><li><a href="#scripts-scriptsconnecter-claudesh">scripts/connecter-claude.sh</a></li><li><a href="#scripts-scriptsclaude-serveursh">scripts/claude-serveur.sh</a></li><li><a href="#scripts-scriptssauvegardersh">scripts/sauvegarder.sh</a></li><li><a href="#scripts-scriptscarte-tailscalepy">scripts/carte-tailscale.py</a></li><li><a href="#scripts-scriptsdesinstallersh">scripts/desinstaller.sh</a></li></ul></li><li><a href="#ansible">Ansible, en clair</a><ul><li><a href="#ansible-le-dossier-ansible">Le dossier ansible/</a></li><li><a href="#ansible-je-veux-changer-quelque-chose">Je veux changer quelque chose</a></li><li><a href="#ansible-lire-une-tâche">Lire une tâche</a></li><li><a href="#ansible-comment-lire-la-suite">Comment lire la suite</a></li><li><a href="#ansible-ansibleinstalleryml-le-point-de-départ">ansible/installer.yml, le point de départ</a></li><li><a href="#ansible-ansiblereglagesyml">ansible/reglages.yml</a></li><li><a href="#ansible-ansibleserveursystemeyml">ansible/serveur/systeme.yml</a></li><li><a href="#ansible-ansibleserveurssh-et-pare-feuyml">ansible/serveur/ssh-et-pare-feu.yml</a></li><li><a href="#ansible-ansibleserveurpc-toujours-allumeyml">ansible/serveur/pc-toujours-allume.yml</a></li><li><a href="#ansible-ansibleconteneursinstaller-dockeryml">ansible/conteneurs/installer-docker.yml</a></li><li><a href="#ansible-ansibleconteneurssecrets-paperclipyml">ansible/conteneurs/secrets-paperclip.yml</a></li><li><a href="#ansible-ansibleconteneurscles-atelieryml">ansible/conteneurs/cles-atelier.yml</a></li><li><a href="#ansible-ansibleconteneurscopier-les-fichiersyml">ansible/conteneurs/copier-les-fichiers.yml</a></li><li><a href="#ansible-ansibleserveursauvegardeyml">ansible/serveur/sauvegarde.yml</a></li><li><a href="#ansible-ansibleserveurcarte-tailscaleyml">ansible/serveur/carte-tailscale.yml</a></li><li><a href="#ansible-ansiblehermesconfigureryml">ansible/hermes/configurer.yml</a></li><li><a href="#ansible-ansibleconteneurslanceryml">ansible/conteneurs/lancer.yml</a></li><li><a href="#ansible-ansiblehermesextensionsyml">ansible/hermes/extensions.yml</a></li><li><a href="#ansible-ansibleaccesadresses-webyml">ansible/acces/adresses-web.yml</a></li><li><a href="#ansible-ansibleaccesbouton-synchroniseryml">ansible/acces/bouton-synchroniser.yml</a></li><li><a href="#ansible-ansibleserveurclaudeyml">ansible/serveur/claude.yml</a></li><li><a href="#ansible-ansibleredemarragesyml">ansible/redemarrages.yml</a></li><li><a href="#ansible-ansiblemodulesyml">ansible/modules.yml</a></li></ul></li><li><a href="#conteneurs">Tableau de bord, bouton et applis</a><ul><li><a href="#conteneurs-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</a></li><li><a href="#conteneurs-stackdashboardbouton">stack/dashboard/bouton/</a></li><li><a href="#conteneurs-stackdashboardhomepage">stack/dashboard/homepage/</a></li><li><a href="#conteneurs-appsmodeleyaml">apps/modele.yaml</a></li><li><a href="#conteneurs-appsdoccomposeyaml">apps/doc/compose.yaml</a></li><li><a href="#conteneurs-appstaches">apps/taches/</a></li></ul></li><li><a href="#hermes">Hermes : image, conteneur, configuration</a><ul><li><a href="#hermes-stackhermesdockerfile">stack/hermes/Dockerfile</a></li><li><a href="#hermes-stackhermescomposeyaml">stack/hermes/compose.yaml</a></li><li><a href="#hermes-stackhermesconfigyaml">stack/hermes/config.yaml</a></li><li><a href="#hermes-stackhermessoulmd">stack/hermes/SOUL.md</a></li><li><a href="#hermes-stackhermesskillsdevskillmd">stack/hermes/skills/dev/SKILL.md</a></li><li><a href="#hermes-stackhermesskillsgardienskillmd">stack/hermes/skills/gardien/SKILL.md</a></li></ul></li><li><a href="#claude">Claude sur le serveur</a><ul><li><a href="#claude-stackclaudetachespy">stack/claude/taches.py</a></li><li><a href="#claude-stackclaudemanaged-settingsjson">stack/claude/managed-settings.json</a></li><li><a href="#claude-stackclaudeclaudemd">stack/claude/CLAUDE.md</a></li><li><a href="#claude-stackclaudeskills">stack/claude/skills/</a></li></ul></li><li><a href="#paperclip">Paperclip, le bureau des agents</a><ul><li><a href="#paperclip-pourquoi-un-atelier-à-part-">Pourquoi un atelier à part ?</a></li><li><a href="#paperclip-avant-le-premier-clic-sur--synchroniser-">Avant le premier clic sur « Synchroniser »</a></li><li><a href="#paperclip-première-ouverture">Première ouverture</a></li><li><a href="#paperclip-stackpaperclipcomposeyaml">stack/paperclip/compose.yaml</a></li><li><a href="#paperclip-stackpaperclipatelierdockerfile">stack/paperclip/atelier/Dockerfile</a></li><li><a href="#paperclip-stackpaperclipateliersshd_config">stack/paperclip/atelier/sshd_config</a></li><li><a href="#paperclip-stackpaperclipoutilsssh_config">stack/paperclip/outils/ssh_config</a></li><li><a href="#paperclip-stackpaperclipoutilsrecherchemjs">stack/paperclip/outils/recherche.mjs</a></li></ul></li><li><a href="#github">GitHub Actions, ligne par ligne</a><ul><li><a href="#github-githubworkflowscheckyml">.github/workflows/check.yml</a></li><li><a href="#github-githubverifier-hermespy">.github/verifier-hermes.py</a></li><li><a href="#github-githubpull_request_templatemd">.github/pull_request_template.md</a></li></ul></li><li><a href="#regles">Secrets, règles et fichiers de réglage</a><ul><li><a href="#regles-agentsmd">AGENTS.md</a></li><li><a href="#regles-claudemd">CLAUDE.md</a></li><li><a href="#regles-gitignore">.gitignore</a></li><li><a href="#regles-yamllint">.yamllint</a></li><li><a href="#regles-tailscalepolicyhujson">tailscale/policy.hujson</a></li><li><a href="#regles-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</a></li></ul></li><li><a href="#droits">Qui peut faire quoi</a><ul><li><a href="#droits-en-un-tableau">En un tableau</a></li><li><a href="#droits-mur-ou-consigne-">Mur ou consigne ?</a></li><li><a href="#droits-chacun-en-détail">Chacun en détail</a></li><li><a href="#droits-qui-voit-quels-dossiers">Qui voit quels dossiers</a></li></ul></li><li><a href="#cles">Les clés</a><ul><li><a href="#cles-tes-clés-à-toi">Tes clés à toi</a></li><li><a href="#cles-les-clés-des-agents">Les clés des agents</a></li><li><a href="#cles-les-clés-internes">Les clés internes</a></li><li><a href="#cles-une-clé-du-début-à-la-fin">Une clé, du début à la fin</a></li><li><a href="#cles-si-une-clé-a-fuité">Si une clé a fuité</a></li></ul></li><li><a href="#portes">Les portes</a><ul><li><a href="#portes-les-adresses-privées">Les adresses privées</a></li><li><a href="#portes-le-pare-feu">Le pare-feu</a></li><li><a href="#portes-qui-peut-parler-à-qui">Qui peut parler à qui</a></li><li><a href="#portes-vérifier-toi-même">Vérifier toi-même</a></li></ul></li><li><a href="#schemas">Comprendre en schémas</a><ul><li><a href="#schemas-qui-est-où-">Qui est où ?</a></li><li><a href="#schemas-que-se-passe-t-il-quand-je-clique-sur--installer--">Que se passe-t-il quand je clique sur « Installer » ?</a></li><li><a href="#schemas-quest-ce-qui-bouge-quest-ce-qui-reste-">Qu&#x27;est-ce qui bouge, qu&#x27;est-ce qui reste ?</a></li><li><a href="#schemas-pourquoi-relancer-ansible-ne-casse-rien-">Pourquoi relancer Ansible ne casse rien ?</a></li><li><a href="#schemas-quelles-étapes-dinstallsh-sexécutent-">Quelles étapes d&#x27;install.sh s&#x27;exécutent ?</a></li><li><a href="#schemas-cest-quoi-une-pr-">C&#x27;est quoi, une PR ?</a></li><li><a href="#schemas-que-perd-on-quand-un-conteneur-est-recréé-">Que perd-on quand un conteneur est recréé ?</a></li><li><a href="#schemas-où-vont-mes-jetons-et-mes-mots-de-passe-">Où vont mes jetons et mes mots de passe ?</a></li><li><a href="#schemas-qui-peut-entrer-sur-mon-serveur-">Qui peut entrer sur mon serveur ?</a></li><li><a href="#schemas-que-fait-hermes-dune-tâche-">Que fait Hermes d&#x27;une tâche ?</a></li><li><a href="#schemas-comment-sexécute-une-fonction-bash-">Comment s&#x27;exécute une fonction Bash ?</a></li></ul></li><li><a href="#bases">Les bases</a><ul><li><a href="#bases-qui-remplace-quoi-">Qui remplace quoi ?</a></li><li><a href="#bases-bash-en-8-symboles">Bash en 8 symboles</a></li><li><a href="#bases-une-fonction--la-définir-puis-lappeler">Une fonction : la définir, puis l&#x27;appeler</a></li><li><a href="#bases-yaml-en-5-règles">YAML en 5 règles</a></li><li><a href="#bases-image-conteneur-volume">Image, conteneur, volume</a></li></ul></li><li><a href="#maitrise">Devenir maître du code</a><ul><li><a href="#maitrise-suivre-une-exécution-complète">Suivre une exécution complète</a></li><li><a href="#maitrise-lire-le-journal-dansible">Lire le journal d&#x27;Ansible</a></li><li><a href="#maitrise-les-six-pièges-du-dépôt">Les six pièges du dépôt</a></li><li><a href="#maitrise-relire-une-pr-dhermes-en-5-questions">Relire une PR d&#x27;Hermes en 5 questions</a></li><li><a href="#maitrise-exercices">Exercices</a></li><li><a href="#maitrise-réponses">Réponses</a></li></ul></li></ul></nav>
+<nav id="menu" aria-label="Sommaire de cette partie"><ul><li><a href="#accueil">Accueil</a><ul><li><a href="#accueil-comment-ça-marche-en-cinq-étapes">Comment ça marche, en cinq étapes</a></li><li><a href="#accueil-ce-qui-tourne">Ce qui tourne</a></li><li><a href="#accueil-je-veux">Je veux…</a></li></ul></li><li><a href="#nouveautes">Nouveautés</a><ul><li><a href="#nouveautes-en-dix-secondes">En dix secondes</a></li><li><a href="#nouveautes-cette-doc-refaite">Cette doc, refaite</a></li><li><a href="#nouveautes-ce-que-tu-vois">Ce que tu vois</a></li><li><a href="#nouveautes-claude-sur-le-serveur">Claude sur le serveur</a></li><li><a href="#nouveautes-ménage-et-sécurité">Ménage et sécurité</a></li><li><a href="#nouveautes-le-code-plus-simple-à-lire">Le code, plus simple à lire</a></li></ul></li><li><a href="#fichiers">Tous les fichiers</a><ul><li><a href="#fichiers-à-la-racine">À la racine</a></li><li><a href="#fichiers-ansible--ce-que-le-serveur-doit-être">ansible/ : ce que le serveur doit être</a></li><li><a href="#fichiers-scripts--les-petits-programmes">scripts/ : les petits programmes</a></li><li><a href="#fichiers-stack--les-services-de-base">stack/ : les services de base</a></li><li><a href="#fichiers-apps--tes-applis">apps/ : tes applis</a></li><li><a href="#fichiers-github--les-contrôles-sur-github">.github/ : les contrôles sur GitHub</a></li><li><a href="#fichiers-tailscale-et-docs">tailscale/ et docs/</a></li></ul></li><li><a href="#install">install.sh, ligne par ligne</a><ul><li><a href="#install-préparation">Préparation</a></li><li><a href="#install-étape-1--vérifier-le-système">Étape 1 : vérifier le système</a></li><li><a href="#install-étape-2--installer-ansible">Étape 2 : installer Ansible</a></li><li><a href="#install-étape-3--tailscale-installation-seulement">Étape 3 : Tailscale (installation seulement)</a></li><li><a href="#install-étape-4--questions-et-secrets-installation-seulement">Étape 4 : questions et secrets (installation seulement)</a></li><li><a href="#install-étapes-5-à-7">Étapes 5 à 7</a></li></ul></li><li><a href="#scripts">Les scripts, ligne par ligne</a><ul><li><a href="#scripts-scriptsinfra-syncsh">scripts/infra-sync.sh</a></li><li><a href="#scripts-scriptsconnecter-claudesh">scripts/connecter-claude.sh</a></li><li><a href="#scripts-scriptsclaude-serveursh">scripts/claude-serveur.sh</a></li><li><a href="#scripts-scriptssauvegardersh">scripts/sauvegarder.sh</a></li><li><a href="#scripts-scriptscarte-tailscalepy">scripts/carte-tailscale.py</a></li><li><a href="#scripts-scriptsdesinstallersh">scripts/desinstaller.sh</a></li></ul></li><li><a href="#ansible">Ansible, en clair</a><ul><li><a href="#ansible-le-dossier-ansible">Le dossier ansible/</a></li><li><a href="#ansible-je-veux-changer-quelque-chose">Je veux changer quelque chose</a></li><li><a href="#ansible-lire-une-tâche">Lire une tâche</a></li><li><a href="#ansible-comment-lire-la-suite">Comment lire la suite</a></li><li><a href="#ansible-ansibleinstalleryml-le-point-de-départ">ansible/installer.yml, le point de départ</a></li><li><a href="#ansible-ansiblereglagesyml">ansible/reglages.yml</a></li><li><a href="#ansible-ansibleserveursystemeyml">ansible/serveur/systeme.yml</a></li><li><a href="#ansible-ansibleserveurssh-et-pare-feuyml">ansible/serveur/ssh-et-pare-feu.yml</a></li><li><a href="#ansible-ansibleserveurpc-toujours-allumeyml">ansible/serveur/pc-toujours-allume.yml</a></li><li><a href="#ansible-ansibleconteneursinstaller-dockeryml">ansible/conteneurs/installer-docker.yml</a></li><li><a href="#ansible-ansibleconteneurssecrets-paperclipyml">ansible/conteneurs/secrets-paperclip.yml</a></li><li><a href="#ansible-ansibleconteneurscles-atelieryml">ansible/conteneurs/cles-atelier.yml</a></li><li><a href="#ansible-ansibleconteneurscopier-les-fichiersyml">ansible/conteneurs/copier-les-fichiers.yml</a></li><li><a href="#ansible-ansibleserveursauvegardeyml">ansible/serveur/sauvegarde.yml</a></li><li><a href="#ansible-ansibleserveurcarte-tailscaleyml">ansible/serveur/carte-tailscale.yml</a></li><li><a href="#ansible-ansiblehermesconfigureryml">ansible/hermes/configurer.yml</a></li><li><a href="#ansible-ansibleconteneurslanceryml">ansible/conteneurs/lancer.yml</a></li><li><a href="#ansible-ansiblehermesextensionsyml">ansible/hermes/extensions.yml</a></li><li><a href="#ansible-ansibleaccesadresses-webyml">ansible/acces/adresses-web.yml</a></li><li><a href="#ansible-ansibleaccesbouton-synchroniseryml">ansible/acces/bouton-synchroniser.yml</a></li><li><a href="#ansible-ansibleserveurclaudeyml">ansible/serveur/claude.yml</a></li><li><a href="#ansible-ansibleredemarragesyml">ansible/redemarrages.yml</a></li><li><a href="#ansible-ansiblemodulesyml">ansible/modules.yml</a></li></ul></li><li><a href="#conteneurs">Tableau de bord, bouton et applis</a><ul><li><a href="#conteneurs-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</a></li><li><a href="#conteneurs-stackdashboardfiltre-docker">stack/dashboard/filtre-docker/</a></li><li><a href="#conteneurs-stackdashboardbouton">stack/dashboard/bouton/</a></li><li><a href="#conteneurs-stackdashboardhomepage">stack/dashboard/homepage/</a></li><li><a href="#conteneurs-appsmodeleyaml">apps/modele.yaml</a></li><li><a href="#conteneurs-appsdoccomposeyaml">apps/doc/compose.yaml</a></li><li><a href="#conteneurs-appstaches">apps/taches/</a></li></ul></li><li><a href="#hermes">Hermes : image, conteneur, configuration</a><ul><li><a href="#hermes-stackhermesdockerfile">stack/hermes/Dockerfile</a></li><li><a href="#hermes-stackhermescomposeyaml">stack/hermes/compose.yaml</a></li><li><a href="#hermes-stackhermesconfigyaml">stack/hermes/config.yaml</a></li><li><a href="#hermes-stackhermessoulmd">stack/hermes/SOUL.md</a></li><li><a href="#hermes-stackhermesskillsdevskillmd">stack/hermes/skills/dev/SKILL.md</a></li><li><a href="#hermes-stackhermesskillsgardienskillmd">stack/hermes/skills/gardien/SKILL.md</a></li></ul></li><li><a href="#claude">Claude sur le serveur</a><ul><li><a href="#claude-stackclaudetachespy">stack/claude/taches.py</a></li><li><a href="#claude-stackclaudemanaged-settingsjson">stack/claude/managed-settings.json</a></li><li><a href="#claude-stackclaudeclaudemd">stack/claude/CLAUDE.md</a></li><li><a href="#claude-stackclaudeskills">stack/claude/skills/</a></li></ul></li><li><a href="#paperclip">Paperclip, le bureau des agents</a><ul><li><a href="#paperclip-pourquoi-un-atelier-à-part-">Pourquoi un atelier à part ?</a></li><li><a href="#paperclip-avant-le-premier-clic-sur--synchroniser-">Avant le premier clic sur « Synchroniser »</a></li><li><a href="#paperclip-première-ouverture">Première ouverture</a></li><li><a href="#paperclip-stackpaperclipcomposeyaml">stack/paperclip/compose.yaml</a></li><li><a href="#paperclip-stackpaperclipatelierdockerfile">stack/paperclip/atelier/Dockerfile</a></li><li><a href="#paperclip-stackpaperclipateliersshd_config">stack/paperclip/atelier/sshd_config</a></li><li><a href="#paperclip-stackpaperclipoutilsssh_config">stack/paperclip/outils/ssh_config</a></li><li><a href="#paperclip-stackpaperclipoutilsrecherchemjs">stack/paperclip/outils/recherche.mjs</a></li></ul></li><li><a href="#github">GitHub Actions, ligne par ligne</a><ul><li><a href="#github-githubworkflowscheckyml">.github/workflows/check.yml</a></li><li><a href="#github-githubverifier-hermespy">.github/verifier-hermes.py</a></li><li><a href="#github-githubpull_request_templatemd">.github/pull_request_template.md</a></li></ul></li><li><a href="#regles">Secrets, règles et fichiers de réglage</a><ul><li><a href="#regles-agentsmd">AGENTS.md</a></li><li><a href="#regles-claudemd">CLAUDE.md</a></li><li><a href="#regles-gitignore">.gitignore</a></li><li><a href="#regles-yamllint">.yamllint</a></li><li><a href="#regles-tailscalepolicyhujson">tailscale/policy.hujson</a></li><li><a href="#regles-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</a></li></ul></li><li><a href="#droits">Qui peut faire quoi</a><ul><li><a href="#droits-en-un-tableau">En un tableau</a></li><li><a href="#droits-mur-ou-consigne-">Mur ou consigne ?</a></li><li><a href="#droits-chacun-en-détail">Chacun en détail</a></li><li><a href="#droits-qui-voit-quels-dossiers">Qui voit quels dossiers</a></li></ul></li><li><a href="#cles">Les clés</a><ul><li><a href="#cles-tes-clés-à-toi">Tes clés à toi</a></li><li><a href="#cles-les-clés-des-agents">Les clés des agents</a></li><li><a href="#cles-les-clés-internes">Les clés internes</a></li><li><a href="#cles-une-clé-du-début-à-la-fin">Une clé, du début à la fin</a></li><li><a href="#cles-si-une-clé-a-fuité">Si une clé a fuité</a></li></ul></li><li><a href="#portes">Les portes</a><ul><li><a href="#portes-les-adresses-privées">Les adresses privées</a></li><li><a href="#portes-le-pare-feu">Le pare-feu</a></li><li><a href="#portes-qui-peut-parler-à-qui">Qui peut parler à qui</a></li><li><a href="#portes-vérifier-toi-même">Vérifier toi-même</a></li></ul></li><li><a href="#schemas">Comprendre en schémas</a><ul><li><a href="#schemas-qui-est-où-">Qui est où ?</a></li><li><a href="#schemas-que-se-passe-t-il-quand-je-clique-sur--installer--">Que se passe-t-il quand je clique sur « Installer » ?</a></li><li><a href="#schemas-quest-ce-qui-bouge-quest-ce-qui-reste-">Qu&#x27;est-ce qui bouge, qu&#x27;est-ce qui reste ?</a></li><li><a href="#schemas-pourquoi-relancer-ansible-ne-casse-rien-">Pourquoi relancer Ansible ne casse rien ?</a></li><li><a href="#schemas-quelles-étapes-dinstallsh-sexécutent-">Quelles étapes d&#x27;install.sh s&#x27;exécutent ?</a></li><li><a href="#schemas-cest-quoi-une-pr-">C&#x27;est quoi, une PR ?</a></li><li><a href="#schemas-que-perd-on-quand-un-conteneur-est-recréé-">Que perd-on quand un conteneur est recréé ?</a></li><li><a href="#schemas-où-vont-mes-jetons-et-mes-mots-de-passe-">Où vont mes jetons et mes mots de passe ?</a></li><li><a href="#schemas-qui-peut-entrer-sur-mon-serveur-">Qui peut entrer sur mon serveur ?</a></li><li><a href="#schemas-que-fait-hermes-dune-tâche-">Que fait Hermes d&#x27;une tâche ?</a></li><li><a href="#schemas-comment-sexécute-une-fonction-bash-">Comment s&#x27;exécute une fonction Bash ?</a></li></ul></li><li><a href="#bases">Les bases</a><ul><li><a href="#bases-qui-remplace-quoi-">Qui remplace quoi ?</a></li><li><a href="#bases-bash-en-8-symboles">Bash en 8 symboles</a></li><li><a href="#bases-une-fonction--la-définir-puis-lappeler">Une fonction : la définir, puis l&#x27;appeler</a></li><li><a href="#bases-yaml-en-5-règles">YAML en 5 règles</a></li><li><a href="#bases-image-conteneur-volume">Image, conteneur, volume</a></li></ul></li><li><a href="#maitrise">Devenir maître du code</a><ul><li><a href="#maitrise-suivre-une-exécution-complète">Suivre une exécution complète</a></li><li><a href="#maitrise-lire-le-journal-dansible">Lire le journal d&#x27;Ansible</a></li><li><a href="#maitrise-les-six-pièges-du-dépôt">Les six pièges du dépôt</a></li><li><a href="#maitrise-relire-une-pr-dhermes-en-5-questions">Relire une PR d&#x27;Hermes en 5 questions</a></li><li><a href="#maitrise-exercices">Exercices</a></li><li><a href="#maitrise-réponses">Réponses</a></li></ul></li></ul></nav>
 <main id="contenu" tabindex="-1">
 <div id="recherche" hidden><p id="compte" role="status"></p><ul id="resultats"></ul></div>
 <div id="doc"><section id="accueil" data-titre="Accueil" data-onglet="Accueil"><h1 id="accueil-accueil">Accueil</h1>
@@ -300,7 +300,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </tr>
 <tr class="even">
 <td data-titre="Conteneur"><code>filtre-docker</code></td>
-<td data-titre="À quoi il sert">Laisse lire Docker, jamais le commander</td>
+<td data-titre="À quoi il sert">Laisse lire l'essentiel de Docker : ni commandes, ni mots de passe</td>
 <td data-titre="Adresse privée">aucune</td>
 </tr>
 </tbody>
@@ -438,10 +438,14 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td data-titre="Pourquoi">Le disque ne se remplit plus en silence</td>
 </tr>
 <tr class="odd">
+<td data-titre="Nouveau"><code>filtre-docker</code> refuse les demandes qui montrent un mot de passe</td>
+<td data-titre="Pourquoi">Le tableau de bord et les journaux ne voient que ce qu'ils affichent</td>
+</tr>
+<tr class="even">
 <td data-titre="Nouveau"><code>filtre-docker</code> est figé par son empreinte</td>
 <td data-titre="Pourquoi">L'image ne peut plus changer sans que tu le décides</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Nouveau">Dozzle passe en v11, Homepage en v2.11</td>
 <td data-titre="Pourquoi">Versions récentes. N'active pas « Dozzle Cloud » : tes journaux partiraient sur Internet</td>
 </tr>
@@ -665,6 +669,16 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td data-titre="Fichier"><a href="#conteneurs-stackdashboardcomposeyaml"><code>stack/dashboard/compose.yaml</code></a></td>
 <td data-titre="Ce qu&#x27;il fait">Décrit le tableau de bord, le bouton, les journaux et le filtre Docker</td>
 <td data-titre="Quand">À chaque « Synchroniser »</td>
+</tr>
+<tr class="even">
+<td data-titre="Fichier"><a href="#conteneurs-stackdashboardfiltre-docker"><code>stack/dashboard/filtre-docker/Dockerfile</code></a></td>
+<td data-titre="Ce qu&#x27;il fait">La recette de l'image du filtre Docker</td>
+<td data-titre="Quand">Quand elle a changé</td>
+</tr>
+<tr class="odd">
+<td data-titre="Fichier"><a href="#conteneurs-stackdashboardfiltre-docker"><code>stack/dashboard/filtre-docker/demandes-permises.cfg</code></a></td>
+<td data-titre="Ce qu&#x27;il fait">La liste de ce qu'on peut demander à Docker, sans les mots de passe</td>
+<td data-titre="Quand">En permanence</td>
 </tr>
 <tr class="even">
 <td data-titre="Fichier"><a href="#conteneurs-stackdashboardhomepage"><code>stack/dashboard/homepage/</code></a></td>
@@ -3557,39 +3571,32 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <h2 id="conteneurs-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</h2>
 <p class="fiche"><strong>Rôle global</strong> : le tableau de bord, en quatre conteneurs. <strong>Quand</strong> : premier projet lancé par Ansible.</p>
 <p>Chaque service porte le même nom que son conteneur (<code>container_name</code>). Sans cette ligne, Compose invente « dossier-service-numéro », par exemple <code>doc-doc-1</code>.</p>
-<h3 id="conteneurs-lignes-1-à-22--filtre-docker">Lignes 1 à 22 : filtre-docker</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 1 à 22</em></p>
+<h3 id="conteneurs-lignes-1-à-17--filtre-docker">Lignes 1 à 17 : filtre-docker</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 1 à 17</em></p>
 <div class="sourceCode" id="conteneurs-cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb1-1"><span class="co"># Tableau de bord : le filtre Docker, Homepage, Dozzle et le bouton « Synchroniser ».</span></span>
 <span id="conteneurs-cb1-2"><span class="co"># Lancé par Ansible (ansible/conteneurs/lancer.yml).</span></span>
 <span id="conteneurs-cb1-3"></span>
 <span id="conteneurs-cb1-4"><span class="fu">services</span><span class="kw">:</span></span>
-<span id="conteneurs-cb1-5"><span class="co">  # Filtre devant le socket Docker : n&#39;autorise QUE la lecture (GET).</span></span>
-<span id="conteneurs-cb1-6"><span class="co">  # Les autres services n&#39;ont jamais le vrai socket, qui équivaut à un accès root.</span></span>
-<span id="conteneurs-cb1-7"><span class="at">  </span><span class="fu">filtre-docker</span><span class="kw">:</span></span>
-<span id="conteneurs-cb1-8"><span class="co">    # L&#39;éditeur ne publie plus de numéro de version : « 3.4 » est reconstruite chaque semaine.</span></span>
-<span id="conteneurs-cb1-9"><span class="co">    # L&#39;empreinte (sha256) fige une image précise, vérifiée le 28/12/2026. Mise à jour : la changer.</span></span>
-<span id="conteneurs-cb1-10"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2</span></span>
+<span id="conteneurs-cb1-5"><span class="co">  # Filtre devant le socket Docker. Il laisse lire la liste, les journaux et la consommation des</span></span>
+<span id="conteneurs-cb1-6"><span class="co">  # conteneurs, rien d&#39;autre : ni commande, ni mot de passe. La liste est dans filtre-docker/.</span></span>
+<span id="conteneurs-cb1-7"><span class="co">  # Les autres services n&#39;ont jamais le vrai socket, qui équivaut à un accès root.</span></span>
+<span id="conteneurs-cb1-8"><span class="at">  </span><span class="fu">filtre-docker</span><span class="kw">:</span></span>
+<span id="conteneurs-cb1-9"><span class="at">    </span><span class="fu">build</span><span class="kw">:</span><span class="at"> ./filtre-docker</span></span>
+<span id="conteneurs-cb1-10"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> local/filtre-docker:latest</span></span>
 <span id="conteneurs-cb1-11"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> filtre-docker</span></span>
 <span id="conteneurs-cb1-12"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
 <span id="conteneurs-cb1-13"><span class="at">    </span><span class="fu">privileged</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">            # exigé par l&#39;image pour lire le socket (cf. sa doc)</span></span>
-<span id="conteneurs-cb1-14"><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
-<span id="conteneurs-cb1-15"><span class="at">      </span><span class="fu">CONTAINERS</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="co">             # lire la liste et les logs des conteneurs</span></span>
-<span id="conteneurs-cb1-16"><span class="at">      </span><span class="fu">NETWORKS</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span><span class="co">               # lire les réseaux</span></span>
-<span id="conteneurs-cb1-17"><span class="at">      </span><span class="fu">INFO</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
-<span id="conteneurs-cb1-18"><span class="at">      </span><span class="fu">POST</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span><span class="co">                   # aucune écriture : impossible de lancer ou arrêter un conteneur</span></span>
-<span id="conteneurs-cb1-19"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="conteneurs-cb1-20"><span class="at">      </span><span class="kw">-</span><span class="at"> /var/run/docker.sock:/var/run/docker.sock:ro</span></span>
-<span id="conteneurs-cb1-21"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">socket</span><span class="kw">]</span><span class="co">          # réseau interne, sans accès Internet</span></span>
-<span id="conteneurs-cb1-22"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span></span></code></pre></div>
+<span id="conteneurs-cb1-14"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="conteneurs-cb1-15"><span class="at">      </span><span class="kw">-</span><span class="at"> /var/run/docker.sock:/var/run/docker.sock:ro</span></span>
+<span id="conteneurs-cb1-16"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">socket</span><span class="kw">]</span><span class="co">          # réseau interne, sans accès Internet</span></span>
+<span id="conteneurs-cb1-17"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span></span></code></pre></div>
 <ul>
 <li><code>/var/run/docker.sock</code> est la porte de commande de Docker. Qui la contrôle contrôle le serveur.</li>
-<li>Le proxy ouvre des familles de requêtes avec <code>1</code> et les ferme avec <code>0</code>. <code>POST: 0</code> interdit toute modification.</li>
-<li>Le <code>:ro</code> du volume ne suffit pas : il protège le <strong>fichier</strong> socket, pas les ordres qui passent dedans. C'est <code>POST: 0</code> qui protège.</li>
+<li>Le <code>:ro</code> du volume ne suffit pas : il protège le <strong>fichier</strong> socket, pas les ordres qui passent dedans. C'est la liste du filtre qui protège.</li>
 <li><code>privileged: true</code> est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.</li>
-<li><code>3.4@sha256:…</code> : l'éditeur ne publie plus de numéro de version, et l'étiquette <code>3.4</code> change chaque semaine. L'<strong>empreinte</strong> (<code>sha256:…</code>, un code calculé sur le contenu de l'image) désigne une seule image : c'est elle que Docker télécharge. <strong>Mettre à jour</strong> : prends l'empreinte du moment avec <code>docker buildx imagetools inspect ghcr.io/tecnativa/docker-socket-proxy:3.4</code> (ligne <code>Digest</code>), puis remplace-la.</li>
 </ul>
-<h3 id="conteneurs-lignes-24-à-41--tableau-de-bord-homepage">Lignes 24 à 41 : tableau-de-bord (Homepage)</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 24 à 41</em></p>
+<h3 id="conteneurs-lignes-19-à-36--tableau-de-bord-homepage">Lignes 19 à 36 : tableau-de-bord (Homepage)</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 19 à 36</em></p>
 <div class="sourceCode" id="conteneurs-cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb2-1"><span class="co">  # Page d&#39;accueil qui liste toutes les applis grâce à leurs labels &quot;homepage.*&quot;</span></span>
 <span id="conteneurs-cb2-2"><span class="at">  </span><span class="fu">tableau-de-bord</span><span class="kw">:</span></span>
 <span id="conteneurs-cb2-3"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> ghcr.io/gethomepage/homepage:v2.11.0</span><span class="co">         # version vérifiée le 28/12/2026</span></span>
@@ -3615,8 +3622,8 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Deux réseaux : <code>socket</code> pour lire Docker, <code>admin</code> pour être joint.</li>
 <li><code>/var/lib/carte-tailscale</code> est monté en lecture seule (<code>:ro</code>) dans <code>/app/public/tailscale</code>. Homepage sert ce qui s'y trouve à l'adresse <code>/tailscale/…</code>, et va lui-même y lire la liste des appareils (voir <code>services.yaml</code>).</li>
 </ul>
-<h3 id="conteneurs-lignes-43-à-62--journaux-dozzle">Lignes 43 à 62 : journaux (Dozzle)</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 43 à 62</em></p>
+<h3 id="conteneurs-lignes-38-à-57--journaux-dozzle">Lignes 38 à 57 : journaux (Dozzle)</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 38 à 57</em></p>
 <div class="sourceCode" id="conteneurs-cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb3-1"><span class="co">  # Logs en direct de tous les conteneurs, dans le navigateur</span></span>
 <span id="conteneurs-cb3-2"><span class="at">  </span><span class="fu">journaux</span><span class="kw">:</span></span>
 <span id="conteneurs-cb3-3"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> amir20/dozzle:v11.6.7</span><span class="co">                        # version vérifiée le 28/12/2026</span></span>
@@ -3642,8 +3649,8 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><code>DOZZLE_DISABLE_SETUP_WIZARD</code> : depuis la version 11, Dozzle ouvre un assistant de réglage au premier lancement. Ici, rien n'est gardé dans <code>/data</code> : il reviendrait à chaque recréation du conteneur. Le filtre refuse de toute façon les actions (arrêter, redémarrer).</li>
 <li>Les <code>labels</code> ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.</li>
 </ul>
-<h3 id="conteneurs-lignes-64-à-98--bouton-synchroniser-et-les-réseaux">Lignes 64 à 98 : bouton-synchroniser et les réseaux</h3>
-<p><em>stack/dashboard/compose.yaml, lignes 64 à 98</em></p>
+<h3 id="conteneurs-lignes-59-à-93--bouton-synchroniser-et-les-réseaux">Lignes 59 à 93 : bouton-synchroniser et les réseaux</h3>
+<p><em>stack/dashboard/compose.yaml, lignes 59 à 93</em></p>
 <div class="sourceCode" id="conteneurs-cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb4-1"><span class="co">  # Le bouton « Synchroniser », sur une ligne en haut à droite du tableau de bord. Son code est</span></span>
 <span id="conteneurs-cb4-2"><span class="co">  # dans bouton/, sa place dans homepage/custom.css.</span></span>
 <span id="conteneurs-cb4-3"><span class="co">  # Un conteneur à part, car Homepage ne sait pas lancer d&#39;action. Celui-ci ne sait que</span></span>
@@ -3684,89 +3691,150 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Deux volumes, deux sens : <code>/sonnette</code> est écrit par le bouton, <code>/suivi</code> est seulement lu (<code>:ro</code>). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.</li>
 <li><code>homepage.widget.type: iframe</code> affiche la page du bouton <strong>dans</strong> la carte du tableau de bord. Sans <code>homepage.href</code>, la carte n'ouvre rien d'autre. <code>homepage/custom.css</code> en fait une ligne, en haut à droite.</li>
 </ul>
+<h2 id="conteneurs-stackdashboardfiltre-docker">stack/dashboard/filtre-docker/</h2>
+<p class="fiche"><strong>Rôle global</strong> : un gardien entre Docker et les deux pages qui le lisent. <strong>Quand</strong> : en permanence. L'image est refaite si l'un des deux fichiers change.</p>
+<h3 id="conteneurs-demandes-permisescfg">demandes-permises.cfg</h3>
+<p><em>stack/dashboard/filtre-docker/demandes-permises.cfg, lignes 1 à 39</em></p>
+<div class="sourceCode" id="conteneurs-cb5"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="conteneurs-cb5-1"><span class="co"># Ce que le tableau de bord et les journaux peuvent demander à Docker. Tout le reste est refusé.</span></span>
+<span id="conteneurs-cb5-2"><span class="co"># Lu par HAProxy, le programme du filtre, à son démarrage.</span></span>
+<span id="conteneurs-cb5-3"><span class="co">#</span></span>
+<span id="conteneurs-cb5-4"><span class="co"># Refusé exprès : la fiche complète d&#39;un conteneur (/containers/&lt;nom&gt;/json) et ses fichiers</span></span>
+<span id="conteneurs-cb5-5"><span class="co"># (/archive, /export). Elles contiennent les mots de passe.</span></span>
+<span id="conteneurs-cb5-6"><span class="dt">global</span></span>
+<span id="conteneurs-cb5-7"><span class="dt">    log stdout format raw daemon warning</span></span>
+<span id="conteneurs-cb5-8"></span>
+<span id="conteneurs-cb5-9"><span class="dt">defaults</span></span>
+<span id="conteneurs-cb5-10"><span class="dt">    mode http</span></span>
+<span id="conteneurs-cb5-11"><span class="dt">    log global</span></span>
+<span id="conteneurs-cb5-12"><span class="dt">    option dontlognull</span></span>
+<span id="conteneurs-cb5-13"><span class="dt">    timeout http-request 10s</span></span>
+<span id="conteneurs-cb5-14"><span class="dt">    timeout connect 10s</span></span>
+<span id="conteneurs-cb5-15"><span class="dt">    timeout client 10m</span></span>
+<span id="conteneurs-cb5-16"><span class="dt">    timeout server 10m</span></span>
+<span id="conteneurs-cb5-17"></span>
+<span id="conteneurs-cb5-18"><span class="dt">frontend demandes</span></span>
+<span id="conteneurs-cb5-19"><span class="dt">    bind ${BIND_CONFIG}</span></span>
+<span id="conteneurs-cb5-20"><span class="dt">    </span><span class="co"># Lire seulement : ni lancer, ni arrêter, ni modifier</span></span>
+<span id="conteneurs-cb5-21"><span class="dt">    http-request deny unless METH_GET</span></span>
+<span id="conteneurs-cb5-22"><span class="dt">    </span><span class="co"># La liste des conteneurs</span></span>
+<span id="conteneurs-cb5-23"><span class="dt">    http-request allow if { path,url_dec -m reg ^(/v</span><span class="kw">[0-9.]</span><span class="dt">+)?/containers/json$ }</span></span>
+<span id="conteneurs-cb5-24"><span class="dt">    </span><span class="co"># Les journaux et la consommation d&#39;un conteneur</span></span>
+<span id="conteneurs-cb5-25"><span class="dt">    http-request allow if { path,url_dec -m reg ^(/v</span><span class="kw">[0-9.]</span><span class="dt">+)?/containers/</span><span class="kw">[a-zA-Z0-9_.-]</span><span class="dt">+/(logs|stats)$ }</span></span>
+<span id="conteneurs-cb5-26"><span class="dt">    </span><span class="co"># L&#39;état de Docker, et l&#39;annonce de ce qui démarre ou s&#39;arrête</span></span>
+<span id="conteneurs-cb5-27"><span class="dt">    http-request allow if { path,url_dec -m reg ^(/v</span><span class="kw">[0-9.]</span><span class="dt">+)?/(_ping|version|info|events)$ }</span></span>
+<span id="conteneurs-cb5-28"><span class="dt">    http-request deny</span></span>
+<span id="conteneurs-cb5-29"><span class="dt">    use_backend en_continu if { path,url_dec -m reg ^(/v</span><span class="kw">[0-9.]</span><span class="dt">+)?/(events|containers/</span><span class="kw">[a-zA-Z0-9_.-]</span><span class="dt">+/(logs|stats))$ }</span></span>
+<span id="conteneurs-cb5-30"><span class="dt">    default_backend docker</span></span>
+<span id="conteneurs-cb5-31"></span>
+<span id="conteneurs-cb5-32"><span class="dt">backend docker</span></span>
+<span id="conteneurs-cb5-33"><span class="dt">    server docker &quot;$SOCKET_PATH&quot;</span></span>
+<span id="conteneurs-cb5-34"></span>
+<span id="conteneurs-cb5-35"><span class="co"># Les annonces et les journaux arrivent au fil de l&#39;eau. Un conteneur muet ne doit pas couper la</span></span>
+<span id="conteneurs-cb5-36"><span class="co"># lecture en direct : Dozzle ne saurait pas la reprendre.</span></span>
+<span id="conteneurs-cb5-37"><span class="dt">backend en_continu</span></span>
+<span id="conteneurs-cb5-38"><span class="dt">    timeout server 0</span></span>
+<span id="conteneurs-cb5-39"><span class="dt">    server docker &quot;$SOCKET_PATH&quot;</span></span></code></pre></div>
+<ul>
+<li>Le filtre lit les règles <strong>de haut en bas</strong> et s'arrête à la première qui correspond. <code>http-request deny</code>, à la fin, refuse tout ce qui n'a pas été permis avant.</li>
+<li><code>^</code> et <code>$</code> marquent le début et la fin de l'adresse : <code>/containers/json</code> est permis, <code>/containers/paperclip/json</code> ne l'est pas. La première est la liste, la seconde la fiche complète, mots de passe compris.</li>
+<li><strong>À savoir</strong> : sans ces fiches, Dozzle n'affiche plus depuis quand un conteneur tourne, ni son état de santé, ni sa fiche détaillée, et il note des « 403 » dans ses propres journaux. C'est normal. La liste, les journaux et la consommation marchent.</li>
+<li><strong>À savoir</strong> : si <code>filtre-docker</code> redémarre, recharge la page des journaux si elle était ouverte.</li>
+<li><strong>À savoir</strong> : le contenu des journaux, les labels et la commande de lancement d'un conteneur restent lisibles. N'y mets donc jamais un mot de passe : sa place est dans un fichier <code>.env</code>.</li>
+</ul>
+<h3 id="conteneurs-dockerfile">Dockerfile</h3>
+<p><em>stack/dashboard/filtre-docker/Dockerfile, lignes 1 à 6</em></p>
+<div class="sourceCode" id="conteneurs-cb6"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="conteneurs-cb6-1"><span class="co"># Le filtre Docker : l&#39;image officielle, avec notre liste de demandes permises à la place de la sienne.</span></span>
+<span id="conteneurs-cb6-2"><span class="co"># Construite par Ansible, quand l&#39;un des deux fichiers de ce dossier a changé.</span></span>
+<span id="conteneurs-cb6-3"><span class="co"># L&#39;éditeur ne publie plus de numéro de version : « 3.4 » est reconstruite chaque semaine.</span></span>
+<span id="conteneurs-cb6-4"><span class="co"># L&#39;empreinte (sha256) fige une image précise, vérifiée le 28/12/2026. Mise à jour : la changer.</span></span>
+<span id="conteneurs-cb6-5"><span class="kw">FROM</span> ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2</span>
+<span id="conteneurs-cb6-6"><span class="kw">COPY</span> demandes-permises.cfg /usr/local/etc/haproxy/haproxy.cfg.template</span></code></pre></div>
+<ul>
+<li><strong>Mettre à jour</strong> : prends l'empreinte du moment avec <code>docker buildx imagetools inspect ghcr.io/tecnativa/docker-socket-proxy:3.4</code> (ligne <code>Digest</code>), puis remplace-la.</li>
+</ul>
 <h2 id="conteneurs-stackdashboardbouton">stack/dashboard/bouton/</h2>
 <p class="fiche"><strong>Rôle global</strong> : le code du bouton « Synchroniser », qui montre ce qui attend dans <code>main</code>. <strong>Quand</strong> : le conteneur tourne en permanence, avec le reste du tableau de bord.</p>
-<h3 id="conteneurs-dockerfile">Dockerfile</h3>
+<h3 id="conteneurs-dockerfile-1">Dockerfile</h3>
 <p><em>stack/dashboard/bouton/Dockerfile, lignes 1 à 7</em></p>
-<div class="sourceCode" id="conteneurs-cb5"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="conteneurs-cb5-1"><span class="co"># Image du bouton de synchronisation : Python et quatre fichiers, rien d&#39;autre à installer.</span></span>
-<span id="conteneurs-cb5-2"><span class="co"># Construite sur le serveur par Ansible. Les fichiers sont copiés dans l&#39;image :</span></span>
-<span id="conteneurs-cb5-3"><span class="co"># s&#39;ils changent, l&#39;image change, donc le conteneur est recréé.</span></span>
-<span id="conteneurs-cb5-4"><span class="kw">FROM</span> python:3.13.18-alpine</span>
-<span id="conteneurs-cb5-5"><span class="kw">COPY</span> serveur.py /app/</span>
-<span id="conteneurs-cb5-6"><span class="kw">COPY</span> site/ /app/site/</span>
-<span id="conteneurs-cb5-7"><span class="kw">CMD</span> [<span class="st">&quot;python&quot;</span>, <span class="st">&quot;-u&quot;</span>, <span class="st">&quot;/app/serveur.py&quot;</span>]</span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb7"><pre class="sourceCode dockerfile"><code class="sourceCode dockerfile"><span id="conteneurs-cb7-1"><span class="co"># Image du bouton de synchronisation : Python et quatre fichiers, rien d&#39;autre à installer.</span></span>
+<span id="conteneurs-cb7-2"><span class="co"># Construite sur le serveur par Ansible. Les fichiers sont copiés dans l&#39;image :</span></span>
+<span id="conteneurs-cb7-3"><span class="co"># s&#39;ils changent, l&#39;image change, donc le conteneur est recréé.</span></span>
+<span id="conteneurs-cb7-4"><span class="kw">FROM</span> python:3.13.18-alpine</span>
+<span id="conteneurs-cb7-5"><span class="kw">COPY</span> serveur.py /app/</span>
+<span id="conteneurs-cb7-6"><span class="kw">COPY</span> site/ /app/site/</span>
+<span id="conteneurs-cb7-7"><span class="kw">CMD</span> [<span class="st">&quot;python&quot;</span>, <span class="st">&quot;-u&quot;</span>, <span class="st">&quot;/app/serveur.py&quot;</span>]</span></code></pre></div>
 <h3 id="conteneurs-serveurpy">serveur.py</h3>
 <p><em>stack/dashboard/bouton/serveur.py, lignes 1 à 70</em></p>
-<div class="sourceCode" id="conteneurs-cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="conteneurs-cb6-1"><span class="co">&quot;&quot;&quot;Bouton de synchronisation : un tout petit serveur web.</span></span>
-<span id="conteneurs-cb6-2"></span>
-<span id="conteneurs-cb6-3"><span class="co">Quand : tourne en permanence dans le conteneur &quot;bouton-synchroniser&quot;.</span></span>
-<span id="conteneurs-cb6-4"><span class="co">Rôle : servir la page, dire où en est la synchronisation, et « sonner » quand on clique.</span></span>
-<span id="conteneurs-cb6-5"><span class="co">Il ne lance rien lui-même : il écrit un fichier, surveillé par infra-sync.path (systemd).</span></span>
-<span id="conteneurs-cb6-6"><span class="co">&quot;&quot;&quot;</span></span>
-<span id="conteneurs-cb6-7"><span class="im">import</span> json</span>
-<span id="conteneurs-cb6-8"><span class="im">import</span> time</span>
-<span id="conteneurs-cb6-9"><span class="im">from</span> http.server <span class="im">import</span> BaseHTTPRequestHandler, ThreadingHTTPServer</span>
-<span id="conteneurs-cb6-10"><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="conteneurs-cb6-11"></span>
-<span id="conteneurs-cb6-12">SITE <span class="op">=</span> Path(<span class="st">&quot;/app/site&quot;</span>)</span>
-<span id="conteneurs-cb6-13">SUIVI <span class="op">=</span> Path(<span class="st">&quot;/suivi&quot;</span>)              <span class="co"># écrit par infra-sync.sh, lu ici</span></span>
-<span id="conteneurs-cb6-14">SONNETTE <span class="op">=</span> Path(<span class="st">&quot;/sonnette/clic&quot;</span>)   <span class="co"># écrit ici, surveillé par systemd</span></span>
-<span id="conteneurs-cb6-15">PAGES <span class="op">=</span> {<span class="st">&quot;/&quot;</span>: (<span class="st">&quot;index.html&quot;</span>, <span class="st">&quot;text/html&quot;</span>), <span class="st">&quot;/page.js&quot;</span>: (<span class="st">&quot;page.js&quot;</span>, <span class="st">&quot;text/javascript&quot;</span>),</span>
-<span id="conteneurs-cb6-16">         <span class="st">&quot;/style.css&quot;</span>: (<span class="st">&quot;style.css&quot;</span>, <span class="st">&quot;text/css&quot;</span>)}</span>
-<span id="conteneurs-cb6-17"></span>
-<span id="conteneurs-cb6-18"></span>
-<span id="conteneurs-cb6-19"><span class="kw">def</span> lire(nom):</span>
-<span id="conteneurs-cb6-20">    <span class="co">&quot;&quot;&quot;Contenu d&#39;un fichier de suivi, ou un texte vide s&#39;il n&#39;existe pas encore.&quot;&quot;&quot;</span></span>
-<span id="conteneurs-cb6-21">    <span class="cf">try</span>:</span>
-<span id="conteneurs-cb6-22">        <span class="cf">return</span> (SUIVI <span class="op">/</span> nom).read_text().strip()</span>
-<span id="conteneurs-cb6-23">    <span class="cf">except</span> <span class="pp">OSError</span>:</span>
-<span id="conteneurs-cb6-24">        <span class="cf">return</span> <span class="st">&quot;&quot;</span></span>
-<span id="conteneurs-cb6-25"></span>
-<span id="conteneurs-cb6-26"></span>
-<span id="conteneurs-cb6-27"><span class="kw">def</span> etat():</span>
-<span id="conteneurs-cb6-28">    <span class="co">&quot;&quot;&quot;Version installée, puis état (&quot;en-cours&quot;, &quot;reussi&quot;, &quot;echec&quot;) et sa date.&quot;&quot;&quot;</span></span>
-<span id="conteneurs-cb6-29">    mot, _, date <span class="op">=</span> lire(<span class="st">&quot;etat&quot;</span>).partition(<span class="st">&quot; &quot;</span>)</span>
-<span id="conteneurs-cb6-30">    <span class="cf">return</span> {<span class="st">&quot;version&quot;</span>: lire(<span class="st">&quot;applique&quot;</span>), <span class="st">&quot;etat&quot;</span>: mot, <span class="st">&quot;date&quot;</span>: <span class="bu">int</span>(date) <span class="cf">if</span> date.isdigit() <span class="cf">else</span> <span class="dv">0</span>}</span>
-<span id="conteneurs-cb6-31"></span>
-<span id="conteneurs-cb6-32"></span>
-<span id="conteneurs-cb6-33"><span class="kw">class</span> Bouton(BaseHTTPRequestHandler):</span>
-<span id="conteneurs-cb6-34">    timeout <span class="op">=</span> <span class="dv">10</span>    <span class="co"># une connexion muette est coupée après 10 secondes</span></span>
-<span id="conteneurs-cb6-35"></span>
-<span id="conteneurs-cb6-36">    <span class="kw">def</span> repondre(<span class="va">self</span>, code, contenu, genre<span class="op">=</span><span class="st">&quot;application/json&quot;</span>):</span>
-<span id="conteneurs-cb6-37">        <span class="va">self</span>.send_response(code)</span>
-<span id="conteneurs-cb6-38">        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Type&quot;</span>, <span class="ss">f&quot;</span><span class="sc">{</span>genre<span class="sc">}</span><span class="ss">; charset=utf-8&quot;</span>)</span>
-<span id="conteneurs-cb6-39">        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Length&quot;</span>, <span class="bu">str</span>(<span class="bu">len</span>(contenu)))</span>
-<span id="conteneurs-cb6-40">        <span class="va">self</span>.send_header(<span class="st">&quot;Cache-Control&quot;</span>, <span class="st">&quot;no-store&quot;</span>)</span>
-<span id="conteneurs-cb6-41">        <span class="co"># La page ne parle qu&#39;à ce serveur et à GitHub, et seul le tableau de bord peut l&#39;afficher</span></span>
-<span id="conteneurs-cb6-42">        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Security-Policy&quot;</span>,</span>
-<span id="conteneurs-cb6-43">                         <span class="st">&quot;default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; &quot;</span></span>
-<span id="conteneurs-cb6-44">                         <span class="st">&quot;connect-src &#39;self&#39; https://api.github.com; frame-ancestors &#39;self&#39;; &quot;</span></span>
-<span id="conteneurs-cb6-45">                         <span class="st">&quot;base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;</span>)</span>
-<span id="conteneurs-cb6-46">        <span class="va">self</span>.end_headers()</span>
-<span id="conteneurs-cb6-47">        <span class="va">self</span>.wfile.write(contenu)</span>
-<span id="conteneurs-cb6-48"></span>
-<span id="conteneurs-cb6-49">    <span class="kw">def</span> do_GET(<span class="va">self</span>):</span>
-<span id="conteneurs-cb6-50">        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">==</span> <span class="st">&quot;/etat&quot;</span>:</span>
-<span id="conteneurs-cb6-51">            <span class="va">self</span>.repondre(<span class="dv">200</span>, json.dumps(etat()).encode())</span>
-<span id="conteneurs-cb6-52">        <span class="cf">elif</span> <span class="va">self</span>.path <span class="kw">in</span> PAGES:</span>
-<span id="conteneurs-cb6-53">            fichier, genre <span class="op">=</span> PAGES[<span class="va">self</span>.path]</span>
-<span id="conteneurs-cb6-54">            <span class="va">self</span>.repondre(<span class="dv">200</span>, (SITE <span class="op">/</span> fichier).read_bytes(), genre)</span>
-<span id="conteneurs-cb6-55">        <span class="cf">else</span>:</span>
-<span id="conteneurs-cb6-56">            <span class="va">self</span>.repondre(<span class="dv">404</span>, <span class="st">b&quot;{}&quot;</span>)</span>
-<span id="conteneurs-cb6-57"></span>
-<span id="conteneurs-cb6-58">    <span class="kw">def</span> do_POST(<span class="va">self</span>):</span>
-<span id="conteneurs-cb6-59">        <span class="co"># Le navigateur indique d&#39;où vient le clic. Un autre site ne peut donc pas</span></span>
-<span id="conteneurs-cb6-60">        <span class="co"># appuyer sur le bouton à ta place (attaque CSRF).</span></span>
-<span id="conteneurs-cb6-61">        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">!=</span> <span class="st">&quot;/lancer&quot;</span> <span class="kw">or</span> <span class="va">self</span>.headers.get(<span class="st">&quot;Sec-Fetch-Site&quot;</span>) <span class="op">!=</span> <span class="st">&quot;same-origin&quot;</span>:</span>
-<span id="conteneurs-cb6-62">            <span class="va">self</span>.repondre(<span class="dv">403</span>, <span class="st">b&quot;{}&quot;</span>)</span>
-<span id="conteneurs-cb6-63">            <span class="cf">return</span></span>
-<span id="conteneurs-cb6-64">        SONNETTE.write_text(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">int</span>(time.time())<span class="sc">}</span><span class="ch">\n</span><span class="ss">&quot;</span>)</span>
-<span id="conteneurs-cb6-65">        <span class="bu">print</span>(<span class="st">&quot;Synchronisation demandée&quot;</span>)</span>
-<span id="conteneurs-cb6-66">        <span class="va">self</span>.repondre(<span class="dv">202</span>, <span class="st">b&quot;{}&quot;</span>)</span>
-<span id="conteneurs-cb6-67"></span>
-<span id="conteneurs-cb6-68"></span>
-<span id="conteneurs-cb6-69"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
-<span id="conteneurs-cb6-70">    ThreadingHTTPServer((<span class="st">&quot;0.0.0.0&quot;</span>, <span class="dv">8080</span>), Bouton).serve_forever()</span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="conteneurs-cb8-1"><span class="co">&quot;&quot;&quot;Bouton de synchronisation : un tout petit serveur web.</span></span>
+<span id="conteneurs-cb8-2"></span>
+<span id="conteneurs-cb8-3"><span class="co">Quand : tourne en permanence dans le conteneur &quot;bouton-synchroniser&quot;.</span></span>
+<span id="conteneurs-cb8-4"><span class="co">Rôle : servir la page, dire où en est la synchronisation, et « sonner » quand on clique.</span></span>
+<span id="conteneurs-cb8-5"><span class="co">Il ne lance rien lui-même : il écrit un fichier, surveillé par infra-sync.path (systemd).</span></span>
+<span id="conteneurs-cb8-6"><span class="co">&quot;&quot;&quot;</span></span>
+<span id="conteneurs-cb8-7"><span class="im">import</span> json</span>
+<span id="conteneurs-cb8-8"><span class="im">import</span> time</span>
+<span id="conteneurs-cb8-9"><span class="im">from</span> http.server <span class="im">import</span> BaseHTTPRequestHandler, ThreadingHTTPServer</span>
+<span id="conteneurs-cb8-10"><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="conteneurs-cb8-11"></span>
+<span id="conteneurs-cb8-12">SITE <span class="op">=</span> Path(<span class="st">&quot;/app/site&quot;</span>)</span>
+<span id="conteneurs-cb8-13">SUIVI <span class="op">=</span> Path(<span class="st">&quot;/suivi&quot;</span>)              <span class="co"># écrit par infra-sync.sh, lu ici</span></span>
+<span id="conteneurs-cb8-14">SONNETTE <span class="op">=</span> Path(<span class="st">&quot;/sonnette/clic&quot;</span>)   <span class="co"># écrit ici, surveillé par systemd</span></span>
+<span id="conteneurs-cb8-15">PAGES <span class="op">=</span> {<span class="st">&quot;/&quot;</span>: (<span class="st">&quot;index.html&quot;</span>, <span class="st">&quot;text/html&quot;</span>), <span class="st">&quot;/page.js&quot;</span>: (<span class="st">&quot;page.js&quot;</span>, <span class="st">&quot;text/javascript&quot;</span>),</span>
+<span id="conteneurs-cb8-16">         <span class="st">&quot;/style.css&quot;</span>: (<span class="st">&quot;style.css&quot;</span>, <span class="st">&quot;text/css&quot;</span>)}</span>
+<span id="conteneurs-cb8-17"></span>
+<span id="conteneurs-cb8-18"></span>
+<span id="conteneurs-cb8-19"><span class="kw">def</span> lire(nom):</span>
+<span id="conteneurs-cb8-20">    <span class="co">&quot;&quot;&quot;Contenu d&#39;un fichier de suivi, ou un texte vide s&#39;il n&#39;existe pas encore.&quot;&quot;&quot;</span></span>
+<span id="conteneurs-cb8-21">    <span class="cf">try</span>:</span>
+<span id="conteneurs-cb8-22">        <span class="cf">return</span> (SUIVI <span class="op">/</span> nom).read_text().strip()</span>
+<span id="conteneurs-cb8-23">    <span class="cf">except</span> <span class="pp">OSError</span>:</span>
+<span id="conteneurs-cb8-24">        <span class="cf">return</span> <span class="st">&quot;&quot;</span></span>
+<span id="conteneurs-cb8-25"></span>
+<span id="conteneurs-cb8-26"></span>
+<span id="conteneurs-cb8-27"><span class="kw">def</span> etat():</span>
+<span id="conteneurs-cb8-28">    <span class="co">&quot;&quot;&quot;Version installée, puis état (&quot;en-cours&quot;, &quot;reussi&quot;, &quot;echec&quot;) et sa date.&quot;&quot;&quot;</span></span>
+<span id="conteneurs-cb8-29">    mot, _, date <span class="op">=</span> lire(<span class="st">&quot;etat&quot;</span>).partition(<span class="st">&quot; &quot;</span>)</span>
+<span id="conteneurs-cb8-30">    <span class="cf">return</span> {<span class="st">&quot;version&quot;</span>: lire(<span class="st">&quot;applique&quot;</span>), <span class="st">&quot;etat&quot;</span>: mot, <span class="st">&quot;date&quot;</span>: <span class="bu">int</span>(date) <span class="cf">if</span> date.isdigit() <span class="cf">else</span> <span class="dv">0</span>}</span>
+<span id="conteneurs-cb8-31"></span>
+<span id="conteneurs-cb8-32"></span>
+<span id="conteneurs-cb8-33"><span class="kw">class</span> Bouton(BaseHTTPRequestHandler):</span>
+<span id="conteneurs-cb8-34">    timeout <span class="op">=</span> <span class="dv">10</span>    <span class="co"># une connexion muette est coupée après 10 secondes</span></span>
+<span id="conteneurs-cb8-35"></span>
+<span id="conteneurs-cb8-36">    <span class="kw">def</span> repondre(<span class="va">self</span>, code, contenu, genre<span class="op">=</span><span class="st">&quot;application/json&quot;</span>):</span>
+<span id="conteneurs-cb8-37">        <span class="va">self</span>.send_response(code)</span>
+<span id="conteneurs-cb8-38">        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Type&quot;</span>, <span class="ss">f&quot;</span><span class="sc">{</span>genre<span class="sc">}</span><span class="ss">; charset=utf-8&quot;</span>)</span>
+<span id="conteneurs-cb8-39">        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Length&quot;</span>, <span class="bu">str</span>(<span class="bu">len</span>(contenu)))</span>
+<span id="conteneurs-cb8-40">        <span class="va">self</span>.send_header(<span class="st">&quot;Cache-Control&quot;</span>, <span class="st">&quot;no-store&quot;</span>)</span>
+<span id="conteneurs-cb8-41">        <span class="co"># La page ne parle qu&#39;à ce serveur et à GitHub, et seul le tableau de bord peut l&#39;afficher</span></span>
+<span id="conteneurs-cb8-42">        <span class="va">self</span>.send_header(<span class="st">&quot;Content-Security-Policy&quot;</span>,</span>
+<span id="conteneurs-cb8-43">                         <span class="st">&quot;default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; &quot;</span></span>
+<span id="conteneurs-cb8-44">                         <span class="st">&quot;connect-src &#39;self&#39; https://api.github.com; frame-ancestors &#39;self&#39;; &quot;</span></span>
+<span id="conteneurs-cb8-45">                         <span class="st">&quot;base-uri &#39;none&#39;; form-action &#39;none&#39;&quot;</span>)</span>
+<span id="conteneurs-cb8-46">        <span class="va">self</span>.end_headers()</span>
+<span id="conteneurs-cb8-47">        <span class="va">self</span>.wfile.write(contenu)</span>
+<span id="conteneurs-cb8-48"></span>
+<span id="conteneurs-cb8-49">    <span class="kw">def</span> do_GET(<span class="va">self</span>):</span>
+<span id="conteneurs-cb8-50">        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">==</span> <span class="st">&quot;/etat&quot;</span>:</span>
+<span id="conteneurs-cb8-51">            <span class="va">self</span>.repondre(<span class="dv">200</span>, json.dumps(etat()).encode())</span>
+<span id="conteneurs-cb8-52">        <span class="cf">elif</span> <span class="va">self</span>.path <span class="kw">in</span> PAGES:</span>
+<span id="conteneurs-cb8-53">            fichier, genre <span class="op">=</span> PAGES[<span class="va">self</span>.path]</span>
+<span id="conteneurs-cb8-54">            <span class="va">self</span>.repondre(<span class="dv">200</span>, (SITE <span class="op">/</span> fichier).read_bytes(), genre)</span>
+<span id="conteneurs-cb8-55">        <span class="cf">else</span>:</span>
+<span id="conteneurs-cb8-56">            <span class="va">self</span>.repondre(<span class="dv">404</span>, <span class="st">b&quot;{}&quot;</span>)</span>
+<span id="conteneurs-cb8-57"></span>
+<span id="conteneurs-cb8-58">    <span class="kw">def</span> do_POST(<span class="va">self</span>):</span>
+<span id="conteneurs-cb8-59">        <span class="co"># Le navigateur indique d&#39;où vient le clic. Un autre site ne peut donc pas</span></span>
+<span id="conteneurs-cb8-60">        <span class="co"># appuyer sur le bouton à ta place (attaque CSRF).</span></span>
+<span id="conteneurs-cb8-61">        <span class="cf">if</span> <span class="va">self</span>.path <span class="op">!=</span> <span class="st">&quot;/lancer&quot;</span> <span class="kw">or</span> <span class="va">self</span>.headers.get(<span class="st">&quot;Sec-Fetch-Site&quot;</span>) <span class="op">!=</span> <span class="st">&quot;same-origin&quot;</span>:</span>
+<span id="conteneurs-cb8-62">            <span class="va">self</span>.repondre(<span class="dv">403</span>, <span class="st">b&quot;{}&quot;</span>)</span>
+<span id="conteneurs-cb8-63">            <span class="cf">return</span></span>
+<span id="conteneurs-cb8-64">        SONNETTE.write_text(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">int</span>(time.time())<span class="sc">}</span><span class="ch">\n</span><span class="ss">&quot;</span>)</span>
+<span id="conteneurs-cb8-65">        <span class="bu">print</span>(<span class="st">&quot;Synchronisation demandée&quot;</span>)</span>
+<span id="conteneurs-cb8-66">        <span class="va">self</span>.repondre(<span class="dv">202</span>, <span class="st">b&quot;{}&quot;</span>)</span>
+<span id="conteneurs-cb8-67"></span>
+<span id="conteneurs-cb8-68"></span>
+<span id="conteneurs-cb8-69"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="conteneurs-cb8-70">    ThreadingHTTPServer((<span class="st">&quot;0.0.0.0&quot;</span>, <span class="dv">8080</span>), Bouton).serve_forever()</span></code></pre></div>
 <ul>
 <li><code>lire</code> et <code>etat</code> sont des <strong>définitions de fonctions</strong>, <code>Bouton</code> une <strong>définition de classe</strong>. Rien ne s'exécute avant la dernière ligne, qui démarre le serveur.</li>
 <li><code>do_GET</code> est appelée quand le navigateur <strong>demande</strong> quelque chose, <code>do_POST</code> quand il <strong>envoie</strong> une action, donc le clic.</li>
@@ -3777,41 +3845,41 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <p class="fiche"><strong>Rôle global</strong> : l'apparence et les sources du tableau de bord. <strong>Quand</strong> : lus par le conteneur <code>tableau-de-bord</code>.</p>
 <p><code>settings.yaml</code> : titre, langue, thème et disposition. Les noms sous <code>layout</code> doivent correspondre aux <code>homepage.group</code> des labels, et <code>tab</code> range chaque groupe sur une page. Sans <code>tab</code>, le groupe est sur les deux : c'est voulu pour le bouton « Synchroniser ».</p>
 <p><em>stack/dashboard/homepage/settings.yaml, lignes 1 à 35</em></p>
-<div class="sourceCode" id="conteneurs-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb7-1"><span class="co"># Réglages généraux de Homepage. Quand : relu à l&#39;ouverture du tableau de bord, si un fichier a changé.</span></span>
-<span id="conteneurs-cb7-2"><span class="co"># Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.</span></span>
-<span id="conteneurs-cb7-3"><span class="fu">title</span><span class="kw">:</span><span class="at"> Nexus</span><span class="co">         # onglet du navigateur (et en grand en haut, voir widgets.yaml)</span></span>
-<span id="conteneurs-cb7-4"><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
-<span id="conteneurs-cb7-5"><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
-<span id="conteneurs-cb7-6"><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
-<span id="conteneurs-cb7-7"><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
-<span id="conteneurs-cb7-8"><span class="fu">hideVersion</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">     # le numéro de version de Homepage, en bas, ne sert pas au quotidien</span></span>
-<span id="conteneurs-cb7-9"><span class="co"># Couleurs « néon » : dans custom.css, lu par Homepage dans ce même dossier.</span></span>
-<span id="conteneurs-cb7-10"></span>
-<span id="conteneurs-cb7-11"><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
-<span id="conteneurs-cb7-12"><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
-<span id="conteneurs-cb7-13"><span class="co"># Un groupe sans &quot;tab&quot; s&#39;affiche sur les deux pages.</span></span>
-<span id="conteneurs-cb7-14"><span class="fu">layout</span><span class="kw">:</span></span>
-<span id="conteneurs-cb7-15"><span class="at">  </span><span class="fu">Mises à jour</span><span class="kw">:</span><span class="co">       # le bouton « Synchroniser », en haut à droite (voir custom.css)</span></span>
-<span id="conteneurs-cb7-16"><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # la ligne dit déjà ce qu&#39;elle fait</span></span>
-<span id="conteneurs-cb7-17"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="conteneurs-cb7-18"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="conteneurs-cb7-19"><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
-<span id="conteneurs-cb7-20"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
-<span id="conteneurs-cb7-21"><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # le titre répéterait le nom de la page</span></span>
-<span id="conteneurs-cb7-22"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="conteneurs-cb7-23"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="conteneurs-cb7-24"><span class="at">  </span><span class="fu">Appareils</span><span class="kw">:</span><span class="co">          # la carte Tailscale (voir services.yaml)</span></span>
-<span id="conteneurs-cb7-25"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
-<span id="conteneurs-cb7-26"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="conteneurs-cb7-27"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="conteneurs-cb7-28"><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
-<span id="conteneurs-cb7-29"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
-<span id="conteneurs-cb7-30"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="conteneurs-cb7-31"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
-<span id="conteneurs-cb7-32"><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
-<span id="conteneurs-cb7-33"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
-<span id="conteneurs-cb7-34"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
-<span id="conteneurs-cb7-35"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb9-1"><span class="co"># Réglages généraux de Homepage. Quand : relu à l&#39;ouverture du tableau de bord, si un fichier a changé.</span></span>
+<span id="conteneurs-cb9-2"><span class="co"># Pas à jour sur un nouvel appareil ? Clique sur ↻ en bas de la page.</span></span>
+<span id="conteneurs-cb9-3"><span class="fu">title</span><span class="kw">:</span><span class="at"> Nexus</span><span class="co">         # onglet du navigateur (et en grand en haut, voir widgets.yaml)</span></span>
+<span id="conteneurs-cb9-4"><span class="fu">language</span><span class="kw">:</span><span class="at"> fr</span></span>
+<span id="conteneurs-cb9-5"><span class="fu">theme</span><span class="kw">:</span><span class="at"> dark</span></span>
+<span id="conteneurs-cb9-6"><span class="fu">color</span><span class="kw">:</span><span class="at"> slate</span></span>
+<span id="conteneurs-cb9-7"><span class="fu">headerStyle</span><span class="kw">:</span><span class="at"> clean</span></span>
+<span id="conteneurs-cb9-8"><span class="fu">hideVersion</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">     # le numéro de version de Homepage, en bas, ne sert pas au quotidien</span></span>
+<span id="conteneurs-cb9-9"><span class="co"># Couleurs « néon » : dans custom.css, lu par Homepage dans ce même dossier.</span></span>
+<span id="conteneurs-cb9-10"></span>
+<span id="conteneurs-cb9-11"><span class="co"># Deux pages, choisies en haut de l&#39;écran. &quot;tab&quot; dit sur quelle page va chaque groupe.</span></span>
+<span id="conteneurs-cb9-12"><span class="co"># Chaque page a son adresse, à mettre en favori : /#applis et /#code</span></span>
+<span id="conteneurs-cb9-13"><span class="co"># Un groupe sans &quot;tab&quot; s&#39;affiche sur les deux pages.</span></span>
+<span id="conteneurs-cb9-14"><span class="fu">layout</span><span class="kw">:</span></span>
+<span id="conteneurs-cb9-15"><span class="at">  </span><span class="fu">Mises à jour</span><span class="kw">:</span><span class="co">       # le bouton « Synchroniser », en haut à droite (voir custom.css)</span></span>
+<span id="conteneurs-cb9-16"><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # la ligne dit déjà ce qu&#39;elle fait</span></span>
+<span id="conteneurs-cb9-17"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="conteneurs-cb9-18"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="conteneurs-cb9-19"><span class="at">  </span><span class="fu">Mes applis</span><span class="kw">:</span></span>
+<span id="conteneurs-cb9-20"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
+<span id="conteneurs-cb9-21"><span class="at">    </span><span class="fu">header</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">     # le titre répéterait le nom de la page</span></span>
+<span id="conteneurs-cb9-22"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="conteneurs-cb9-23"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="conteneurs-cb9-24"><span class="at">  </span><span class="fu">Appareils</span><span class="kw">:</span><span class="co">          # la carte Tailscale (voir services.yaml)</span></span>
+<span id="conteneurs-cb9-25"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Applis</span></span>
+<span id="conteneurs-cb9-26"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="conteneurs-cb9-27"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="conteneurs-cb9-28"><span class="at">  </span><span class="fu">Administration</span><span class="kw">:</span></span>
+<span id="conteneurs-cb9-29"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="conteneurs-cb9-30"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="conteneurs-cb9-31"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="conteneurs-cb9-32"><span class="at">  </span><span class="fu">GitHub</span><span class="kw">:</span></span>
+<span id="conteneurs-cb9-33"><span class="at">    </span><span class="fu">tab</span><span class="kw">:</span><span class="at"> Code</span></span>
+<span id="conteneurs-cb9-34"><span class="at">    </span><span class="fu">style</span><span class="kw">:</span><span class="at"> row</span></span>
+<span id="conteneurs-cb9-35"><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span></code></pre></div>
 <ul>
 <li><code>title</code> est le nom de l'onglet du navigateur. Le même nom s'affiche en grand grâce au widget <code>greeting</code> de <code>widgets.yaml</code>.</li>
 <li><code>header: false</code> cache le titre d'un groupe, quand il répéterait le nom de la page ou de la carte.</li>
@@ -3819,32 +3887,32 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <p><code>docker.yaml</code> : où trouver la liste des conteneurs. <code>local</code> est un nom libre.</p>
 <p><em>stack/dashboard/homepage/docker.yaml, lignes 1 à 5</em></p>
-<div class="sourceCode" id="conteneurs-cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb8-1"><span class="co"># Où Homepage lit la liste des conteneurs : via filtre-docker (lecture seule),</span></span>
-<span id="conteneurs-cb8-2"><span class="co"># jamais directement sur le socket Docker.</span></span>
-<span id="conteneurs-cb8-3"><span class="fu">local</span><span class="kw">:</span></span>
-<span id="conteneurs-cb8-4"><span class="at">  </span><span class="fu">host</span><span class="kw">:</span><span class="at"> filtre-docker</span></span>
-<span id="conteneurs-cb8-5"><span class="at">  </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">2375</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb10-1"><span class="co"># Où Homepage lit la liste des conteneurs : via filtre-docker (lecture seule),</span></span>
+<span id="conteneurs-cb10-2"><span class="co"># jamais directement sur le socket Docker.</span></span>
+<span id="conteneurs-cb10-3"><span class="fu">local</span><span class="kw">:</span></span>
+<span id="conteneurs-cb10-4"><span class="at">  </span><span class="fu">host</span><span class="kw">:</span><span class="at"> filtre-docker</span></span>
+<span id="conteneurs-cb10-5"><span class="at">  </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">2375</span></span></code></pre></div>
 <p><code>services.yaml</code> : les cartes qui ne sont pas des conteneurs. Les applis, elles, se déclarent par leurs labels. Ici, une seule carte, « Réseau Tailscale » : une ligne par appareil, avec son état et la date où son accès expire.</p>
 <p><em>stack/dashboard/homepage/services.yaml, lignes 1 à 19</em></p>
-<div class="sourceCode" id="conteneurs-cb9"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb9-1"><span class="co"># Les applis sont découvertes automatiquement grâce à leurs labels &quot;homepage.*&quot;.</span></span>
-<span id="conteneurs-cb9-2"><span class="co"># Ici, seulement ce qui n&#39;est pas un conteneur : la carte des appareils Tailscale.</span></span>
-<span id="conteneurs-cb9-3"><span class="co"># Quand : relu par Homepage à l&#39;ouverture de la page.</span></span>
-<span id="conteneurs-cb9-4"><span class="kw">-</span><span class="at"> </span><span class="fu">Appareils</span><span class="kw">:</span></span>
-<span id="conteneurs-cb9-5"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Réseau Tailscale</span><span class="kw">:</span></span>
-<span id="conteneurs-cb9-6"><span class="at">        </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-lan</span></span>
-<span id="conteneurs-cb9-7"><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://login.tailscale.com/admin/machines</span></span>
-<span id="conteneurs-cb9-8"><span class="at">        </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Chaque appareil, et jusqu&#39;à quand il a accès</span></span>
-<span id="conteneurs-cb9-9"><span class="at">        </span><span class="fu">widget</span><span class="kw">:</span></span>
-<span id="conteneurs-cb9-10"><span class="at">          </span><span class="fu">type</span><span class="kw">:</span><span class="at"> customapi</span></span>
-<span id="conteneurs-cb9-11"><span class="co">          # Écrit chaque minute par scripts/carte-tailscale.py, sans clé API, et servi</span></span>
-<span id="conteneurs-cb9-12"><span class="co">          # par Homepage lui-même (dossier monté dans compose.yaml)</span></span>
-<span id="conteneurs-cb9-13"><span class="at">          </span><span class="fu">url</span><span class="kw">:</span><span class="at"> http://127.0.0.1:3000/tailscale/appareils.json</span></span>
-<span id="conteneurs-cb9-14"><span class="at">          </span><span class="fu">refreshInterval</span><span class="kw">:</span><span class="at"> </span><span class="dv">60000</span><span class="co">      # en millisecondes : une fois par minute</span></span>
-<span id="conteneurs-cb9-15"><span class="at">          </span><span class="fu">display</span><span class="kw">:</span><span class="at"> dynamic-list</span><span class="co">       # une ligne par appareil</span></span>
-<span id="conteneurs-cb9-16"><span class="at">          </span><span class="fu">mappings</span><span class="kw">:</span></span>
-<span id="conteneurs-cb9-17"><span class="at">            </span><span class="fu">items</span><span class="kw">:</span><span class="at"> appareils</span></span>
-<span id="conteneurs-cb9-18"><span class="at">            </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nom</span><span class="co">                 # « telephone · en ligne »</span></span>
-<span id="conteneurs-cb9-19"><span class="at">            </span><span class="fu">label</span><span class="kw">:</span><span class="at"> acces</span><span class="co">              # « expire le 22 juin 2027 »</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb11-1"><span class="co"># Les applis sont découvertes automatiquement grâce à leurs labels &quot;homepage.*&quot;.</span></span>
+<span id="conteneurs-cb11-2"><span class="co"># Ici, seulement ce qui n&#39;est pas un conteneur : la carte des appareils Tailscale.</span></span>
+<span id="conteneurs-cb11-3"><span class="co"># Quand : relu par Homepage à l&#39;ouverture de la page.</span></span>
+<span id="conteneurs-cb11-4"><span class="kw">-</span><span class="at"> </span><span class="fu">Appareils</span><span class="kw">:</span></span>
+<span id="conteneurs-cb11-5"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Réseau Tailscale</span><span class="kw">:</span></span>
+<span id="conteneurs-cb11-6"><span class="at">        </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-lan</span></span>
+<span id="conteneurs-cb11-7"><span class="at">        </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://login.tailscale.com/admin/machines</span></span>
+<span id="conteneurs-cb11-8"><span class="at">        </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Chaque appareil, et jusqu&#39;à quand il a accès</span></span>
+<span id="conteneurs-cb11-9"><span class="at">        </span><span class="fu">widget</span><span class="kw">:</span></span>
+<span id="conteneurs-cb11-10"><span class="at">          </span><span class="fu">type</span><span class="kw">:</span><span class="at"> customapi</span></span>
+<span id="conteneurs-cb11-11"><span class="co">          # Écrit chaque minute par scripts/carte-tailscale.py, sans clé API, et servi</span></span>
+<span id="conteneurs-cb11-12"><span class="co">          # par Homepage lui-même (dossier monté dans compose.yaml)</span></span>
+<span id="conteneurs-cb11-13"><span class="at">          </span><span class="fu">url</span><span class="kw">:</span><span class="at"> http://127.0.0.1:3000/tailscale/appareils.json</span></span>
+<span id="conteneurs-cb11-14"><span class="at">          </span><span class="fu">refreshInterval</span><span class="kw">:</span><span class="at"> </span><span class="dv">60000</span><span class="co">      # en millisecondes : une fois par minute</span></span>
+<span id="conteneurs-cb11-15"><span class="at">          </span><span class="fu">display</span><span class="kw">:</span><span class="at"> dynamic-list</span><span class="co">       # une ligne par appareil</span></span>
+<span id="conteneurs-cb11-16"><span class="at">          </span><span class="fu">mappings</span><span class="kw">:</span></span>
+<span id="conteneurs-cb11-17"><span class="at">            </span><span class="fu">items</span><span class="kw">:</span><span class="at"> appareils</span></span>
+<span id="conteneurs-cb11-18"><span class="at">            </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nom</span><span class="co">                 # « telephone · en ligne »</span></span>
+<span id="conteneurs-cb11-19"><span class="at">            </span><span class="fu">label</span><span class="kw">:</span><span class="at"> acces</span><span class="co">              # « expire le 22 juin 2027 »</span></span></code></pre></div>
 <ul>
 <li><code>customapi</code> : un widget de Homepage qui lit un fichier JSON à une adresse. Ici, c'est Homepage lui-même qui sert le fichier écrit par <code>scripts/carte-tailscale.py</code>.</li>
 <li><code>display: dynamic-list</code> : une ligne par élément de la liste <code>appareils</code>, avec <code>nom</code> à gauche et <code>acces</code> à droite.</li>
@@ -3852,40 +3920,40 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 </ul>
 <p><code>widgets.yaml</code> : le nom « Nexus », puis processeur, mémoire, disque, température du processeur et durée d'allumage en haut de page, puis la date et l'heure. La date et l'heure viennent du navigateur, pas du serveur.</p>
 <p><em>stack/dashboard/homepage/widgets.yaml, lignes 1 à 18</em></p>
-<div class="sourceCode" id="conteneurs-cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb10-1"><span class="co"># Haut de la page : le nom « Nexus », la charge et la température du serveur, puis date et heure.</span></span>
-<span id="conteneurs-cb10-2"><span class="kw">-</span><span class="at"> </span><span class="fu">greeting</span><span class="kw">:</span></span>
-<span id="conteneurs-cb10-3"><span class="at">    </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Nexus</span></span>
-<span id="conteneurs-cb10-4"><span class="at">    </span><span class="fu">text_size</span><span class="kw">:</span><span class="at"> 3xl</span><span class="co">      # mis en couleur par custom.css</span></span>
-<span id="conteneurs-cb10-5"><span class="kw">-</span><span class="at"> </span><span class="fu">resources</span><span class="kw">:</span></span>
-<span id="conteneurs-cb10-6"><span class="at">    </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="conteneurs-cb10-7"><span class="at">    </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="conteneurs-cb10-8"><span class="at">    </span><span class="fu">disk</span><span class="kw">:</span><span class="at"> /</span></span>
-<span id="conteneurs-cb10-9"><span class="at">    </span><span class="fu">cputemp</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">       # lu dans /sys, visible depuis le conteneur sans droit en plus</span></span>
-<span id="conteneurs-cb10-10"><span class="at">    </span><span class="fu">units</span><span class="kw">:</span><span class="at"> metric</span><span class="co">       # en °C</span></span>
-<span id="conteneurs-cb10-11"><span class="at">    </span><span class="fu">uptime</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">        # depuis quand le serveur est allumé</span></span>
-<span id="conteneurs-cb10-12"><span class="co"># Calculées par le navigateur : c&#39;est l&#39;heure de l&#39;appareil qui affiche la page.</span></span>
-<span id="conteneurs-cb10-13"><span class="kw">-</span><span class="at"> </span><span class="fu">datetime</span><span class="kw">:</span></span>
-<span id="conteneurs-cb10-14"><span class="at">    </span><span class="fu">text_size</span><span class="kw">:</span><span class="at"> md</span></span>
-<span id="conteneurs-cb10-15"><span class="at">    </span><span class="fu">format</span><span class="kw">:</span></span>
-<span id="conteneurs-cb10-16"><span class="at">      </span><span class="fu">dateStyle</span><span class="kw">:</span><span class="at"> long</span><span class="co">   # 28 décembre 2026</span></span>
-<span id="conteneurs-cb10-17"><span class="at">      </span><span class="fu">timeStyle</span><span class="kw">:</span><span class="at"> short</span><span class="co">  # 14:05</span></span>
-<span id="conteneurs-cb10-18"><span class="at">      </span><span class="fu">hourCycle</span><span class="kw">:</span><span class="at"> h23</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb12-1"><span class="co"># Haut de la page : le nom « Nexus », la charge et la température du serveur, puis date et heure.</span></span>
+<span id="conteneurs-cb12-2"><span class="kw">-</span><span class="at"> </span><span class="fu">greeting</span><span class="kw">:</span></span>
+<span id="conteneurs-cb12-3"><span class="at">    </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Nexus</span></span>
+<span id="conteneurs-cb12-4"><span class="at">    </span><span class="fu">text_size</span><span class="kw">:</span><span class="at"> 3xl</span><span class="co">      # mis en couleur par custom.css</span></span>
+<span id="conteneurs-cb12-5"><span class="kw">-</span><span class="at"> </span><span class="fu">resources</span><span class="kw">:</span></span>
+<span id="conteneurs-cb12-6"><span class="at">    </span><span class="fu">cpu</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="conteneurs-cb12-7"><span class="at">    </span><span class="fu">memory</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="conteneurs-cb12-8"><span class="at">    </span><span class="fu">disk</span><span class="kw">:</span><span class="at"> /</span></span>
+<span id="conteneurs-cb12-9"><span class="at">    </span><span class="fu">cputemp</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">       # lu dans /sys, visible depuis le conteneur sans droit en plus</span></span>
+<span id="conteneurs-cb12-10"><span class="at">    </span><span class="fu">units</span><span class="kw">:</span><span class="at"> metric</span><span class="co">       # en °C</span></span>
+<span id="conteneurs-cb12-11"><span class="at">    </span><span class="fu">uptime</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">        # depuis quand le serveur est allumé</span></span>
+<span id="conteneurs-cb12-12"><span class="co"># Calculées par le navigateur : c&#39;est l&#39;heure de l&#39;appareil qui affiche la page.</span></span>
+<span id="conteneurs-cb12-13"><span class="kw">-</span><span class="at"> </span><span class="fu">datetime</span><span class="kw">:</span></span>
+<span id="conteneurs-cb12-14"><span class="at">    </span><span class="fu">text_size</span><span class="kw">:</span><span class="at"> md</span></span>
+<span id="conteneurs-cb12-15"><span class="at">    </span><span class="fu">format</span><span class="kw">:</span></span>
+<span id="conteneurs-cb12-16"><span class="at">      </span><span class="fu">dateStyle</span><span class="kw">:</span><span class="at"> long</span><span class="co">   # 28 décembre 2026</span></span>
+<span id="conteneurs-cb12-17"><span class="at">      </span><span class="fu">timeStyle</span><span class="kw">:</span><span class="at"> short</span><span class="co">  # 14:05</span></span>
+<span id="conteneurs-cb12-18"><span class="at">      </span><span class="fu">hourCycle</span><span class="kw">:</span><span class="at"> h23</span></span></code></pre></div>
 <p><code>bookmarks.yaml</code> : des liens simples. L'imbrication est groupe, puis nom, puis adresse.</p>
 <p><em>stack/dashboard/homepage/bookmarks.yaml, lignes 1 à 14</em></p>
-<div class="sourceCode" id="conteneurs-cb11"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb11-1"><span class="co"># Raccourcis vers GitHub, affichés sur la page &quot;Code&quot; (voir settings.yaml).</span></span>
-<span id="conteneurs-cb11-2"><span class="kw">-</span><span class="at"> </span><span class="fu">GitHub</span><span class="kw">:</span></span>
-<span id="conteneurs-cb11-3"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Le code</span><span class="kw">:</span></span>
-<span id="conteneurs-cb11-4"><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra</span></span>
-<span id="conteneurs-cb11-5"><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-github</span></span>
-<span id="conteneurs-cb11-6"><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Tous les fichiers du dépôt</span></span>
-<span id="conteneurs-cb11-7"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Changements proposés</span><span class="kw">:</span></span>
-<span id="conteneurs-cb11-8"><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/pulls</span></span>
-<span id="conteneurs-cb11-9"><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-source-pull</span></span>
-<span id="conteneurs-cb11-10"><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les PR à relire</span></span>
-<span id="conteneurs-cb11-11"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Contrôles automatiques</span><span class="kw">:</span></span>
-<span id="conteneurs-cb11-12"><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/actions</span></span>
-<span id="conteneurs-cb11-13"><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-check-decagram-outline</span></span>
-<span id="conteneurs-cb11-14"><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les vérifications de chaque PR</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb13-1"><span class="co"># Raccourcis vers GitHub, affichés sur la page &quot;Code&quot; (voir settings.yaml).</span></span>
+<span id="conteneurs-cb13-2"><span class="kw">-</span><span class="at"> </span><span class="fu">GitHub</span><span class="kw">:</span></span>
+<span id="conteneurs-cb13-3"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Le code</span><span class="kw">:</span></span>
+<span id="conteneurs-cb13-4"><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra</span></span>
+<span id="conteneurs-cb13-5"><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-github</span></span>
+<span id="conteneurs-cb13-6"><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Tous les fichiers du dépôt</span></span>
+<span id="conteneurs-cb13-7"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Changements proposés</span><span class="kw">:</span></span>
+<span id="conteneurs-cb13-8"><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/pulls</span></span>
+<span id="conteneurs-cb13-9"><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-source-pull</span></span>
+<span id="conteneurs-cb13-10"><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les PR à relire</span></span>
+<span id="conteneurs-cb13-11"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">Contrôles automatiques</span><span class="kw">:</span></span>
+<span id="conteneurs-cb13-12"><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> https://github.com/etpodex/infra/actions</span></span>
+<span id="conteneurs-cb13-13"><span class="at">          </span><span class="fu">icon</span><span class="kw">:</span><span class="at"> mdi-check-decagram-outline</span></span>
+<span id="conteneurs-cb13-14"><span class="at">          </span><span class="fu">description</span><span class="kw">:</span><span class="at"> Les vérifications de chaque PR</span></span></code></pre></div>
 <p><code>custom.css</code> : le style « néon », chargé par ton navigateur en plus de celui de Homepage. Chaque règle choisit des éléments de la page (avant l'accolade), puis leur donne une apparence.</p>
 <p><em>stack/dashboard/homepage/custom.css, lignes 1 à 123</em></p>
 <pre><code>/* custom.css : le style « néon » du tableau de bord (Homepage).
@@ -4028,32 +4096,32 @@ li.service[data-name=&quot;Synchroniser&quot;] iframe { height: 3rem; }
 <h2 id="conteneurs-appsmodeleyaml">apps/modele.yaml</h2>
 <p class="fiche"><strong>Rôle global</strong> : le modèle à copier pour créer une appli. <strong>Quand</strong> : jamais lancé. Ansible ne cherche que les fichiers nommés <code>compose.yaml</code>, dans un dossier d'<code>apps/</code>.</p>
 <p><em>apps/modele.yaml, lignes 1 à 26</em></p>
-<div class="sourceCode" id="conteneurs-cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb13-1"><span class="co"># MODÈLE d&#39;appli. Jamais lancé : Ansible ne lance que les fichiers apps/&lt;nom&gt;/compose.yaml.</span></span>
-<span id="conteneurs-cb13-2"><span class="co"># Pour créer une appli : copie ce fichier dans apps/&lt;nom&gt;/compose.yaml, puis remplace</span></span>
-<span id="conteneurs-cb13-3"><span class="co"># « mon-appli », l&#39;image et les textes.</span></span>
-<span id="conteneurs-cb13-4"></span>
-<span id="conteneurs-cb13-5"><span class="fu">services</span><span class="kw">:</span></span>
-<span id="conteneurs-cb13-6"><span class="at">  </span><span class="fu">mon-appli</span><span class="kw">:</span></span>
-<span id="conteneurs-cb13-7"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> traefik/whoami:v1.10.4</span><span class="co">      # version figée : jamais &quot;latest&quot; en production</span></span>
-<span id="conteneurs-cb13-8"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> mon-appli</span><span class="co">          # sinon Docker invente « dossier-service-numéro »</span></span>
-<span id="conteneurs-cb13-9"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="conteneurs-cb13-10"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                    # système de fichiers en lecture seule</span></span>
-<span id="conteneurs-cb13-11"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="conteneurs-cb13-12"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span><span class="co">                    # aucun privilège Linux superflu</span></span>
-<span id="conteneurs-cb13-13"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span><span class="co">                     # plafond de RAM</span></span>
-<span id="conteneurs-cb13-14"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
-<span id="conteneurs-cb13-15"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="conteneurs-cb13-16"><span class="co">      # --- Affichage dans Homepage ---</span></span>
-<span id="conteneurs-cb13-17"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
-<span id="conteneurs-cb13-18"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Mon appli</span></span>
-<span id="conteneurs-cb13-19"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-hand-wave</span></span>
-<span id="conteneurs-cb13-20"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> À quoi elle sert</span></span>
-<span id="conteneurs-cb13-21"><span class="co">      # Pour une adresse privée : publier le port (voir apps/doc/), l&#39;ajouter dans</span></span>
-<span id="conteneurs-cb13-22"><span class="co">      # ansible/acces/adresses-web.yml, puis indiquer cette adresse dans homepage.href.</span></span>
-<span id="conteneurs-cb13-23"></span>
-<span id="conteneurs-cb13-24"><span class="fu">networks</span><span class="kw">:</span></span>
-<span id="conteneurs-cb13-25"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
-<span id="conteneurs-cb13-26"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb15"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb15-1"><span class="co"># MODÈLE d&#39;appli. Jamais lancé : Ansible ne lance que les fichiers apps/&lt;nom&gt;/compose.yaml.</span></span>
+<span id="conteneurs-cb15-2"><span class="co"># Pour créer une appli : copie ce fichier dans apps/&lt;nom&gt;/compose.yaml, puis remplace</span></span>
+<span id="conteneurs-cb15-3"><span class="co"># « mon-appli », l&#39;image et les textes.</span></span>
+<span id="conteneurs-cb15-4"></span>
+<span id="conteneurs-cb15-5"><span class="fu">services</span><span class="kw">:</span></span>
+<span id="conteneurs-cb15-6"><span class="at">  </span><span class="fu">mon-appli</span><span class="kw">:</span></span>
+<span id="conteneurs-cb15-7"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> traefik/whoami:v1.10.4</span><span class="co">      # version figée : jamais &quot;latest&quot; en production</span></span>
+<span id="conteneurs-cb15-8"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> mon-appli</span><span class="co">          # sinon Docker invente « dossier-service-numéro »</span></span>
+<span id="conteneurs-cb15-9"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="conteneurs-cb15-10"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                    # système de fichiers en lecture seule</span></span>
+<span id="conteneurs-cb15-11"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="conteneurs-cb15-12"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span><span class="co">                    # aucun privilège Linux superflu</span></span>
+<span id="conteneurs-cb15-13"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 64m</span><span class="co">                     # plafond de RAM</span></span>
+<span id="conteneurs-cb15-14"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="conteneurs-cb15-15"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="conteneurs-cb15-16"><span class="co">      # --- Affichage dans Homepage ---</span></span>
+<span id="conteneurs-cb15-17"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
+<span id="conteneurs-cb15-18"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Mon appli</span></span>
+<span id="conteneurs-cb15-19"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-hand-wave</span></span>
+<span id="conteneurs-cb15-20"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> À quoi elle sert</span></span>
+<span id="conteneurs-cb15-21"><span class="co">      # Pour une adresse privée : publier le port (voir apps/doc/), l&#39;ajouter dans</span></span>
+<span id="conteneurs-cb15-22"><span class="co">      # ansible/acces/adresses-web.yml, puis indiquer cette adresse dans homepage.href.</span></span>
+<span id="conteneurs-cb15-23"></span>
+<span id="conteneurs-cb15-24"><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="conteneurs-cb15-25"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="conteneurs-cb15-26"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><code>read_only: true</code> : un attaquant ne peut pas écrire de fichier dans le conteneur.</li>
 <li>La carte n'a pas de lien, car le modèle n'a pas d'adresse. Les deux dernières lignes de commentaire disent comment lui en donner une.</li>
@@ -4061,36 +4129,36 @@ li.service[data-name=&quot;Synchroniser&quot;] iframe { height: 3rem; }
 <h2 id="conteneurs-appsdoccomposeyaml">apps/doc/compose.yaml</h2>
 <p class="fiche"><strong>Rôle global</strong> : la doc que tu es en train de lire. <strong>Quand</strong> : lancée par Ansible, comme toutes les applis.</p>
 <p><em>apps/doc/compose.yaml, lignes 1 à 30</em></p>
-<div class="sourceCode" id="conteneurs-cb14"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb14-1"><span class="co"># Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).</span></span>
-<span id="conteneurs-cb14-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8444, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
-<span id="conteneurs-cb14-3"></span>
-<span id="conteneurs-cb14-4"><span class="fu">services</span><span class="kw">:</span></span>
-<span id="conteneurs-cb14-5"><span class="at">  </span><span class="fu">doc-du-code</span><span class="kw">:</span></span>
-<span id="conteneurs-cb14-6"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
-<span id="conteneurs-cb14-7"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> doc-du-code</span></span>
-<span id="conteneurs-cb14-8"><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
-<span id="conteneurs-cb14-9"><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
-<span id="conteneurs-cb14-10"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="conteneurs-cb14-11"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="conteneurs-cb14-12"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="conteneurs-cb14-13"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
-<span id="conteneurs-cb14-14"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
-<span id="conteneurs-cb14-15"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="conteneurs-cb14-16"><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # la page, en lecture seule</span></span>
-<span id="conteneurs-cb14-17"><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
-<span id="conteneurs-cb14-18"><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
-<span id="conteneurs-cb14-19"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8081:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
-<span id="conteneurs-cb14-20"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
-<span id="conteneurs-cb14-21"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="conteneurs-cb14-22"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
-<span id="conteneurs-cb14-23"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Doc du code</span></span>
-<span id="conteneurs-cb14-24"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-book-open-variant</span></span>
-<span id="conteneurs-cb14-25"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8444</span></span>
-<span id="conteneurs-cb14-26"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Le code expliqué bloc par bloc</span></span>
-<span id="conteneurs-cb14-27"></span>
-<span id="conteneurs-cb14-28"><span class="fu">networks</span><span class="kw">:</span></span>
-<span id="conteneurs-cb14-29"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
-<span id="conteneurs-cb14-30"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb16"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb16-1"><span class="co"># Doc du code : une seule page web, générée depuis docs/manuel/ (voir construire.py).</span></span>
+<span id="conteneurs-cb16-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8444, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
+<span id="conteneurs-cb16-3"></span>
+<span id="conteneurs-cb16-4"><span class="fu">services</span><span class="kw">:</span></span>
+<span id="conteneurs-cb16-5"><span class="at">  </span><span class="fu">doc-du-code</span><span class="kw">:</span></span>
+<span id="conteneurs-cb16-6"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
+<span id="conteneurs-cb16-7"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> doc-du-code</span></span>
+<span id="conteneurs-cb16-8"><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
+<span id="conteneurs-cb16-9"><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
+<span id="conteneurs-cb16-10"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="conteneurs-cb16-11"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="conteneurs-cb16-12"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="conteneurs-cb16-13"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
+<span id="conteneurs-cb16-14"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
+<span id="conteneurs-cb16-15"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="conteneurs-cb16-16"><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # la page, en lecture seule</span></span>
+<span id="conteneurs-cb16-17"><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
+<span id="conteneurs-cb16-18"><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
+<span id="conteneurs-cb16-19"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8081:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
+<span id="conteneurs-cb16-20"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="conteneurs-cb16-21"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="conteneurs-cb16-22"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Administration</span></span>
+<span id="conteneurs-cb16-23"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Doc du code</span></span>
+<span id="conteneurs-cb16-24"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-book-open-variant</span></span>
+<span id="conteneurs-cb16-25"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8444</span></span>
+<span id="conteneurs-cb16-26"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Le code expliqué bloc par bloc</span></span>
+<span id="conteneurs-cb16-27"></span>
+<span id="conteneurs-cb16-28"><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="conteneurs-cb16-29"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="conteneurs-cb16-30"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li><code>nginx</code> est un serveur web : il envoie au navigateur les fichiers de <code>site/</code>. L'étiquette <code>alpine-slim</code> désigne sa version la plus légère.</li>
 <li><code>tmpfs: [/tmp]</code> : un dossier gardé en mémoire vive. Le reste du conteneur est en lecture seule.</li>
@@ -4130,65 +4198,65 @@ http {
 <h2 id="conteneurs-appstaches">apps/taches/</h2>
 <p class="fiche"><strong>Rôle global</strong> : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. <strong>Quand</strong> : le conteneur est lancé par Ansible ; les fichiers de <code>site/</code> sont exécutés par le navigateur du téléphone à chaque ouverture.</p>
 <p><em>apps/taches/compose.yaml, lignes 1 à 33</em></p>
-<div class="sourceCode" id="conteneurs-cb16"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb16-1"><span class="co"># Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.</span></span>
-<span id="conteneurs-cb16-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
-<span id="conteneurs-cb16-3"><span class="co">#</span></span>
-<span id="conteneurs-cb16-4"><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Claude et à Hermes, avec</span></span>
-<span id="conteneurs-cb16-5"><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
-<span id="conteneurs-cb16-6"></span>
-<span id="conteneurs-cb16-7"><span class="fu">services</span><span class="kw">:</span></span>
-<span id="conteneurs-cb16-8"><span class="at">  </span><span class="fu">taches</span><span class="kw">:</span></span>
-<span id="conteneurs-cb16-9"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
-<span id="conteneurs-cb16-10"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> taches</span></span>
-<span id="conteneurs-cb16-11"><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
-<span id="conteneurs-cb16-12"><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
-<span id="conteneurs-cb16-13"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
-<span id="conteneurs-cb16-14"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="conteneurs-cb16-15"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
-<span id="conteneurs-cb16-16"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
-<span id="conteneurs-cb16-17"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
-<span id="conteneurs-cb16-18"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="conteneurs-cb16-19"><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # les pages, en lecture seule</span></span>
-<span id="conteneurs-cb16-20"><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
-<span id="conteneurs-cb16-21"><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
-<span id="conteneurs-cb16-22"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8082:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
-<span id="conteneurs-cb16-23"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
-<span id="conteneurs-cb16-24"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
-<span id="conteneurs-cb16-25"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
-<span id="conteneurs-cb16-26"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Tâches</span></span>
-<span id="conteneurs-cb16-27"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-checkbox-marked-circle-outline</span></span>
-<span id="conteneurs-cb16-28"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/</span></span>
-<span id="conteneurs-cb16-29"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Ta todo list, réalisée par Claude ou Hermes</span></span>
-<span id="conteneurs-cb16-30"></span>
-<span id="conteneurs-cb16-31"><span class="fu">networks</span><span class="kw">:</span></span>
-<span id="conteneurs-cb16-32"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
-<span id="conteneurs-cb16-33"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb18"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb18-1"><span class="co"># Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.</span></span>
+<span id="conteneurs-cb18-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
+<span id="conteneurs-cb18-3"><span class="co">#</span></span>
+<span id="conteneurs-cb18-4"><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Claude et à Hermes, avec</span></span>
+<span id="conteneurs-cb18-5"><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
+<span id="conteneurs-cb18-6"></span>
+<span id="conteneurs-cb18-7"><span class="fu">services</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-8"><span class="at">  </span><span class="fu">taches</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-9"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
+<span id="conteneurs-cb18-10"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> taches</span></span>
+<span id="conteneurs-cb18-11"><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
+<span id="conteneurs-cb18-12"><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
+<span id="conteneurs-cb18-13"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="conteneurs-cb18-14"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="conteneurs-cb18-15"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="conteneurs-cb18-16"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
+<span id="conteneurs-cb18-17"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
+<span id="conteneurs-cb18-18"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-19"><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # les pages, en lecture seule</span></span>
+<span id="conteneurs-cb18-20"><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
+<span id="conteneurs-cb18-21"><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
+<span id="conteneurs-cb18-22"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8082:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
+<span id="conteneurs-cb18-23"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="conteneurs-cb18-24"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-25"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
+<span id="conteneurs-cb18-26"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Tâches</span></span>
+<span id="conteneurs-cb18-27"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-checkbox-marked-circle-outline</span></span>
+<span id="conteneurs-cb18-28"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/</span></span>
+<span id="conteneurs-cb18-29"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Ta todo list, réalisée par Claude ou Hermes</span></span>
+<span id="conteneurs-cb18-30"></span>
+<span id="conteneurs-cb18-31"><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-32"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-33"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
 <li>Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle à aucune IA : c'est ton navigateur qui le fait.</li>
 </ul>
 <p>Le cœur de <code>site/app.js</code> est la <strong>définition de la fonction</strong> <code>appeler</code>, utilisée par toutes les autres pour parler à l'une des deux IA :</p>
 <p><em>apps/taches/site/app.js, lignes 39 à 59</em></p>
-<div class="sourceCode" id="conteneurs-cb17"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb17-1"><span class="co">// Appelle une IA. Pour Hermes, le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
-<span id="conteneurs-cb17-2"><span class="co">// Pour Claude, Tailscale ajoute ton nom.</span></span>
-<span id="conteneurs-cb17-3"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(ia<span class="op">,</span> chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
-<span id="conteneurs-cb17-4">  <span class="kw">const</span> { nom<span class="op">,</span> api } <span class="op">=</span> IAS[ia]<span class="op">;</span></span>
-<span id="conteneurs-cb17-5">  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(api <span class="op">+</span> chemin<span class="op">,</span> {</span>
-<span id="conteneurs-cb17-6">    <span class="dt">method</span><span class="op">:</span> methode<span class="op">,</span></span>
-<span id="conteneurs-cb17-7">    <span class="dt">headers</span><span class="op">:</span> corps <span class="op">?</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> } <span class="op">:</span> {}<span class="op">,</span></span>
-<span id="conteneurs-cb17-8">    <span class="dt">body</span><span class="op">:</span> corps <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(corps) <span class="op">:</span> <span class="kw">undefined</span><span class="op">,</span></span>
-<span id="conteneurs-cb17-9">  })<span class="op">;</span></span>
-<span id="conteneurs-cb17-10">  <span class="cf">if</span> (ia <span class="op">===</span> <span class="st">&#39;hermes&#39;</span> <span class="op">&amp;&amp;</span> reponse<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">401</span>) {   <span class="co">// pas connecté : page de connexion d&#39;Hermes, puis retour ici</span></span>
-<span id="conteneurs-cb17-11">    location<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">&#39;/login?next=&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(<span class="st">&#39;/taches/&#39;</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb17-12">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;Connexion à Hermes nécessaire.&#39;</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb17-13">  }</span>
-<span id="conteneurs-cb17-14">  <span class="kw">const</span> donnees <span class="op">=</span> <span class="cf">await</span> reponse<span class="op">.</span><span class="fu">json</span>()<span class="op">.</span><span class="fu">catch</span>(() <span class="kw">=&gt;</span> ({}))<span class="op">;</span></span>
-<span id="conteneurs-cb17-15">  <span class="cf">if</span> (reponse<span class="op">.</span><span class="at">status</span> <span class="op">&gt;=</span> <span class="dv">500</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> ne répond pas. Il redémarre peut-être : réessaie dans une minute.`</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb17-16">  <span class="cf">if</span> (<span class="op">!</span>reponse<span class="op">.</span><span class="at">ok</span>) {</span>
-<span id="conteneurs-cb17-17">    <span class="kw">const</span> detail <span class="op">=</span> <span class="kw">typeof</span> donnees<span class="op">.</span><span class="at">detail</span> <span class="op">===</span> <span class="st">&#39;string&#39;</span> <span class="op">?</span> <span class="vs">` (</span><span class="sc">${</span>donnees<span class="op">.</span><span class="at">detail</span><span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
-<span id="conteneurs-cb17-18">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> a refusé la demande</span><span class="sc">${</span>detail<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb17-19">  }</span>
-<span id="conteneurs-cb17-20">  <span class="cf">return</span> donnees<span class="op">;</span></span>
-<span id="conteneurs-cb17-21">}</span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb19"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb19-1"><span class="co">// Appelle une IA. Pour Hermes, le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
+<span id="conteneurs-cb19-2"><span class="co">// Pour Claude, Tailscale ajoute ton nom.</span></span>
+<span id="conteneurs-cb19-3"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(ia<span class="op">,</span> chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
+<span id="conteneurs-cb19-4">  <span class="kw">const</span> { nom<span class="op">,</span> api } <span class="op">=</span> IAS[ia]<span class="op">;</span></span>
+<span id="conteneurs-cb19-5">  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(api <span class="op">+</span> chemin<span class="op">,</span> {</span>
+<span id="conteneurs-cb19-6">    <span class="dt">method</span><span class="op">:</span> methode<span class="op">,</span></span>
+<span id="conteneurs-cb19-7">    <span class="dt">headers</span><span class="op">:</span> corps <span class="op">?</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> } <span class="op">:</span> {}<span class="op">,</span></span>
+<span id="conteneurs-cb19-8">    <span class="dt">body</span><span class="op">:</span> corps <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(corps) <span class="op">:</span> <span class="kw">undefined</span><span class="op">,</span></span>
+<span id="conteneurs-cb19-9">  })<span class="op">;</span></span>
+<span id="conteneurs-cb19-10">  <span class="cf">if</span> (ia <span class="op">===</span> <span class="st">&#39;hermes&#39;</span> <span class="op">&amp;&amp;</span> reponse<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">401</span>) {   <span class="co">// pas connecté : page de connexion d&#39;Hermes, puis retour ici</span></span>
+<span id="conteneurs-cb19-11">    location<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">&#39;/login?next=&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(<span class="st">&#39;/taches/&#39;</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb19-12">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;Connexion à Hermes nécessaire.&#39;</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb19-13">  }</span>
+<span id="conteneurs-cb19-14">  <span class="kw">const</span> donnees <span class="op">=</span> <span class="cf">await</span> reponse<span class="op">.</span><span class="fu">json</span>()<span class="op">.</span><span class="fu">catch</span>(() <span class="kw">=&gt;</span> ({}))<span class="op">;</span></span>
+<span id="conteneurs-cb19-15">  <span class="cf">if</span> (reponse<span class="op">.</span><span class="at">status</span> <span class="op">&gt;=</span> <span class="dv">500</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> ne répond pas. Il redémarre peut-être : réessaie dans une minute.`</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb19-16">  <span class="cf">if</span> (<span class="op">!</span>reponse<span class="op">.</span><span class="at">ok</span>) {</span>
+<span id="conteneurs-cb19-17">    <span class="kw">const</span> detail <span class="op">=</span> <span class="kw">typeof</span> donnees<span class="op">.</span><span class="at">detail</span> <span class="op">===</span> <span class="st">&#39;string&#39;</span> <span class="op">?</span> <span class="vs">` (</span><span class="sc">${</span>donnees<span class="op">.</span><span class="at">detail</span><span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="conteneurs-cb19-18">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> a refusé la demande</span><span class="sc">${</span>detail<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb19-19">  }</span>
+<span id="conteneurs-cb19-20">  <span class="cf">return</span> donnees<span class="op">;</span></span>
+<span id="conteneurs-cb19-21">}</span></code></pre></div>
 <ul>
 <li><code>ia</code> vaut <code>claude</code> ou <code>hermes</code>. <code>IAS[ia]</code> donne l'adresse à appeler.</li>
 <li><code>fetch</code> envoie la demande. Pour Hermes, le navigateur joint le <strong>cookie de session</strong> d'Hermes, parce que la page a la même adresse : c'est la règle de la <strong>même origine</strong>.</li>
@@ -4196,27 +4264,27 @@ http {
 </ul>
 <p>Cocher une case appelle <code>confier</code> :</p>
 <p><em>apps/taches/site/app.js, lignes 96 à 116</em></p>
-<div class="sourceCode" id="conteneurs-cb18"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb18-1"><span class="kw">const</span> adresse <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(tache<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb18-2"><span class="kw">const</span> changer <span class="op">=</span> (tache<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(tache<span class="op">.</span><span class="at">ia</span><span class="op">,</span> <span class="fu">adresse</span>(tache)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
-<span id="conteneurs-cb18-3"><span class="co">// « assignee » : sans agent désigné, une tâche d&#39;Hermes attendrait pour toujours. Claude l&#39;ignore.</span></span>
-<span id="conteneurs-cb18-4"><span class="kw">const</span> lancer <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;ready&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span> })<span class="op">;</span></span>
-<span id="conteneurs-cb18-5"><span class="co">// Sans onglet, « tenant » n&#39;est pas envoyé : la ligne va dans « Principale ».</span></span>
-<span id="conteneurs-cb18-6"><span class="kw">const</span> creer <span class="op">=</span> (ia<span class="op">,</span> title<span class="op">,</span> body<span class="op">,</span> tenant) <span class="kw">=&gt;</span></span>
-<span id="conteneurs-cb18-7">  <span class="fu">appeler</span>(ia<span class="op">,</span> <span class="st">&#39;/tasks&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { title<span class="op">,</span> <span class="dt">body</span><span class="op">:</span> body <span class="op">||</span> <span class="st">&#39;&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span><span class="op">,</span> <span class="dt">triage</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>(tenant <span class="op">?</span> { tenant } <span class="op">:</span> {}) })<span class="op">;</span></span>
-<span id="conteneurs-cb18-8"></span>
-<span id="conteneurs-cb18-9"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
-<span id="conteneurs-cb18-10">  coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="conteneurs-cb18-11">  <span class="cf">try</span> {</span>
-<span id="conteneurs-cb18-12">    <span class="cf">await</span> <span class="fu">lancer</span>(tache)<span class="op">;</span></span>
-<span id="conteneurs-cb18-13">    <span class="fu">annoncer</span>(<span class="vs">`« </span><span class="sc">${</span>tache<span class="op">.</span><span class="at">title</span><span class="sc">}</span><span class="vs"> » est confiée à </span><span class="sc">${</span>IAS[tache<span class="op">.</span><span class="at">ia</span>]<span class="op">.</span><span class="at">nom</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;triage&#39;</span> }))<span class="op">;</span></span>
-<span id="conteneurs-cb18-14">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span></span>
-<span id="conteneurs-cb18-15">  } <span class="cf">catch</span> (e) {</span>
-<span id="conteneurs-cb18-16">    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="conteneurs-cb18-17">    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="conteneurs-cb18-18">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
-<span id="conteneurs-cb18-19">    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
-<span id="conteneurs-cb18-20">  }</span>
-<span id="conteneurs-cb18-21">}</span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb20"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb20-1"><span class="kw">const</span> adresse <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(tache<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb20-2"><span class="kw">const</span> changer <span class="op">=</span> (tache<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(tache<span class="op">.</span><span class="at">ia</span><span class="op">,</span> <span class="fu">adresse</span>(tache)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
+<span id="conteneurs-cb20-3"><span class="co">// « assignee » : sans agent désigné, une tâche d&#39;Hermes attendrait pour toujours. Claude l&#39;ignore.</span></span>
+<span id="conteneurs-cb20-4"><span class="kw">const</span> lancer <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;ready&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span> })<span class="op">;</span></span>
+<span id="conteneurs-cb20-5"><span class="co">// Sans onglet, « tenant » n&#39;est pas envoyé : la ligne va dans « Principale ».</span></span>
+<span id="conteneurs-cb20-6"><span class="kw">const</span> creer <span class="op">=</span> (ia<span class="op">,</span> title<span class="op">,</span> body<span class="op">,</span> tenant) <span class="kw">=&gt;</span></span>
+<span id="conteneurs-cb20-7">  <span class="fu">appeler</span>(ia<span class="op">,</span> <span class="st">&#39;/tasks&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { title<span class="op">,</span> <span class="dt">body</span><span class="op">:</span> body <span class="op">||</span> <span class="st">&#39;&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span><span class="op">,</span> <span class="dt">triage</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>(tenant <span class="op">?</span> { tenant } <span class="op">:</span> {}) })<span class="op">;</span></span>
+<span id="conteneurs-cb20-8"></span>
+<span id="conteneurs-cb20-9"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
+<span id="conteneurs-cb20-10">  coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="conteneurs-cb20-11">  <span class="cf">try</span> {</span>
+<span id="conteneurs-cb20-12">    <span class="cf">await</span> <span class="fu">lancer</span>(tache)<span class="op">;</span></span>
+<span id="conteneurs-cb20-13">    <span class="fu">annoncer</span>(<span class="vs">`« </span><span class="sc">${</span>tache<span class="op">.</span><span class="at">title</span><span class="sc">}</span><span class="vs"> » est confiée à </span><span class="sc">${</span>IAS[tache<span class="op">.</span><span class="at">ia</span>]<span class="op">.</span><span class="at">nom</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;triage&#39;</span> }))<span class="op">;</span></span>
+<span id="conteneurs-cb20-14">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span></span>
+<span id="conteneurs-cb20-15">  } <span class="cf">catch</span> (e) {</span>
+<span id="conteneurs-cb20-16">    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="conteneurs-cb20-17">    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="conteneurs-cb20-18">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
+<span id="conteneurs-cb20-19">    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
+<span id="conteneurs-cb20-20">  }</span>
+<span id="conteneurs-cb20-21">}</span></code></pre></div>
 <ul>
 <li><code>changer</code> envoie un <code>PATCH</code>, c'est-à-dire « modifie seulement ces champs ». La ligne passe de l'état <code>triage</code> à <code>ready</code>. Claude démarre 10 secondes après, Hermes dans la minute.</li>
 <li>Chaque ligne n'existe qu'à un endroit : le tableau d'Hermes (<code>/srv/data/hermes</code>) ou la file de Claude (<code>/home/claude/taches.json</code>). Changer d'IA crée la ligne d'un côté et la retire de l'autre.</li>
@@ -6303,7 +6371,7 @@ rules:
 <tr class="odd">
 <td data-titre="Qui"><strong>Tableau de bord, journaux</strong></td>
 <td data-titre="Être root" class="non">✕ Non</td>
-<td data-titre="Commander Docker" class="limite">◐ Lecture par le filtre, réglages des conteneurs compris</td>
+<td data-titre="Commander Docker" class="limite">◐ Liste, journaux et consommation, par le filtre</td>
 <td data-titre="Aller sur Internet" class="oui">✓ Oui</td>
 <td data-titre="Modifier le dépôt GitHub" class="non">✕ Non</td>
 </tr>
@@ -6346,31 +6414,36 @@ rules:
 <td data-titre="Pourquoi">Autre conteneur, réseau fermé</td>
 </tr>
 <tr class="odd">
+<td data-titre="Limite">Le tableau de bord et les journaux ne lisent ni les variables, ni les fichiers des conteneurs, donc pas leurs mots de passe</td>
+<td data-titre="Nature" class="oui">✓ Mur</td>
+<td data-titre="Pourquoi">Le <a href="#conteneurs-stackdashboardfiltre-docker">filtre</a> refuse ces demandes</td>
+</tr>
+<tr class="even">
 <td data-titre="Limite">Le bouton ne sait que « sonner »</td>
 <td data-titre="Nature" class="oui">✓ Mur</td>
 <td data-titre="Pourquoi">Un seul dossier où écrire, sans secret</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Limite">Hermes ne fusionne pas ce qui touche au système</td>
 <td data-titre="Nature" class="oui">✓ Mur, si <code>main</code> est protégée</td>
 <td data-titre="Pourquoi">GitHub bloque la fusion quand <code>accord-ethan</code> est rouge. À activer une fois (<code>README.md</code>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td data-titre="Limite">Hermes attend ton oui pour une appli</td>
 <td data-titre="Nature" class="limite">◐ Consigne</td>
 <td data-titre="Pourquoi">Rien ne vérifie que tu as dit oui</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Limite">Claude ne fusionne pas ses PR</td>
 <td data-titre="Nature" class="limite">◐ Consigne contrôlée</td>
 <td data-titre="Pourquoi">Une IA juge chaque action, GitHub ne l'interdit pas</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td data-titre="Limite">Claude ne touche ni aux sauvegardes ni au pare-feu</td>
 <td data-titre="Nature" class="limite">◐ Consigne contrôlée</td>
 <td data-titre="Pourquoi">Une IA juge chaque action, mais il a <code>sudo</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Limite">Les droits d'un agent dans Paperclip</td>
 <td data-titre="Nature" class="limite">◐ Contrôlés par Paperclip</td>
 <td data-titre="Pourquoi">Ils valent pour ses demandes à Paperclip. Le mur, c'est l'atelier</td>
@@ -6474,7 +6547,7 @@ rules:
 </tr>
 </tbody>
 </table>
-<p>Root voit tout, donc toi et Claude aussi avec <code>sudo</code>. Le tableau de bord et les journaux n'ouvrent aucun de ces dossiers directement, mais ils lisent les réglages des conteneurs par <code>filtre-docker</code>.</p>
+<p>Root voit tout, donc toi et Claude aussi avec <code>sudo</code>.</p>
 </section>
 <section id="cles" data-titre="Les clés" data-onglet="Droits et clés"><h1 id="cles-les-clés">Les clés</h1>
 <p>Une <strong>clé</strong> (ou jeton, ou mot de passe) prouve qui tu es. Celui qui la possède a tes droits : aucune n'est dans GitHub, car le dépôt est public. Ici, tu trouves où elles sont et comment les changer, jamais leur valeur.</p>

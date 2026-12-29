@@ -2,20 +2,15 @@
 # Lancé par Ansible (ansible/conteneurs/lancer.yml).
 
 services:
-  # Filtre devant le socket Docker : n'autorise QUE la lecture (GET).
+  # Filtre devant le socket Docker. Il laisse lire la liste, les journaux et la consommation des
+  # conteneurs, rien d'autre : ni commande, ni mot de passe. La liste est dans filtre-docker/.
   # Les autres services n'ont jamais le vrai socket, qui équivaut à un accès root.
   filtre-docker:
-    # L'éditeur ne publie plus de numéro de version : « 3.4 » est reconstruite chaque semaine.
-    # L'empreinte (sha256) fige une image précise, vérifiée le 28/12/2026. Mise à jour : la changer.
-    image: ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:4b1720d61e834edd1045a6ea10ed1695d86a61b9e84ea4a4fd07069298cc8fd2
+    build: ./filtre-docker
+    image: local/filtre-docker:latest
     container_name: filtre-docker
     restart: unless-stopped
     privileged: true            # exigé par l'image pour lire le socket (cf. sa doc)
-    environment:
-      CONTAINERS: 1             # lire la liste et les logs des conteneurs
-      NETWORKS: 1               # lire les réseaux
-      INFO: 1
-      POST: 0                   # aucune écriture : impossible de lancer ou arrêter un conteneur
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks: [socket]          # réseau interne, sans accès Internet

@@ -16,7 +16,7 @@ Un **droit**, c'est une porte qu'un programme peut ouvrir. La règle du serveur 
 | **Base de Paperclip** | ✕ Non | ✕ Non | ✕ Non | ✕ Non |
 | **Bouton Synchroniser** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
 | **Filtre Docker** | ◐ Privilégié dans sa boîte | ◐ Lecture seule | ✕ Non | ✕ Non |
-| **Tableau de bord, journaux** | ✕ Non | ◐ Lecture par le filtre, réglages des conteneurs compris | ✓ Oui | ✕ Non |
+| **Tableau de bord, journaux** | ✕ Non | ◐ Liste, journaux et consommation, par le filtre | ✓ Oui | ✕ Non |
 | **Tâches, Doc** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
 | **Contrôles GitHub** | ✕ Non | ✕ Non | ✓ Oui, chez GitHub | ✕ Lecture seule |
 
@@ -30,6 +30,7 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | --- | --- | --- |
 | Hermes ne commande pas Docker | ✓ Mur | Docker n'est pas dans sa boîte |
 | L'atelier ne voit ni les secrets de Paperclip, ni sa base, ni Internet | ✓ Mur | Autre conteneur, réseau fermé |
+| Le tableau de bord et les journaux ne lisent ni les variables, ni les fichiers des conteneurs, donc pas leurs mots de passe | ✓ Mur | Le [filtre](#code:stack/dashboard/filtre-docker/demandes-permises.cfg) refuse ces demandes |
 | Le bouton ne sait que « sonner » | ✓ Mur | Un seul dossier où écrire, sans secret |
 | Hermes ne fusionne pas ce qui touche au système | ✓ Mur, si `main` est protégée | GitHub bloque la fusion quand `accord-ethan` est rouge. À activer une fois (`README.md`) |
 | Hermes attend ton oui pour une appli | ◐ Consigne | Rien ne vérifie que tu as dit oui |
@@ -88,4 +89,4 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | `/home/claude` | Ses tâches, son travail, sa connexion | Claude |
 | Ton dossier `infra` | Le dépôt, d'où part l'installation | Toi |
 
-Root voit tout, donc toi et Claude aussi avec `sudo`. Le tableau de bord et les journaux n'ouvrent aucun de ces dossiers directement, mais ils lisent les réglages des conteneurs par `filtre-docker`.
+Root voit tout, donc toi et Claude aussi avec `sudo`.

@@ -72,7 +72,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | **Claude** | Réalise les tâches cochées pour lui, en administrateur | Dans l'appli Tâches |
 | **Paperclip** | Le bureau des agents : tâches, consignes et droits de chacun | `https://vps.<ton-réseau>.ts.net:8445` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |
-| **filtre-docker** | Accès en lecture seule à Docker pour les tableaux de bord | (interne) |
+| **filtre-docker** | Accès limité à Docker pour les tableaux de bord : ni commandes, ni mots de passe | (interne) |
 
 ## Les fichiers, et quand ils servent
 

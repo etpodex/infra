@@ -8,19 +8,17 @@
 
 Chaque service porte le même nom que son conteneur (`container_name`). Sans cette ligne, Compose invente « dossier-service-numéro », par exemple `doc-doc-1`.
 
-### Lignes 1 à 22 : filtre-docker
+### Lignes 1 à 17 : filtre-docker
 
-@@ stack/dashboard/compose.yaml 1 22
+@@ stack/dashboard/compose.yaml 1 17
 
 - `/var/run/docker.sock` est la porte de commande de Docker. Qui la contrôle contrôle le serveur.
-- Le proxy ouvre des familles de requêtes avec `1` et les ferme avec `0`. `POST: 0` interdit toute modification.
-- Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est `POST: 0` qui protège.
+- Le `:ro` du volume ne suffit pas : il protège le **fichier** socket, pas les ordres qui passent dedans. C'est la liste du filtre qui protège.
 - `privileged: true` est un gros droit, accepté ici car l'image le demande. En échange, son réseau est coupé d'Internet.
-- `3.4@sha256:…` : l'éditeur ne publie plus de numéro de version, et l'étiquette `3.4` change chaque semaine. L'**empreinte** (`sha256:…`, un code calculé sur le contenu de l'image) désigne une seule image : c'est elle que Docker télécharge. **Mettre à jour** : prends l'empreinte du moment avec `docker buildx imagetools inspect ghcr.io/tecnativa/docker-socket-proxy:3.4` (ligne `Digest`), puis remplace-la.
 
-### Lignes 24 à 41 : tableau-de-bord (Homepage)
+### Lignes 19 à 36 : tableau-de-bord (Homepage)
 
-@@ stack/dashboard/compose.yaml 24 41
+@@ stack/dashboard/compose.yaml 19 36
 
 - `depends_on` règle l'ordre de démarrage, sans attendre que l'autre soit vraiment prêt.
 - `HOMEPAGE_ALLOWED_HOSTS` : la page refuse un nom d'hôte inconnu. Une adresse absente de cette liste donne une erreur.
@@ -28,21 +26,41 @@ Chaque service porte le même nom que son conteneur (`container_name`). Sans cet
 - Deux réseaux : `socket` pour lire Docker, `admin` pour être joint.
 - `/var/lib/carte-tailscale` est monté en lecture seule (`:ro`) dans `/app/public/tailscale`. Homepage sert ce qui s'y trouve à l'adresse `/tailscale/…`, et va lui-même y lire la liste des appareils (voir `services.yaml`).
 
-### Lignes 43 à 62 : journaux (Dozzle)
+### Lignes 38 à 57 : journaux (Dozzle)
 
-@@ stack/dashboard/compose.yaml 43 62
+@@ stack/dashboard/compose.yaml 38 57
 
 - `tcp://filtre-docker:2375` : Docker fournit un DNS interne, le nom du conteneur sert d'adresse.
 - `DOZZLE_DISABLE_SETUP_WIZARD` : depuis la version 11, Dozzle ouvre un assistant de réglage au premier lancement. Ici, rien n'est gardé dans `/data` : il reviendrait à chaque recréation du conteneur. Le filtre refuse de toute façon les actions (arrêter, redémarrer).
 - Les `labels` ne changent rien au conteneur. Ce sont des étiquettes que Homepage vient lire.
 
-### Lignes 64 à 98 : bouton-synchroniser et les réseaux
+### Lignes 59 à 93 : bouton-synchroniser et les réseaux
 
-@@ stack/dashboard/compose.yaml 64 98
+@@ stack/dashboard/compose.yaml 59 93
 
 - `build: ./bouton` : l'image est construite sur le serveur, à partir du dossier `bouton/`.
 - Deux volumes, deux sens : `/sonnette` est écrit par le bouton, `/suivi` est seulement lu (`:ro`). S'ils ne faisaient qu'un, un bouton piraté pourrait piéger les fichiers que root écrit.
 - `homepage.widget.type: iframe` affiche la page du bouton **dans** la carte du tableau de bord. Sans `homepage.href`, la carte n'ouvre rien d'autre. `homepage/custom.css` en fait une ligne, en haut à droite.
+
+## stack/dashboard/filtre-docker/
+
+**Rôle global** : un gardien entre Docker et les deux pages qui le lisent. **Quand** : en permanence. L'image est refaite si l'un des deux fichiers change.
+
+### demandes-permises.cfg
+
+@@ stack/dashboard/filtre-docker/demandes-permises.cfg 1 39
+
+- Le filtre lit les règles **de haut en bas** et s'arrête à la première qui correspond. `http-request deny`, à la fin, refuse tout ce qui n'a pas été permis avant.
+- `^` et `$` marquent le début et la fin de l'adresse : `/containers/json` est permis, `/containers/paperclip/json` ne l'est pas. La première est la liste, la seconde la fiche complète, mots de passe compris.
+- **À savoir** : sans ces fiches, Dozzle n'affiche plus depuis quand un conteneur tourne, ni son état de santé, ni sa fiche détaillée, et il note des « 403 » dans ses propres journaux. C'est normal. La liste, les journaux et la consommation marchent.
+- **À savoir** : si `filtre-docker` redémarre, recharge la page des journaux si elle était ouverte.
+- **À savoir** : le contenu des journaux, les labels et la commande de lancement d'un conteneur restent lisibles. N'y mets donc jamais un mot de passe : sa place est dans un fichier `.env`.
+
+### Dockerfile
+
+@@ stack/dashboard/filtre-docker/Dockerfile 1 6
+
+- **Mettre à jour** : prends l'empreinte du moment avec `docker buildx imagetools inspect ghcr.io/tecnativa/docker-socket-proxy:3.4` (ligne `Digest`), puis remplace-la.
 
 ## stack/dashboard/bouton/
 

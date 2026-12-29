@@ -33,7 +33,7 @@ Chaque ligne est un conteneur : un programme enfermé dans sa boîte, avec seule
 | `paperclip-base` | La base de données de Paperclip | aucune |
 | `doc-du-code` | Cette page | `https://<serveur>:8444` |
 | `journaux` | Les journaux de tous les conteneurs | `https://<serveur>:10000` |
-| `filtre-docker` | Laisse lire Docker, jamais le commander | aucune |
+| `filtre-docker` | Laisse lire l'essentiel de Docker : ni commandes, ni mots de passe | aucune |
 
 **Claude**, lui, n'est pas un conteneur : c'est un service installé directement sur le serveur.
 
