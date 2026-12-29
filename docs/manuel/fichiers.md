@@ -76,8 +76,7 @@ Lu à chaque « Synchroniser ». `installer.yml` donne l'ordre, chaque étape es
 | `stack/paperclip/compose.yaml` | Décrit Paperclip, l'atelier et la base de données | À chaque « Synchroniser » |
 | `stack/paperclip/atelier/Dockerfile` | La recette de l'image de l'atelier | Quand elle a changé |
 | `stack/paperclip/atelier/sshd_config` | La porte de l'atelier : une seule clé l'ouvre | Au démarrage de l'atelier |
-| `stack/paperclip/outils/ssh_config` | Le chemin de Paperclip vers l'atelier | À chaque lancement de l'agent Recherche |
-| `stack/paperclip/outils/recherche.mjs` | Crée le faux agent « Recherche », puis répond à sa place | Une fois à la main, puis à chaque tâche confiée |
+| `stack/paperclip/outils/regler-atelier.mjs` | Fait de l'atelier le lieu de travail de tous les agents | Une fois, à la main |
 
 ## apps/ : tes applis
 

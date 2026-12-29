@@ -1,7 +1,7 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Approuvé
-- **Date** : 2026-12-28
+- **Statut** : Proposé pour un point (29 décembre 2026 : le faux agent « Recherche » est retiré). Le reste est approuvé
+- **Date** : 2026-12-28, modifiée le 2026-12-29
 - **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`
 
 ## Contexte
@@ -25,8 +25,8 @@ Option 2, réglée par ethan le 28 décembre, un choix à la fois :
 | Base de données | PostgreSQL à part, joignable seulement par Paperclip, coupée d'Internet |
 | Accès | Tailscale, sur sa propre adresse (port 8445), et un compte |
 | Sauvegarde | Avec celle de chaque nuit |
-| IA | Aucune au départ : un faux agent, pour apprendre |
-| Premier agent | « Recherche » |
+| IA | Aucune au départ |
+| Premier agent | Aucun. Un faux agent, « Recherche », a servi à essayer, puis a été retiré : trop de code pour peu d'usage |
 | Droits | Le minimum : faire sa tâche et répondre |
 | Skills | Aucun |
 | Rythme | Sur l'ordre d'ethan, qui valide chaque résultat |
@@ -52,9 +52,13 @@ sort sur le serveur, comme le veut l'ADR 0002, mais par Ansible et non par `inst
   Paperclip. Tous les agents partagent le même atelier. La fonction « Environments » de Paperclip, qui
   fait de l'atelier le lieu par défaut, est encore expérimentale.
 - **Une vraie IA** devra joindre son fournisseur : il faudra ouvrir une sortie à l'atelier, et essayer.
-  Avec le faux agent, tout le trajet est essayé ; avec une vraie IA, non.
-- **La « confiance basse » (*Low-trust*) ne marche pas ici** : elle exige un bac à sable en ligne, pas un atelier SSH. Les droits
-  de Recherche sont donc fermés un par un. Il peut encore créer un skill et lire les autres tâches.
+  Le trajet a été essayé avec le faux agent, pas avec une vraie IA.
+- **L'atelier se règle à la main**, une fois, avec `stack/paperclip/outils/regler-atelier.mjs`. Un agent créé avant travaillerait
+  chez Paperclip, à côté des secrets.
+- **La « confiance basse » (*Low-trust*) ne marche pas ici** : elle exige un bac à sable en ligne, pas un atelier SSH. ethan ferme
+  donc les droits d'un agent à sa création (`docs/manuel/paperclip.md`). L'interface n'en propose que trois : embaucher,
+  créer des skills, distribuer du travail. Il peut encore lire et modifier les tâches des autres agents : à régler par
+  du code avant d'en avoir un deuxième.
 - **Base de Paperclip en panne** : la sauvegarde copie quand même tout le reste, garde son dernier bon
   export et l'écrit dans le journal. Les tâches de Claude démarrent donc aussi (nuance à l'ADR 0006) :
   sinon, il ne pourrait pas la réparer.

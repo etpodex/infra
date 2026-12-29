@@ -30,7 +30,7 @@ services:
       PAPERCLIP_DB_BACKUP_ENABLED: "false"
     volumes:
       - /srv/data/paperclip:/paperclip   # consignes, skills, fichiers des agents, clé des secrets
-      - ./outils:/outils:ro              # le faux agent « Recherche », en lecture seule
+      - ./outils:/outils:ro              # le réglage de l'atelier, à lancer une fois à la main
       - /etc/infra/secrets/paperclip/bureau:/cles:ro   # sa clé pour entrer dans l'atelier
     # Sur la boucle locale seulement : Tailscale la publie dans ton réseau privé, port 8445
     ports: ["127.0.0.1:3100:3100"]
@@ -68,7 +68,6 @@ services:
     entrypoint: [/usr/sbin/sshd, -D, -e, -f, /etc/ssh/atelier.conf]
     volumes:
       - /etc/infra/secrets/paperclip/atelier:/cles:ro
-      - ./outils:/outils:ro
       - /srv/data/paperclip-atelier:/travail   # le seul dossier où un agent peut écrire, avec /tmp
     read_only: true
     tmpfs: [/tmp]

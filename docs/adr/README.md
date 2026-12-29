@@ -14,7 +14,7 @@ de défaire dans six mois une décision dont on a oublié la raison.
 | [0004](0004-hermes-sans-docker.md) | Hermes propose, il ne déploie pas | Approuvé |
 | [0005](0005-regles-des-agents.md) | Mêmes règles pour tous les agents | Approuvé |
 | [0006](0006-claude-sur-le-serveur.md) | Claude administre le serveur, quand ethan coche | Approuvé |
-| [0007](0007-paperclip.md) | Paperclip gère les agents, dans son propre conteneur | Approuvé |
+| [0007](0007-paperclip.md) | Paperclip gère les agents, dans son propre conteneur | Approuvé, une mise à jour proposée |
 
 **Statuts** : Proposé, Approuvé, Remplacé par ADR-XXXX, Abandonné. Seul ethan fait passer une ADR
 à « Approuvé ». Les ADR 0001 à 0004 décrivent après coup des choix déjà en service.

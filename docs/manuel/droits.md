@@ -65,9 +65,8 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 
 - **Paperclip** garde les comptes, les tâches et les droits. Il a une clé pour entrer dans l'atelier.
 - **Un agent** travaille dans l'**atelier**. Il reçoit une clé pour la tâche en cours, et ne peut joindre que Paperclip.
-- **Recherche**, le premier agent, peut répondre à sa tâche et te la rendre. Il peut aussi lire les autres tâches et créer un skill.
-- **Il ne peut pas** : embaucher, distribuer du travail, modifier les autres tâches ou les autres agents.
-- **Où c'est écrit** : [compose.yaml](#code:stack/paperclip/compose.yaml) et [recherche.mjs](#code:stack/paperclip/outils/recherche.mjs).
+- **Aucun agent n'est créé par ce dépôt.** Quand tu en crées un, coupe ses trois droits en trop : [Créer un agent](#paperclip-créer-un-agent). Il pourra encore lire et modifier les tâches des autres agents.
+- **Où c'est écrit** : [compose.yaml](#code:stack/paperclip/compose.yaml) et [regler-atelier.mjs](#code:stack/paperclip/outils/regler-atelier.mjs).
 
 ### Le bouton « Synchroniser »
 

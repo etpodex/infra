@@ -94,7 +94,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `.github/verifier-hermes.py` | Dit si Hermes peut fusionner la PR, ou si elle t'attend | Par `check.yml`, sauf sur les PR de Claude |
 | `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (`conteneurs/lancer.yml`) |
 | `stack/paperclip/atelier/` | L'atelier : le conteneur isolé où travaillent les agents de Paperclip | En permanence |
-| `stack/paperclip/outils/recherche.mjs` | Le faux agent « Recherche », pour apprendre Paperclip | Une fois à la main (`creer`), puis par Paperclip à chaque tâche |
+| `stack/paperclip/outils/regler-atelier.mjs` | Fait travailler les agents de Paperclip dans l'atelier, loin des secrets | Une fois, à la main |
 | `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (`conteneurs/lancer.yml`) |
 | `stack/hermes/config.yaml` | Configuration d'Hermes (modèle Claude, préparation multi-IA) | Copié sur le serveur puis lu au démarrage d'Hermes |
 | `stack/hermes/SOUL.md` | Les règles de travail d'Hermes | Lu par Hermes |

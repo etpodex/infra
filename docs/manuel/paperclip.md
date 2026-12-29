@@ -24,7 +24,7 @@ Le bureau garde les mots de passe et les dossiers de tout le monde. Un agent qui
 | Parler à Paperclip, avec sa clé | ✓ Oui |
 
 - **Une vraie IA aura besoin d'Internet.** Ce sera un réglage à ouvrir à ce moment-là, et ta décision.
-- **Un seul atelier pour tous** : deux agents verraient les fichiers l'un de l'autre. Sans effet tant que Recherche est seul.
+- **Un seul atelier pour tous** : deux agents verraient les fichiers l'un de l'autre.
 
 Tes dix choix et les limites connues sont dans l'ADR 0007 (`docs/adr/0007-paperclip.md`).
 
@@ -42,9 +42,16 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 1. Ouvre `https://<serveur>:8445` et crée ton compte. L'adresse e-mail sert seulement d'identifiant, rien n'est envoyé.
 2. Clique sur **Claim this instance** : tu deviens l'administrateur.
 3. Donne un nom à ton organisation. À l'étape suivante, « Create your first agent », arrête-toi là et ouvre à nouveau `https://<serveur>:8445` : aucune IA n'est nécessaire. Un agent « General » apparaît, en pause. Il ne fait rien tant que tu ne termines pas son réglage.
-4. Sur le serveur, crée le faux agent : `sudo docker exec -it paperclip node /outils/recherche.mjs creer`. Ouvre le lien affiché et accepte. Il fait aussi de l'atelier le lieu de travail de tous les agents.
-5. Dans Paperclip : **New task**, un titre, et confie-la à Recherche. Sa réponse arrive en quelques secondes, et la tâche revient dans ton **Inbox**. À toi de la passer à « Done ».
-6. Demande ensuite la fermeture des inscriptions : c'est une ligne à changer, par une PR.
+4. **Avant de créer un agent**, règle l'atelier, sur le serveur : `sudo docker exec -it paperclip node /outils/regler-atelier.mjs`. Ouvre le lien affiché et accepte. Sans cette étape, les agents travailleraient dans le bureau, à côté des secrets.
+5. Demande ensuite la fermeture des inscriptions : c'est une ligne à changer, par une PR.
+
+## Créer un agent
+
+- **Lieu de travail** : laisse celui par défaut, l'atelier. Avec « Local », il irait dans le bureau, à côté des secrets.
+- **Droits** : dans ses réglages, coupe les trois interrupteurs : **Can create new agents**, **Can create/import skills** et **Can assign tasks**.
+- **Rythme** : coupe **Heartbeat on interval**, pour qu'il ne travaille que sur ton ordre.
+- **Limite** : il peut lire les tâches des autres agents, les commenter et les modifier. L'interface de cette version n'a pas de réglage pour cela, il faut passer par du code. Sans effet avec un seul agent.
+- **Tu as déjà créé « Recherche »** (l'ancien faux agent) ? Supprime-le dans Paperclip avec **Terminate**, et ne le réutilise pas : il travaille dans le bureau, pas dans l'atelier.
 
 ## stack/paperclip/compose.yaml
 
@@ -64,7 +71,7 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### La pièce des agents : atelier
 
-@@ stack/paperclip/compose.yaml 62 81
+@@ stack/paperclip/compose.yaml 62 80
 
 - Pas de ligne `env_file` : c'est ce qui le prive des secrets de Paperclip.
 - `entrypoint` : au lieu de Paperclip, il lance `sshd`, un programme qui attend qu'on frappe à la porte avec la bonne clé.
@@ -73,7 +80,7 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### La base et les réseaux
 
-@@ stack/paperclip/compose.yaml 82 115
+@@ stack/paperclip/compose.yaml 81 114
 
 - Trois réseaux : `base` relie Paperclip à PostgreSQL, `atelier` le relie à ses agents, `sortie` lui donne Internet. Seul Paperclip est dans les trois : l'atelier ne voit donc jamais la base.
 - `internal: true` coupe Internet. `isolated` retire aussi l'adresse du serveur dans ce réseau : l'atelier ne peut même pas frapper à sa porte.
@@ -99,21 +106,13 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 - `AcceptEnv` : les quatre seules valeurs que Paperclip peut faire entrer. Ses mots de passe n'y sont pas.
 - `DisableForwarding` interdit les **tunnels** : personne ne peut se servir de la porte pour atteindre un autre réseau.
 
-## stack/paperclip/outils/ssh_config
+## stack/paperclip/outils/regler-atelier.mjs
 
-**Rôle global** : l'autre côté de la porte, le chemin de Paperclip vers l'atelier. **Quand** : lu à chaque lancement de l'agent Recherche.
-
-@@ stack/paperclip/outils/ssh_config 1 10
-
-- `StrictHostKeyChecking yes` : si l'atelier ne présente pas la bonne clé, Paperclip refuse d'entrer.
-
-## stack/paperclip/outils/recherche.mjs
-
-**Rôle global** : un faux agent, pour apprendre l'interface sans IA ni abonnement. **Quand** : avec `creer`, par toi, une seule fois. Avec `repondre`, par Paperclip, à chaque tâche confiée à Recherche.
+**Rôle global** : le réglage qui envoie tous les agents dans l'atelier. **Quand** : par toi, une seule fois, avant de créer un agent. Le relancer ne casse rien.
 
 ### Parler à Paperclip
 
-@@ stack/paperclip/outils/recherche.mjs 1 35
+@@ stack/paperclip/outils/regler-atelier.mjs 1 33
 
 - `api` est une **définition de fonction** : elle envoie une demande à Paperclip et rend sa réponse. Elle est appelée partout dans la suite.
 - `authorization: Bearer …` présente la clé, comme un badge devant un lecteur.
@@ -121,23 +120,7 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### Choisir l'atelier
 
-@@ stack/paperclip/outils/recherche.mjs 37 55
+@@ stack/paperclip/outils/regler-atelier.mjs 34 61
 
 - `defaultEnvironmentId` est le lieu de travail par défaut. Un agent créé plus tard ira donc dans l'atelier, sauf si tu choisis « Local » dans ses réglages.
-- `ATELIER` est la commande de Recherche : `ssh`, puis le programme à lancer de l'autre côté.
-
-### Créer l'agent
-
-@@ stack/paperclip/outils/recherche.mjs 57 89
-
-- `heartbeat` désactivé : l'agent ne se réveille pas seul. `wakeOnDemand` : il se réveille quand tu lui confies une tâche.
-- Les trois `PATCH` ferment ce que Paperclip laisse ouvert par défaut : embaucher, distribuer du travail, modifier ou commenter les autres tâches, régler les autres agents.
 - `finally` s'exécute même après une erreur : la clé est révoquée dans tous les cas.
-
-### Répondre à une tâche
-
-@@ stack/paperclip/outils/recherche.mjs 91 113
-
-- `process.env` contient ce que Paperclip donne au programme : sa clé, son numéro d'agent, le numéro du lancement.
-- `in_review` veut dire « à valider ». Paperclip refuse ce statut si personne n'est chargé de valider, d'où `assigneeUserId`.
-- La dernière partie choisit la fonction selon le mot écrit après le nom du fichier, `creer` ou `repondre`.
