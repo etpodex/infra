@@ -24,6 +24,7 @@ Une exception : SSH reste ouvert tant que tu n'as pas répondu `oui` à sa ferme
 | `https://<serveur>:8443/claude` | La file de Claude, utilisée par Tâches | ✕ Non : tes appareils Tailscale suffisent |
 | `https://<serveur>:8444` | Cette doc | ✕ Non |
 | `https://<serveur>:8445` | Paperclip | ✓ Oui, ton compte |
+| `https://<serveur>:8446` | TOEIC | ✕ Non : tes réponses ne quittent pas ton navigateur |
 | `https://<serveur>:10000` | Les journaux | ✕ Non |
 | `ssh <toi>@<serveur>` | Une session sur le serveur | ✓ Oui, ta clé SSH (ou ton mot de passe, tant que tu n'as pas ajouté de clé) |
 
@@ -49,7 +50,7 @@ Deux conteneurs ne se voient que s'ils partagent un **réseau**. C'est comme des
 | `socket` | `filtre-docker`, `tableau-de-bord`, `journaux` | ✕ Non |
 | `admin` | `tableau-de-bord`, `journaux` | ✓ Oui |
 | `hermes` | `hermes` | ✓ Oui |
-| `apps` | `taches`, `doc-du-code` et tes applis | ✓ Oui |
+| `apps` | `taches`, `doc-du-code`, `toeic` et tes applis | ✓ Oui |
 | Celui du bouton | `bouton-synchroniser` | ✓ Oui |
 | `sortie` | `paperclip` | ✓ Oui |
 | `atelier` | `paperclip`, `paperclip-atelier` | ✕ Non |

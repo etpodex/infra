@@ -1,0 +1,33 @@
+# Appli « TOEIC » : réviser le Reading (séance du jour, erreurs, examens blancs). Aucune IA, aucun compte.
+# Adresse privée : https://<serveur>:8446, publiée par "tailscale serve" (ansible/acces/adresses-web.yml).
+#
+# Ce conteneur ne sert que des fichiers fixes : site/, fabriqué à partir de source/ (voir source/README.md).
+# La progression reste dans le navigateur de chaque appareil.
+
+services:
+  toeic:
+    image: nginx:1.30.9-alpine-slim    # un serveur web, réglé par nginx.conf
+    container_name: toeic
+    entrypoint: [nginx]
+    user: "65534:65534"                # "nobody" : aucun droit particulier
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 32m
+    volumes:
+      - ./site:/www:ro                 # les pages, en lecture seule
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    tmpfs: [/tmp]                      # le seul dossier où il écrit, effacé à l'arrêt
+    ports: ["127.0.0.1:8085:8080"]     # invisible du Wi-Fi, seul Tailscale la publie
+    networks: [apps]
+    labels:
+      homepage.group: Mes applis
+      homepage.name: TOEIC
+      homepage.icon: mdi-school
+      homepage.href: https://${SERVER_FQDN:-vps.example.ts.net}:8446
+      homepage.description: Séance du jour, erreurs et examens blancs
+
+networks:
+  apps:
+    external: true

@@ -148,13 +148,25 @@ La fin du fichier place le bouton « Synchroniser » : une ligne, en haut à dro
 - `127.0.0.1:8081:8080` se lit « adresse du serveur, port du serveur, port du conteneur ». C'est `tailscale serve` qui la publie ensuite en HTTPS sur le port 8444.
 - La page est fabriquée par `docs/manuel/construire.py`, à partir des fichiers `.md` voisins.
 
-`apps/doc/nginx.conf` (et sa copie pour Tâches) règle ce serveur web. **Quand** : lu au démarrage du conteneur.
+`apps/doc/nginx.conf` (et sa copie pour Tâches et TOEIC) règle ce serveur web. **Quand** : lu au démarrage du conteneur.
 
 @@ apps/doc/nginx.conf 1 23
 
 - Un navigateur garde une copie des fichiers, son **cache**, pour aller plus vite. Sans consigne, il décide seul combien de temps : ton téléphone peut alors mélanger une page récente et un ancien programme.
 - `Cache-Control: no-cache` ne veut pas dire « ne garde rien », mais « demande-moi d'abord si ça a changé ». Si non, nginx répond `304` et rien n'est retéléchargé.
 - **Vérifier** : `curl -sI http://127.0.0.1:8081/ | grep -i cache` affiche `Cache-Control: no-cache`.
+
+## apps/toeic/
+
+**Rôle global** : réviser le Reading du TOEIC. **Quand** : le conteneur est lancé par Ansible ; l'appli, elle, tourne dans ton navigateur.
+
+@@ apps/toeic/compose.yaml 1 33
+
+- Le conteneur ne fait que distribuer les fichiers de `site/`, comme la doc. `nginx.conf` est la même copie.
+- **Deux dossiers** : `source/` contient le code que l'on modifie, `site/` le résultat fabriqué par `npm run build`. Le serveur n'a donc besoin ni de Node ni d'Internet pour cette appli.
+- **Tes réponses** sont dans la base IndexedDB de ton navigateur. Elles ne sont ni sur le serveur, ni dans ses sauvegardes : exporte-les depuis les réglages de l'appli.
+- **Hors ligne** : un *service worker*, un petit programme gardé par le navigateur, sert une copie de l'appli quand le réseau manque.
+- **À savoir** : après une mise à jour, la nouvelle version apparaît à l'ouverture suivante.
 
 ## apps/taches/
 

@@ -17,7 +17,7 @@ Un **droit**, c'est une porte qu'un programme peut ouvrir. La règle du serveur 
 | **Bouton Synchroniser** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
 | **Filtre Docker** | ◐ Privilégié dans sa boîte | ◐ Lecture seule | ✕ Non | ✕ Non |
 | **Tableau de bord, journaux** | ✕ Non | ◐ Liste, journaux et consommation, par le filtre | ✓ Oui | ✕ Non |
-| **Tâches, Doc** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
+| **Tâches, Doc, TOEIC** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
 | **Contrôles GitHub** | ✕ Non | ✕ Non | ✓ Oui, chez GitHub | ✕ Lecture seule |
 
 Hermes et Claude ne touchent à GitHub que si tu leur as donné une clé : voir [les clés](#cles).

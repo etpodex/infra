@@ -1,0 +1,703 @@
+[
+ {
+  "competence": "temps",
+  "resume": "Repère le mot de temps dans la phrase : il donne presque toujours la réponse.",
+  "points": [
+   {
+    "titre": "Prétérit : c'est fini et daté",
+    "texte": "Indices : yesterday, last week, in 2024, two days ago.",
+    "exemples": [
+     {
+      "en": "We signed the contract last week.",
+      "fr": "Nous avons signé le contrat la semaine dernière."
+     }
+    ]
+   },
+   {
+    "titre": "Present perfect : le lien avec maintenant",
+    "texte": "Indices : since, for, already, yet, recently, so far, over the past year.",
+    "exemples": [
+     {
+      "en": "She has worked here since 2020.",
+      "fr": "Elle travaille ici depuis 2020."
+     }
+    ]
+   },
+   {
+    "titre": "Past perfect : avant un autre passé",
+    "texte": "Deux actions passées : la plus ancienne prend had.",
+    "exemples": [
+     {
+      "en": "The train had left when we arrived.",
+      "fr": "Le train était parti quand nous sommes arrivés."
+     }
+    ]
+   },
+   {
+    "titre": "Futur : jamais will après when, as soon as, until",
+    "texte": "Ces mots parlent du futur, mais le verbe qui suit reste au présent.",
+    "exemples": [
+     {
+      "en": "I will call you when he arrives.",
+      "fr": "Je t'appellerai quand il arrivera."
+     }
+    ]
+   }
+  ],
+  "astuce": "By + une date future appelle souvent will have + participe passé : By Friday, we will have finished."
+ },
+ {
+  "competence": "formes",
+  "resume": "Nom, verbe, adjectif ou adverbe : le piège le plus courant de la partie 5.",
+  "points": [
+   {
+    "titre": "Regarde la place du trou, pas le sens",
+    "texte": "Les quatre choix viennent de la même famille. Ce sont les mots voisins qui décident.",
+    "exemples": [
+     {
+      "en": "a successful launch",
+      "fr": "adjectif devant un nom"
+     },
+     {
+      "en": "The launch was successful.",
+      "fr": "adjectif après be"
+     },
+     {
+      "en": "They successfully launched it.",
+      "fr": "adverbe à côté d'un verbe"
+     },
+     {
+      "en": "the success of the launch",
+      "fr": "nom après the"
+     }
+    ]
+   },
+   {
+    "titre": "Les terminaisons qui trahissent",
+    "texte": "Nom : -tion, -ment, -ness, -ity, -ance. Adjectif : -ful, -ive, -able, -al, -ous. Adverbe : presque toujours -ly.",
+    "exemples": [
+     {
+      "en": "responsible, responsibility, responsibly",
+      "fr": "adjectif, nom, adverbe"
+     }
+    ]
+   },
+   {
+    "titre": "L'adverbe se glisse partout",
+    "texte": "Il précise un verbe, un adjectif, un autre adverbe ou toute la phrase.",
+    "exemples": [
+     {
+      "en": "highly qualified staff",
+      "fr": "adverbe devant un adjectif"
+     },
+     {
+      "en": "has recently changed",
+      "fr": "adverbe entre l'auxiliaire et le verbe"
+     }
+    ]
+   }
+  ],
+  "astuce": "Attention aux faux adverbes : friendly, costly et timely sont des adjectifs. Et hard (dur) ne veut pas dire hardly (à peine)."
+ },
+ {
+  "competence": "prepositions",
+  "resume": "Temps, lieu, et les couples à connaître par cœur.",
+  "points": [
+   {
+    "titre": "At, on, in : du plus précis au plus large",
+    "texte": "At pour une heure ou un point, on pour un jour ou une surface, in pour un mois, une année ou un espace.",
+    "exemples": [
+     {
+      "en": "at 9 A.M., on Monday, in March",
+      "fr": "à 9 h, lundi, en mars"
+     },
+     {
+      "en": "at the airport, on the desk, in the building",
+      "fr": "à l'aéroport, sur le bureau, dans le bâtiment"
+     }
+    ]
+   },
+   {
+    "titre": "By, until, within, during, for",
+    "texte": "By : au plus tard. Until : jusqu'à, sans interruption. Within : en moins de. During + événement. For + durée.",
+    "exemples": [
+     {
+      "en": "Reply by Friday.",
+      "fr": "Réponds vendredi au plus tard."
+     },
+     {
+      "en": "Open until Friday.",
+      "fr": "Ouvert jusqu'à vendredi."
+     },
+     {
+      "en": "within 24 hours",
+      "fr": "dans les 24 heures"
+     }
+    ]
+   },
+   {
+    "titre": "Les couples à retenir",
+    "texte": "Ils ne se devinent pas.",
+    "exemples": [
+     {
+      "en": "responsible for, interested in, familiar with",
+      "fr": "responsable de, intéressé par, qui connaît"
+     },
+     {
+      "en": "comply with, apply for, depend on",
+      "fr": "respecter, postuler à, dépendre de"
+     },
+     {
+      "en": "in charge of, on behalf of, in addition to",
+      "fr": "chargé de, au nom de, en plus de"
+     }
+    ]
+   }
+  ],
+  "astuce": "By ou until ? Si l'action se fait une seule fois avant la date, c'est by. Si elle dure jusqu'à la date, c'est until."
+ },
+ {
+  "competence": "connecteurs",
+  "resume": "Although ou despite ? Tout dépend de ce qui suit.",
+  "points": [
+   {
+    "titre": "Conjonction + sujet + verbe",
+    "texte": "Although, because, while, since, unless, so that, even though.",
+    "exemples": [
+     {
+      "en": "Although it was raining, we went out.",
+      "fr": "Bien qu'il pleuve, nous sommes sortis."
+     }
+    ]
+   },
+   {
+    "titre": "Préposition + nom (ou -ing)",
+    "texte": "Despite, in spite of, because of, due to, during, instead of.",
+    "exemples": [
+     {
+      "en": "Despite the rain, we went out.",
+      "fr": "Malgré la pluie, nous sommes sortis."
+     }
+    ]
+   },
+   {
+    "titre": "Adverbe de liaison entre deux phrases",
+    "texte": "However, therefore, moreover, otherwise. Il suit un point ou un point-virgule, et une virgule vient après.",
+    "exemples": [
+     {
+      "en": "It was raining; however, we went out.",
+      "fr": "Il pleuvait ; cependant, nous sommes sortis."
+     }
+    ]
+   },
+   {
+    "titre": "Les paires",
+    "texte": "Both... and, either... or, neither... nor, not only... but also.",
+    "exemples": [
+     {
+      "en": "either by e-mail or by phone",
+      "fr": "soit par e-mail, soit par téléphone"
+     }
+    ]
+   }
+  ],
+  "astuce": "Cherche d'abord un verbe conjugué après le trou. Il y en a un : conjonction. Il n'y en a pas : préposition."
+ },
+ {
+  "competence": "pronoms",
+  "resume": "He, him, his ou himself : la place dans la phrase décide.",
+  "points": [
+   {
+    "titre": "La place décide de la forme",
+    "texte": "Sujet : he. Complément : him. Devant un nom : his. À la place d'un nom : his, hers, theirs. Retour sur le sujet : himself.",
+    "exemples": [
+     {
+      "en": "She sent her report to them.",
+      "fr": "Elle leur a envoyé son rapport."
+     },
+     {
+      "en": "He fixed it himself.",
+      "fr": "Il l'a réparé lui-même."
+     }
+    ]
+   }
+  ],
+  "astuce": "By + himself ou on + his own veulent dire la même chose : seul, sans aide."
+ },
+ {
+  "competence": "relatives",
+  "resume": "Who, which, whose, where : le mot d'avant et le mot d'après donnent la réponse.",
+  "points": [
+   {
+    "titre": "Les relatifs",
+    "texte": "Who : une personne. Which : une chose. Whose + nom : dont, de qui. Where : un lieu.",
+    "exemples": [
+     {
+      "en": "the client who called",
+      "fr": "le client qui a appelé"
+     },
+     {
+      "en": "the client whose order is late",
+      "fr": "le client dont la commande est en retard"
+     }
+    ]
+   },
+   {
+    "titre": "That n'aime pas les virgules",
+    "texte": "Après une virgule ou une préposition : which pour une chose, whom pour une personne.",
+    "exemples": [
+     {
+      "en": "The report, which is long, is useful.",
+      "fr": "Le rapport, qui est long, est utile."
+     }
+    ]
+   }
+  ],
+  "astuce": "Regarde juste après le trou. Un verbe : who ou which. Un nom sans article : whose. Une phrase complète : where ou when."
+ },
+ {
+  "competence": "conditionnels",
+  "resume": "If : trois schémas à reconnaître, et quelques verbes spéciaux.",
+  "points": [
+   {
+    "titre": "Possible : if + présent, will",
+    "texte": "La situation peut vraiment arriver.",
+    "exemples": [
+     {
+      "en": "If it rains, we will stay inside.",
+      "fr": "S'il pleut, nous resterons à l'intérieur."
+     }
+    ]
+   },
+   {
+    "titre": "Imaginaire : if + prétérit, would",
+    "texte": "Avec be, on écrit were à toutes les personnes.",
+    "exemples": [
+     {
+      "en": "If I were you, I would accept.",
+      "fr": "Si j'étais toi, j'accepterais."
+     }
+    ]
+   },
+   {
+    "titre": "Trop tard : if + had, would have",
+    "texte": "On refait le passé.",
+    "exemples": [
+     {
+      "en": "If we had known, we would have called.",
+      "fr": "Si nous avions su, nous aurions appelé."
+     }
+    ]
+   },
+   {
+    "titre": "Sans if",
+    "texte": "Should you need... remplace If you need... Had we known... remplace If we had known...",
+    "exemples": [
+     {
+      "en": "Should you need help, call us.",
+      "fr": "Si vous avez besoin d'aide, appelez-nous."
+     }
+    ]
+   },
+   {
+    "titre": "Après recommend, request, insist that",
+    "texte": "Le verbe reste à sa forme de base, même avec he ou she. C'est le subjonctif anglais.",
+    "exemples": [
+     {
+      "en": "We request that he be on time.",
+      "fr": "Nous demandons qu'il soit à l'heure."
+     }
+    ]
+   }
+  ],
+  "astuce": "Regarde l'autre moitié de la phrase : will, would ou would have te donne le temps à mettre après if."
+ },
+ {
+  "competence": "passif",
+  "resume": "Trouve le vrai sujet, puis demande-toi s'il fait l'action ou s'il la subit.",
+  "points": [
+   {
+    "titre": "Le vrai sujet se cache",
+    "texte": "Ce qui suit of, with, along with ou in ne compte pas.",
+    "exemples": [
+     {
+      "en": "The list of names is ready.",
+      "fr": "sujet : the list, donc is"
+     }
+    ]
+   },
+   {
+    "titre": "Toujours au singulier",
+    "texte": "Each, every, everyone, one of the..., the number of..., et les noms indénombrables (equipment, information, furniture).",
+    "exemples": [
+     {
+      "en": "Each of the offices has a printer.",
+      "fr": "Chaque bureau a une imprimante."
+     },
+     {
+      "en": "A number of clients have called.",
+      "fr": "a number of = plusieurs, donc pluriel"
+     }
+    ]
+   },
+   {
+    "titre": "Le passif : be + participe passé",
+    "texte": "Le sujet subit l'action. Indices : by, ou aucun complément après le verbe.",
+    "exemples": [
+     {
+      "en": "The report was written by Ana.",
+      "fr": "Le rapport a été écrit par Ana."
+     },
+     {
+      "en": "Orders must be placed online.",
+      "fr": "Les commandes doivent être passées en ligne."
+     }
+    ]
+   }
+  ],
+  "astuce": "S'il y a un complément juste après le trou, le verbe est souvent actif. S'il n'y a rien, ou by, pense au passif."
+ },
+ {
+  "competence": "comparatifs",
+  "resume": "Than, as... as, the most : chaque mot voisin est un indice.",
+  "points": [
+   {
+    "titre": "Plus que",
+    "texte": "Adjectif court : -er than. Adjectif long : more... than. Irréguliers : better, worse, further.",
+    "exemples": [
+     {
+      "en": "cheaper than, more expensive than",
+      "fr": "moins cher que, plus cher que"
+     }
+    ]
+   },
+   {
+    "titre": "Le plus",
+    "texte": "The + -est, ou the most. Indices : of all, in the company, ever.",
+    "exemples": [
+     {
+      "en": "the most reliable of the three",
+      "fr": "le plus fiable des trois"
+     }
+    ]
+   },
+   {
+    "titre": "Aussi que",
+    "texte": "As + adjectif ou adverbe normal + as.",
+    "exemples": [
+     {
+      "en": "as quickly as possible",
+      "fr": "aussi vite que possible"
+     }
+    ]
+   },
+   {
+    "titre": "Renforcer",
+    "texte": "Much, far, even et significantly se placent devant un comparatif. Very, jamais.",
+    "exemples": [
+     {
+      "en": "much easier",
+      "fr": "beaucoup plus facile"
+     }
+    ]
+   }
+  ],
+  "astuce": "The + comparatif, the + comparatif : plus... plus. The sooner, the better."
+ },
+ {
+  "competence": "gerondif",
+  "resume": "Certains verbes veulent to, d'autres -ing. Une courte liste suffit.",
+  "points": [
+   {
+    "titre": "Suivis de to",
+    "texte": "Want, decide, plan, agree, hope, expect, offer, refuse, would like, be able.",
+    "exemples": [
+     {
+      "en": "They decided to wait.",
+      "fr": "Ils ont décidé d'attendre."
+     }
+    ]
+   },
+   {
+    "titre": "Suivis de -ing",
+    "texte": "Avoid, consider, enjoy, finish, suggest, recommend, postpone, keep.",
+    "exemples": [
+     {
+      "en": "Avoid parking here.",
+      "fr": "Évite de te garer ici."
+     }
+    ]
+   },
+   {
+    "titre": "Après une préposition : toujours -ing",
+    "texte": "Before, after, by, without, instead of, interested in.",
+    "exemples": [
+     {
+      "en": "before signing the contract",
+      "fr": "avant de signer le contrat"
+     }
+    ]
+   },
+   {
+    "titre": "Verbe seul, sans to",
+    "texte": "Après let, make, can, must, should, et souvent help.",
+    "exemples": [
+     {
+      "en": "Let me explain.",
+      "fr": "Laisse-moi expliquer."
+     }
+    ]
+   }
+  ],
+  "astuce": "Le piège préféré du TOEIC : look forward to + -ing. Ici, to est une préposition. Même chose pour be committed to et be used to."
+ },
+ {
+  "competence": "quantites",
+  "resume": "Many ou much, few ou little : compte-t-on le nom qui suit ?",
+  "points": [
+   {
+    "titre": "On peut compter",
+    "texte": "Many, few, a few, several, each, every (+ singulier pour ces deux derniers).",
+    "exemples": [
+     {
+      "en": "a few clients, every client",
+      "fr": "quelques clients, chaque client"
+     }
+    ]
+   },
+   {
+    "titre": "On ne peut pas compter",
+    "texte": "Much, little, a little, an amount of. Noms à retenir : information, equipment, advice, furniture, luggage, research.",
+    "exemples": [
+     {
+      "en": "a little information",
+      "fr": "un peu d'informations"
+     }
+    ]
+   },
+   {
+    "titre": "Few ou a few",
+    "texte": "Sans a, le sens est négatif : presque pas.",
+    "exemples": [
+     {
+      "en": "Few people came.",
+      "fr": "Presque personne n'est venu."
+     },
+     {
+      "en": "A few people came.",
+      "fr": "Quelques personnes sont venues."
+     }
+    ]
+   },
+   {
+    "titre": "Other, another, the other",
+    "texte": "Another + singulier. Other + pluriel. The other : celui qui reste.",
+    "exemples": [
+     {
+      "en": "another option, other options",
+      "fr": "une autre option, d'autres options"
+     }
+    ]
+   }
+  ],
+  "astuce": "Most ou most of ? Most employees en général, mais most of the employees dès qu'il y a the, my ou these."
+ },
+ {
+  "competence": "participes",
+  "resume": "Interested ou interesting : qui agit, qui subit ?",
+  "points": [
+   {
+    "titre": "-ing fait, -ed subit",
+    "texte": "Ce qui provoque l'effet prend -ing. Celui qui le ressent, ou la chose qui a été faite, prend -ed.",
+    "exemples": [
+     {
+      "en": "a boring speech, a bored audience",
+      "fr": "un discours ennuyeux, un public qui s'ennuie"
+     }
+    ]
+   },
+   {
+    "titre": "Après un nom, c'est une relative raccourcie",
+    "texte": "On a supprimé which is ou who is.",
+    "exemples": [
+     {
+      "en": "the man waiting outside",
+      "fr": "l'homme qui attend dehors"
+     },
+     {
+      "en": "the goods ordered last week",
+      "fr": "les marchandises commandées la semaine dernière"
+     }
+    ]
+   },
+   {
+    "titre": "En début de phrase",
+    "texte": "Le participe se rapporte au sujet qui suit la virgule.",
+    "exemples": [
+     {
+      "en": "Located near the sea, the hotel is popular.",
+      "fr": "Situé près de la mer, l'hôtel est apprécié."
+     },
+     {
+      "en": "Having finished, she left.",
+      "fr": "Ayant fini, elle est partie."
+     }
+    ]
+   }
+  ],
+  "astuce": "Si tu peux dire « par quelqu'un », choisis -ed. Exemple : attached document, document joint (par moi)."
+ },
+ {
+  "competence": "lexique",
+  "resume": "Quatre mots proches, un seul qui va avec ses voisins.",
+  "points": [
+   {
+    "titre": "Les mots vont par groupes",
+    "texte": "Apprends le groupe entier, pas le mot isolé.",
+    "exemples": [
+     {
+      "en": "meet a deadline",
+      "fr": "respecter une échéance"
+     },
+     {
+      "en": "place an order",
+      "fr": "passer une commande"
+     },
+     {
+      "en": "conduct a survey",
+      "fr": "mener une enquête"
+     },
+     {
+      "en": "reach an agreement",
+      "fr": "parvenir à un accord"
+     }
+    ]
+   },
+   {
+    "titre": "Les faux amis",
+    "texte": "Ils ressemblent au français, mais veulent dire autre chose.",
+    "exemples": [
+     {
+      "en": "currently, actually",
+      "fr": "en ce moment, en fait"
+     },
+     {
+      "en": "eventually, possibly",
+      "fr": "finalement, peut-être"
+     },
+     {
+      "en": "to attend, to assist",
+      "fr": "assister à, aider"
+     },
+     {
+      "en": "to achieve, to complete",
+      "fr": "atteindre, terminer"
+     }
+    ]
+   },
+   {
+    "titre": "Les mots qui reviennent",
+    "texte": "Ils sont dans presque tous les sujets.",
+    "exemples": [
+     {
+      "en": "invoice, receipt, refund",
+      "fr": "facture, reçu, remboursement"
+     },
+     {
+      "en": "employee, employer, staff",
+      "fr": "salarié, employeur, personnel"
+     },
+     {
+      "en": "to hire, to lay off",
+      "fr": "embaucher, licencier"
+     }
+    ]
+   }
+  ],
+  "astuce": "Lis la phrase entière avant de choisir. Le mot juste après le trou (une préposition, un nom) élimine souvent deux réponses."
+ },
+ {
+  "competence": "coherence",
+  "resume": "Choisir le mot qui va avec tout le paragraphe.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Lis toujours la phrase suivante avant de répondre : c'est souvent elle qui tranche entre deux temps ou deux connecteurs."
+ },
+ {
+  "competence": "insertion",
+  "resume": "Remettre une phrase entière à sa place.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Élimine d'abord les phrases qui contredisent un fait du texte. Il en reste souvent deux, et un pronom fait la différence."
+ },
+ {
+  "competence": "idee",
+  "resume": "Dire de quoi parle le texte, ou pourquoi il a été écrit.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Méfie-toi d'un choix vrai mais trop petit : un détail du texte n'est pas son sujet."
+ },
+ {
+  "competence": "detail",
+  "resume": "Retrouver une information précise.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Lis la question d'abord, puis cherche un nom, une date ou un chiffre. Un choix qui reprend les mots exacts du texte est souvent un piège."
+ },
+ {
+  "competence": "inference",
+  "resume": "Comprendre ce que le texte laisse entendre.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Most likely, suggested et probably annoncent ce type de question. Si tu ne peux pas montrer l'indice du doigt, ce n'est pas la réponse."
+ },
+ {
+  "competence": "synonyme",
+  "resume": "Trouver le mot le plus proche, dans ce texte.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Le sens le plus connu du mot est souvent le piège : relis sa phrase."
+ },
+ {
+  "competence": "croisement",
+  "resume": "Relier deux ou trois documents.",
+  "points": [
+   {
+    "titre": "La méthode",
+    "texte": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+    "exemples": []
+   }
+  ],
+  "astuce": "Repère ce que les documents ont en commun (une date, un prix, un nom) avant de lire les questions de croisement."
+ }
+]

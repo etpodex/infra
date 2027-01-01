@@ -59,6 +59,14 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 - `docker compose config --quiet` lit et valide sans rien démarrer.
 - Ce qui n'est **pas** vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.
 
+### Lignes 110 à 133 : l'appli TOEIC
+
+@@ .github/workflows/check.yml 110 133
+
+- Le serveur distribue `apps/toeic/site/` sans le fabriquer. Ce job refabrique l'appli à partir de `source/` et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.
+- `npm ci` installe les versions exactes de `package-lock.json`. `--ignore-scripts` empêche un paquet piégé de lancer une commande pendant son installation.
+- `git status --porcelain` liste les fichiers modifiés ou nouveaux. Vide : tout correspond.
+
 **Un check rouge empêche-t-il de fusionner ?** Seulement quand `main` est protégée, avec `check` et `accord-ethan` obligatoires (étapes dans `README.md`). Toi, tu peux passer outre.
 
 ## .github/verifier-hermes.py

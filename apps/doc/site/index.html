@@ -222,7 +222,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
  <nav id="onglets" aria-label="Parties de la doc"><a href="#accueil">Accueil</a><a href="#fichiers">Fichiers</a><a href="#droits">Droits et clés</a><a href="#schemas">Apprendre</a></nav>
 </header>
 <div class="page">
-<nav id="menu" aria-label="Sommaire de cette partie"><ul><li><a href="#accueil">Accueil</a><ul><li><a href="#accueil-comment-ça-marche-en-cinq-étapes">Comment ça marche, en cinq étapes</a></li><li><a href="#accueil-ce-qui-tourne">Ce qui tourne</a></li><li><a href="#accueil-je-veux">Je veux…</a></li></ul></li><li><a href="#nouveautes">Nouveautés</a><ul><li><a href="#nouveautes-en-dix-secondes">En dix secondes</a></li><li><a href="#nouveautes-cette-doc-refaite">Cette doc, refaite</a></li><li><a href="#nouveautes-ce-que-tu-vois">Ce que tu vois</a></li><li><a href="#nouveautes-claude-sur-le-serveur">Claude sur le serveur</a></li><li><a href="#nouveautes-ménage-et-sécurité">Ménage et sécurité</a></li><li><a href="#nouveautes-le-code-plus-simple-à-lire">Le code, plus simple à lire</a></li></ul></li><li><a href="#fichiers">Tous les fichiers</a><ul><li><a href="#fichiers-à-la-racine">À la racine</a></li><li><a href="#fichiers-ansible--ce-que-le-serveur-doit-être">ansible/ : ce que le serveur doit être</a></li><li><a href="#fichiers-scripts--les-petits-programmes">scripts/ : les petits programmes</a></li><li><a href="#fichiers-stack--les-services-de-base">stack/ : les services de base</a></li><li><a href="#fichiers-apps--tes-applis">apps/ : tes applis</a></li><li><a href="#fichiers-github--les-contrôles-sur-github">.github/ : les contrôles sur GitHub</a></li><li><a href="#fichiers-tailscale-et-docs">tailscale/ et docs/</a></li></ul></li><li><a href="#install">install.sh, ligne par ligne</a><ul><li><a href="#install-préparation">Préparation</a></li><li><a href="#install-étape-1--vérifier-le-système">Étape 1 : vérifier le système</a></li><li><a href="#install-étape-2--installer-ansible">Étape 2 : installer Ansible</a></li><li><a href="#install-étape-3--tailscale-installation-seulement">Étape 3 : Tailscale (installation seulement)</a></li><li><a href="#install-étape-4--questions-et-secrets-installation-seulement">Étape 4 : questions et secrets (installation seulement)</a></li><li><a href="#install-étapes-5-à-7">Étapes 5 à 7</a></li></ul></li><li><a href="#scripts">Les scripts, ligne par ligne</a><ul><li><a href="#scripts-scriptsinfra-syncsh">scripts/infra-sync.sh</a></li><li><a href="#scripts-scriptsconnecter-claudesh">scripts/connecter-claude.sh</a></li><li><a href="#scripts-scriptsclaude-serveursh">scripts/claude-serveur.sh</a></li><li><a href="#scripts-scriptssauvegardersh">scripts/sauvegarder.sh</a></li><li><a href="#scripts-scriptscarte-tailscalepy">scripts/carte-tailscale.py</a></li><li><a href="#scripts-scriptsdesinstallersh">scripts/desinstaller.sh</a></li></ul></li><li><a href="#ansible">Ansible, en clair</a><ul><li><a href="#ansible-le-dossier-ansible">Le dossier ansible/</a></li><li><a href="#ansible-je-veux-changer-quelque-chose">Je veux changer quelque chose</a></li><li><a href="#ansible-lire-une-tâche">Lire une tâche</a></li><li><a href="#ansible-comment-lire-la-suite">Comment lire la suite</a></li><li><a href="#ansible-ansibleinstalleryml-le-point-de-départ">ansible/installer.yml, le point de départ</a></li><li><a href="#ansible-ansiblereglagesyml">ansible/reglages.yml</a></li><li><a href="#ansible-ansibleserveursystemeyml">ansible/serveur/systeme.yml</a></li><li><a href="#ansible-ansibleserveurssh-et-pare-feuyml">ansible/serveur/ssh-et-pare-feu.yml</a></li><li><a href="#ansible-ansibleserveurpc-toujours-allumeyml">ansible/serveur/pc-toujours-allume.yml</a></li><li><a href="#ansible-ansibleconteneursinstaller-dockeryml">ansible/conteneurs/installer-docker.yml</a></li><li><a href="#ansible-ansibleconteneurssecrets-paperclipyml">ansible/conteneurs/secrets-paperclip.yml</a></li><li><a href="#ansible-ansibleconteneurscles-atelieryml">ansible/conteneurs/cles-atelier.yml</a></li><li><a href="#ansible-ansibleconteneurscopier-les-fichiersyml">ansible/conteneurs/copier-les-fichiers.yml</a></li><li><a href="#ansible-ansibleserveursauvegardeyml">ansible/serveur/sauvegarde.yml</a></li><li><a href="#ansible-ansibleserveurcarte-tailscaleyml">ansible/serveur/carte-tailscale.yml</a></li><li><a href="#ansible-ansiblehermesconfigureryml">ansible/hermes/configurer.yml</a></li><li><a href="#ansible-ansibleconteneurslanceryml">ansible/conteneurs/lancer.yml</a></li><li><a href="#ansible-ansiblehermesextensionsyml">ansible/hermes/extensions.yml</a></li><li><a href="#ansible-ansibleaccesadresses-webyml">ansible/acces/adresses-web.yml</a></li><li><a href="#ansible-ansibleaccesbouton-synchroniseryml">ansible/acces/bouton-synchroniser.yml</a></li><li><a href="#ansible-ansibleserveurclaudeyml">ansible/serveur/claude.yml</a></li><li><a href="#ansible-ansibleredemarragesyml">ansible/redemarrages.yml</a></li><li><a href="#ansible-ansiblemodulesyml">ansible/modules.yml</a></li></ul></li><li><a href="#conteneurs">Tableau de bord, bouton et applis</a><ul><li><a href="#conteneurs-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</a></li><li><a href="#conteneurs-stackdashboardfiltre-docker">stack/dashboard/filtre-docker/</a></li><li><a href="#conteneurs-stackdashboardbouton">stack/dashboard/bouton/</a></li><li><a href="#conteneurs-stackdashboardhomepage">stack/dashboard/homepage/</a></li><li><a href="#conteneurs-appsmodeleyaml">apps/modele.yaml</a></li><li><a href="#conteneurs-appsdoccomposeyaml">apps/doc/compose.yaml</a></li><li><a href="#conteneurs-appstaches">apps/taches/</a></li></ul></li><li><a href="#hermes">Hermes : image, conteneur, configuration</a><ul><li><a href="#hermes-stackhermesdockerfile">stack/hermes/Dockerfile</a></li><li><a href="#hermes-stackhermescomposeyaml">stack/hermes/compose.yaml</a></li><li><a href="#hermes-stackhermesconfigyaml">stack/hermes/config.yaml</a></li><li><a href="#hermes-stackhermessoulmd">stack/hermes/SOUL.md</a></li><li><a href="#hermes-stackhermesskillsdevskillmd">stack/hermes/skills/dev/SKILL.md</a></li><li><a href="#hermes-stackhermesskillsgardienskillmd">stack/hermes/skills/gardien/SKILL.md</a></li></ul></li><li><a href="#claude">Claude sur le serveur</a><ul><li><a href="#claude-stackclaudetachespy">stack/claude/taches.py</a></li><li><a href="#claude-stackclaudemanaged-settingsjson">stack/claude/managed-settings.json</a></li><li><a href="#claude-stackclaudeclaudemd">stack/claude/CLAUDE.md</a></li><li><a href="#claude-stackclaudeskills">stack/claude/skills/</a></li></ul></li><li><a href="#paperclip">Paperclip, le bureau des agents</a><ul><li><a href="#paperclip-pourquoi-un-atelier-à-part-">Pourquoi un atelier à part ?</a></li><li><a href="#paperclip-avant-le-premier-clic-sur--synchroniser-">Avant le premier clic sur « Synchroniser »</a></li><li><a href="#paperclip-première-ouverture">Première ouverture</a></li><li><a href="#paperclip-stackpaperclipcomposeyaml">stack/paperclip/compose.yaml</a></li><li><a href="#paperclip-stackpaperclipatelierdockerfile">stack/paperclip/atelier/Dockerfile</a></li><li><a href="#paperclip-stackpaperclipateliersshd_config">stack/paperclip/atelier/sshd_config</a></li><li><a href="#paperclip-stackpaperclipoutilsssh_config">stack/paperclip/outils/ssh_config</a></li><li><a href="#paperclip-stackpaperclipoutilsrecherchemjs">stack/paperclip/outils/recherche.mjs</a></li></ul></li><li><a href="#github">GitHub Actions, ligne par ligne</a><ul><li><a href="#github-githubworkflowscheckyml">.github/workflows/check.yml</a></li><li><a href="#github-githubverifier-hermespy">.github/verifier-hermes.py</a></li><li><a href="#github-githubpull_request_templatemd">.github/pull_request_template.md</a></li></ul></li><li><a href="#regles">Secrets, règles et fichiers de réglage</a><ul><li><a href="#regles-agentsmd">AGENTS.md</a></li><li><a href="#regles-claudemd">CLAUDE.md</a></li><li><a href="#regles-gitignore">.gitignore</a></li><li><a href="#regles-yamllint">.yamllint</a></li><li><a href="#regles-tailscalepolicyhujson">tailscale/policy.hujson</a></li><li><a href="#regles-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</a></li></ul></li><li><a href="#droits">Qui peut faire quoi</a><ul><li><a href="#droits-en-un-tableau">En un tableau</a></li><li><a href="#droits-mur-ou-consigne-">Mur ou consigne ?</a></li><li><a href="#droits-chacun-en-détail">Chacun en détail</a></li><li><a href="#droits-qui-voit-quels-dossiers">Qui voit quels dossiers</a></li></ul></li><li><a href="#cles">Les clés</a><ul><li><a href="#cles-tes-clés-à-toi">Tes clés à toi</a></li><li><a href="#cles-les-clés-des-agents">Les clés des agents</a></li><li><a href="#cles-les-clés-internes">Les clés internes</a></li><li><a href="#cles-une-clé-du-début-à-la-fin">Une clé, du début à la fin</a></li><li><a href="#cles-si-une-clé-a-fuité">Si une clé a fuité</a></li></ul></li><li><a href="#portes">Les portes</a><ul><li><a href="#portes-les-adresses-privées">Les adresses privées</a></li><li><a href="#portes-le-pare-feu">Le pare-feu</a></li><li><a href="#portes-qui-peut-parler-à-qui">Qui peut parler à qui</a></li><li><a href="#portes-vérifier-toi-même">Vérifier toi-même</a></li></ul></li><li><a href="#schemas">Comprendre en schémas</a><ul><li><a href="#schemas-qui-est-où-">Qui est où ?</a></li><li><a href="#schemas-que-se-passe-t-il-quand-je-clique-sur--installer--">Que se passe-t-il quand je clique sur « Installer » ?</a></li><li><a href="#schemas-quest-ce-qui-bouge-quest-ce-qui-reste-">Qu&#x27;est-ce qui bouge, qu&#x27;est-ce qui reste ?</a></li><li><a href="#schemas-pourquoi-relancer-ansible-ne-casse-rien-">Pourquoi relancer Ansible ne casse rien ?</a></li><li><a href="#schemas-quelles-étapes-dinstallsh-sexécutent-">Quelles étapes d&#x27;install.sh s&#x27;exécutent ?</a></li><li><a href="#schemas-cest-quoi-une-pr-">C&#x27;est quoi, une PR ?</a></li><li><a href="#schemas-que-perd-on-quand-un-conteneur-est-recréé-">Que perd-on quand un conteneur est recréé ?</a></li><li><a href="#schemas-où-vont-mes-jetons-et-mes-mots-de-passe-">Où vont mes jetons et mes mots de passe ?</a></li><li><a href="#schemas-qui-peut-entrer-sur-mon-serveur-">Qui peut entrer sur mon serveur ?</a></li><li><a href="#schemas-que-fait-hermes-dune-tâche-">Que fait Hermes d&#x27;une tâche ?</a></li><li><a href="#schemas-comment-sexécute-une-fonction-bash-">Comment s&#x27;exécute une fonction Bash ?</a></li></ul></li><li><a href="#bases">Les bases</a><ul><li><a href="#bases-qui-remplace-quoi-">Qui remplace quoi ?</a></li><li><a href="#bases-bash-en-8-symboles">Bash en 8 symboles</a></li><li><a href="#bases-une-fonction--la-définir-puis-lappeler">Une fonction : la définir, puis l&#x27;appeler</a></li><li><a href="#bases-yaml-en-5-règles">YAML en 5 règles</a></li><li><a href="#bases-image-conteneur-volume">Image, conteneur, volume</a></li></ul></li><li><a href="#maitrise">Devenir maître du code</a><ul><li><a href="#maitrise-suivre-une-exécution-complète">Suivre une exécution complète</a></li><li><a href="#maitrise-lire-le-journal-dansible">Lire le journal d&#x27;Ansible</a></li><li><a href="#maitrise-les-six-pièges-du-dépôt">Les six pièges du dépôt</a></li><li><a href="#maitrise-relire-une-pr-dhermes-en-5-questions">Relire une PR d&#x27;Hermes en 5 questions</a></li><li><a href="#maitrise-exercices">Exercices</a></li><li><a href="#maitrise-réponses">Réponses</a></li></ul></li></ul></nav>
+<nav id="menu" aria-label="Sommaire de cette partie"><ul><li><a href="#accueil">Accueil</a><ul><li><a href="#accueil-comment-ça-marche-en-cinq-étapes">Comment ça marche, en cinq étapes</a></li><li><a href="#accueil-ce-qui-tourne">Ce qui tourne</a></li><li><a href="#accueil-je-veux">Je veux…</a></li></ul></li><li><a href="#nouveautes">Nouveautés</a><ul><li><a href="#nouveautes-en-dix-secondes">En dix secondes</a></li><li><a href="#nouveautes-cette-doc-refaite">Cette doc, refaite</a></li><li><a href="#nouveautes-ce-que-tu-vois">Ce que tu vois</a></li><li><a href="#nouveautes-claude-sur-le-serveur">Claude sur le serveur</a></li><li><a href="#nouveautes-ménage-et-sécurité">Ménage et sécurité</a></li><li><a href="#nouveautes-le-code-plus-simple-à-lire">Le code, plus simple à lire</a></li></ul></li><li><a href="#fichiers">Tous les fichiers</a><ul><li><a href="#fichiers-à-la-racine">À la racine</a></li><li><a href="#fichiers-ansible--ce-que-le-serveur-doit-être">ansible/ : ce que le serveur doit être</a></li><li><a href="#fichiers-scripts--les-petits-programmes">scripts/ : les petits programmes</a></li><li><a href="#fichiers-stack--les-services-de-base">stack/ : les services de base</a></li><li><a href="#fichiers-apps--tes-applis">apps/ : tes applis</a></li><li><a href="#fichiers-github--les-contrôles-sur-github">.github/ : les contrôles sur GitHub</a></li><li><a href="#fichiers-tailscale-et-docs">tailscale/ et docs/</a></li></ul></li><li><a href="#install">install.sh, ligne par ligne</a><ul><li><a href="#install-préparation">Préparation</a></li><li><a href="#install-étape-1--vérifier-le-système">Étape 1 : vérifier le système</a></li><li><a href="#install-étape-2--installer-ansible">Étape 2 : installer Ansible</a></li><li><a href="#install-étape-3--tailscale-installation-seulement">Étape 3 : Tailscale (installation seulement)</a></li><li><a href="#install-étape-4--questions-et-secrets-installation-seulement">Étape 4 : questions et secrets (installation seulement)</a></li><li><a href="#install-étapes-5-à-7">Étapes 5 à 7</a></li></ul></li><li><a href="#scripts">Les scripts, ligne par ligne</a><ul><li><a href="#scripts-scriptsinfra-syncsh">scripts/infra-sync.sh</a></li><li><a href="#scripts-scriptsconnecter-claudesh">scripts/connecter-claude.sh</a></li><li><a href="#scripts-scriptsclaude-serveursh">scripts/claude-serveur.sh</a></li><li><a href="#scripts-scriptssauvegardersh">scripts/sauvegarder.sh</a></li><li><a href="#scripts-scriptscarte-tailscalepy">scripts/carte-tailscale.py</a></li><li><a href="#scripts-scriptsdesinstallersh">scripts/desinstaller.sh</a></li></ul></li><li><a href="#ansible">Ansible, en clair</a><ul><li><a href="#ansible-le-dossier-ansible">Le dossier ansible/</a></li><li><a href="#ansible-je-veux-changer-quelque-chose">Je veux changer quelque chose</a></li><li><a href="#ansible-lire-une-tâche">Lire une tâche</a></li><li><a href="#ansible-comment-lire-la-suite">Comment lire la suite</a></li><li><a href="#ansible-ansibleinstalleryml-le-point-de-départ">ansible/installer.yml, le point de départ</a></li><li><a href="#ansible-ansiblereglagesyml">ansible/reglages.yml</a></li><li><a href="#ansible-ansibleserveursystemeyml">ansible/serveur/systeme.yml</a></li><li><a href="#ansible-ansibleserveurssh-et-pare-feuyml">ansible/serveur/ssh-et-pare-feu.yml</a></li><li><a href="#ansible-ansibleserveurpc-toujours-allumeyml">ansible/serveur/pc-toujours-allume.yml</a></li><li><a href="#ansible-ansibleconteneursinstaller-dockeryml">ansible/conteneurs/installer-docker.yml</a></li><li><a href="#ansible-ansibleconteneurssecrets-paperclipyml">ansible/conteneurs/secrets-paperclip.yml</a></li><li><a href="#ansible-ansibleconteneurscles-atelieryml">ansible/conteneurs/cles-atelier.yml</a></li><li><a href="#ansible-ansibleconteneurscopier-les-fichiersyml">ansible/conteneurs/copier-les-fichiers.yml</a></li><li><a href="#ansible-ansibleserveursauvegardeyml">ansible/serveur/sauvegarde.yml</a></li><li><a href="#ansible-ansibleserveurcarte-tailscaleyml">ansible/serveur/carte-tailscale.yml</a></li><li><a href="#ansible-ansiblehermesconfigureryml">ansible/hermes/configurer.yml</a></li><li><a href="#ansible-ansibleconteneurslanceryml">ansible/conteneurs/lancer.yml</a></li><li><a href="#ansible-ansiblehermesextensionsyml">ansible/hermes/extensions.yml</a></li><li><a href="#ansible-ansibleaccesadresses-webyml">ansible/acces/adresses-web.yml</a></li><li><a href="#ansible-ansibleaccesbouton-synchroniseryml">ansible/acces/bouton-synchroniser.yml</a></li><li><a href="#ansible-ansibleserveurclaudeyml">ansible/serveur/claude.yml</a></li><li><a href="#ansible-ansibleredemarragesyml">ansible/redemarrages.yml</a></li><li><a href="#ansible-ansiblemodulesyml">ansible/modules.yml</a></li></ul></li><li><a href="#conteneurs">Tableau de bord, bouton et applis</a><ul><li><a href="#conteneurs-stackdashboardcomposeyaml">stack/dashboard/compose.yaml</a></li><li><a href="#conteneurs-stackdashboardfiltre-docker">stack/dashboard/filtre-docker/</a></li><li><a href="#conteneurs-stackdashboardbouton">stack/dashboard/bouton/</a></li><li><a href="#conteneurs-stackdashboardhomepage">stack/dashboard/homepage/</a></li><li><a href="#conteneurs-appsmodeleyaml">apps/modele.yaml</a></li><li><a href="#conteneurs-appsdoccomposeyaml">apps/doc/compose.yaml</a></li><li><a href="#conteneurs-appstoeic">apps/toeic/</a></li><li><a href="#conteneurs-appstaches">apps/taches/</a></li></ul></li><li><a href="#hermes">Hermes : image, conteneur, configuration</a><ul><li><a href="#hermes-stackhermesdockerfile">stack/hermes/Dockerfile</a></li><li><a href="#hermes-stackhermescomposeyaml">stack/hermes/compose.yaml</a></li><li><a href="#hermes-stackhermesconfigyaml">stack/hermes/config.yaml</a></li><li><a href="#hermes-stackhermessoulmd">stack/hermes/SOUL.md</a></li><li><a href="#hermes-stackhermesskillsdevskillmd">stack/hermes/skills/dev/SKILL.md</a></li><li><a href="#hermes-stackhermesskillsgardienskillmd">stack/hermes/skills/gardien/SKILL.md</a></li></ul></li><li><a href="#claude">Claude sur le serveur</a><ul><li><a href="#claude-stackclaudetachespy">stack/claude/taches.py</a></li><li><a href="#claude-stackclaudemanaged-settingsjson">stack/claude/managed-settings.json</a></li><li><a href="#claude-stackclaudeclaudemd">stack/claude/CLAUDE.md</a></li><li><a href="#claude-stackclaudeskills">stack/claude/skills/</a></li></ul></li><li><a href="#paperclip">Paperclip, le bureau des agents</a><ul><li><a href="#paperclip-pourquoi-un-atelier-à-part-">Pourquoi un atelier à part ?</a></li><li><a href="#paperclip-avant-le-premier-clic-sur--synchroniser-">Avant le premier clic sur « Synchroniser »</a></li><li><a href="#paperclip-première-ouverture">Première ouverture</a></li><li><a href="#paperclip-stackpaperclipcomposeyaml">stack/paperclip/compose.yaml</a></li><li><a href="#paperclip-stackpaperclipatelierdockerfile">stack/paperclip/atelier/Dockerfile</a></li><li><a href="#paperclip-stackpaperclipateliersshd_config">stack/paperclip/atelier/sshd_config</a></li><li><a href="#paperclip-stackpaperclipoutilsssh_config">stack/paperclip/outils/ssh_config</a></li><li><a href="#paperclip-stackpaperclipoutilsrecherchemjs">stack/paperclip/outils/recherche.mjs</a></li></ul></li><li><a href="#github">GitHub Actions, ligne par ligne</a><ul><li><a href="#github-githubworkflowscheckyml">.github/workflows/check.yml</a></li><li><a href="#github-githubverifier-hermespy">.github/verifier-hermes.py</a></li><li><a href="#github-githubpull_request_templatemd">.github/pull_request_template.md</a></li></ul></li><li><a href="#regles">Secrets, règles et fichiers de réglage</a><ul><li><a href="#regles-agentsmd">AGENTS.md</a></li><li><a href="#regles-claudemd">CLAUDE.md</a></li><li><a href="#regles-gitignore">.gitignore</a></li><li><a href="#regles-yamllint">.yamllint</a></li><li><a href="#regles-tailscalepolicyhujson">tailscale/policy.hujson</a></li><li><a href="#regles-readmemd-et-docsserveur-maisonmd">README.md et docs/serveur-maison.md</a></li></ul></li><li><a href="#droits">Qui peut faire quoi</a><ul><li><a href="#droits-en-un-tableau">En un tableau</a></li><li><a href="#droits-mur-ou-consigne-">Mur ou consigne ?</a></li><li><a href="#droits-chacun-en-détail">Chacun en détail</a></li><li><a href="#droits-qui-voit-quels-dossiers">Qui voit quels dossiers</a></li></ul></li><li><a href="#cles">Les clés</a><ul><li><a href="#cles-tes-clés-à-toi">Tes clés à toi</a></li><li><a href="#cles-les-clés-des-agents">Les clés des agents</a></li><li><a href="#cles-les-clés-internes">Les clés internes</a></li><li><a href="#cles-une-clé-du-début-à-la-fin">Une clé, du début à la fin</a></li><li><a href="#cles-si-une-clé-a-fuité">Si une clé a fuité</a></li></ul></li><li><a href="#portes">Les portes</a><ul><li><a href="#portes-les-adresses-privées">Les adresses privées</a></li><li><a href="#portes-le-pare-feu">Le pare-feu</a></li><li><a href="#portes-qui-peut-parler-à-qui">Qui peut parler à qui</a></li><li><a href="#portes-vérifier-toi-même">Vérifier toi-même</a></li></ul></li><li><a href="#schemas">Comprendre en schémas</a><ul><li><a href="#schemas-qui-est-où-">Qui est où ?</a></li><li><a href="#schemas-que-se-passe-t-il-quand-je-clique-sur--installer--">Que se passe-t-il quand je clique sur « Installer » ?</a></li><li><a href="#schemas-quest-ce-qui-bouge-quest-ce-qui-reste-">Qu&#x27;est-ce qui bouge, qu&#x27;est-ce qui reste ?</a></li><li><a href="#schemas-pourquoi-relancer-ansible-ne-casse-rien-">Pourquoi relancer Ansible ne casse rien ?</a></li><li><a href="#schemas-quelles-étapes-dinstallsh-sexécutent-">Quelles étapes d&#x27;install.sh s&#x27;exécutent ?</a></li><li><a href="#schemas-cest-quoi-une-pr-">C&#x27;est quoi, une PR ?</a></li><li><a href="#schemas-que-perd-on-quand-un-conteneur-est-recréé-">Que perd-on quand un conteneur est recréé ?</a></li><li><a href="#schemas-où-vont-mes-jetons-et-mes-mots-de-passe-">Où vont mes jetons et mes mots de passe ?</a></li><li><a href="#schemas-qui-peut-entrer-sur-mon-serveur-">Qui peut entrer sur mon serveur ?</a></li><li><a href="#schemas-que-fait-hermes-dune-tâche-">Que fait Hermes d&#x27;une tâche ?</a></li><li><a href="#schemas-comment-sexécute-une-fonction-bash-">Comment s&#x27;exécute une fonction Bash ?</a></li></ul></li><li><a href="#bases">Les bases</a><ul><li><a href="#bases-qui-remplace-quoi-">Qui remplace quoi ?</a></li><li><a href="#bases-bash-en-8-symboles">Bash en 8 symboles</a></li><li><a href="#bases-une-fonction--la-définir-puis-lappeler">Une fonction : la définir, puis l&#x27;appeler</a></li><li><a href="#bases-yaml-en-5-règles">YAML en 5 règles</a></li><li><a href="#bases-image-conteneur-volume">Image, conteneur, volume</a></li></ul></li><li><a href="#maitrise">Devenir maître du code</a><ul><li><a href="#maitrise-suivre-une-exécution-complète">Suivre une exécution complète</a></li><li><a href="#maitrise-lire-le-journal-dansible">Lire le journal d&#x27;Ansible</a></li><li><a href="#maitrise-les-six-pièges-du-dépôt">Les six pièges du dépôt</a></li><li><a href="#maitrise-relire-une-pr-dhermes-en-5-questions">Relire une PR d&#x27;Hermes en 5 questions</a></li><li><a href="#maitrise-exercices">Exercices</a></li><li><a href="#maitrise-réponses">Réponses</a></li></ul></li></ul></nav>
 <main id="contenu" tabindex="-1">
 <div id="recherche" hidden><p id="compte" role="status"></p><ul id="resultats"></ul></div>
 <div id="doc"><section id="accueil" data-titre="Accueil" data-onglet="Accueil"><h1 id="accueil-accueil">Accueil</h1>
@@ -269,36 +269,41 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <td data-titre="Adresse privée"><code>https://&lt;serveur&gt;:8443/taches/</code></td>
 </tr>
 <tr class="even">
+<td data-titre="Conteneur"><code>toeic</code></td>
+<td data-titre="À quoi il sert">Réviser le Reading du TOEIC. Ta progression reste dans ton navigateur</td>
+<td data-titre="Adresse privée"><code>https://&lt;serveur&gt;:8446</code></td>
+</tr>
+<tr class="odd">
 <td data-titre="Conteneur"><code>hermes</code></td>
 <td data-titre="À quoi il sert">L'agent permanent, qui répond et propose des PR</td>
 <td data-titre="Adresse privée"><code>https://&lt;serveur&gt;:8443</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td data-titre="Conteneur"><code>paperclip</code></td>
 <td data-titre="À quoi il sert">Le bureau des agents : tâches, consignes et droits de chacun</td>
 <td data-titre="Adresse privée"><code>https://&lt;serveur&gt;:8445</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Conteneur"><code>paperclip-atelier</code></td>
 <td data-titre="À quoi il sert">La pièce isolée où travaillent les agents de Paperclip</td>
 <td data-titre="Adresse privée">aucune</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td data-titre="Conteneur"><code>paperclip-base</code></td>
 <td data-titre="À quoi il sert">La base de données de Paperclip</td>
 <td data-titre="Adresse privée">aucune</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Conteneur"><code>doc-du-code</code></td>
 <td data-titre="À quoi il sert">Cette page</td>
 <td data-titre="Adresse privée"><code>https://&lt;serveur&gt;:8444</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td data-titre="Conteneur"><code>journaux</code></td>
 <td data-titre="À quoi il sert">Les journaux de tous les conteneurs</td>
 <td data-titre="Adresse privée"><code>https://&lt;serveur&gt;:10000</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Conteneur"><code>filtre-docker</code></td>
 <td data-titre="À quoi il sert">Laisse lire l'essentiel de Docker : ni commandes, ni mots de passe</td>
 <td data-titre="Adresse privée">aucune</td>
@@ -806,6 +811,26 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <tr class="even">
 <td data-titre="Fichier"><a href="#conteneurs-appstaches"><code>apps/taches/site/</code></a></td>
 <td data-titre="Ce qu&#x27;il fait">La todo list que tu vois</td>
+<td data-titre="Quand">À l'ouverture de l'appli</td>
+</tr>
+<tr class="odd">
+<td data-titre="Fichier"><a href="#conteneurs-appstoeic"><code>apps/toeic/compose.yaml</code></a></td>
+<td data-titre="Ce qu&#x27;il fait">Décrit le conteneur de l'appli TOEIC</td>
+<td data-titre="Quand">À chaque « Synchroniser »</td>
+</tr>
+<tr class="even">
+<td data-titre="Fichier"><code>apps/toeic/nginx.conf</code></td>
+<td data-titre="Ce qu&#x27;il fait">Règle son petit serveur web</td>
+<td data-titre="Quand">Au démarrage du conteneur</td>
+</tr>
+<tr class="odd">
+<td data-titre="Fichier"><code>apps/toeic/source/</code></td>
+<td data-titre="Ce qu&#x27;il fait">Le code de l'appli et ses questions (détail dans son README)</td>
+<td data-titre="Quand">À la main, pour fabriquer <code>site/</code></td>
+</tr>
+<tr class="even">
+<td data-titre="Fichier"><code>apps/toeic/site/</code></td>
+<td data-titre="Ce qu&#x27;il fait">L'appli fabriquée, que tu vois</td>
 <td data-titre="Quand">À l'ouverture de l'appli</td>
 </tr>
 <tr class="odd">
@@ -3172,7 +3197,7 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li><strong>Vérifier</strong> : <code>tailscale status</code></li>
 </ul>
 <h3 id="ansible-les-adresses">Les adresses</h3>
-<p><em>ansible/acces/adresses-web.yml, lignes 8 à 25</em></p>
+<p><em>ansible/acces/adresses-web.yml, lignes 8 à 26</em></p>
 <div class="sourceCode" id="ansible-cb48"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="ansible-cb48-1"><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Relier chaque adresse à son conteneur</span></span>
 <span id="ansible-cb48-2"><span class="fu">  ansible.builtin.command</span><span class="kw">: </span><span class="ch">&gt;</span></span>
 <span id="ansible-cb48-3">    timeout 30 tailscale serve --bg --https={{ item.adresse }} --set-path={{ item.chemin | default(&#39;/&#39;) }}</span>
@@ -3185,12 +3210,13 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <span id="ansible-cb48-10"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Tâches de Claude</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8443</span><span class="kw">,</span><span class="at"> </span><span class="fu">chemin</span><span class="kw">:</span><span class="at"> /claude</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8084</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="ansible-cb48-11"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Doc du code</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8444</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="at"> </span><span class="kw">}</span></span>
 <span id="ansible-cb48-12"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Paperclip</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8445</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">3100</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="ansible-cb48-13"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Logs</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
-<span id="ansible-cb48-14"><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
-<span id="ansible-cb48-15"><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.appli }}&quot;</span></span>
-<span id="ansible-cb48-16"><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> adresses</span></span>
-<span id="ansible-cb48-17"><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="ansible-cb48-18"><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div>
+<span id="ansible-cb48-13"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> TOEIC</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">8446</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8085</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="ansible-cb48-14"><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">appli</span><span class="kw">:</span><span class="at"> Logs</span><span class="kw">,</span><span class="at"> </span><span class="fu">adresse</span><span class="kw">:</span><span class="at"> </span><span class="dv">10000</span><span class="kw">,</span><span class="at"> </span><span class="fu">conteneur</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="ansible-cb48-15"><span class="at">  </span><span class="fu">loop_control</span><span class="kw">:</span></span>
+<span id="ansible-cb48-16"><span class="at">    </span><span class="fu">label</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;{{ item.appli }}&quot;</span></span>
+<span id="ansible-cb48-17"><span class="at">  </span><span class="fu">register</span><span class="kw">:</span><span class="at"> adresses</span></span>
+<span id="ansible-cb48-18"><span class="at">  </span><span class="fu">changed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="ansible-cb48-19"><span class="at">  </span><span class="fu">failed_when</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div>
 <ul>
 <li><strong>Effet</strong> : fait de Tailscale un <em>reverse proxy</em>. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.</li>
 </ul>
@@ -3200,12 +3226,12 @@ pre code>span.lue{display:inline-block;min-width:100%;background:#3a2d0c;box-sha
 <li>Tailscale obtient et renouvelle le certificat HTTPS tout seul. Rien n'est ouvert sur Internet : seul un appareil de ton réseau Tailscale peut se connecter.</li>
 <li><code>--bg</code> enregistre le réglage : il survit à un redémarrage. <code>timeout 30</code> abandonne après 30 secondes, car la commande attendrait sans fin si HTTPS n'était pas activé dans ton compte.</li>
 <li><code>chemin</code> range deux applis sous la même adresse, comme <code>/sync</code>. Pour le navigateur, c'est alors le <strong>même site</strong> : l'appli Tâches réutilise ton cookie de connexion à Hermes.</li>
-<li><strong>Ajouter une appli</strong> : <code>- { appli: Notes, adresse: 8446, conteneur: 8085 }</code>, avec <code>ports: ["127.0.0.1:8085:80"]</code> dans son <code>compose.yaml</code> si elle écoute sur le port 80.</li>
-<li><strong>À savoir</strong> : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer <code>sudo tailscale serve --https=8446 off</code>.</li>
+<li><strong>Ajouter une appli</strong> : <code>- { appli: Notes, adresse: 8447, conteneur: 8086 }</code>, avec <code>ports: ["127.0.0.1:8086:80"]</code> dans son <code>compose.yaml</code> si elle écoute sur le port 80.</li>
+<li><strong>À savoir</strong> : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer <code>sudo tailscale serve --https=8447 off</code>.</li>
 <li><strong>Vérifier</strong> : <code>tailscale serve status</code></li>
 </ul>
 <h3 id="ansible-le-message-daide">Le message d'aide</h3>
-<p><em>ansible/acces/adresses-web.yml, lignes 27 à 32</em></p>
+<p><em>ansible/acces/adresses-web.yml, lignes 28 à 33</em></p>
 <div class="sourceCode" id="ansible-cb50"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="ansible-cb50-1"><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Dire quoi faire si une adresse n&#39;a pas pu être créée</span></span>
 <span id="ansible-cb50-2"><span class="at">  </span><span class="fu">ansible.builtin.debug</span><span class="kw">:</span></span>
 <span id="ansible-cb50-3"><span class="fu">    msg</span><span class="kw">: </span><span class="ch">&gt;-</span></span>
@@ -4165,7 +4191,7 @@ li.service[data-name=&quot;Synchroniser&quot;] iframe { height: 3rem; }
 <li><code>127.0.0.1:8081:8080</code> se lit « adresse du serveur, port du serveur, port du conteneur ». C'est <code>tailscale serve</code> qui la publie ensuite en HTTPS sur le port 8444.</li>
 <li>La page est fabriquée par <code>docs/manuel/construire.py</code>, à partir des fichiers <code>.md</code> voisins.</li>
 </ul>
-<p><code>apps/doc/nginx.conf</code> (et sa copie pour Tâches) règle ce serveur web. <strong>Quand</strong> : lu au démarrage du conteneur.</p>
+<p><code>apps/doc/nginx.conf</code> (et sa copie pour Tâches et TOEIC) règle ce serveur web. <strong>Quand</strong> : lu au démarrage du conteneur.</p>
 <p><em>apps/doc/nginx.conf, lignes 1 à 23</em></p>
 <pre><code># Le mini serveur web du conteneur : il distribue les fichiers de site/.
 # Quand : lu par nginx au démarrage du conteneur (voir compose.yaml).
@@ -4195,19 +4221,19 @@ http {
 <li><code>Cache-Control: no-cache</code> ne veut pas dire « ne garde rien », mais « demande-moi d'abord si ça a changé ». Si non, nginx répond <code>304</code> et rien n'est retéléchargé.</li>
 <li><strong>Vérifier</strong> : <code>curl -sI http://127.0.0.1:8081/ | grep -i cache</code> affiche <code>Cache-Control: no-cache</code>.</li>
 </ul>
-<h2 id="conteneurs-appstaches">apps/taches/</h2>
-<p class="fiche"><strong>Rôle global</strong> : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. <strong>Quand</strong> : le conteneur est lancé par Ansible ; les fichiers de <code>site/</code> sont exécutés par le navigateur du téléphone à chaque ouverture.</p>
-<p><em>apps/taches/compose.yaml, lignes 1 à 33</em></p>
-<div class="sourceCode" id="conteneurs-cb18"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb18-1"><span class="co"># Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.</span></span>
-<span id="conteneurs-cb18-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
+<h2 id="conteneurs-appstoeic">apps/toeic/</h2>
+<p class="fiche"><strong>Rôle global</strong> : réviser le Reading du TOEIC. <strong>Quand</strong> : le conteneur est lancé par Ansible ; l'appli, elle, tourne dans ton navigateur.</p>
+<p><em>apps/toeic/compose.yaml, lignes 1 à 33</em></p>
+<div class="sourceCode" id="conteneurs-cb18"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb18-1"><span class="co"># Appli « TOEIC » : réviser le Reading (séance du jour, erreurs, examens blancs). Aucune IA, aucun compte.</span></span>
+<span id="conteneurs-cb18-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8446, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
 <span id="conteneurs-cb18-3"><span class="co">#</span></span>
-<span id="conteneurs-cb18-4"><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Claude et à Hermes, avec</span></span>
-<span id="conteneurs-cb18-5"><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
+<span id="conteneurs-cb18-4"><span class="co"># Ce conteneur ne sert que des fichiers fixes : site/, fabriqué à partir de source/ (voir source/README.md).</span></span>
+<span id="conteneurs-cb18-5"><span class="co"># La progression reste dans le navigateur de chaque appareil.</span></span>
 <span id="conteneurs-cb18-6"></span>
 <span id="conteneurs-cb18-7"><span class="fu">services</span><span class="kw">:</span></span>
-<span id="conteneurs-cb18-8"><span class="at">  </span><span class="fu">taches</span><span class="kw">:</span></span>
+<span id="conteneurs-cb18-8"><span class="at">  </span><span class="fu">toeic</span><span class="kw">:</span></span>
 <span id="conteneurs-cb18-9"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
-<span id="conteneurs-cb18-10"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> taches</span></span>
+<span id="conteneurs-cb18-10"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> toeic</span></span>
 <span id="conteneurs-cb18-11"><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
 <span id="conteneurs-cb18-12"><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
 <span id="conteneurs-cb18-13"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
@@ -4219,44 +4245,87 @@ http {
 <span id="conteneurs-cb18-19"><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # les pages, en lecture seule</span></span>
 <span id="conteneurs-cb18-20"><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
 <span id="conteneurs-cb18-21"><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
-<span id="conteneurs-cb18-22"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8082:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
+<span id="conteneurs-cb18-22"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8085:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
 <span id="conteneurs-cb18-23"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
 <span id="conteneurs-cb18-24"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
 <span id="conteneurs-cb18-25"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
-<span id="conteneurs-cb18-26"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Tâches</span></span>
-<span id="conteneurs-cb18-27"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-checkbox-marked-circle-outline</span></span>
-<span id="conteneurs-cb18-28"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/</span></span>
-<span id="conteneurs-cb18-29"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Ta todo list, réalisée par Claude ou Hermes</span></span>
+<span id="conteneurs-cb18-26"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> TOEIC</span></span>
+<span id="conteneurs-cb18-27"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-school</span></span>
+<span id="conteneurs-cb18-28"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8446</span></span>
+<span id="conteneurs-cb18-29"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Séance du jour, erreurs et examens blancs</span></span>
 <span id="conteneurs-cb18-30"></span>
 <span id="conteneurs-cb18-31"><span class="fu">networks</span><span class="kw">:</span></span>
 <span id="conteneurs-cb18-32"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
 <span id="conteneurs-cb18-33"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <ul>
+<li>Le conteneur ne fait que distribuer les fichiers de <code>site/</code>, comme la doc. <code>nginx.conf</code> est la même copie.</li>
+<li><strong>Deux dossiers</strong> : <code>source/</code> contient le code que l'on modifie, <code>site/</code> le résultat fabriqué par <code>npm run build</code>. Le serveur n'a donc besoin ni de Node ni d'Internet pour cette appli.</li>
+<li><strong>Tes réponses</strong> sont dans la base IndexedDB de ton navigateur. Elles ne sont ni sur le serveur, ni dans ses sauvegardes : exporte-les depuis les réglages de l'appli.</li>
+<li><strong>Hors ligne</strong> : un <em>service worker</em>, un petit programme gardé par le navigateur, sert une copie de l'appli quand le réseau manque.</li>
+<li><strong>À savoir</strong> : après une mise à jour, la nouvelle version apparaît à l'ouverture suivante.</li>
+</ul>
+<h2 id="conteneurs-appstaches">apps/taches/</h2>
+<p class="fiche"><strong>Rôle global</strong> : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. <strong>Quand</strong> : le conteneur est lancé par Ansible ; les fichiers de <code>site/</code> sont exécutés par le navigateur du téléphone à chaque ouverture.</p>
+<p><em>apps/taches/compose.yaml, lignes 1 à 33</em></p>
+<div class="sourceCode" id="conteneurs-cb19"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="conteneurs-cb19-1"><span class="co"># Appli « Tâches » : ta todo list. Cocher une ligne la confie à Claude ou à Hermes. Pensée pour le téléphone.</span></span>
+<span id="conteneurs-cb19-2"><span class="co"># Adresse privée : https://&lt;serveur&gt;:8443/taches/, publiée par &quot;tailscale serve&quot; (ansible/acces/adresses-web.yml).</span></span>
+<span id="conteneurs-cb19-3"><span class="co">#</span></span>
+<span id="conteneurs-cb19-4"><span class="co"># Ce conteneur ne sert que des fichiers fixes. C&#39;est le navigateur qui parle à Claude et à Hermes, avec</span></span>
+<span id="conteneurs-cb19-5"><span class="co"># la connexion déjà ouverte : même adresse (même origine), donc aucun mot de passe ici.</span></span>
+<span id="conteneurs-cb19-6"></span>
+<span id="conteneurs-cb19-7"><span class="fu">services</span><span class="kw">:</span></span>
+<span id="conteneurs-cb19-8"><span class="at">  </span><span class="fu">taches</span><span class="kw">:</span></span>
+<span id="conteneurs-cb19-9"><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> nginx:1.30.9-alpine-slim</span><span class="co">    # un serveur web, réglé par nginx.conf</span></span>
+<span id="conteneurs-cb19-10"><span class="at">    </span><span class="fu">container_name</span><span class="kw">:</span><span class="at"> taches</span></span>
+<span id="conteneurs-cb19-11"><span class="at">    </span><span class="fu">entrypoint</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">nginx</span><span class="kw">]</span></span>
+<span id="conteneurs-cb19-12"><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;65534:65534&quot;</span><span class="co">                # &quot;nobody&quot; : aucun droit particulier</span></span>
+<span id="conteneurs-cb19-13"><span class="at">    </span><span class="fu">restart</span><span class="kw">:</span><span class="at"> unless-stopped</span></span>
+<span id="conteneurs-cb19-14"><span class="at">    </span><span class="fu">read_only</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="conteneurs-cb19-15"><span class="at">    </span><span class="fu">security_opt</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;no-new-privileges:true&quot;</span><span class="kw">]</span></span>
+<span id="conteneurs-cb19-16"><span class="at">    </span><span class="fu">cap_drop</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">ALL</span><span class="kw">]</span></span>
+<span id="conteneurs-cb19-17"><span class="at">    </span><span class="fu">mem_limit</span><span class="kw">:</span><span class="at"> 32m</span></span>
+<span id="conteneurs-cb19-18"><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="conteneurs-cb19-19"><span class="at">      </span><span class="kw">-</span><span class="at"> ./site:/www:ro</span><span class="co">                 # les pages, en lecture seule</span></span>
+<span id="conteneurs-cb19-20"><span class="at">      </span><span class="kw">-</span><span class="at"> ./nginx.conf:/etc/nginx/nginx.conf:ro</span></span>
+<span id="conteneurs-cb19-21"><span class="at">    </span><span class="fu">tmpfs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">/tmp</span><span class="kw">]</span><span class="co">                      # le seul dossier où il écrit, effacé à l&#39;arrêt</span></span>
+<span id="conteneurs-cb19-22"><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;127.0.0.1:8082:8080&quot;</span><span class="kw">]</span><span class="co">     # invisible du Wi-Fi, seul Tailscale la publie</span></span>
+<span id="conteneurs-cb19-23"><span class="at">    </span><span class="fu">networks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">apps</span><span class="kw">]</span></span>
+<span id="conteneurs-cb19-24"><span class="at">    </span><span class="fu">labels</span><span class="kw">:</span></span>
+<span id="conteneurs-cb19-25"><span class="at">      </span><span class="fu">homepage.group</span><span class="kw">:</span><span class="at"> Mes applis</span></span>
+<span id="conteneurs-cb19-26"><span class="at">      </span><span class="fu">homepage.name</span><span class="kw">:</span><span class="at"> Tâches</span></span>
+<span id="conteneurs-cb19-27"><span class="at">      </span><span class="fu">homepage.icon</span><span class="kw">:</span><span class="at"> mdi-checkbox-marked-circle-outline</span></span>
+<span id="conteneurs-cb19-28"><span class="at">      </span><span class="fu">homepage.href</span><span class="kw">:</span><span class="at"> https://${SERVER_FQDN:-vps.example.ts.net}:8443/taches/</span></span>
+<span id="conteneurs-cb19-29"><span class="at">      </span><span class="fu">homepage.description</span><span class="kw">:</span><span class="at"> Ta todo list, réalisée par Claude ou Hermes</span></span>
+<span id="conteneurs-cb19-30"></span>
+<span id="conteneurs-cb19-31"><span class="fu">networks</span><span class="kw">:</span></span>
+<span id="conteneurs-cb19-32"><span class="at">  </span><span class="fu">apps</span><span class="kw">:</span></span>
+<span id="conteneurs-cb19-33"><span class="at">    </span><span class="fu">external</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
+<ul>
 <li>Le conteneur ne fait que distribuer des fichiers. Il ne connaît aucun mot de passe et ne parle à aucune IA : c'est ton navigateur qui le fait.</li>
 </ul>
 <p>Le cœur de <code>site/app.js</code> est la <strong>définition de la fonction</strong> <code>appeler</code>, utilisée par toutes les autres pour parler à l'une des deux IA :</p>
 <p><em>apps/taches/site/app.js, lignes 39 à 59</em></p>
-<div class="sourceCode" id="conteneurs-cb19"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb19-1"><span class="co">// Appelle une IA. Pour Hermes, le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
-<span id="conteneurs-cb19-2"><span class="co">// Pour Claude, Tailscale ajoute ton nom.</span></span>
-<span id="conteneurs-cb19-3"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(ia<span class="op">,</span> chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
-<span id="conteneurs-cb19-4">  <span class="kw">const</span> { nom<span class="op">,</span> api } <span class="op">=</span> IAS[ia]<span class="op">;</span></span>
-<span id="conteneurs-cb19-5">  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(api <span class="op">+</span> chemin<span class="op">,</span> {</span>
-<span id="conteneurs-cb19-6">    <span class="dt">method</span><span class="op">:</span> methode<span class="op">,</span></span>
-<span id="conteneurs-cb19-7">    <span class="dt">headers</span><span class="op">:</span> corps <span class="op">?</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> } <span class="op">:</span> {}<span class="op">,</span></span>
-<span id="conteneurs-cb19-8">    <span class="dt">body</span><span class="op">:</span> corps <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(corps) <span class="op">:</span> <span class="kw">undefined</span><span class="op">,</span></span>
-<span id="conteneurs-cb19-9">  })<span class="op">;</span></span>
-<span id="conteneurs-cb19-10">  <span class="cf">if</span> (ia <span class="op">===</span> <span class="st">&#39;hermes&#39;</span> <span class="op">&amp;&amp;</span> reponse<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">401</span>) {   <span class="co">// pas connecté : page de connexion d&#39;Hermes, puis retour ici</span></span>
-<span id="conteneurs-cb19-11">    location<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">&#39;/login?next=&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(<span class="st">&#39;/taches/&#39;</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb19-12">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;Connexion à Hermes nécessaire.&#39;</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb19-13">  }</span>
-<span id="conteneurs-cb19-14">  <span class="kw">const</span> donnees <span class="op">=</span> <span class="cf">await</span> reponse<span class="op">.</span><span class="fu">json</span>()<span class="op">.</span><span class="fu">catch</span>(() <span class="kw">=&gt;</span> ({}))<span class="op">;</span></span>
-<span id="conteneurs-cb19-15">  <span class="cf">if</span> (reponse<span class="op">.</span><span class="at">status</span> <span class="op">&gt;=</span> <span class="dv">500</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> ne répond pas. Il redémarre peut-être : réessaie dans une minute.`</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb19-16">  <span class="cf">if</span> (<span class="op">!</span>reponse<span class="op">.</span><span class="at">ok</span>) {</span>
-<span id="conteneurs-cb19-17">    <span class="kw">const</span> detail <span class="op">=</span> <span class="kw">typeof</span> donnees<span class="op">.</span><span class="at">detail</span> <span class="op">===</span> <span class="st">&#39;string&#39;</span> <span class="op">?</span> <span class="vs">` (</span><span class="sc">${</span>donnees<span class="op">.</span><span class="at">detail</span><span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
-<span id="conteneurs-cb19-18">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> a refusé la demande</span><span class="sc">${</span>detail<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb19-19">  }</span>
-<span id="conteneurs-cb19-20">  <span class="cf">return</span> donnees<span class="op">;</span></span>
-<span id="conteneurs-cb19-21">}</span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb20"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb20-1"><span class="co">// Appelle une IA. Pour Hermes, le navigateur joint tout seul le cookie de connexion (même adresse).</span></span>
+<span id="conteneurs-cb20-2"><span class="co">// Pour Claude, Tailscale ajoute ton nom.</span></span>
+<span id="conteneurs-cb20-3"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">appeler</span>(ia<span class="op">,</span> chemin<span class="op">,</span> methode <span class="op">=</span> <span class="st">&#39;GET&#39;</span><span class="op">,</span> corps) {</span>
+<span id="conteneurs-cb20-4">  <span class="kw">const</span> { nom<span class="op">,</span> api } <span class="op">=</span> IAS[ia]<span class="op">;</span></span>
+<span id="conteneurs-cb20-5">  <span class="kw">const</span> reponse <span class="op">=</span> <span class="cf">await</span> <span class="fu">fetch</span>(api <span class="op">+</span> chemin<span class="op">,</span> {</span>
+<span id="conteneurs-cb20-6">    <span class="dt">method</span><span class="op">:</span> methode<span class="op">,</span></span>
+<span id="conteneurs-cb20-7">    <span class="dt">headers</span><span class="op">:</span> corps <span class="op">?</span> { <span class="st">&#39;Content-Type&#39;</span><span class="op">:</span> <span class="st">&#39;application/json&#39;</span> } <span class="op">:</span> {}<span class="op">,</span></span>
+<span id="conteneurs-cb20-8">    <span class="dt">body</span><span class="op">:</span> corps <span class="op">?</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(corps) <span class="op">:</span> <span class="kw">undefined</span><span class="op">,</span></span>
+<span id="conteneurs-cb20-9">  })<span class="op">;</span></span>
+<span id="conteneurs-cb20-10">  <span class="cf">if</span> (ia <span class="op">===</span> <span class="st">&#39;hermes&#39;</span> <span class="op">&amp;&amp;</span> reponse<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="dv">401</span>) {   <span class="co">// pas connecté : page de connexion d&#39;Hermes, puis retour ici</span></span>
+<span id="conteneurs-cb20-11">    location<span class="op">.</span><span class="at">href</span> <span class="op">=</span> <span class="st">&#39;/login?next=&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(<span class="st">&#39;/taches/&#39;</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb20-12">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;Connexion à Hermes nécessaire.&#39;</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb20-13">  }</span>
+<span id="conteneurs-cb20-14">  <span class="kw">const</span> donnees <span class="op">=</span> <span class="cf">await</span> reponse<span class="op">.</span><span class="fu">json</span>()<span class="op">.</span><span class="fu">catch</span>(() <span class="kw">=&gt;</span> ({}))<span class="op">;</span></span>
+<span id="conteneurs-cb20-15">  <span class="cf">if</span> (reponse<span class="op">.</span><span class="at">status</span> <span class="op">&gt;=</span> <span class="dv">500</span>) <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> ne répond pas. Il redémarre peut-être : réessaie dans une minute.`</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb20-16">  <span class="cf">if</span> (<span class="op">!</span>reponse<span class="op">.</span><span class="at">ok</span>) {</span>
+<span id="conteneurs-cb20-17">    <span class="kw">const</span> detail <span class="op">=</span> <span class="kw">typeof</span> donnees<span class="op">.</span><span class="at">detail</span> <span class="op">===</span> <span class="st">&#39;string&#39;</span> <span class="op">?</span> <span class="vs">` (</span><span class="sc">${</span>donnees<span class="op">.</span><span class="at">detail</span><span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span></span>
+<span id="conteneurs-cb20-18">    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">Error</span>(<span class="vs">`</span><span class="sc">${</span>nom<span class="sc">}</span><span class="vs"> a refusé la demande</span><span class="sc">${</span>detail<span class="sc">}</span><span class="vs">.`</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb20-19">  }</span>
+<span id="conteneurs-cb20-20">  <span class="cf">return</span> donnees<span class="op">;</span></span>
+<span id="conteneurs-cb20-21">}</span></code></pre></div>
 <ul>
 <li><code>ia</code> vaut <code>claude</code> ou <code>hermes</code>. <code>IAS[ia]</code> donne l'adresse à appeler.</li>
 <li><code>fetch</code> envoie la demande. Pour Hermes, le navigateur joint le <strong>cookie de session</strong> d'Hermes, parce que la page a la même adresse : c'est la règle de la <strong>même origine</strong>.</li>
@@ -4264,27 +4333,27 @@ http {
 </ul>
 <p>Cocher une case appelle <code>confier</code> :</p>
 <p><em>apps/taches/site/app.js, lignes 96 à 116</em></p>
-<div class="sourceCode" id="conteneurs-cb20"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb20-1"><span class="kw">const</span> adresse <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(tache<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
-<span id="conteneurs-cb20-2"><span class="kw">const</span> changer <span class="op">=</span> (tache<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(tache<span class="op">.</span><span class="at">ia</span><span class="op">,</span> <span class="fu">adresse</span>(tache)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
-<span id="conteneurs-cb20-3"><span class="co">// « assignee » : sans agent désigné, une tâche d&#39;Hermes attendrait pour toujours. Claude l&#39;ignore.</span></span>
-<span id="conteneurs-cb20-4"><span class="kw">const</span> lancer <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;ready&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span> })<span class="op">;</span></span>
-<span id="conteneurs-cb20-5"><span class="co">// Sans onglet, « tenant » n&#39;est pas envoyé : la ligne va dans « Principale ».</span></span>
-<span id="conteneurs-cb20-6"><span class="kw">const</span> creer <span class="op">=</span> (ia<span class="op">,</span> title<span class="op">,</span> body<span class="op">,</span> tenant) <span class="kw">=&gt;</span></span>
-<span id="conteneurs-cb20-7">  <span class="fu">appeler</span>(ia<span class="op">,</span> <span class="st">&#39;/tasks&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { title<span class="op">,</span> <span class="dt">body</span><span class="op">:</span> body <span class="op">||</span> <span class="st">&#39;&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span><span class="op">,</span> <span class="dt">triage</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>(tenant <span class="op">?</span> { tenant } <span class="op">:</span> {}) })<span class="op">;</span></span>
-<span id="conteneurs-cb20-8"></span>
-<span id="conteneurs-cb20-9"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
-<span id="conteneurs-cb20-10">  coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="conteneurs-cb20-11">  <span class="cf">try</span> {</span>
-<span id="conteneurs-cb20-12">    <span class="cf">await</span> <span class="fu">lancer</span>(tache)<span class="op">;</span></span>
-<span id="conteneurs-cb20-13">    <span class="fu">annoncer</span>(<span class="vs">`« </span><span class="sc">${</span>tache<span class="op">.</span><span class="at">title</span><span class="sc">}</span><span class="vs"> » est confiée à </span><span class="sc">${</span>IAS[tache<span class="op">.</span><span class="at">ia</span>]<span class="op">.</span><span class="at">nom</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;triage&#39;</span> }))<span class="op">;</span></span>
-<span id="conteneurs-cb20-14">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span></span>
-<span id="conteneurs-cb20-15">  } <span class="cf">catch</span> (e) {</span>
-<span id="conteneurs-cb20-16">    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="conteneurs-cb20-17">    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
-<span id="conteneurs-cb20-18">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
-<span id="conteneurs-cb20-19">    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
-<span id="conteneurs-cb20-20">  }</span>
-<span id="conteneurs-cb20-21">}</span></code></pre></div>
+<div class="sourceCode" id="conteneurs-cb21"><pre class="sourceCode javascript"><code class="sourceCode javascript"><span id="conteneurs-cb21-1"><span class="kw">const</span> adresse <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="st">&#39;/tasks/&#39;</span> <span class="op">+</span> <span class="pp">encodeURIComponent</span>(tache<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="conteneurs-cb21-2"><span class="kw">const</span> changer <span class="op">=</span> (tache<span class="op">,</span> corps) <span class="kw">=&gt;</span> <span class="fu">appeler</span>(tache<span class="op">.</span><span class="at">ia</span><span class="op">,</span> <span class="fu">adresse</span>(tache)<span class="op">,</span> <span class="st">&#39;PATCH&#39;</span><span class="op">,</span> corps)<span class="op">;</span></span>
+<span id="conteneurs-cb21-3"><span class="co">// « assignee » : sans agent désigné, une tâche d&#39;Hermes attendrait pour toujours. Claude l&#39;ignore.</span></span>
+<span id="conteneurs-cb21-4"><span class="kw">const</span> lancer <span class="op">=</span> tache <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;ready&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span> })<span class="op">;</span></span>
+<span id="conteneurs-cb21-5"><span class="co">// Sans onglet, « tenant » n&#39;est pas envoyé : la ligne va dans « Principale ».</span></span>
+<span id="conteneurs-cb21-6"><span class="kw">const</span> creer <span class="op">=</span> (ia<span class="op">,</span> title<span class="op">,</span> body<span class="op">,</span> tenant) <span class="kw">=&gt;</span></span>
+<span id="conteneurs-cb21-7">  <span class="fu">appeler</span>(ia<span class="op">,</span> <span class="st">&#39;/tasks&#39;</span><span class="op">,</span> <span class="st">&#39;POST&#39;</span><span class="op">,</span> { title<span class="op">,</span> <span class="dt">body</span><span class="op">:</span> body <span class="op">||</span> <span class="st">&#39;&#39;</span><span class="op">,</span> <span class="dt">assignee</span><span class="op">:</span> <span class="st">&#39;default&#39;</span><span class="op">,</span> <span class="dt">triage</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="op">...</span>(tenant <span class="op">?</span> { tenant } <span class="op">:</span> {}) })<span class="op">;</span></span>
+<span id="conteneurs-cb21-8"></span>
+<span id="conteneurs-cb21-9"><span class="kw">async</span> <span class="kw">function</span> <span class="fu">confier</span>(tache<span class="op">,</span> coche) {</span>
+<span id="conteneurs-cb21-10">  coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="conteneurs-cb21-11">  <span class="cf">try</span> {</span>
+<span id="conteneurs-cb21-12">    <span class="cf">await</span> <span class="fu">lancer</span>(tache)<span class="op">;</span></span>
+<span id="conteneurs-cb21-13">    <span class="fu">annoncer</span>(<span class="vs">`« </span><span class="sc">${</span>tache<span class="op">.</span><span class="at">title</span><span class="sc">}</span><span class="vs"> » est confiée à </span><span class="sc">${</span>IAS[tache<span class="op">.</span><span class="at">ia</span>]<span class="op">.</span><span class="at">nom</span><span class="sc">}</span><span class="vs">.`</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">changer</span>(tache<span class="op">,</span> { <span class="dt">status</span><span class="op">:</span> <span class="st">&#39;triage&#39;</span> }))<span class="op">;</span></span>
+<span id="conteneurs-cb21-14">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span></span>
+<span id="conteneurs-cb21-15">  } <span class="cf">catch</span> (e) {</span>
+<span id="conteneurs-cb21-16">    coche<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="conteneurs-cb21-17">    coche<span class="op">.</span><span class="at">disabled</span> <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="conteneurs-cb21-18">    <span class="cf">await</span> <span class="fu">rafraichir</span>()<span class="op">;</span>   <span class="co">// réponse perdue en route ? le tableau dit si la tâche est partie</span></span>
+<span id="conteneurs-cb21-19">    <span class="fu">signaler</span>(<span class="fu">$</span>(<span class="st">&#39;#etat&#39;</span>)<span class="op">,</span> e)<span class="op">;</span></span>
+<span id="conteneurs-cb21-20">  }</span>
+<span id="conteneurs-cb21-21">}</span></code></pre></div>
 <ul>
 <li><code>changer</code> envoie un <code>PATCH</code>, c'est-à-dire « modifie seulement ces champs ». La ligne passe de l'état <code>triage</code> à <code>ready</code>. Claude démarre 10 secondes après, Hermes dans la minute.</li>
 <li>Chaque ligne n'existe qu'à un endroit : le tableau d'Hermes (<code>/srv/data/hermes</code>) ou la file de Claude (<code>/home/claude/taches.json</code>). Changer d'IA crée la ligne d'un côté et la retire de l'autre.</li>
@@ -5901,48 +5970,79 @@ await usage().catch((erreur) =&gt; { console.error(erreur.message); process.exit
 <li><code>docker compose config --quiet</code> lit et valide sans rien démarrer.</li>
 <li>Ce qui n'est <strong>pas</strong> vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.</li>
 </ul>
+<h3 id="github-lignes-110-à-133--lappli-toeic">Lignes 110 à 133 : l'appli TOEIC</h3>
+<p><em>.github/workflows/check.yml, lignes 110 à 133</em></p>
+<div class="sourceCode" id="github-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="github-cb7-1"><span class="co">  # L&#39;appli TOEIC rangée dans Git (site/) vient-elle bien de son code (source/) ?</span></span>
+<span id="github-cb7-2"><span class="at">  </span><span class="fu">toeic</span><span class="kw">:</span></span>
+<span id="github-cb7-3"><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-24.04</span></span>
+<span id="github-cb7-4"><span class="at">    </span><span class="fu">timeout-minutes</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="github-cb7-5"><span class="at">    </span><span class="fu">defaults</span><span class="kw">:</span></span>
+<span id="github-cb7-6"><span class="at">      </span><span class="fu">run</span><span class="kw">:</span></span>
+<span id="github-cb7-7"><span class="at">        </span><span class="fu">working-directory</span><span class="kw">:</span><span class="at"> apps/toeic/source</span></span>
+<span id="github-cb7-8"><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="github-cb7-9"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="github-cb7-10"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
+<span id="github-cb7-11"><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="github-cb7-12"><span class="at">          </span><span class="fu">node-version</span><span class="kw">:</span><span class="at"> </span><span class="dv">22</span></span>
+<span id="github-cb7-13"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer les outils, sans lancer leurs scripts</span></span>
+<span id="github-cb7-14"><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm ci --ignore-scripts</span></span>
+<span id="github-cb7-15"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Tests (dates, reprise, chronomètre, imports)</span></span>
+<span id="github-cb7-16"><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm test</span></span>
+<span id="github-cb7-17"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refabriquer l&#39;appli et comparer</span></span>
+<span id="github-cb7-18"><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="github-cb7-19">          npm run build</span>
+<span id="github-cb7-20">          if [ -n &quot;$(git status --porcelain ../site)&quot; ]; then</span>
+<span id="github-cb7-21">            git status --short ../site</span>
+<span id="github-cb7-22">            echo &quot;::error::apps/toeic/site ne correspond plus au code : lance npm run build, puis commite le résultat&quot;</span>
+<span id="github-cb7-23">            exit 1</span>
+<span id="github-cb7-24">          fi</span></code></pre></div>
+<ul>
+<li>Le serveur distribue <code>apps/toeic/site/</code> sans le fabriquer. Ce job refabrique l'appli à partir de <code>source/</code> et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.</li>
+<li><code>npm ci</code> installe les versions exactes de <code>package-lock.json</code>. <code>--ignore-scripts</code> empêche un paquet piégé de lancer une commande pendant son installation.</li>
+<li><code>git status --porcelain</code> liste les fichiers modifiés ou nouveaux. Vide : tout correspond.</li>
+</ul>
 <p><strong>Un check rouge empêche-t-il de fusionner ?</strong> Seulement quand <code>main</code> est protégée, avec <code>check</code> et <code>accord-ethan</code> obligatoires (étapes dans <code>README.md</code>). Toi, tu peux passer outre.</p>
 <h2 id="github-githubverifier-hermespy">.github/verifier-hermes.py</h2>
 <p class="fiche"><strong>Rôle global</strong> : décider si Hermes peut fusionner une PR lui-même (ADR 0004). <strong>Quand</strong> : par le job <code>accord-ethan</code>, sauf pour les PR de Claude.</p>
 <h3 id="github-lignes-1-à-39--les-listes">Lignes 1 à 39 : les listes</h3>
 <p><em>.github/verifier-hermes.py, lignes 1 à 39</em></p>
-<div class="sourceCode" id="github-cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb7-1"><span class="co">#!/usr/bin/env python3</span></span>
-<span id="github-cb7-2"><span class="co">&quot;&quot;&quot;Dit si Hermes peut fusionner une PR lui-même, ou si elle attend ethan.</span></span>
-<span id="github-cb7-3"></span>
-<span id="github-cb7-4"><span class="co">Quand : lancé par check.yml (contrôle « accord-ethan ») sur les PR qui ne viennent pas d&#39;ethan.</span></span>
-<span id="github-cb7-5"><span class="co">Résultat : code 0 si Hermes peut fusionner, code 1 avec les raisons sinon.</span></span>
-<span id="github-cb7-6"><span class="co">Compare HEAD^1 (main) et HEAD (main avec la PR). C&#39;est la version de main qui est lancée :</span></span>
-<span id="github-cb7-7"><span class="co">une PR ne peut donc pas modifier le contrôle qui la juge.</span></span>
-<span id="github-cb7-8"><span class="co">&quot;&quot;&quot;</span></span>
-<span id="github-cb7-9"><span class="im">import</span> json</span>
-<span id="github-cb7-10"><span class="im">import</span> re</span>
-<span id="github-cb7-11"><span class="im">import</span> subprocess</span>
-<span id="github-cb7-12"><span class="im">import</span> sys</span>
-<span id="github-cb7-13"><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="github-cb7-14"></span>
-<span id="github-cb7-15">DEPOT <span class="op">=</span> Path.cwd()</span>
-<span id="github-cb7-16"></span>
-<span id="github-cb7-17"><span class="co"># Hermes fusionne ce qui est dans LIBRE et pas dans RESERVE. Un nouveau dossier est donc réservé d&#39;office.</span></span>
-<span id="github-cb7-18">LIBRE <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r&quot;(apps/[^/]+/.+|docs/.+\.(md|html|css|js|svg|png|jpe?g|webp)|README\.md)&quot;</span>)</span>
-<span id="github-cb7-19">RESERVE <span class="op">=</span> re.<span class="bu">compile</span>(</span>
-<span id="github-cb7-20">    <span class="vs">r&quot;apps/taches/.*&quot;</span>                    <span class="co"># même adresse qu&#39;Hermes et Claude admin : sa page peut leur donner des ordres</span></span>
-<span id="github-cb7-21">    <span class="vs">r&quot;|docs/adr/.*&quot;</span>                      <span class="co"># les décisions d&#39;ethan</span></span>
-<span id="github-cb7-22">    <span class="vs">r&quot;|docs/manuel/construire\.py&quot;</span>       <span class="co"># lancé par Claude, qui est administrateur du serveur</span></span>
-<span id="github-cb7-23">    <span class="vs">r&quot;|(.*/)?(AGENTS|CLAUDE)(\.[^/]+)?\.md|(.*/)?\.claude/.*&quot;</span>,   <span class="co"># consignes lues par les agents</span></span>
-<span id="github-cb7-24">    re.IGNORECASE,</span>
-<span id="github-cb7-25">)</span>
-<span id="github-cb7-26"></span>
-<span id="github-cb7-27"><span class="co"># Tout réglage absent de ces listes demande l&#39;accord d&#39;ethan (privileged, devices, cap_add, pid...).</span></span>
-<span id="github-cb7-28">REGLAGES <span class="op">=</span> {<span class="st">&quot;name&quot;</span>, <span class="st">&quot;services&quot;</span>, <span class="st">&quot;networks&quot;</span>, <span class="st">&quot;volumes&quot;</span>}</span>
-<span id="github-cb7-29">SERVICE <span class="op">=</span> {</span>
-<span id="github-cb7-30">    <span class="st">&quot;build&quot;</span>, <span class="st">&quot;cap_drop&quot;</span>, <span class="st">&quot;command&quot;</span>, <span class="st">&quot;container_name&quot;</span>, <span class="st">&quot;cpus&quot;</span>, <span class="st">&quot;depends_on&quot;</span>, <span class="st">&quot;entrypoint&quot;</span>, <span class="st">&quot;environment&quot;</span>,</span>
-<span id="github-cb7-31">    <span class="st">&quot;expose&quot;</span>, <span class="st">&quot;healthcheck&quot;</span>, <span class="st">&quot;hostname&quot;</span>, <span class="st">&quot;image&quot;</span>, <span class="st">&quot;init&quot;</span>, <span class="st">&quot;labels&quot;</span>, <span class="st">&quot;mem_limit&quot;</span>, <span class="st">&quot;networks&quot;</span>,</span>
-<span id="github-cb7-32">    <span class="st">&quot;pids_limit&quot;</span>, <span class="st">&quot;ports&quot;</span>, <span class="st">&quot;read_only&quot;</span>, <span class="st">&quot;restart&quot;</span>, <span class="st">&quot;security_opt&quot;</span>, <span class="st">&quot;shm_size&quot;</span>, <span class="st">&quot;stop_grace_period&quot;</span>,</span>
-<span id="github-cb7-33">    <span class="st">&quot;tmpfs&quot;</span>, <span class="st">&quot;user&quot;</span>, <span class="st">&quot;volumes&quot;</span>, <span class="st">&quot;working_dir&quot;</span>,</span>
-<span id="github-cb7-34">}</span>
-<span id="github-cb7-35">CONSTRUCTION <span class="op">=</span> {<span class="st">&quot;args&quot;</span>, <span class="st">&quot;context&quot;</span>, <span class="st">&quot;dockerfile&quot;</span>, <span class="st">&quot;target&quot;</span>}</span>
-<span id="github-cb7-36">PORTS_DEJA_A <span class="op">=</span> {<span class="st">&quot;doc&quot;</span>: {<span class="st">&quot;8081&quot;</span>}}   <span class="co"># applis qui ont déjà une adresse Tailscale</span></span>
-<span id="github-cb7-37">VARIABLES_PERMISES <span class="op">=</span> (<span class="st">&quot;labels&quot;</span>, <span class="st">&quot;environment&quot;</span>)   <span class="co"># ailleurs, une variable vaudrait autre chose sur le serveur</span></span></code></pre></div>
+<div class="sourceCode" id="github-cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb8-1"><span class="co">#!/usr/bin/env python3</span></span>
+<span id="github-cb8-2"><span class="co">&quot;&quot;&quot;Dit si Hermes peut fusionner une PR lui-même, ou si elle attend ethan.</span></span>
+<span id="github-cb8-3"></span>
+<span id="github-cb8-4"><span class="co">Quand : lancé par check.yml (contrôle « accord-ethan ») sur les PR qui ne viennent pas d&#39;ethan.</span></span>
+<span id="github-cb8-5"><span class="co">Résultat : code 0 si Hermes peut fusionner, code 1 avec les raisons sinon.</span></span>
+<span id="github-cb8-6"><span class="co">Compare HEAD^1 (main) et HEAD (main avec la PR). C&#39;est la version de main qui est lancée :</span></span>
+<span id="github-cb8-7"><span class="co">une PR ne peut donc pas modifier le contrôle qui la juge.</span></span>
+<span id="github-cb8-8"><span class="co">&quot;&quot;&quot;</span></span>
+<span id="github-cb8-9"><span class="im">import</span> json</span>
+<span id="github-cb8-10"><span class="im">import</span> re</span>
+<span id="github-cb8-11"><span class="im">import</span> subprocess</span>
+<span id="github-cb8-12"><span class="im">import</span> sys</span>
+<span id="github-cb8-13"><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="github-cb8-14"></span>
+<span id="github-cb8-15">DEPOT <span class="op">=</span> Path.cwd()</span>
+<span id="github-cb8-16"></span>
+<span id="github-cb8-17"><span class="co"># Hermes fusionne ce qui est dans LIBRE et pas dans RESERVE. Un nouveau dossier est donc réservé d&#39;office.</span></span>
+<span id="github-cb8-18">LIBRE <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r&quot;(apps/[^/]+/.+|docs/.+\.(md|html|css|js|svg|png|jpe?g|webp)|README\.md)&quot;</span>)</span>
+<span id="github-cb8-19">RESERVE <span class="op">=</span> re.<span class="bu">compile</span>(</span>
+<span id="github-cb8-20">    <span class="vs">r&quot;apps/taches/.*&quot;</span>                    <span class="co"># même adresse qu&#39;Hermes et Claude admin : sa page peut leur donner des ordres</span></span>
+<span id="github-cb8-21">    <span class="vs">r&quot;|docs/adr/.*&quot;</span>                      <span class="co"># les décisions d&#39;ethan</span></span>
+<span id="github-cb8-22">    <span class="vs">r&quot;|docs/manuel/construire\.py&quot;</span>       <span class="co"># lancé par Claude, qui est administrateur du serveur</span></span>
+<span id="github-cb8-23">    <span class="vs">r&quot;|(.*/)?(AGENTS|CLAUDE)(\.[^/]+)?\.md|(.*/)?\.claude/.*&quot;</span>,   <span class="co"># consignes lues par les agents</span></span>
+<span id="github-cb8-24">    re.IGNORECASE,</span>
+<span id="github-cb8-25">)</span>
+<span id="github-cb8-26"></span>
+<span id="github-cb8-27"><span class="co"># Tout réglage absent de ces listes demande l&#39;accord d&#39;ethan (privileged, devices, cap_add, pid...).</span></span>
+<span id="github-cb8-28">REGLAGES <span class="op">=</span> {<span class="st">&quot;name&quot;</span>, <span class="st">&quot;services&quot;</span>, <span class="st">&quot;networks&quot;</span>, <span class="st">&quot;volumes&quot;</span>}</span>
+<span id="github-cb8-29">SERVICE <span class="op">=</span> {</span>
+<span id="github-cb8-30">    <span class="st">&quot;build&quot;</span>, <span class="st">&quot;cap_drop&quot;</span>, <span class="st">&quot;command&quot;</span>, <span class="st">&quot;container_name&quot;</span>, <span class="st">&quot;cpus&quot;</span>, <span class="st">&quot;depends_on&quot;</span>, <span class="st">&quot;entrypoint&quot;</span>, <span class="st">&quot;environment&quot;</span>,</span>
+<span id="github-cb8-31">    <span class="st">&quot;expose&quot;</span>, <span class="st">&quot;healthcheck&quot;</span>, <span class="st">&quot;hostname&quot;</span>, <span class="st">&quot;image&quot;</span>, <span class="st">&quot;init&quot;</span>, <span class="st">&quot;labels&quot;</span>, <span class="st">&quot;mem_limit&quot;</span>, <span class="st">&quot;networks&quot;</span>,</span>
+<span id="github-cb8-32">    <span class="st">&quot;pids_limit&quot;</span>, <span class="st">&quot;ports&quot;</span>, <span class="st">&quot;read_only&quot;</span>, <span class="st">&quot;restart&quot;</span>, <span class="st">&quot;security_opt&quot;</span>, <span class="st">&quot;shm_size&quot;</span>, <span class="st">&quot;stop_grace_period&quot;</span>,</span>
+<span id="github-cb8-33">    <span class="st">&quot;tmpfs&quot;</span>, <span class="st">&quot;user&quot;</span>, <span class="st">&quot;volumes&quot;</span>, <span class="st">&quot;working_dir&quot;</span>,</span>
+<span id="github-cb8-34">}</span>
+<span id="github-cb8-35">CONSTRUCTION <span class="op">=</span> {<span class="st">&quot;args&quot;</span>, <span class="st">&quot;context&quot;</span>, <span class="st">&quot;dockerfile&quot;</span>, <span class="st">&quot;target&quot;</span>}</span>
+<span id="github-cb8-36">PORTS_DEJA_A <span class="op">=</span> {<span class="st">&quot;doc&quot;</span>: {<span class="st">&quot;8081&quot;</span>}}   <span class="co"># applis qui ont déjà une adresse Tailscale</span></span>
+<span id="github-cb8-37">VARIABLES_PERMISES <span class="op">=</span> (<span class="st">&quot;labels&quot;</span>, <span class="st">&quot;environment&quot;</span>)   <span class="co"># ailleurs, une variable vaudrait autre chose sur le serveur</span></span></code></pre></div>
 <ul>
 <li><code>LIBRE</code> et <code>RESERVE</code> sont des motifs de chemins. Tout ce qui n'est pas dans <code>LIBRE</code> t'attend : un nouveau dossier est donc protégé sans rien changer ici.</li>
 <li><code>SERVICE</code> liste les réglages permis dans un <code>compose.yaml</code>. C'est une <strong>liste blanche</strong> : on nomme ce qui est autorisé, le reste est refusé. <code>privileged</code> ou <code>cap_add</code> n'y sont pas, donc ils t'attendent.</li>
@@ -5950,26 +6050,26 @@ await usage().catch((erreur) =&gt; { console.error(erreur.message); process.exit
 </ul>
 <h3 id="github-lignes-40-à-61--lire-la-configuration">Lignes 40 à 61 : lire la configuration</h3>
 <p><em>.github/verifier-hermes.py, lignes 40 à 61</em></p>
-<div class="sourceCode" id="github-cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb8-1"><span class="kw">def</span> git(<span class="op">*</span>args):</span>
-<span id="github-cb8-2">    <span class="cf">return</span> subprocess.run([<span class="st">&quot;git&quot;</span>, <span class="st">&quot;-c&quot;</span>, <span class="st">&quot;core.quotePath=off&quot;</span>, <span class="op">*</span>args], check<span class="op">=</span><span class="va">True</span>, capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>).stdout</span>
-<span id="github-cb8-3"></span>
-<span id="github-cb8-4"></span>
-<span id="github-cb8-5"><span class="kw">def</span> lire_compose(dossier):</span>
-<span id="github-cb8-6">    <span class="co">&quot;&quot;&quot;La configuration telle que Docker la comprend.&quot;&quot;&quot;</span></span>
-<span id="github-cb8-7">    r <span class="op">=</span> subprocess.run([<span class="st">&quot;docker&quot;</span>, <span class="st">&quot;compose&quot;</span>, <span class="st">&quot;config&quot;</span>, <span class="st">&quot;--format&quot;</span>, <span class="st">&quot;json&quot;</span>, <span class="st">&quot;--no-interpolate&quot;</span>, <span class="st">&quot;--no-env-resolution&quot;</span>],</span>
-<span id="github-cb8-8">                       cwd<span class="op">=</span>dossier, capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>)</span>
-<span id="github-cb8-9">    <span class="cf">return</span> (json.loads(r.stdout), <span class="st">&quot;&quot;</span>) <span class="cf">if</span> r.returncode <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> (<span class="va">None</span>, r.stderr.strip())</span>
-<span id="github-cb8-10"></span>
-<span id="github-cb8-11"></span>
-<span id="github-cb8-12"><span class="kw">def</span> ports_reserves():</span>
-<span id="github-cb8-13">    <span class="co">&quot;&quot;&quot;Les ports déjà publiés par Tailscale : une autre appli pourrait y prendre la place d&#39;un service.&quot;&quot;&quot;</span></span>
-<span id="github-cb8-14">    texte <span class="op">=</span> git(<span class="st">&quot;show&quot;</span>, <span class="st">&quot;HEAD^1:ansible/acces/adresses-web.yml&quot;</span>)</span>
-<span id="github-cb8-15">    <span class="cf">return</span> <span class="bu">set</span>(re.findall(<span class="vs">r&quot;conteneur:\s*(\d+)&quot;</span>, texte))</span>
-<span id="github-cb8-16"></span>
-<span id="github-cb8-17"></span>
-<span id="github-cb8-18"><span class="kw">def</span> conteneurs_des_autres(nom):</span>
-<span id="github-cb8-19">    <span class="cf">return</span> {n <span class="cf">for</span> f <span class="kw">in</span> DEPOT.glob(<span class="st">&quot;*/*/compose.yaml&quot;</span>) <span class="cf">if</span> f.parent <span class="op">!=</span> DEPOT <span class="op">/</span> <span class="st">&quot;apps&quot;</span> <span class="op">/</span> nom</span>
-<span id="github-cb8-20">            <span class="cf">for</span> n <span class="kw">in</span> re.findall(<span class="vs">r&quot;container_name:\s*([\w.-]+)&quot;</span>, f.read_text())}</span></code></pre></div>
+<div class="sourceCode" id="github-cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb9-1"><span class="kw">def</span> git(<span class="op">*</span>args):</span>
+<span id="github-cb9-2">    <span class="cf">return</span> subprocess.run([<span class="st">&quot;git&quot;</span>, <span class="st">&quot;-c&quot;</span>, <span class="st">&quot;core.quotePath=off&quot;</span>, <span class="op">*</span>args], check<span class="op">=</span><span class="va">True</span>, capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>).stdout</span>
+<span id="github-cb9-3"></span>
+<span id="github-cb9-4"></span>
+<span id="github-cb9-5"><span class="kw">def</span> lire_compose(dossier):</span>
+<span id="github-cb9-6">    <span class="co">&quot;&quot;&quot;La configuration telle que Docker la comprend.&quot;&quot;&quot;</span></span>
+<span id="github-cb9-7">    r <span class="op">=</span> subprocess.run([<span class="st">&quot;docker&quot;</span>, <span class="st">&quot;compose&quot;</span>, <span class="st">&quot;config&quot;</span>, <span class="st">&quot;--format&quot;</span>, <span class="st">&quot;json&quot;</span>, <span class="st">&quot;--no-interpolate&quot;</span>, <span class="st">&quot;--no-env-resolution&quot;</span>],</span>
+<span id="github-cb9-8">                       cwd<span class="op">=</span>dossier, capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>)</span>
+<span id="github-cb9-9">    <span class="cf">return</span> (json.loads(r.stdout), <span class="st">&quot;&quot;</span>) <span class="cf">if</span> r.returncode <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> (<span class="va">None</span>, r.stderr.strip())</span>
+<span id="github-cb9-10"></span>
+<span id="github-cb9-11"></span>
+<span id="github-cb9-12"><span class="kw">def</span> ports_reserves():</span>
+<span id="github-cb9-13">    <span class="co">&quot;&quot;&quot;Les ports déjà publiés par Tailscale : une autre appli pourrait y prendre la place d&#39;un service.&quot;&quot;&quot;</span></span>
+<span id="github-cb9-14">    texte <span class="op">=</span> git(<span class="st">&quot;show&quot;</span>, <span class="st">&quot;HEAD^1:ansible/acces/adresses-web.yml&quot;</span>)</span>
+<span id="github-cb9-15">    <span class="cf">return</span> <span class="bu">set</span>(re.findall(<span class="vs">r&quot;conteneur:\s*(\d+)&quot;</span>, texte))</span>
+<span id="github-cb9-16"></span>
+<span id="github-cb9-17"></span>
+<span id="github-cb9-18"><span class="kw">def</span> conteneurs_des_autres(nom):</span>
+<span id="github-cb9-19">    <span class="cf">return</span> {n <span class="cf">for</span> f <span class="kw">in</span> DEPOT.glob(<span class="st">&quot;*/*/compose.yaml&quot;</span>) <span class="cf">if</span> f.parent <span class="op">!=</span> DEPOT <span class="op">/</span> <span class="st">&quot;apps&quot;</span> <span class="op">/</span> nom</span>
+<span id="github-cb9-20">            <span class="cf">for</span> n <span class="kw">in</span> re.findall(<span class="vs">r&quot;container_name:\s*([\w.-]+)&quot;</span>, f.read_text())}</span></code></pre></div>
 <ul>
 <li><code>lire_compose</code> demande à Docker sa propre lecture du fichier. Un raccourci YAML ne peut donc rien lui cacher.</li>
 <li><code>--no-interpolate</code> garde les <code>${VARIABLE}</code> telles quelles : leur valeur sur GitHub peut différer de celle du serveur.</li>
@@ -5977,83 +6077,83 @@ await usage().catch((erreur) =&gt; { console.error(erreur.message); process.exit
 </ul>
 <h3 id="github-lignes-62-à-140--contrôler-une-appli">Lignes 62 à 140 : contrôler une appli</h3>
 <p><em>.github/verifier-hermes.py, lignes 62 à 140</em></p>
-<div class="sourceCode" id="github-cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb9-1"><span class="kw">def</span> controler_appli(nom):</span>
-<span id="github-cb9-2">    dossier <span class="op">=</span> DEPOT <span class="op">/</span> <span class="st">&quot;apps&quot;</span> <span class="op">/</span> nom</span>
-<span id="github-cb9-3">    <span class="cf">if</span> <span class="kw">not</span> dossier.exists():</span>
-<span id="github-cb9-4">        <span class="cf">return</span>   <span class="co"># appli retirée</span></span>
-<span id="github-cb9-5">    <span class="co"># Avec un tiret aussi : paperclip-base et paperclip-atelier ont leurs dossiers dans /srv/data</span></span>
-<span id="github-cb9-6">    <span class="cf">if</span> <span class="bu">any</span>(nom <span class="op">==</span> s <span class="kw">or</span> nom.startswith(<span class="ss">f&quot;</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">-&quot;</span>) <span class="cf">for</span> s <span class="kw">in</span> (<span class="st">&quot;bouton&quot;</span>, <span class="st">&quot;claude&quot;</span>, <span class="op">*</span>(d.name <span class="cf">for</span> d <span class="kw">in</span> (DEPOT <span class="op">/</span> <span class="st">&quot;stack&quot;</span>).iterdir()))):</span>
-<span id="github-cb9-7">        <span class="cf">yield</span> <span class="ss">f&quot;le nom « </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> » est celui d&#39;un service du serveur&quot;</span></span>
-<span id="github-cb9-8">    <span class="cf">if</span> <span class="bu">any</span>(f.is_symlink() <span class="cf">for</span> f <span class="kw">in</span> [dossier, <span class="op">*</span>dossier.rglob(<span class="st">&quot;*&quot;</span>)]):</span>
-<span id="github-cb9-9">        <span class="cf">yield</span> <span class="st">&quot;un lien symbolique peut mener hors du dossier de l&#39;appli&quot;</span></span>
-<span id="github-cb9-10">    <span class="cf">if</span> <span class="kw">not</span> (dossier <span class="op">/</span> <span class="st">&quot;compose.yaml&quot;</span>).is_file():</span>
-<span id="github-cb9-11">        <span class="cf">yield</span> <span class="st">&quot;compose.yaml est absent&quot;</span></span>
-<span id="github-cb9-12">        <span class="cf">return</span></span>
-<span id="github-cb9-13">    <span class="cf">if</span> <span class="bu">any</span>(re.match(<span class="vs">r&quot;(docker-)?compose.*\.ya?ml$&quot;</span>, f.name) <span class="cf">for</span> f <span class="kw">in</span> dossier.iterdir() <span class="cf">if</span> f.name <span class="op">!=</span> <span class="st">&quot;compose.yaml&quot;</span>):</span>
-<span id="github-cb9-14">        <span class="cf">yield</span> <span class="st">&quot;un seul fichier compose est permis&quot;</span></span>
-<span id="github-cb9-15">    <span class="co"># extends et include lisent un autre fichier, qui peut changer plus tard ou différer sur le serveur.</span></span>
-<span id="github-cb9-16">    <span class="co"># « ! » et la barre oblique inverse permettraient d&#39;écrire ces mots autrement.</span></span>
-<span id="github-cb9-17">    <span class="cf">if</span> re.search(<span class="vs">r&quot;extends|include|!|\\&quot;</span>, (dossier <span class="op">/</span> <span class="st">&quot;compose.yaml&quot;</span>).read_text()):</span>
-<span id="github-cb9-18">        <span class="cf">yield</span> <span class="st">&quot;« extends », « include », « ! » ou une barre oblique inverse dans compose.yaml&quot;</span></span>
-<span id="github-cb9-19">    config, erreur <span class="op">=</span> lire_compose(dossier)</span>
-<span id="github-cb9-20">    <span class="cf">if</span> config <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="github-cb9-21">        <span class="cf">yield</span> <span class="ss">f&quot;compose.yaml est refusé par Docker : </span><span class="sc">{</span>erreur<span class="sc">}</span><span class="ss">&quot;</span></span>
-<span id="github-cb9-22">        <span class="cf">return</span></span>
-<span id="github-cb9-23"></span>
-<span id="github-cb9-24">    <span class="cf">for</span> cle <span class="kw">in</span> config.keys() <span class="op">-</span> REGLAGES:</span>
-<span id="github-cb9-25">        <span class="cf">yield</span> <span class="ss">f&quot;réglage « </span><span class="sc">{</span>cle<span class="sc">}</span><span class="ss"> »&quot;</span></span>
-<span id="github-cb9-26">    <span class="cf">if</span> config.get(<span class="st">&quot;name&quot;</span>) <span class="op">!=</span> nom:</span>
-<span id="github-cb9-27">        <span class="cf">yield</span> <span class="st">&quot;« name » doit être le nom du dossier&quot;</span></span>
-<span id="github-cb9-28">    <span class="cf">for</span> reseau <span class="kw">in</span> (config.get(<span class="st">&quot;networks&quot;</span>) <span class="kw">or</span> {}).values():</span>
-<span id="github-cb9-29">        <span class="cf">if</span> reseau.get(<span class="st">&quot;name&quot;</span>) <span class="op">!=</span> <span class="st">&quot;apps&quot;</span> <span class="kw">or</span> <span class="kw">not</span> reseau.get(<span class="st">&quot;external&quot;</span>):</span>
-<span id="github-cb9-30">            <span class="cf">yield</span> <span class="st">&quot;un autre réseau que « apps »&quot;</span></span>
-<span id="github-cb9-31">    <span class="cf">for</span> volume <span class="kw">in</span> (config.get(<span class="st">&quot;volumes&quot;</span>) <span class="kw">or</span> {}).values():</span>
-<span id="github-cb9-32">        <span class="cf">if</span> <span class="bu">set</span>(volume <span class="kw">or</span> {}) <span class="op">-</span> {<span class="st">&quot;name&quot;</span>} <span class="kw">or</span> <span class="kw">not</span> (volume <span class="kw">or</span> {}).get(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;&quot;</span>).startswith(<span class="ss">f&quot;</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">_&quot;</span>):</span>
-<span id="github-cb9-33">            <span class="cf">yield</span> <span class="st">&quot;un volume avec des réglages particuliers&quot;</span></span>
-<span id="github-cb9-34"></span>
-<span id="github-cb9-35">    interdits <span class="op">=</span> ports_reserves() <span class="op">-</span> PORTS_DEJA_A.get(nom, <span class="bu">set</span>())</span>
-<span id="github-cb9-36">    <span class="cf">for</span> service, s <span class="kw">in</span> config[<span class="st">&quot;services&quot;</span>].items():</span>
-<span id="github-cb9-37">        <span class="cf">for</span> cle <span class="kw">in</span> s.keys() <span class="op">-</span> SERVICE:</span>
-<span id="github-cb9-38">            <span class="cf">if</span> s[cle] <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
-<span id="github-cb9-39">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : réglage « </span><span class="sc">{</span>cle<span class="sc">}</span><span class="ss"> »&quot;</span></span>
-<span id="github-cb9-40">        <span class="cf">if</span> <span class="st">&quot;$&quot;</span> <span class="kw">in</span> json.dumps({c: v <span class="cf">for</span> c, v <span class="kw">in</span> s.items() <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> VARIABLES_PERMISES}).replace(<span class="st">&quot;$$&quot;</span>, <span class="st">&quot;&quot;</span>):</span>
-<span id="github-cb9-41">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : une variable hors de « labels » et « environment »&quot;</span></span>
-<span id="github-cb9-42">        <span class="cf">if</span> <span class="bu">set</span>(s.get(<span class="st">&quot;networks&quot;</span>) <span class="kw">or</span> {}) <span class="op">!=</span> {<span class="st">&quot;apps&quot;</span>}:</span>
-<span id="github-cb9-43">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : doit être sur le réseau « apps » seulement&quot;</span></span>
-<span id="github-cb9-44">        <span class="cf">for</span> option <span class="kw">in</span> s.get(<span class="st">&quot;security_opt&quot;</span>) <span class="kw">or</span> []:</span>
-<span id="github-cb9-45">            <span class="cf">if</span> option <span class="op">!=</span> <span class="st">&quot;no-new-privileges:true&quot;</span>:</span>
-<span id="github-cb9-46">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : security_opt « </span><span class="sc">{</span>option<span class="sc">}</span><span class="ss"> »&quot;</span></span>
-<span id="github-cb9-47">        <span class="cf">for</span> port <span class="kw">in</span> s.get(<span class="st">&quot;ports&quot;</span>) <span class="kw">or</span> []:</span>
-<span id="github-cb9-48">            <span class="cf">if</span> port.get(<span class="st">&quot;host_ip&quot;</span>) <span class="op">!=</span> <span class="st">&quot;127.0.0.1&quot;</span> <span class="kw">or</span> <span class="kw">not</span> <span class="bu">str</span>(port.get(<span class="st">&quot;published&quot;</span>, <span class="st">&quot;&quot;</span>)).isdigit():</span>
-<span id="github-cb9-49">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : un port doit commencer par 127.0.0.1 et avoir un numéro fixe&quot;</span></span>
-<span id="github-cb9-50">            <span class="cf">elif</span> <span class="bu">str</span>(<span class="bu">int</span>(port[<span class="st">&quot;published&quot;</span>])) <span class="kw">in</span> interdits:</span>
-<span id="github-cb9-51">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : le port </span><span class="sc">{</span>port[<span class="st">&#39;published&#39;</span>]<span class="sc">}</span><span class="ss"> est déjà celui d&#39;une adresse Tailscale&quot;</span></span>
-<span id="github-cb9-52">        <span class="cf">for</span> v <span class="kw">in</span> s.get(<span class="st">&quot;volumes&quot;</span>) <span class="kw">or</span> []:</span>
-<span id="github-cb9-53">            source <span class="op">=</span> v.get(<span class="st">&quot;source&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
-<span id="github-cb9-54">            dans_le_depot <span class="op">=</span> Path(source).is_relative_to(dossier) <span class="kw">and</span> <span class="st">&quot;..&quot;</span> <span class="kw">not</span> <span class="kw">in</span> Path(source).parts</span>
-<span id="github-cb9-55">            <span class="cf">if</span> v[<span class="st">&quot;type&quot;</span>] <span class="op">==</span> <span class="st">&quot;bind&quot;</span> <span class="kw">and</span> dans_le_depot <span class="kw">and</span> <span class="kw">not</span> v.get(<span class="st">&quot;read_only&quot;</span>):</span>
-<span id="github-cb9-56">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : un dossier du dépôt se monte en lecture seule (:ro)&quot;</span></span>
-<span id="github-cb9-57">            <span class="cf">elif</span> v[<span class="st">&quot;type&quot;</span>] <span class="op">==</span> <span class="st">&quot;bind&quot;</span> <span class="kw">and</span> <span class="kw">not</span> dans_le_depot <span class="kw">and</span> source <span class="op">!=</span> <span class="ss">f&quot;/srv/data/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">&quot;</span>:</span>
-<span id="github-cb9-58">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : le dossier « </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss"> » du serveur (permis : ./… ou /srv/data/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">)&quot;</span></span>
-<span id="github-cb9-59">            <span class="cf">elif</span> v[<span class="st">&quot;type&quot;</span>] <span class="kw">not</span> <span class="kw">in</span> (<span class="st">&quot;bind&quot;</span>, <span class="st">&quot;volume&quot;</span>, <span class="st">&quot;tmpfs&quot;</span>):</span>
-<span id="github-cb9-60">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : volume de type « </span><span class="sc">{</span>v[<span class="st">&#39;type&#39;</span>]<span class="sc">}</span><span class="ss"> »&quot;</span></span>
-<span id="github-cb9-61">        construction <span class="op">=</span> s.get(<span class="st">&quot;build&quot;</span>) <span class="kw">or</span> {}</span>
-<span id="github-cb9-62">        <span class="cf">for</span> cle <span class="kw">in</span> construction.keys() <span class="op">-</span> CONSTRUCTION:</span>
-<span id="github-cb9-63">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : réglage de construction « </span><span class="sc">{</span>cle<span class="sc">}</span><span class="ss"> »&quot;</span></span>
-<span id="github-cb9-64">        <span class="cf">if</span> construction <span class="kw">and</span> <span class="kw">not</span> Path(construction.get(<span class="st">&quot;context&quot;</span>, <span class="st">&quot;/&quot;</span>)).is_relative_to(dossier):</span>
-<span id="github-cb9-65">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : construction depuis un autre dossier&quot;</span></span>
-<span id="github-cb9-66">        <span class="co"># Sinon l&#39;image construite pourrait prendre le nom de celle d&#39;un autre service.</span></span>
-<span id="github-cb9-67">        <span class="cf">if</span> construction <span class="kw">and</span> <span class="kw">not</span> re.fullmatch(<span class="vs">rf&quot;local/</span><span class="sc">{</span>re<span class="sc">.</span>escape(nom)<span class="sc">}</span><span class="vs">(:[\w.-]+)?&quot;</span>, s.get(<span class="st">&quot;image&quot;</span>, <span class="ss">f&quot;local/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">&quot;</span>)):</span>
-<span id="github-cb9-68">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : une image construite ici doit s&#39;appeler local/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">&quot;</span></span>
-<span id="github-cb9-69">        conteneur <span class="op">=</span> s.get(<span class="st">&quot;container_name&quot;</span>, nom)</span>
-<span id="github-cb9-70">        <span class="cf">if</span> <span class="kw">not</span> conteneur.startswith(nom) <span class="kw">or</span> conteneur <span class="kw">in</span> conteneurs_des_autres(nom):</span>
-<span id="github-cb9-71">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : container_name doit commencer par « </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> » et être libre&quot;</span></span>
-<span id="github-cb9-72">        recette <span class="op">=</span> Path(construction.get(<span class="st">&quot;dockerfile&quot;</span>, <span class="st">&quot;Dockerfile&quot;</span>))</span>
-<span id="github-cb9-73">        <span class="cf">if</span> recette.is_absolute() <span class="kw">or</span> <span class="st">&quot;..&quot;</span> <span class="kw">in</span> recette.parts:</span>
-<span id="github-cb9-74">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : Dockerfile hors du dossier de l&#39;appli&quot;</span></span>
-<span id="github-cb9-75">        <span class="cf">for</span> label, valeur <span class="kw">in</span> (s.get(<span class="st">&quot;labels&quot;</span>) <span class="kw">or</span> {}).items():</span>
-<span id="github-cb9-76">            <span class="cf">if</span> label.endswith(<span class="st">&quot;href&quot;</span>) <span class="kw">and</span> <span class="kw">not</span> <span class="bu">str</span>(valeur).startswith(<span class="st">&quot;https://&quot;</span>):</span>
-<span id="github-cb9-77">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss"> doit commencer par https://&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="github-cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb10-1"><span class="kw">def</span> controler_appli(nom):</span>
+<span id="github-cb10-2">    dossier <span class="op">=</span> DEPOT <span class="op">/</span> <span class="st">&quot;apps&quot;</span> <span class="op">/</span> nom</span>
+<span id="github-cb10-3">    <span class="cf">if</span> <span class="kw">not</span> dossier.exists():</span>
+<span id="github-cb10-4">        <span class="cf">return</span>   <span class="co"># appli retirée</span></span>
+<span id="github-cb10-5">    <span class="co"># Avec un tiret aussi : paperclip-base et paperclip-atelier ont leurs dossiers dans /srv/data</span></span>
+<span id="github-cb10-6">    <span class="cf">if</span> <span class="bu">any</span>(nom <span class="op">==</span> s <span class="kw">or</span> nom.startswith(<span class="ss">f&quot;</span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">-&quot;</span>) <span class="cf">for</span> s <span class="kw">in</span> (<span class="st">&quot;bouton&quot;</span>, <span class="st">&quot;claude&quot;</span>, <span class="op">*</span>(d.name <span class="cf">for</span> d <span class="kw">in</span> (DEPOT <span class="op">/</span> <span class="st">&quot;stack&quot;</span>).iterdir()))):</span>
+<span id="github-cb10-7">        <span class="cf">yield</span> <span class="ss">f&quot;le nom « </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> » est celui d&#39;un service du serveur&quot;</span></span>
+<span id="github-cb10-8">    <span class="cf">if</span> <span class="bu">any</span>(f.is_symlink() <span class="cf">for</span> f <span class="kw">in</span> [dossier, <span class="op">*</span>dossier.rglob(<span class="st">&quot;*&quot;</span>)]):</span>
+<span id="github-cb10-9">        <span class="cf">yield</span> <span class="st">&quot;un lien symbolique peut mener hors du dossier de l&#39;appli&quot;</span></span>
+<span id="github-cb10-10">    <span class="cf">if</span> <span class="kw">not</span> (dossier <span class="op">/</span> <span class="st">&quot;compose.yaml&quot;</span>).is_file():</span>
+<span id="github-cb10-11">        <span class="cf">yield</span> <span class="st">&quot;compose.yaml est absent&quot;</span></span>
+<span id="github-cb10-12">        <span class="cf">return</span></span>
+<span id="github-cb10-13">    <span class="cf">if</span> <span class="bu">any</span>(re.match(<span class="vs">r&quot;(docker-)?compose.*\.ya?ml$&quot;</span>, f.name) <span class="cf">for</span> f <span class="kw">in</span> dossier.iterdir() <span class="cf">if</span> f.name <span class="op">!=</span> <span class="st">&quot;compose.yaml&quot;</span>):</span>
+<span id="github-cb10-14">        <span class="cf">yield</span> <span class="st">&quot;un seul fichier compose est permis&quot;</span></span>
+<span id="github-cb10-15">    <span class="co"># extends et include lisent un autre fichier, qui peut changer plus tard ou différer sur le serveur.</span></span>
+<span id="github-cb10-16">    <span class="co"># « ! » et la barre oblique inverse permettraient d&#39;écrire ces mots autrement.</span></span>
+<span id="github-cb10-17">    <span class="cf">if</span> re.search(<span class="vs">r&quot;extends|include|!|\\&quot;</span>, (dossier <span class="op">/</span> <span class="st">&quot;compose.yaml&quot;</span>).read_text()):</span>
+<span id="github-cb10-18">        <span class="cf">yield</span> <span class="st">&quot;« extends », « include », « ! » ou une barre oblique inverse dans compose.yaml&quot;</span></span>
+<span id="github-cb10-19">    config, erreur <span class="op">=</span> lire_compose(dossier)</span>
+<span id="github-cb10-20">    <span class="cf">if</span> config <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="github-cb10-21">        <span class="cf">yield</span> <span class="ss">f&quot;compose.yaml est refusé par Docker : </span><span class="sc">{</span>erreur<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="github-cb10-22">        <span class="cf">return</span></span>
+<span id="github-cb10-23"></span>
+<span id="github-cb10-24">    <span class="cf">for</span> cle <span class="kw">in</span> config.keys() <span class="op">-</span> REGLAGES:</span>
+<span id="github-cb10-25">        <span class="cf">yield</span> <span class="ss">f&quot;réglage « </span><span class="sc">{</span>cle<span class="sc">}</span><span class="ss"> »&quot;</span></span>
+<span id="github-cb10-26">    <span class="cf">if</span> config.get(<span class="st">&quot;name&quot;</span>) <span class="op">!=</span> nom:</span>
+<span id="github-cb10-27">        <span class="cf">yield</span> <span class="st">&quot;« name » doit être le nom du dossier&quot;</span></span>
+<span id="github-cb10-28">    <span class="cf">for</span> reseau <span class="kw">in</span> (config.get(<span class="st">&quot;networks&quot;</span>) <span class="kw">or</span> {}).values():</span>
+<span id="github-cb10-29">        <span class="cf">if</span> reseau.get(<span class="st">&quot;name&quot;</span>) <span class="op">!=</span> <span class="st">&quot;apps&quot;</span> <span class="kw">or</span> <span class="kw">not</span> reseau.get(<span class="st">&quot;external&quot;</span>):</span>
+<span id="github-cb10-30">            <span class="cf">yield</span> <span class="st">&quot;un autre réseau que « apps »&quot;</span></span>
+<span id="github-cb10-31">    <span class="cf">for</span> volume <span class="kw">in</span> (config.get(<span class="st">&quot;volumes&quot;</span>) <span class="kw">or</span> {}).values():</span>
+<span id="github-cb10-32">        <span class="cf">if</span> <span class="bu">set</span>(volume <span class="kw">or</span> {}) <span class="op">-</span> {<span class="st">&quot;name&quot;</span>} <span class="kw">or</span> <span class="kw">not</span> (volume <span class="kw">or</span> {}).get(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;&quot;</span>).startswith(<span class="ss">f&quot;</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">_&quot;</span>):</span>
+<span id="github-cb10-33">            <span class="cf">yield</span> <span class="st">&quot;un volume avec des réglages particuliers&quot;</span></span>
+<span id="github-cb10-34"></span>
+<span id="github-cb10-35">    interdits <span class="op">=</span> ports_reserves() <span class="op">-</span> PORTS_DEJA_A.get(nom, <span class="bu">set</span>())</span>
+<span id="github-cb10-36">    <span class="cf">for</span> service, s <span class="kw">in</span> config[<span class="st">&quot;services&quot;</span>].items():</span>
+<span id="github-cb10-37">        <span class="cf">for</span> cle <span class="kw">in</span> s.keys() <span class="op">-</span> SERVICE:</span>
+<span id="github-cb10-38">            <span class="cf">if</span> s[cle] <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="github-cb10-39">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : réglage « </span><span class="sc">{</span>cle<span class="sc">}</span><span class="ss"> »&quot;</span></span>
+<span id="github-cb10-40">        <span class="cf">if</span> <span class="st">&quot;$&quot;</span> <span class="kw">in</span> json.dumps({c: v <span class="cf">for</span> c, v <span class="kw">in</span> s.items() <span class="cf">if</span> c <span class="kw">not</span> <span class="kw">in</span> VARIABLES_PERMISES}).replace(<span class="st">&quot;$$&quot;</span>, <span class="st">&quot;&quot;</span>):</span>
+<span id="github-cb10-41">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : une variable hors de « labels » et « environment »&quot;</span></span>
+<span id="github-cb10-42">        <span class="cf">if</span> <span class="bu">set</span>(s.get(<span class="st">&quot;networks&quot;</span>) <span class="kw">or</span> {}) <span class="op">!=</span> {<span class="st">&quot;apps&quot;</span>}:</span>
+<span id="github-cb10-43">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : doit être sur le réseau « apps » seulement&quot;</span></span>
+<span id="github-cb10-44">        <span class="cf">for</span> option <span class="kw">in</span> s.get(<span class="st">&quot;security_opt&quot;</span>) <span class="kw">or</span> []:</span>
+<span id="github-cb10-45">            <span class="cf">if</span> option <span class="op">!=</span> <span class="st">&quot;no-new-privileges:true&quot;</span>:</span>
+<span id="github-cb10-46">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : security_opt « </span><span class="sc">{</span>option<span class="sc">}</span><span class="ss"> »&quot;</span></span>
+<span id="github-cb10-47">        <span class="cf">for</span> port <span class="kw">in</span> s.get(<span class="st">&quot;ports&quot;</span>) <span class="kw">or</span> []:</span>
+<span id="github-cb10-48">            <span class="cf">if</span> port.get(<span class="st">&quot;host_ip&quot;</span>) <span class="op">!=</span> <span class="st">&quot;127.0.0.1&quot;</span> <span class="kw">or</span> <span class="kw">not</span> <span class="bu">str</span>(port.get(<span class="st">&quot;published&quot;</span>, <span class="st">&quot;&quot;</span>)).isdigit():</span>
+<span id="github-cb10-49">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : un port doit commencer par 127.0.0.1 et avoir un numéro fixe&quot;</span></span>
+<span id="github-cb10-50">            <span class="cf">elif</span> <span class="bu">str</span>(<span class="bu">int</span>(port[<span class="st">&quot;published&quot;</span>])) <span class="kw">in</span> interdits:</span>
+<span id="github-cb10-51">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : le port </span><span class="sc">{</span>port[<span class="st">&#39;published&#39;</span>]<span class="sc">}</span><span class="ss"> est déjà celui d&#39;une adresse Tailscale&quot;</span></span>
+<span id="github-cb10-52">        <span class="cf">for</span> v <span class="kw">in</span> s.get(<span class="st">&quot;volumes&quot;</span>) <span class="kw">or</span> []:</span>
+<span id="github-cb10-53">            source <span class="op">=</span> v.get(<span class="st">&quot;source&quot;</span>, <span class="st">&quot;&quot;</span>)</span>
+<span id="github-cb10-54">            dans_le_depot <span class="op">=</span> Path(source).is_relative_to(dossier) <span class="kw">and</span> <span class="st">&quot;..&quot;</span> <span class="kw">not</span> <span class="kw">in</span> Path(source).parts</span>
+<span id="github-cb10-55">            <span class="cf">if</span> v[<span class="st">&quot;type&quot;</span>] <span class="op">==</span> <span class="st">&quot;bind&quot;</span> <span class="kw">and</span> dans_le_depot <span class="kw">and</span> <span class="kw">not</span> v.get(<span class="st">&quot;read_only&quot;</span>):</span>
+<span id="github-cb10-56">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : un dossier du dépôt se monte en lecture seule (:ro)&quot;</span></span>
+<span id="github-cb10-57">            <span class="cf">elif</span> v[<span class="st">&quot;type&quot;</span>] <span class="op">==</span> <span class="st">&quot;bind&quot;</span> <span class="kw">and</span> <span class="kw">not</span> dans_le_depot <span class="kw">and</span> source <span class="op">!=</span> <span class="ss">f&quot;/srv/data/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">&quot;</span>:</span>
+<span id="github-cb10-58">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : le dossier « </span><span class="sc">{</span>source<span class="sc">}</span><span class="ss"> » du serveur (permis : ./… ou /srv/data/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">)&quot;</span></span>
+<span id="github-cb10-59">            <span class="cf">elif</span> v[<span class="st">&quot;type&quot;</span>] <span class="kw">not</span> <span class="kw">in</span> (<span class="st">&quot;bind&quot;</span>, <span class="st">&quot;volume&quot;</span>, <span class="st">&quot;tmpfs&quot;</span>):</span>
+<span id="github-cb10-60">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : volume de type « </span><span class="sc">{</span>v[<span class="st">&#39;type&#39;</span>]<span class="sc">}</span><span class="ss"> »&quot;</span></span>
+<span id="github-cb10-61">        construction <span class="op">=</span> s.get(<span class="st">&quot;build&quot;</span>) <span class="kw">or</span> {}</span>
+<span id="github-cb10-62">        <span class="cf">for</span> cle <span class="kw">in</span> construction.keys() <span class="op">-</span> CONSTRUCTION:</span>
+<span id="github-cb10-63">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : réglage de construction « </span><span class="sc">{</span>cle<span class="sc">}</span><span class="ss"> »&quot;</span></span>
+<span id="github-cb10-64">        <span class="cf">if</span> construction <span class="kw">and</span> <span class="kw">not</span> Path(construction.get(<span class="st">&quot;context&quot;</span>, <span class="st">&quot;/&quot;</span>)).is_relative_to(dossier):</span>
+<span id="github-cb10-65">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : construction depuis un autre dossier&quot;</span></span>
+<span id="github-cb10-66">        <span class="co"># Sinon l&#39;image construite pourrait prendre le nom de celle d&#39;un autre service.</span></span>
+<span id="github-cb10-67">        <span class="cf">if</span> construction <span class="kw">and</span> <span class="kw">not</span> re.fullmatch(<span class="vs">rf&quot;local/</span><span class="sc">{</span>re<span class="sc">.</span>escape(nom)<span class="sc">}</span><span class="vs">(:[\w.-]+)?&quot;</span>, s.get(<span class="st">&quot;image&quot;</span>, <span class="ss">f&quot;local/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">&quot;</span>)):</span>
+<span id="github-cb10-68">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : une image construite ici doit s&#39;appeler local/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="github-cb10-69">        conteneur <span class="op">=</span> s.get(<span class="st">&quot;container_name&quot;</span>, nom)</span>
+<span id="github-cb10-70">        <span class="cf">if</span> <span class="kw">not</span> conteneur.startswith(nom) <span class="kw">or</span> conteneur <span class="kw">in</span> conteneurs_des_autres(nom):</span>
+<span id="github-cb10-71">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : container_name doit commencer par « </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> » et être libre&quot;</span></span>
+<span id="github-cb10-72">        recette <span class="op">=</span> Path(construction.get(<span class="st">&quot;dockerfile&quot;</span>, <span class="st">&quot;Dockerfile&quot;</span>))</span>
+<span id="github-cb10-73">        <span class="cf">if</span> recette.is_absolute() <span class="kw">or</span> <span class="st">&quot;..&quot;</span> <span class="kw">in</span> recette.parts:</span>
+<span id="github-cb10-74">            <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : Dockerfile hors du dossier de l&#39;appli&quot;</span></span>
+<span id="github-cb10-75">        <span class="cf">for</span> label, valeur <span class="kw">in</span> (s.get(<span class="st">&quot;labels&quot;</span>) <span class="kw">or</span> {}).items():</span>
+<span id="github-cb10-76">            <span class="cf">if</span> label.endswith(<span class="st">&quot;href&quot;</span>) <span class="kw">and</span> <span class="kw">not</span> <span class="bu">str</span>(valeur).startswith(<span class="st">&quot;https://&quot;</span>):</span>
+<span id="github-cb10-77">                <span class="cf">yield</span> <span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss"> doit commencer par https://&quot;</span></span></code></pre></div>
 <ul>
 <li><code>extends</code>, <code>include</code> et un second fichier compose sont refusés : ils iraient lire un autre fichier, qui pourrait changer plus tard.</li>
 <li><code>yield</code> renvoie une raison, puis continue : tu vois tous les problèmes d'un coup.</li>
@@ -6062,25 +6162,25 @@ await usage().catch((erreur) =&gt; { console.error(erreur.message); process.exit
 </ul>
 <h3 id="github-lignes-141-à-159--le-verdict">Lignes 141 à 159 : le verdict</h3>
 <p><em>.github/verifier-hermes.py, lignes 141 à 159</em></p>
-<div class="sourceCode" id="github-cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb10-1"><span class="kw">def</span> main():</span>
-<span id="github-cb10-2">    <span class="co"># --no-renames : un fichier déplacé hors d&#39;une zone reste visible sous son ancien nom.</span></span>
-<span id="github-cb10-3">    <span class="co"># -z : sinon un nom avec un guillemet ou un retour à la ligne serait écrit autrement.</span></span>
-<span id="github-cb10-4">    fichiers <span class="op">=</span> [f <span class="cf">for</span> f <span class="kw">in</span> git(<span class="st">&quot;diff&quot;</span>, <span class="st">&quot;--no-renames&quot;</span>, <span class="st">&quot;--name-only&quot;</span>, <span class="st">&quot;-z&quot;</span>, <span class="st">&quot;HEAD^1&quot;</span>, <span class="st">&quot;HEAD&quot;</span>).split(<span class="st">&quot;</span><span class="ch">\0</span><span class="st">&quot;</span>) <span class="cf">if</span> f]</span>
-<span id="github-cb10-5">    raisons <span class="op">=</span> [<span class="ss">f&quot;zone réservée : </span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> f <span class="kw">in</span> fichiers <span class="cf">if</span> <span class="kw">not</span> LIBRE.fullmatch(f) <span class="kw">or</span> RESERVE.fullmatch(f)]</span>
-<span id="github-cb10-6">    raisons <span class="op">+=</span> [<span class="ss">f&quot;« $ » dans un nom de fichier : </span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> f <span class="kw">in</span> fichiers <span class="cf">if</span> <span class="st">&quot;$&quot;</span> <span class="kw">in</span> f]</span>
-<span id="github-cb10-7">    <span class="cf">for</span> nom <span class="kw">in</span> <span class="bu">sorted</span>({f.split(<span class="st">&quot;/&quot;</span>)[<span class="dv">1</span>] <span class="cf">for</span> f <span class="kw">in</span> fichiers <span class="cf">if</span> re.match(<span class="vs">r&quot;apps/[^/]+/&quot;</span>, f)}):</span>
-<span id="github-cb10-8">        raisons <span class="op">+=</span> [<span class="ss">f&quot;apps/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> r <span class="kw">in</span> controler_appli(nom)]</span>
-<span id="github-cb10-9"></span>
-<span id="github-cb10-10">    <span class="cf">if</span> <span class="kw">not</span> raisons:</span>
-<span id="github-cb10-11">        <span class="bu">print</span>(<span class="st">&quot;Hermes peut fusionner cette PR, après le oui d&#39;ethan.&quot;</span>)</span>
-<span id="github-cb10-12">        <span class="cf">return</span> <span class="dv">0</span></span>
-<span id="github-cb10-13">    <span class="bu">print</span>(<span class="st">&quot;::error::Cette PR attend ethan : lui seul peut la fusionner. Les raisons sont dans le journal.&quot;</span>)</span>
-<span id="github-cb10-14">    <span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join(<span class="ss">f&quot;- </span><span class="sc">{</span>r<span class="sc">!r}</span><span class="ss">&quot;</span> <span class="cf">for</span> r <span class="kw">in</span> raisons))   <span class="co"># !r : un nom piégé ne peut pas écrire une fausse ligne</span></span>
-<span id="github-cb10-15">    <span class="cf">return</span> <span class="dv">1</span></span>
-<span id="github-cb10-16"></span>
-<span id="github-cb10-17"></span>
-<span id="github-cb10-18"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
-<span id="github-cb10-19">    sys.exit(main())</span></code></pre></div>
+<div class="sourceCode" id="github-cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="github-cb11-1"><span class="kw">def</span> main():</span>
+<span id="github-cb11-2">    <span class="co"># --no-renames : un fichier déplacé hors d&#39;une zone reste visible sous son ancien nom.</span></span>
+<span id="github-cb11-3">    <span class="co"># -z : sinon un nom avec un guillemet ou un retour à la ligne serait écrit autrement.</span></span>
+<span id="github-cb11-4">    fichiers <span class="op">=</span> [f <span class="cf">for</span> f <span class="kw">in</span> git(<span class="st">&quot;diff&quot;</span>, <span class="st">&quot;--no-renames&quot;</span>, <span class="st">&quot;--name-only&quot;</span>, <span class="st">&quot;-z&quot;</span>, <span class="st">&quot;HEAD^1&quot;</span>, <span class="st">&quot;HEAD&quot;</span>).split(<span class="st">&quot;</span><span class="ch">\0</span><span class="st">&quot;</span>) <span class="cf">if</span> f]</span>
+<span id="github-cb11-5">    raisons <span class="op">=</span> [<span class="ss">f&quot;zone réservée : </span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> f <span class="kw">in</span> fichiers <span class="cf">if</span> <span class="kw">not</span> LIBRE.fullmatch(f) <span class="kw">or</span> RESERVE.fullmatch(f)]</span>
+<span id="github-cb11-6">    raisons <span class="op">+=</span> [<span class="ss">f&quot;« $ » dans un nom de fichier : </span><span class="sc">{</span>f<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> f <span class="kw">in</span> fichiers <span class="cf">if</span> <span class="st">&quot;$&quot;</span> <span class="kw">in</span> f]</span>
+<span id="github-cb11-7">    <span class="cf">for</span> nom <span class="kw">in</span> <span class="bu">sorted</span>({f.split(<span class="st">&quot;/&quot;</span>)[<span class="dv">1</span>] <span class="cf">for</span> f <span class="kw">in</span> fichiers <span class="cf">if</span> re.match(<span class="vs">r&quot;apps/[^/]+/&quot;</span>, f)}):</span>
+<span id="github-cb11-8">        raisons <span class="op">+=</span> [<span class="ss">f&quot;apps/</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span>r<span class="sc">}</span><span class="ss">&quot;</span> <span class="cf">for</span> r <span class="kw">in</span> controler_appli(nom)]</span>
+<span id="github-cb11-9"></span>
+<span id="github-cb11-10">    <span class="cf">if</span> <span class="kw">not</span> raisons:</span>
+<span id="github-cb11-11">        <span class="bu">print</span>(<span class="st">&quot;Hermes peut fusionner cette PR, après le oui d&#39;ethan.&quot;</span>)</span>
+<span id="github-cb11-12">        <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="github-cb11-13">    <span class="bu">print</span>(<span class="st">&quot;::error::Cette PR attend ethan : lui seul peut la fusionner. Les raisons sont dans le journal.&quot;</span>)</span>
+<span id="github-cb11-14">    <span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join(<span class="ss">f&quot;- </span><span class="sc">{</span>r<span class="sc">!r}</span><span class="ss">&quot;</span> <span class="cf">for</span> r <span class="kw">in</span> raisons))   <span class="co"># !r : un nom piégé ne peut pas écrire une fausse ligne</span></span>
+<span id="github-cb11-15">    <span class="cf">return</span> <span class="dv">1</span></span>
+<span id="github-cb11-16"></span>
+<span id="github-cb11-17"></span>
+<span id="github-cb11-18"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="github-cb11-19">    sys.exit(main())</span></code></pre></div>
 <ul>
 <li><code>--no-renames</code> montre aussi l'ancien nom d'un fichier déplacé. Sinon, sortir un fichier de <code>stack/</code> passerait inaperçu.</li>
 <li>Code 1 = rouge. C'est le seul langage que GitHub Actions comprend : 0 réussi, le reste échoué.</li>
@@ -6088,25 +6188,25 @@ await usage().catch((erreur) =&gt; { console.error(erreur.message); process.exit
 <h2 id="github-githubpull_request_templatemd">.github/pull_request_template.md</h2>
 <p class="fiche"><strong>Rôle global</strong> : le texte qui remplit d'avance la description d'une PR. <strong>Quand</strong> : à l'ouverture d'une PR sur le site de GitHub. Un agent qui passe par l'API doit le recopier lui-même.</p>
 <p><em>.github/pull_request_template.md, lignes 1 à 20</em></p>
-<div class="sourceCode" id="github-cb11"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="github-cb11-1"><span class="fu">## Ce que ça change</span></span>
-<span id="github-cb11-2"></span>
-<span id="github-cb11-3"></span>
-<span id="github-cb11-4"><span class="fu">## Impact sur l&#39;architecture</span></span>
-<span id="github-cb11-5"></span>
-<span id="github-cb11-6"><span class="co">&lt;!-- Garde un seul statut, hors de ce commentaire (voir AGENTS.md, section 2) :</span></span>
-<span id="github-cb11-7"><span class="co">[PAS D&#39;IMPACT ADR]</span></span>
-<span id="github-cb11-8"><span class="co">[MISE À JOUR ADR-XXXX]</span></span>
-<span id="github-cb11-9"><span class="co">[NOUVEL ADR-XXXX]</span></span>
-<span id="github-cb11-10"><span class="co">--&gt;</span></span>
-<span id="github-cb11-11"></span>
-<span id="github-cb11-12"><span class="fu">## Relecture sans contexte</span></span>
-<span id="github-cb11-13"></span>
-<span id="github-cb11-14"><span class="co">&lt;!-- Constats BLOQUANT, MAJEUR, MINEUR et ce qui a été corrigé, ou « aucun constat ». --&gt;</span></span>
-<span id="github-cb11-15"></span>
-<span id="github-cb11-16"><span class="fu">## Vérifié</span></span>
-<span id="github-cb11-17"></span>
-<span id="github-cb11-18"></span>
-<span id="github-cb11-19"><span class="fu">## Pas vérifié</span></span></code></pre></div>
+<div class="sourceCode" id="github-cb12"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="github-cb12-1"><span class="fu">## Ce que ça change</span></span>
+<span id="github-cb12-2"></span>
+<span id="github-cb12-3"></span>
+<span id="github-cb12-4"><span class="fu">## Impact sur l&#39;architecture</span></span>
+<span id="github-cb12-5"></span>
+<span id="github-cb12-6"><span class="co">&lt;!-- Garde un seul statut, hors de ce commentaire (voir AGENTS.md, section 2) :</span></span>
+<span id="github-cb12-7"><span class="co">[PAS D&#39;IMPACT ADR]</span></span>
+<span id="github-cb12-8"><span class="co">[MISE À JOUR ADR-XXXX]</span></span>
+<span id="github-cb12-9"><span class="co">[NOUVEL ADR-XXXX]</span></span>
+<span id="github-cb12-10"><span class="co">--&gt;</span></span>
+<span id="github-cb12-11"></span>
+<span id="github-cb12-12"><span class="fu">## Relecture sans contexte</span></span>
+<span id="github-cb12-13"></span>
+<span id="github-cb12-14"><span class="co">&lt;!-- Constats BLOQUANT, MAJEUR, MINEUR et ce qui a été corrigé, ou « aucun constat ». --&gt;</span></span>
+<span id="github-cb12-15"></span>
+<span id="github-cb12-16"><span class="fu">## Vérifié</span></span>
+<span id="github-cb12-17"></span>
+<span id="github-cb12-18"></span>
+<span id="github-cb12-19"><span class="fu">## Pas vérifié</span></span></code></pre></div>
 </section>
 <section id="regles" data-titre="Secrets, règles et fichiers de réglage" data-onglet="Fichiers"><h1 id="regles-secrets-règles-et-fichiers-de-réglage">Secrets, règles et fichiers de réglage</h1>
 <p><strong>En schéma</strong> : <a href="#schema-secrets">le chemin d'un jeton</a>.</p>
@@ -6376,7 +6476,7 @@ rules:
 <td data-titre="Modifier le dépôt GitHub" class="non">✕ Non</td>
 </tr>
 <tr class="even">
-<td data-titre="Qui"><strong>Tâches, Doc</strong></td>
+<td data-titre="Qui"><strong>Tâches, Doc, TOEIC</strong></td>
 <td data-titre="Être root" class="non">✕ Non</td>
 <td data-titre="Commander Docker" class="non">✕ Non</td>
 <td data-titre="Aller sur Internet" class="oui">✓ Oui, sans s'en servir</td>
@@ -6774,11 +6874,16 @@ Tes appareils  ✓ par Tailscale</code></pre>
 <td data-titre="Mot de passe en plus" class="oui">✓ Oui, ton compte</td>
 </tr>
 <tr class="odd">
+<td data-titre="Adresse"><code>https://&lt;serveur&gt;:8446</code></td>
+<td data-titre="Ce qui répond">TOEIC</td>
+<td data-titre="Mot de passe en plus" class="non">✕ Non : tes réponses ne quittent pas ton navigateur</td>
+</tr>
+<tr class="even">
 <td data-titre="Adresse"><code>https://&lt;serveur&gt;:10000</code></td>
 <td data-titre="Ce qui répond">Les journaux</td>
 <td data-titre="Mot de passe en plus" class="non">✕ Non</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td data-titre="Adresse"><code>ssh &lt;toi&gt;@&lt;serveur&gt;</code></td>
 <td data-titre="Ce qui répond">Une session sur le serveur</td>
 <td data-titre="Mot de passe en plus" class="oui">✓ Oui, ta clé SSH (ou ton mot de passe, tant que tu n'as pas ajouté de clé)</td>
@@ -6842,7 +6947,7 @@ Tes appareils  ✓ par Tailscale</code></pre>
 </tr>
 <tr class="even">
 <td data-titre="Réseau"><code>apps</code></td>
-<td data-titre="Qui est dedans"><code>taches</code>, <code>doc-du-code</code> et tes applis</td>
+<td data-titre="Qui est dedans"><code>taches</code>, <code>doc-du-code</code>, <code>toeic</code> et tes applis</td>
 <td data-titre="Accès à Internet" class="oui">✓ Oui</td>
 </tr>
 <tr class="odd">
