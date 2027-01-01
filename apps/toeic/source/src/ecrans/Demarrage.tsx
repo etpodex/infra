@@ -15,7 +15,7 @@ export function Demarrage() {
       <p>Objectif : 800 sur 990. Réponds à ces questions, et l'appli prépare chaque séance à ta place.</p>
       <ProfilForm profil={depart} bouton="C'est parti" enregistrer={(profil) => agir((e) => ({ ...e, profil }))} />
       <section className="border-t border-trait pt-4">
-        <Doux className="mb-2">Tu as déjà une sauvegarde, faite sur un autre appareil ?</Doux>
+        <Doux className="mb-2">Tu utilises déjà l'appli sur un autre appareil ? Vérifie que Tailscale est actif ici, puis recharge la page. Tu peux aussi restaurer un fichier de sauvegarde.</Doux>
         <Restaurer />
       </section>
     </div>

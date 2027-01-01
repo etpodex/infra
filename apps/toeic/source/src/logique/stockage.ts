@@ -4,6 +4,12 @@ import { ETAT_VIDE, type Etat, type Reponse } from './types'
 
 const BASE = 'toeic'
 type Parties = Omit<Etat, 'journal'>
+/**
+ * Ce que cet appareil sait du serveur. base : la dernière progression lue là-bas, null si jamais synchronisé.
+ * envoi : le numéro de son dernier envoi.
+ */
+export interface Synchro { base: Etat | null; epoque: number; envoi: string }
+export const SYNCHRO_VIDE: Synchro = { base: null, epoque: 0, envoi: '' }
 
 const fini = <T,>(r: IDBRequest<T>) => new Promise<T>((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error) })
 
@@ -21,24 +27,25 @@ function ouvrir(): Promise<IDBDatabase> {
   return base
 }
 
-export async function lire(): Promise<{ etat: Etat; version: string }> {
+export async function lire(): Promise<{ etat: Etat; version: string; synchro: Synchro }> {
   const t = (await ouvrir()).transaction(['etat', 'journal'])
   const tiroir = t.objectStore('etat')
   const noms = Object.keys(ETAT_VIDE).filter((n) => n !== 'journal') as (keyof Parties)[]
   // Toutes les lectures partent ensemble : la transaction se ferme dès qu'elle n'a plus rien à faire.
-  const [journal, version, ...valeurs] = await Promise.all([
+  const [journal, version, synchro, ...valeurs] = await Promise.all([
     fini(t.objectStore('journal').getAll() as IDBRequest<Reponse[]>), fini(tiroir.get('version') as IDBRequest<string | undefined>),
+    fini(tiroir.get('synchro') as IDBRequest<Synchro | undefined>),
     ...noms.map((n) => fini(tiroir.get(n) as IDBRequest<unknown>)),
   ])
   const parties = Object.fromEntries(noms.map((n, i) => [n, valeurs[i] ?? ETAT_VIDE[n]])) as unknown as Parties
-  return { etat: { ...parties, journal: journal.sort((a, b) => a.date - b.date) }, version: version ?? '' }
+  return { etat: { ...parties, journal: journal.sort((a, b) => a.date - b.date) }, version: version ?? '', synchro: synchro ?? SYNCHRO_VIDE }
 }
 export async function lireVersion(): Promise<string> {
   return (await fini((await ouvrir()).transaction('etat').objectStore('etat').get('version') as IDBRequest<string | undefined>)) ?? ''
 }
 
 /** Écrit tout ou rien : une réponse, sa révision et la position dans la séance restent cohérentes. */
-export async function ecrire(parties: Partial<Parties>, reponses: Reponse[], version: string, vider = false): Promise<void> {
+export async function ecrire(parties: Partial<Parties> & { synchro?: Synchro }, reponses: Reponse[], version: string, vider = false): Promise<void> {
   const b = await ouvrir()
   await new Promise<void>((ok, ko) => {
     const t = b.transaction(['etat', 'journal'], 'readwrite')

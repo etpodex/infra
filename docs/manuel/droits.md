@@ -85,6 +85,7 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | `/srv/data/paperclip` | Consignes, skills et fichiers de Paperclip | Paperclip |
 | `/srv/data/paperclip-atelier` | Les fichiers de travail des agents | L'atelier |
 | `/srv/data/paperclip-base` | La base de données | La base de Paperclip |
+| `/srv/data/toeic` | Ta progression au TOEIC | L'appli TOEIC |
 | `/srv/data/bouton` | Le fichier « clic » | Le bouton |
 | `/home/claude` | Ses tâches, son travail, sa connexion | Claude |
 | Ton dossier `infra` | Le dépôt, d'où part l'installation | Toi |

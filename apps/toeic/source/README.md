@@ -1,7 +1,7 @@
 # Appli TOEIC
 
-Révise la partie Reading du TOEIC (Part 5, 6 et 7) et le vocabulaire. Aucun compte, aucun serveur de données :
-ta progression reste dans ton navigateur (IndexedDB). Les questions sont inventées pour l'appli.
+Révise la partie Reading du TOEIC (Part 5, 6 et 7) et le vocabulaire. Aucun compte :
+ta progression est dans ton navigateur (IndexedDB) et sur ton serveur, pour la retrouver partout. Les questions sont inventées pour l'appli.
 
 ## Modifier l'appli
 
@@ -49,8 +49,10 @@ correspond plus au code.
 | Fichier | Rôle | Quand |
 | --- | --- | --- |
 | `types.ts` | La forme de toutes les données | Lu par tous les autres |
-| `magasin.ts` | L'état en mémoire, enregistré à chaque changement | À l'ouverture, puis à chaque action |
+| `magasin.ts` | L'état en mémoire, enregistré à chaque changement, puis synchronisé | À l'ouverture, puis à chaque action |
 | `stockage.ts` | Lit et écrit dans IndexedDB | Appelé par `magasin.ts` |
+| `serveur.ts` | Lit et écrit `progression.json` sur le serveur | À chaque synchronisation |
+| `fusion.ts` | Réunit la progression de deux appareils | À chaque synchronisation |
 | `actions.ts` | Répondre, avancer, terminer, replanifier | À chaque clic |
 | `revisions.ts` | Les dates J+1, J+3, J+7, J+16, J+35 | Après chaque réponse |
 | `composer.ts` | Choisit les questions d'une séance ou d'un examen | Au lancement d'une séance |
@@ -86,6 +88,8 @@ correspond plus au code.
 | `seances.test.ts` | Composition, reprise, chronomètre de l'examen, estimation |
 | `fichiers.test.ts` | Contenu fourni, import, sauvegarde et restauration |
 | `magasin.test.ts` | Aucune perte si le navigateur refuse de lire ou d'écrire |
+| `fusion.test.ts` | Qui gagne quand deux appareils ont changé la même chose |
+| `synchro.test.ts` | Deux appareils et un serveur simulés : hors ligne, envois croisés, panne |
 
 ## Ajouter des questions
 
@@ -123,9 +127,22 @@ Les fichiers de `src/contenu/` ont exactement cette forme : copie l'un d'eux com
   prévois-en au moins deux.
 - Les valeurs possibles de `competence`, `genre` et `theme` sont dans `src/logique/types.ts`.
 
+## La synchronisation
+
+Quand : à l'ouverture, au retour sur l'appli, au retour du réseau, et 3 secondes après une réponse.
+
+1. L'appli lit `donnees/progression.json` sur le serveur et le vérifie comme un fichier importé.
+2. Elle le réunit avec la progression de l'appareil. Une réponse ou un résultat n'est jamais supprimé.
+3. Elle enregistre le tout ici, puis le renvoie s'il y a du nouveau.
+
+Sans réseau, l'appli continue et réessaie plus tard. Un fichier illisible n'est jamais remplacé. « Tout effacer »
+et « Restaurer » s'appliquent à tous les appareils déjà synchronisés.
+
+Avec `npm run dev`, il n'y a pas de serveur de données : la synchronisation affiche un problème, c'est normal.
+
 ## À savoir
 
 - La Part 7 fournie contient 54 questions, soit un examen exactement. Dès le deuxième examen complet, elles sont
   donc déjà vues : l'appli le signale.
 - L'estimation du score est **non officielle** : ETS ne publie pas son barème.
-- Effacer les données du navigateur efface la progression. Exporte une sauvegarde de temps en temps.
+- Le fichier du serveur a la forme d'une sauvegarde exportée : il peut être restauré depuis les réglages.

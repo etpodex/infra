@@ -4,11 +4,18 @@ import { Bouton, Doux, Fenetre, pluriel, SousTitre, Titre } from '../composants/
 import { Exporter, ImporterContenu, Restaurer } from '../composants/Fichiers'
 import { ProfilForm } from '../composants/ProfilForm'
 import { nettoyer } from '../logique/actions'
-import { agir, catalogueDe, toutRemplacer, useVue } from '../logique/magasin'
+import { agir, catalogueDe, synchroniser, toutRemplacer, useVue } from '../logique/magasin'
 import { ETAT_VIDE } from '../logique/types'
 
+const ETATS = {
+  attente: 'Synchronisation en cours…',
+  ok: '✓ Synchronisé avec ton serveur.',
+  injoignable: '✗ Serveur injoignable. Ta progression est gardée ici en attendant. Vérifie que Tailscale est actif.',
+  illisible: '✗ La progression du serveur est illisible. Rien n\'a été remplacé, ni ici ni là-bas.',
+}
+
 export function Reglages() {
-  const { etat, generation } = useVue()
+  const { etat, generation, serveur } = useVue()
   const [message, setMessage] = useState('')
   const [effacer, setEffacer] = useState(false)
   return (
@@ -19,8 +26,14 @@ export function Reglages() {
         <p role="status" className="mt-2">{message}</p>
       </div>
       <section className="space-y-3">
-        <SousTitre>Changer d'appareil</SousTitre>
-        <Doux>Ta progression n'existe que dans ce navigateur. Exporte-la ici, puis restaure le fichier sur l'autre appareil.</Doux>
+        <SousTitre>Tes appareils</SousTitre>
+        <Doux>Ta progression est gardée sur ton serveur et se retrouve sur chaque appareil où tu ouvres l'appli. Sans réseau, tu peux continuer : tout part au retour de la connexion.</Doux>
+        <p role="status">{ETATS[serveur.etat]}{serveur.quand && <> Dernière synchronisation : {new Date(serveur.quand).toLocaleString('fr', { dateStyle: 'short', timeStyle: 'short' })}.</>}</p>
+        <Bouton onClick={() => void synchroniser()}>Synchroniser maintenant</Bouton>
+      </section>
+      <section className="space-y-3">
+        <SousTitre>Sauvegarde dans un fichier</SousTitre>
+        <Doux>Restaurer un fichier remplace la progression sur tous tes appareils.</Doux>
         <Exporter />
         <Restaurer />
       </section>
@@ -40,7 +53,7 @@ export function Reglages() {
         <Bouton genre="discret" onClick={() => setEffacer(true)}>Effacer ma progression</Bouton>
         {effacer && (
           <Fenetre titre="Tout effacer ?" fermer={() => setEffacer(false)}>
-            <p>Réponses, révisions, examens, profil et questions importées seront perdus. Exporte d'abord une sauvegarde si tu hésites.</p>
+            <p>Réponses, révisions, examens, profil et questions importées seront perdus, sur tous tes appareils. Exporte d'abord une sauvegarde si tu hésites.</p>
             <div className="mt-4 grid gap-2"><Bouton onClick={() => { location.hash = '#/'; void toutRemplacer(ETAT_VIDE) }}>Tout effacer</Bouton><Bouton genre="principal" onClick={() => setEffacer(false)}>Annuler</Bouton></div>
           </Fenetre>
         )}

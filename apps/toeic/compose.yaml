@@ -1,8 +1,8 @@
 # Appli « TOEIC » : réviser le Reading (séance du jour, erreurs, examens blancs). Aucune IA, aucun compte.
 # Adresse privée : https://<serveur>:8446, publiée par "tailscale serve" (ansible/acces/adresses-web.yml).
 #
-# Ce conteneur ne sert que des fichiers fixes : site/, fabriqué à partir de source/ (voir source/README.md).
-# La progression reste dans le navigateur de chaque appareil.
+# Ce conteneur distribue site/, fabriqué à partir de source/ (voir source/README.md), et garde un seul
+# fichier : ta progression, pour la retrouver sur chaque appareil.
 
 services:
   toeic:
@@ -18,7 +18,8 @@ services:
     volumes:
       - ./site:/www:ro                 # les pages, en lecture seule
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
-    tmpfs: [/tmp]                      # le seul dossier où il écrit, effacé à l'arrêt
+      - /srv/data/toeic:/donnees       # ta progression, copiée chaque nuit avec les autres données
+    tmpfs: [/tmp]                      # effacé à l'arrêt
     ports: ["127.0.0.1:8085:8080"]     # invisible du Wi-Fi, seul Tailscale la publie
     networks: [apps]
     labels:

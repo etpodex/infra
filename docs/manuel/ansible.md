@@ -348,7 +348,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les dossiers
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 1 22
+@@ ansible/conteneurs/copier-les-fichiers.yml 1 23
 
 - **Effet** : crée les dossiers absents et corrige le propriétaire ou les droits s'ils ont changé.
 - Lire les droits : trois chiffres pour le propriétaire, le groupe, les autres. 7 = tout, 5 = lire et entrer, 0 = rien. `0750` ferme donc le dossier aux autres utilisateurs.
@@ -359,7 +359,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Arrêter ce qui a été supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 24 39
+@@ ansible/conteneurs/copier-les-fichiers.yml 25 40
 
 - **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/taches/compose.yaml` devient `/home/ethan/infra/apps/taches/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
 - `register` garde la liste trouvée. `depth: 2` limite la recherche à `stack/<nom>/` et `apps/<nom>/`.
@@ -368,7 +368,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Copier le dépôt
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 41 47
+@@ ansible/conteneurs/copier-les-fichiers.yml 42 48
 
 - **Effet** : `rsync` compare la taille et la date de chaque fichier, envoie seulement les différences, et supprime ce qui n'est plus dans Git.
 - **Utilité** : le dépôt dans `~/infra` appartient à ton compte. `/opt/infra` est fermé aux autres par root, car il contient les secrets.
@@ -378,7 +378,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les secrets
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 49 67
+@@ ansible/conteneurs/copier-les-fichiers.yml 50 68
 
 - **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
 - `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
@@ -389,7 +389,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Retirer un secret supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 69 88
+@@ ansible/conteneurs/copier-les-fichiers.yml 70 89
 
 - **Effet** : cherche chaque `.env` dans `/opt/infra/stack/<nom>/` et `/opt/infra/apps/<nom>/`, puis l'efface si son secret n'est plus dans `/etc/infra/secrets`. Sans cela, la vieille copie resterait pour toujours, car `rsync` ne touche pas aux `.env`.
 - Le calcul inverse celui de la tâche d'avant : `/opt/infra/stack/dashboard/.env` donne le dossier `/opt/infra/stack/dashboard`, puis `/etc/infra/secrets/stack/dashboard` et enfin `…/dashboard.env`.
@@ -400,7 +400,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### L'adresse du serveur
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 90 95
+@@ ansible/conteneurs/copier-les-fichiers.yml 91 96
 
 - **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
 - **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.

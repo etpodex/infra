@@ -57,7 +57,7 @@ export function Restaurer() {
       <Message>{message}</Message>
       {lue && (
         <Fenetre titre="Remplacer ta progression ?" fermer={() => setLue(null)}>
-          <p>La sauvegarde contient {pluriel(lue.journal.length, 'réponse')}. Elle remplacera les {actuel.journal.length} de cet appareil.</p>
+          <p>La sauvegarde contient {pluriel(lue.journal.length, 'réponse')}. Elle remplacera les {actuel.journal.length} actuelles, sur tous tes appareils.</p>
           <div className="mt-4 grid gap-2"><Bouton genre="principal" onClick={() => appliquer(lue)}>Remplacer</Bouton><Bouton genre="discret" onClick={() => setLue(null)}>Annuler</Bouton></div>
         </Fenetre>
       )}
