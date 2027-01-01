@@ -4,18 +4,18 @@ import { Bouton, Doux, Fenetre, pluriel, SousTitre, Titre } from '../composants/
 import { Exporter, ImporterContenu, Restaurer } from '../composants/Fichiers'
 import { ProfilForm } from '../composants/ProfilForm'
 import { nettoyer } from '../logique/actions'
-import { agir, catalogueDe, toutRemplacer, useEtat } from '../logique/magasin'
+import { agir, catalogueDe, toutRemplacer, useVue } from '../logique/magasin'
 import { ETAT_VIDE } from '../logique/types'
 
 export function Reglages() {
-  const etat = useEtat()
+  const { etat, generation } = useVue()
   const [message, setMessage] = useState('')
   const [effacer, setEffacer] = useState(false)
   return (
     <div className="space-y-10">
       <Titre>Réglages</Titre>
       <div>
-        <ProfilForm key={etat.journal.length === 0 ? 'vide' : 'rempli'} profil={etat.profil!} bouton="Enregistrer" enregistrer={(profil) => { agir((e) => ({ ...e, profil })); setMessage('Réglages enregistrés.') }} />
+        <ProfilForm key={generation} profil={etat.profil!} bouton="Enregistrer" enregistrer={(profil) => { agir((e) => ({ ...e, profil })); setMessage('Réglages enregistrés.') }} />
         <p role="status" className="mt-2">{message}</p>
       </div>
       <section className="space-y-3">

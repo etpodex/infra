@@ -13,7 +13,7 @@ const T = new Date(2027, 0, 4, 9).getTime()
 const JOUR = 86_400_000
 const profil: Etat['profil'] = { minutes: 20, jours: [1, 2, 3, 4, 5], diagnostic: 'fait', raccourcis: true }
 const depart: Etat = { ...ETAT_VIDE, profil }
-const bonne = (s: Seance, i: number) => trouver(c, s.questions[i]!, s.id)!.reponse
+const bonne = (s: Seance, i: number) => trouver(c, s.questions[i]!, s)!.reponse
 const bonnes = (s: Seance) => s.questions.map((_, i) => bonne(s, i))
 const partDe = (id: string) => c.questions.get(id)?.part
 
@@ -78,9 +78,11 @@ describe('réponses et révisions', () => {
     for (const q of c.questions.values()) if (q.regle) n.set(q.regle, (n.get(q.regle) ?? 0) + 1)
     expect([...n].filter(([, x]) => x < 2)).toEqual([])
   })
-  it('un mot garde les mêmes choix après une reprise', () => {
-    const id = [...c.mots.keys()][0]!
-    expect(trouver(c, id, 's1')).toEqual(trouver(c, id, 's1'))
+  it('un mot garde les mêmes choix après une reprise, même si du vocabulaire est importé', () => {
+    const s = seanceLibre(depart, c, { part: 0, theme: 'rh' }, 'RH', T)
+    const neuf = { id: 'neuf', theme: 'rh', nature: 'nom', en: 'badge', fr: 'badge', exemple: 'A badge.' } as const
+    const apresImport = creerCatalogue([...BASE, { format: 1, nom: 'x', vocabulaire: [neuf] }])
+    for (const id of s.questions) expect(trouver(apresImport, id, s)).toEqual(trouver(c, id, s))
   })
 })
 

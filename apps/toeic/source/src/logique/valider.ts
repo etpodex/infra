@@ -168,6 +168,9 @@ function etat(x: unknown): Etat {
       ...(l ? { listening: { score: entier(l.score, 'profil.listening.score', 5, 495), date: jour(l.date, 'profil.listening.date') } } : {}),
     }
   }
+  const choixMots = (v: unknown, ou: string) => (v === undefined ? {} : {
+    choixMots: Object.fromEntries(Object.entries(objet(v, ou)).map(([mot, l]) => [identifiant(mot, ou), liste(l, ou, 4).map((x) => identifiant(x, ou))])),
+  })
   const revisions: Etat['revisions'] = {}
   for (const [cle, v] of Object.entries(objet(o.revisions, 'revisions'))) {
     const r = objet(v, `revisions.${cle}`)
@@ -195,6 +198,7 @@ function etat(x: unknown): Etat {
         i: entier(s.i, `${ou}.i`, 0, questions.length - 1), reponses: reponses(s.reponses, `${ou}.reponses`, questions.length),
         drapeaux: liste(s.drapeaux, `${ou}.drapeaux`).map((d) => entier(d, `${ou}.drapeaux`, 0, questions.length - 1)),
         debut: date(s.debut, `${ou}.debut`), maj: date(s.maj, `${ou}.maj`),
+        ...choixMots(s.choixMots, `${ou}.choixMots`),
         ...(s.limite === undefined ? {} : { limite: date(s.limite, `${ou}.limite`) }),
         ...(s.dejaVues === undefined ? {} : { dejaVues: entier(s.dejaVues, `${ou}.dejaVues`, 0, 1000) }),
       }
@@ -218,6 +222,7 @@ function etat(x: unknown): Etat {
       return {
         id: identifiant(r.id, `${ou}.id`), type: parmi(r.type, `${ou}.type`, TYPES), titre: texte(r.titre, `${ou}.titre`, 200), date: date(r.date, `${ou}.date`),
         questions, reponses: reponses(r.reponses, `${ou}.reponses`, questions.length), justes: entier(r.justes, `${ou}.justes`, 0, questions.length), ms: nombre(r.ms, `${ou}.ms`, 0, 1e12),
+        ...choixMots(r.choixMots, `${ou}.choixMots`),
         ...(r.dejaVues === undefined ? {} : { dejaVues: entier(r.dejaVues, `${ou}.dejaVues`, 0, 1000) }),
       }
     }),

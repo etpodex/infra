@@ -1,6 +1,6 @@
 // Le formulaire du profil, utilisé au premier lancement et dans les réglages.
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { jourDe } from '../logique/dates'
+import { estJour, jourDe } from '../logique/dates'
 import type { Profil } from '../logique/types'
 import { Bouton, CHAMP, Choix } from './base'
 
@@ -20,6 +20,7 @@ export function ProfilForm({ profil, bouton, enregistrer, children }: { profil: 
     e.preventDefault()
     if (jours.length === 0) return setErreur('Choisis au moins un jour.')
     if ((reading.trim() && !note(reading)) || (listening.trim() && !note(listening))) return setErreur('Un score va de 5 à 495. Laisse le champ vide si tu ne le connais pas.')
+    if (date && !estJour(date)) return setErreur('La date de l\'examen n\'est pas valide.')
     setErreur('')
     const { dateExamen: _, ancienReading: __, listening: ancien, ...reste } = profil
     const l = note(listening)
@@ -43,7 +44,7 @@ export function ProfilForm({ profil, bouton, enregistrer, children }: { profil: 
         </div>
       </fieldset>
       <label className="block font-semibold">Date de l'examen <span className="font-normal text-doux">(facultatif)</span>
-        <input type="date" className={CHAMP} value={date} onChange={(e) => setDate(e.target.value)} /></label>
+        <input type="date" max="2099-12-31" className={CHAMP} value={date} onChange={(e) => setDate(e.target.value)} /></label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block font-semibold">Dernier score Reading <span className="font-normal text-doux">(facultatif)</span>
           <input inputMode="numeric" className={CHAMP} placeholder="5 à 495" value={reading} onChange={(e) => setReading(e.target.value)} /></label>

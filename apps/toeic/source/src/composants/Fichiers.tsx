@@ -51,7 +51,7 @@ export function Restaurer() {
         if (!v.ok) return setMessage(`Restauration refusée. ${v.erreur}`)
         setMessage('')
         // Rien à perdre : pas de question inutile.
-        if (actuel.journal.length === 0) return appliquer(v.valeur)
+        if (actuel.journal.length + actuel.enCours.length + actuel.paquets.length === 0) return appliquer(v.valeur)
         setLue(v.valeur)
       }}>Restaurer une sauvegarde</BoutonFichier>
       <Message>{message}</Message>

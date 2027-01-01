@@ -1,5 +1,5 @@
 // Choisit les questions d'une séance, du diagnostic et des examens.
-import { melanger, type Catalogue } from './catalogue'
+import { melanger, tirerChoix, type Catalogue } from './catalogue'
 import { jourDe } from './dates'
 import { cleDuMot, dues } from './revisions'
 import { pointFaible } from './statistiques'
@@ -27,8 +27,10 @@ export function creerSeance(type: TypeSeance, titre: string, morceaux: Morceau[]
     const secondes = m.questions.reduce((n, id) => n + (SECONDES[c.questions.get(id)?.part ?? 5]), 0)
     etapes.push({ titre: m.titre, debut, fin: questions.length, ...(m.chrono ? { secondes } : {}) })
   }
+  const id = `s${maintenant}-${Math.floor(Math.random() * 1e6)}`
+  const choixMots = Object.fromEntries(questions.flatMap((q) => { const m = c.mots.get(q); return m ? [[q, tirerChoix(c, m, id).map((x) => x.id)]] : [] }))
   return {
-    id: `s${maintenant}-${Math.floor(Math.random() * 1e6)}`, type, titre, questions, etapes, i: 0,
+    id, choixMots, type, titre, questions, etapes, i: 0,
     reponses: questions.map(() => null), ms: questions.map(() => 0), drapeaux: [], debut: maintenant, maj: maintenant, ...plus,
   }
 }

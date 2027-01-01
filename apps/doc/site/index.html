@@ -5970,34 +5970,25 @@ await usage().catch((erreur) =&gt; { console.error(erreur.message); process.exit
 <li><code>docker compose config --quiet</code> lit et valide sans rien démarrer.</li>
 <li>Ce qui n'est <strong>pas</strong> vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.</li>
 </ul>
-<h3 id="github-lignes-110-à-133--lappli-toeic">Lignes 110 à 133 : l'appli TOEIC</h3>
-<p><em>.github/workflows/check.yml, lignes 110 à 133</em></p>
-<div class="sourceCode" id="github-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="github-cb7-1"><span class="co">  # L&#39;appli TOEIC rangée dans Git (site/) vient-elle bien de son code (source/) ?</span></span>
-<span id="github-cb7-2"><span class="at">  </span><span class="fu">toeic</span><span class="kw">:</span></span>
-<span id="github-cb7-3"><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-24.04</span></span>
-<span id="github-cb7-4"><span class="at">    </span><span class="fu">timeout-minutes</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
-<span id="github-cb7-5"><span class="at">    </span><span class="fu">defaults</span><span class="kw">:</span></span>
-<span id="github-cb7-6"><span class="at">      </span><span class="fu">run</span><span class="kw">:</span></span>
-<span id="github-cb7-7"><span class="at">        </span><span class="fu">working-directory</span><span class="kw">:</span><span class="at"> apps/toeic/source</span></span>
-<span id="github-cb7-8"><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="github-cb7-9"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
-<span id="github-cb7-10"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
-<span id="github-cb7-11"><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="github-cb7-12"><span class="at">          </span><span class="fu">node-version</span><span class="kw">:</span><span class="at"> </span><span class="dv">22</span></span>
-<span id="github-cb7-13"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer les outils, sans lancer leurs scripts</span></span>
-<span id="github-cb7-14"><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm ci --ignore-scripts</span></span>
-<span id="github-cb7-15"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Tests (dates, reprise, chronomètre, imports)</span></span>
-<span id="github-cb7-16"><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> npm test</span></span>
-<span id="github-cb7-17"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Refabriquer l&#39;appli et comparer</span></span>
-<span id="github-cb7-18"><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="github-cb7-19">          npm run build</span>
-<span id="github-cb7-20">          if [ -n &quot;$(git status --porcelain ../site)&quot; ]; then</span>
-<span id="github-cb7-21">            git status --short ../site</span>
-<span id="github-cb7-22">            echo &quot;::error::apps/toeic/site ne correspond plus au code : lance npm run build, puis commite le résultat&quot;</span>
-<span id="github-cb7-23">            exit 1</span>
-<span id="github-cb7-24">          fi</span></code></pre></div>
+<h3 id="github-lignes-110-à-124--lappli-toeic">Lignes 110 à 124 : l'appli TOEIC</h3>
+<p><em>.github/workflows/check.yml, lignes 110 à 124</em></p>
+<div class="sourceCode" id="github-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="github-cb7-1"><span class="co">      # 8. L&#39;appli TOEIC rangée dans Git (site/) vient-elle bien de son code (source/) ?</span></span>
+<span id="github-cb7-2"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
+<span id="github-cb7-3"><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="github-cb7-4"><span class="at">          </span><span class="fu">node-version</span><span class="kw">:</span><span class="at"> </span><span class="dv">22</span></span>
+<span id="github-cb7-5"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Appli TOEIC, tests et fabrication</span></span>
+<span id="github-cb7-6"><span class="at">        </span><span class="fu">working-directory</span><span class="kw">:</span><span class="at"> apps/toeic/source</span></span>
+<span id="github-cb7-7"><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="github-cb7-8">          npm ci --ignore-scripts   # versions exactes, sans lancer les scripts des paquets</span>
+<span id="github-cb7-9">          npm test</span>
+<span id="github-cb7-10">          npm run build</span>
+<span id="github-cb7-11">          if [ -n &quot;$(git status --porcelain ../site)&quot; ]; then</span>
+<span id="github-cb7-12">            git status --short ../site</span>
+<span id="github-cb7-13">            echo &quot;::error::apps/toeic/site ne correspond plus au code : lance npm run build, puis commite le résultat&quot;</span>
+<span id="github-cb7-14">            exit 1</span>
+<span id="github-cb7-15">          fi</span></code></pre></div>
 <ul>
-<li>Le serveur distribue <code>apps/toeic/site/</code> sans le fabriquer. Ce job refabrique l'appli à partir de <code>source/</code> et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.</li>
+<li>Le serveur distribue <code>apps/toeic/site/</code> sans le fabriquer. Cette étape refabrique l'appli à partir de <code>source/</code> et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.</li>
 <li><code>npm ci</code> installe les versions exactes de <code>package-lock.json</code>. <code>--ignore-scripts</code> empêche un paquet piégé de lancer une commande pendant son installation.</li>
 <li><code>git status --porcelain</code> liste les fichiers modifiés ou nouveaux. Vide : tout correspond.</li>
 </ul>

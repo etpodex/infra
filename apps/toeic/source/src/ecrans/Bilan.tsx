@@ -15,7 +15,7 @@ export function Bilan({ id }: { id: string }) {
   const [toutes, setToutes] = useState(false)
   if (!r) return <><Titre>Bilan introuvable</Titre><Lien className="mt-4" href="#/">Retour à l'accueil</Lien></>
   // Une question d'un contenu retiré depuis n'est plus affichable : on la saute.
-  const lignes = r.questions.flatMap((x, i) => { const q = trouver(catalogueDe(etat), x, r.id); return q ? [{ q, i, reponse: r.reponses[i]! }] : [] })
+  const lignes = r.questions.flatMap((x, i) => { const q = trouver(catalogueDe(etat), x, r); return q ? [{ q, i, reponse: r.reponses[i]! }] : [] })
   const ratees = lignes.filter((l) => l.reponse !== l.q.reponse)
   const parts = ([0, 5, 6, 7] as const).map((p) => ({ p, l: lignes.filter((x) => x.q.part === p) })).filter((x) => x.l.length > 0)
   return (

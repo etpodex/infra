@@ -942,7 +942,7 @@
     {
      "type": "Press release",
      "texte": "OSLO (September 4) - Shipping company Norvik announced today that it will acquire Baltic Freight, a smaller competitor [1] in Gdansk. The agreement, which still needs to be approved by the authorities, should be completed by January.\n\n\"Our two companies have worked together for many years,\" said Norvik president Ingrid Dahl. \"This is a [2] step for both teams.\" [3].\n\nBaltic Freight will keep its name and its current management. Customers will not notice any change in service. [4], they will have access to twelve additional routes in northern Europe.",
-     "traduction": "OSLO (4 septembre) - La compagnie de transport maritime Norvik a annoncé aujourd'hui qu'elle allait racheter Baltic Freight, un concurrent plus petit installé à Gdansk. L'accord, qui doit encore être approuvé par les autorités, devrait être finalisé d'ici janvier.\n\n« Nos deux entreprises travaillent ensemble depuis de nombreuses années », a déclaré la présidente de Norvik, Ingrid Dahl. « C'est une étape logique pour les deux équipes. » Elle a ajouté qu'aucun emploi ne serait supprimé.\n\nBaltic Freight gardera son nom et sa direction actuelle. Les clients ne remarqueront aucun changement dans le service. En revanche, ils auront accès à douze liaisons supplémentaires en Europe du Nord."
+     "traduction": "OSLO (4 septembre) - La compagnie de transport maritime Norvik a annoncé aujourd'hui qu'elle allait racheter Baltic Freight, un concurrent plus petit installé à Gdansk. L'accord, qui doit encore être approuvé par les autorités, devrait être finalisé d'ici janvier.\n\n« Nos deux entreprises travaillent ensemble depuis de nombreuses années », a déclaré la présidente de Norvik, Ingrid Dahl. « C'est une étape logique pour les deux équipes. » Elle a ajouté qu'aucun emploi ne serait supprimé.\n\nBaltic Freight gardera son nom et sa direction actuelle. Les clients ne remarqueront aucun changement dans le service. Ils auront toutefois accès à douze liaisons supplémentaires en Europe du Nord."
     }
    ],
    "questions": [
@@ -1031,7 +1031,7 @@
       "Similarly",
       "For instance",
       "Otherwise",
-      "Instead"
+      "However"
      ],
      "reponse": 3,
      "explications": {
@@ -1041,9 +1041,9 @@
        "Similarly annoncerait une idée semblable, or on oppose « aucun changement » à un gain.",
        "Les nouvelles liaisons ne sont pas un exemple d'absence de changement.",
        "Otherwise veut dire « sinon ».",
-       "Les clients ne verront pas de changement de service ; à la place, ils y gagnent : Instead."
+       "Aucun changement dans le service, mais un avantage en plus : However marque ce contraste."
       ],
-      "traduction": "À la place, ils auront accès à douze liaisons supplémentaires."
+      "traduction": "Ils auront toutefois accès à douze liaisons supplémentaires."
      }
     }
    ],

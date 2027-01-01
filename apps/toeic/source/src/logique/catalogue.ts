@@ -48,14 +48,13 @@ export function melanger<T>(liste: readonly T[], alea: () => number): T[] {
   return l
 }
 
-/** La question à afficher. Pour un mot, la graine (la séance) redonne les mêmes choix après une reprise. */
-export function trouver(c: Catalogue, id: string, graine: string): Affichee | undefined {
-  const q = c.questions.get(id)
-  if (q) return { ...q, document: c.texteDe.get(id) }
-  const mot = c.mots.get(id)
-  if (!mot) return undefined
-  const alea = hasard(graine + id)
-  const autres = melanger([...c.mots.values()].filter((m) => m.id !== id && m.fr !== mot.fr), alea)
+/** Les mots proposés pour « mot » : lui-même et 3 pièges, mélangés. */
+export function tirerChoix(c: Catalogue, mot: Mot, graine: string): Mot[] {
+  const alea = hasard(graine + mot.id)
+  // « qualifié » et « qualifié, habile » seraient deux bonnes réponses : on écarte un sens en commun.
+  const sens = (m: Mot) => m.fr.toLowerCase().split(/[^\p{L}]+/u).filter((x) => x.length > 3)
+  const interdits = new Set(sens(mot))
+  const autres = melanger([...c.mots.values()].filter((m) => m.id !== mot.id && m.fr !== mot.fr && !sens(m).some((x) => interdits.has(x))), alea)
   // D'abord les mots du même thème et de même nature : ce sont les pièges utiles.
   const proche = (m: Mot) => (m.nature === mot.nature ? 0 : 2) + (m.theme === mot.theme ? 0 : 1)
   const pieges: Mot[] = []
@@ -63,7 +62,17 @@ export function trouver(c: Catalogue, id: string, graine: string): Affichee | un
     if (pieges.length === 3) break
     if (!pieges.some((p) => p.fr === m.fr)) pieges.push(m)
   }
-  const choix = melanger([mot, ...pieges], alea)
+  return melanger([mot, ...pieges], alea)
+}
+
+/** La question à afficher. Pour un mot, la séance garde les choix tirés au départ. */
+export function trouver(c: Catalogue, id: string, seance: { id: string; choixMots?: Record<string, string[]> }): Affichee | undefined {
+  const q = c.questions.get(id)
+  if (q) return { ...q, document: c.texteDe.get(id) }
+  const mot = c.mots.get(id)
+  if (!mot) return undefined
+  const gardes = (seance.choixMots?.[id] ?? []).flatMap((x) => c.mots.get(x) ?? [])
+  const choix = gardes.length === 4 && gardes.includes(mot) ? gardes : tirerChoix(c, mot, seance.id)
   return {
     id, part: 0, competence: 'vocabulaire', difficulte: 1, mot,
     texte: mot.en,

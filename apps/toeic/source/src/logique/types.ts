@@ -134,6 +134,8 @@ export interface Seance {
   /** Examen : l'heure limite. Le chronomètre continue même si l'appli est fermée. */
   limite?: number
   dejaVues?: number
+  /** Pour chaque mot, les 4 mots proposés. Gardés : importer du vocabulaire ne doit pas changer une question en cours. */
+  choixMots?: Record<string, string[]>
 }
 export interface Resultat {
   id: string
@@ -145,6 +147,7 @@ export interface Resultat {
   justes: number
   ms: number
   dejaVues?: number
+  choixMots?: Record<string, string[]>
 }
 export interface Etat {
   profil: Profil | null

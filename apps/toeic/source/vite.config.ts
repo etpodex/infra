@@ -23,7 +23,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
       manifestFilename: 'manifest.json',
-      workbox: { globPatterns: ['**/*.{js,css,html,png,json}'], maximumFileSizeToCacheInBytes: 5_000_000 },
+      // skipWaiting et clientsClaim : une mise à jour remplace l'ancienne dès l'ouverture suivante.
+      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ['**/*.{js,css,html,png,json}'], maximumFileSizeToCacheInBytes: 5_000_000 },
       manifest: {
         name: 'Réviser le TOEIC',
         short_name: 'TOEIC',

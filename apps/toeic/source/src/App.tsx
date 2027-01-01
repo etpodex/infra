@@ -10,15 +10,26 @@ import { Libre } from './ecrans/Libre'
 import { Progres } from './ecrans/Progres'
 import { Reglages } from './ecrans/Reglages'
 import { Serie } from './ecrans/Serie'
-import { useVue } from './logique/magasin'
+import { Bouton, Titre } from './composants/base'
+import { charger, continuerSansEnregistrer, useVue } from './logique/magasin'
 
 const MENU = [['', 'Accueil'], ['libre', 'Exercices'], ['examen', 'Examen'], ['carnet', 'Carnet'], ['progres', 'Progrès'], ['reglages', 'Réglages']] as const
 const useAdresse = () => useSyncExternalStore((f) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, () => location.hash)
 
 export function App() {
-  const { etat, pret, panne } = useVue()
+  const { etat, pret, panne, illisible } = useVue()
   const [, ecran = '', id = ''] = useAdresse().split('/')
   if (!pret) return <p className="p-6" role="status">Chargement…</p>
+  if (illisible) {
+    return (
+      <main className="mx-auto max-w-xl space-y-4 p-4">
+        <Titre>Progression illisible</Titre>
+        <p>Le navigateur n'a pas donné accès à ta progression. Rien n'a été effacé. En navigation privée, c'est normal.</p>
+        <Bouton genre="principal" className="w-full" onClick={() => void charger()}>Réessayer</Bouton>
+        <Bouton genre="discret" className="w-full" onClick={continuerSansEnregistrer}>Continuer sans enregistrer</Bouton>
+      </main>
+    )
+  }
   const enSerie = ecran === 'serie'
   return (
     <div className="lg:flex">

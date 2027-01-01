@@ -2946,24 +2946,24 @@
    "competence": "lexique",
    "regle": "lexique.fauxami",
    "difficulte": 2,
-   "texte": "Mr. Brandt is ------- working on a project in Brazil and will return in June.",
+   "texte": "After several delays, the two sides ------- signed the contract in June.",
    "choix": [
-    "eventually",
-    "actually",
+    "annually",
     "currently",
-    "formerly"
+    "eventually",
+    "hardly"
    ],
    "reponse": 2,
    "explications": {
     "regle": "Certains mots ressemblent au français mais ont un autre sens : actually (en fait), currently (en ce moment), attend (assister à).",
-    "indice": "will return in June",
+    "indice": "After several delays",
     "choix": [
-     "Faux ami : eventually veut dire « finalement ».",
-     "Faux ami : actually veut dire « en fait ».",
-     "Currently : en ce moment. Il reviendra en juin.",
-     "Formerly veut dire « autrefois », or il y est encore."
+     "Annually veut dire « chaque année », or le contrat est signé une seule fois.",
+     "Currently veut dire « en ce moment », or signed est passé.",
+     "Eventually : finalement. Faux ami : ce n'est pas « éventuellement », qui se dit possibly.",
+     "Hardly veut dire « à peine » : on ne signe pas à peine un contrat."
     ],
-    "traduction": "M. Brandt travaille en ce moment sur un projet au Brésil et reviendra en juin."
+    "traduction": "Après plusieurs retards, les deux parties ont finalement signé le contrat en juin."
    }
   },
   {

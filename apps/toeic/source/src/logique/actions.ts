@@ -86,7 +86,7 @@ export function terminer(etat: Etat, c: Catalogue, idSeance: string, bonnes: num
   }
   const resultat: Resultat = {
     id: s.id, type: s.type, titre: s.titre, date: quand, questions: s.questions, reponses: s.reponses,
-    justes: s.reponses.filter((r, i) => r === bonnes[i]).length, ms: s.ms.reduce((a, b) => a + b, 0), ...(s.dejaVues === undefined ? {} : { dejaVues: s.dejaVues }),
+    justes: s.reponses.filter((r, i) => r === bonnes[i]).length, ms: s.ms.reduce((a, b) => a + b, 0), ...(s.dejaVues === undefined ? {} : { dejaVues: s.dejaVues }), ...(s.choixMots ? { choixMots: s.choixMots } : {}),
   }
   const jour = jourDe(quand)
   return {

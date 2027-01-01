@@ -15,7 +15,7 @@ npm test        # lance les tests automatiques
 npm run build   # vérifie les types, puis refabrique ../site/
 ```
 
-Après une modification, commite aussi `../site/`. Le contrôle `toeic` de GitHub refuse une PR où il ne
+Après une modification, commite aussi `../site/`. Le contrôle `check` de GitHub refuse une PR où il ne
 correspond plus au code.
 
 ## Les fichiers
@@ -85,6 +85,7 @@ correspond plus au code.
 | `revisions.test.ts` | Les dates, le retour à J+1, le report après une absence |
 | `seances.test.ts` | Composition, reprise, chronomètre de l'examen, estimation |
 | `fichiers.test.ts` | Contenu fourni, import, sauvegarde et restauration |
+| `magasin.test.ts` | Aucune perte si le navigateur refuse de lire ou d'écrire |
 
 ## Ajouter des questions
 

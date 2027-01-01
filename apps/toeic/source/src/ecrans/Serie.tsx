@@ -11,7 +11,7 @@ import { chrono } from '../logique/dates'
 import { agir, catalogueDe, useEtat } from '../logique/magasin'
 import { estTest, type Etat, type Seance } from '../logique/types'
 
-const bonnesReponses = (etat: Etat, s: Seance) => s.questions.map((id) => trouver(catalogueDe(etat), id, s.id)?.reponse ?? -1)
+const bonnesReponses = (etat: Etat, s: Seance) => s.questions.map((id) => trouver(catalogueDe(etat), id, s)?.reponse ?? -1)
 /** Ferme la séance et montre son bilan. « replace » : le bouton retour ne ramène pas à une séance finie. */
 export function cloturer(s: Seance) {
   agir((e, c) => terminer(e, c, s.id, bonnesReponses(e, s), Date.now()))
@@ -27,7 +27,7 @@ export function Serie({ id }: { id: string }) {
 
 function EnCours({ s, etat }: { s: Seance; etat: Etat }) {
   const test = estTest(s.type)
-  const affichees = useMemo(() => s.questions.map((x) => trouver(catalogueDe(etat), x, s.id)!), [s.questions, s.id, etat.paquets])
+  const affichees = useMemo(() => s.questions.map((x) => trouver(catalogueDe(etat), x, s)!), [s.questions, s.choixMots, s.id, etat.paquets])
   const q = affichees[s.i]!
   const reponse = s.reponses[s.i]!
   const corrige = !test && reponse !== null

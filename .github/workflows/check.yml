@@ -107,24 +107,15 @@ jobs:
             docker compose -f "$f" config --quiet
           done
 
-  # L'appli TOEIC rangée dans Git (site/) vient-elle bien de son code (source/) ?
-  toeic:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    defaults:
-      run:
-        working-directory: apps/toeic/source
-    steps:
-      - uses: actions/checkout@v4
+      # 8. L'appli TOEIC rangée dans Git (site/) vient-elle bien de son code (source/) ?
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Installer les outils, sans lancer leurs scripts
-        run: npm ci --ignore-scripts
-      - name: Tests (dates, reprise, chronomètre, imports)
-        run: npm test
-      - name: Refabriquer l'appli et comparer
+      - name: Appli TOEIC, tests et fabrication
+        working-directory: apps/toeic/source
         run: |
+          npm ci --ignore-scripts   # versions exactes, sans lancer les scripts des paquets
+          npm test
           npm run build
           if [ -n "$(git status --porcelain ../site)" ]; then
             git status --short ../site
