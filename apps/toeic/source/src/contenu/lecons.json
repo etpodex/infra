@@ -277,7 +277,7 @@
       "note": "De l'heure au jour, puis au mois."
      },
      {
-      "en": "*on* March 3, mais *in* March",
+      "en": "*on* March 3, *in* March",
       "fr": "le 3 mars, mais en mars",
       "note": "Le jour précis l'emporte sur le mois."
      },
@@ -672,9 +672,9 @@
       "note": "Une personne, puis un verbe."
      },
      {
-      "en": "the machine *which* (ou *that*) broke down",
+      "en": "the machine *which* broke down",
       "fr": "la machine qui est tombée en panne",
-      "note": "Une chose, puis un verbe."
+      "note": "Une chose, puis un verbe. _That_ irait aussi."
      }
     ]
    },
@@ -702,7 +702,7 @@
      {
       "en": "the room *where* we met",
       "fr": "la salle où nous nous sommes rencontrés",
-      "note": "_We_ met est complet."
+      "note": "_We met_ est complet."
      },
      {
       "en": "the room *which* we booked",
@@ -1011,7 +1011,7 @@
    }
   ],
   "methode": [
-   "Barre les groupes en _of, with_ ou _in_ pour trouver le vrai sujet.",
+   "Barre les groupes en _of, with_ ou _in_ pour trouver le vrai sujet (sauf après _a number of_ : toujours pluriel).",
    "Ce sujet fait-il l'action, ou la subit-il ?",
    "Un complément juste après le trou va avec l'actif. _By_, ou rien, va souvent avec le passif.",
    "Vérifie enfin le temps et le singulier ou pluriel."
@@ -1046,7 +1046,7 @@
    {
     "titre": "Plus que, moins que",
     "forme": "court + -er than / MORE + long + than",
-    "texte": "Adjectif d'une syllabe, ou de deux finissant par y : -er (_cheaper, easier_). Les autres : _more_. Moins : _less_. Irréguliers : _good_ → _better, bad_ → _worse, far_ → _farther_ ou _further_.",
+    "texte": "Adjectif d'une syllabe, ou de deux finissant par y : -er (_cheaper, easier_). Quelques autres adjectifs de deux syllabes aussi : _simpler, narrower, quieter_. Les autres : _more_. Moins : _less_. Irréguliers : _good_ → _better, bad_ → _worse, far_ → _farther_ ou _further_.",
     "exemples": [
      {
       "en": "This chair is *cheaper than* that one.",
@@ -1153,7 +1153,7 @@
     "_Of the four proposals_ : on compare une proposition à tout un groupe.",
     "C'est la signature du superlatif.",
     "_Simpler than_ attendrait un second élément juste après, _as simple_ attendrait un second _as_.",
-    "_Simple_ est court : _the simplest_."
+    "_Simple_ fait partie des mots de deux syllabes qui prennent -est : _the simplest_."
    ],
    "traduction": "Des quatre propositions, celle de Mme Chen était la plus simple à mettre en œuvre."
   }
@@ -1571,9 +1571,9 @@
     "texte": "Ils ressemblent à un mot français mais ont un autre sens. Le TOEIC les propose comme pièges aux francophones.",
     "exemples": [
      {
-      "en": "*currently*, et non actually",
+      "en": "*currently*",
       "fr": "actuellement",
-      "note": "_Actually_ veut dire « en fait »."
+      "note": "Ce n'est pas _actually_, qui veut dire « en fait »."
      },
      {
       "en": "*eventually*",
@@ -1722,7 +1722,7 @@
      {
       "en": "We will replace the elevator in June. *This project* will take two weeks.",
       "fr": "Nous remplacerons l'ascenseur en juin. Ces travaux dureront deux semaines.",
-      "note": "_This_ project reprend toute la première phrase."
+      "note": "_This project_ reprend toute la première phrase."
      }
     ]
    }
@@ -1775,7 +1775,7 @@
   "points": [
    {
     "titre": "Les mots qui regardent en arrière",
-    "texte": "_This, these, it, they, she, such_ ou _the_ + nom reprennent quelque chose déjà dit. Ce quelque chose doit se trouver juste avant.",
+    "texte": "_This, these, it, they, she, such_ ou _the_ + nom reprennent quelque chose de déjà dit. Ce quelque chose doit se trouver juste avant.",
     "exemples": [
      {
       "en": "*These changes* will begin in April.",
