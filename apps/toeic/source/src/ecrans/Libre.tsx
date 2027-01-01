@@ -24,12 +24,13 @@ export function Libre() {
       <div><Titre>Exercices</Titre><Doux>À ton rythme, avec la correction après chaque réponse.</Doux></div>
       <section>
         <SousTitre>Part 5 : grammaire</SousTitre>
-        <Doux>Une leçon courte, puis 10 questions au plus.</Doux>
+        <Doux>Le cours, puis 10 questions au plus.</Doux>
         <Grille>{dePart(5).map((x) => <a key={x} href={`#/lecon/${x}`} className={CASE}><strong>{COMPETENCES[x].nom}</strong><Doux>{resume(x)}</Doux></a>)}</Grille>
       </section>
       <section>
         <SousTitre>Part 6 : textes à trous</SousTitre>
-        <Grille>{dePart(6).map((x) => <button key={x} type="button" className={CASE} onClick={() => lancerLibre({ part: 6, competence: x }, `Part 6 : ${COMPETENCES[x].nom}`)}><strong>{COMPETENCES[x].nom}</strong><Doux>{resume(x)}</Doux></button>)}</Grille>
+        <Doux>Une méthode, puis des textes à compléter.</Doux>
+        <Grille>{dePart(6).map((x) => <a key={x} href={`#/lecon/${x}`} className={CASE}><strong>{COMPETENCES[x].nom}</strong><Doux>{resume(x)}</Doux></a>)}</Grille>
       </section>
       <section>
         <SousTitre>Part 7 : par type de texte</SousTitre>

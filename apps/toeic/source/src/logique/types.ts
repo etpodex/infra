@@ -64,11 +64,19 @@ export interface Texte {
 export interface Mot { id: string; theme: Theme; nature: Nature; en: string; fr: string; exemple: string }
 /** Un fichier de contenu : ceux de src/contenu/ et ceux que tu importes ont la même forme. */
 export interface Paquet { format: 1; nom: string; questions?: Question[]; textes?: Texte[]; vocabulaire?: Mot[] }
+/** Dans un exemple, *un mot entre étoiles* est mis en valeur. Dans une phrase française, _un mot anglais_ passe en italique. */
 export interface Lecon {
   competence: Competence
   resume: string
-  points: { titre: string; texte: string; exemples: { en: string; fr: string }[] }[]
-  astuce: string
+  /** L'idée générale, un paragraphe par case. */
+  comprendre: string[]
+  /** forme : la construction à retenir, par exemple « have + participe passé ». */
+  points: { titre: string; forme?: string; texte: string; exemples: { en: string; fr: string; note?: string }[] }[]
+  pieges: { faux: string; juste: string; raison: string }[]
+  /** Les étapes à suivre le jour de l'examen, dans l'ordre. */
+  methode: string[]
+  /** Une question résolue pas à pas. document : le texte à lire, en Part 6 et 7. */
+  exemple: { document?: string; texte: string; choix: string[]; reponse: number; etapes: string[]; traduction: string }
 }
 
 // ---------- Progression (gardée dans le navigateur) ----------

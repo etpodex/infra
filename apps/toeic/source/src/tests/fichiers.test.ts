@@ -26,6 +26,17 @@ describe('contenu fourni', () => {
     expect([n(5), n(6), n(7), c.mots.size]).toEqual([120, 32, 54, 300])
     expect(LECONS.map((l) => l.competence).sort()).toEqual(Object.keys(COMPETENCES).sort())
   })
+  it('a des leçons complètes, dont aucun exemple ne reprend une question', () => {
+    const questions = new Set([...c.questions.values()].map((q) => q.texte))
+    for (const l of LECONS) {
+      for (const t of [l.resume, ...l.comprendre, ...l.methode, ...l.exemple.etapes, ...l.pieges.map((p) => p.raison), ...l.points.map((p) => p.texte)]) expect(t.split('_').length % 2, t).toBe(1)
+      expect(l.comprendre.length && l.pieges.length && l.methode.length && l.points.length, l.competence).toBeGreaterThan(0)
+      expect(new Set(l.exemple.choix).size, l.competence).toBe(4)
+      expect(l.exemple.choix[l.exemple.reponse], l.competence).toBeDefined()
+      expect(questions.has(l.exemple.texte), l.competence).toBe(false)
+      for (const p of l.points) for (const e of p.exemples) expect(e.en.split('*').length % 2, e.en).toBe(1)
+    }
+  })
   it('varie la position de la bonne réponse', () => {
     for (const i of [0, 1, 2, 3]) expect([...c.questions.values()].filter((q) => q.reponse === i).length).toBeGreaterThan(40)
   })
