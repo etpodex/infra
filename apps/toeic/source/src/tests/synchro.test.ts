@@ -164,3 +164,14 @@ it('garde la répartition après une absence', async () => {
   expect(dues).toBeGreaterThan(0)
   expect(dues).toBeLessThan(40)
 })
+it('laisse retirer un drapeau « à revoir »', async () => {
+  const { basculerDrapeau } = await import('../logique/actions')
+  const tel = await ouvrir('tel')
+  tel.agir((e) => ({ ...e, enCours: [{ id: 'x1', type: 'examen', titre: 's', questions: ['p5-temps-01'], etapes: [], i: 0, reponses: [null], ms: [0], drapeaux: [], debut: 0, maj: 1 }] }))
+  for (const [maintenant, attendu] of [[2, [0]], [3, []]] as const) {
+    tel.agir((e) => basculerDrapeau(e, 'x1', 0, maintenant))
+    await tel.synchroniser()
+    await tel.synchroniser()
+    expect(tel.lire().etat.enCours[0]!.drapeaux).toEqual(attendu)
+  }
+})

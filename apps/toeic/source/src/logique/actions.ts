@@ -62,9 +62,9 @@ export function allerA(etat: Etat, idSeance: string, i: number, maintenant: numb
   const s = trouverSeance(etat, idSeance)
   return s && i >= 0 && i < s.questions.length ? remplacer(etat, { ...s, i, maj: maintenant }) : etat
 }
-export function basculerDrapeau(etat: Etat, idSeance: string, i: number): Etat {
+export function basculerDrapeau(etat: Etat, idSeance: string, i: number, maintenant: number): Etat {
   const s = trouverSeance(etat, idSeance)
-  return s ? remplacer(etat, { ...s, drapeaux: s.drapeaux.includes(i) ? s.drapeaux.filter((d) => d !== i) : [...s.drapeaux, i] }) : etat
+  return s ? remplacer(etat, { ...s, drapeaux: s.drapeaux.includes(i) ? s.drapeaux.filter((d) => d !== i) : [...s.drapeaux, i], maj: maintenant }) : etat
 }
 export const noterCause = (etat: Etat, idLigne: string, cause: Cause | undefined): Etat =>
   ({ ...etat, journal: etat.journal.map((r) => (r.id === idLigne ? { ...r, cause } : r)) })

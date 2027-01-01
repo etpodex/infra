@@ -115,7 +115,7 @@ function EnCours({ s, etat }: { s: Seance; etat: Etat }) {
           <div role="status">{corrige && <Correction key={q.id} q={q} juste={reponse === q.reponse} cause={ligne?.cause} noter={(c) => agir((e) => noterCause(e, `${s.id}-${s.i}`, c))} />}</div>
           {test && (
             <div className="flex gap-2">
-              <Bouton className="flex-1" aria-pressed={s.drapeaux.includes(s.i)} onClick={() => agir((e) => basculerDrapeau(e, s.id, s.i))}>{s.drapeaux.includes(s.i) ? '⚑ Marquée à revoir' : '⚐ À revoir'}</Bouton>
+              <Bouton className="flex-1" aria-pressed={s.drapeaux.includes(s.i)} onClick={() => agir((e) => basculerDrapeau(e, s.id, s.i, Date.now()))}>{s.drapeaux.includes(s.i) ? '⚑ Marquée à revoir' : '⚐ À revoir'}</Bouton>
               <Bouton className="flex-1" onClick={() => setFenetre('plan')}>Toutes les questions</Bouton>
             </div>
           )}

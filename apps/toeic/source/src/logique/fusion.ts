@@ -58,7 +58,7 @@ function seance(a: Seance, b: Seance): Seance {
   const autre = neuve === a ? b : a
   return {
     ...neuve, reponses: neuve.reponses.map((r, i) => r ?? autre.reponses[i] ?? null),
-    ms: neuve.ms.map((m, i) => Math.max(m, autre.ms[i] ?? 0)), drapeaux: [...new Set([...neuve.drapeaux, ...autre.drapeaux])],
+    ms: neuve.ms.map((m, i) => Math.max(m, autre.ms[i] ?? 0)),
   }
 }
 /** Une séance de chaque type au plus, comme dans actions.ts. */
