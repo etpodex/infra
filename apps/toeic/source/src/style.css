@@ -1,0 +1,31 @@
+/* Les couleurs de l'appli, redéfinies en mode sombre. Mêmes teintes que l'appli Tâches.
+   Le reste de l'apparence est écrit dans les composants, avec les classes de Tailwind. */
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --fond: #f3f5f1; --carte: #ffffff; --texte: #18211c; --doux: #5a675f; --trait: #d5dcd5; --bord: #7b887f;
+  --accent: #17603f; --sur-accent: #ffffff; --fond-accent: #e3f1e9; --alerte: #a13d0c; --fond-alerte: #fdeee3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #121714; --carte: #1c2420; --texte: #e8eee9; --doux: #9fada4; --trait: #303b35; --bord: #75837a;
+    --accent: #7fd0a5; --sur-accent: #0c2418; --fond-accent: #1d3a2c; --alerte: #ffb086; --fond-alerte: #35231a;
+  }
+}
+@theme inline {
+  --color-*: initial;
+  --color-fond: var(--fond); --color-carte: var(--carte); --color-texte: var(--texte); --color-doux: var(--doux);
+  --color-trait: var(--trait); --color-bord: var(--bord); --color-accent: var(--accent); --color-sur-accent: var(--sur-accent);
+  --color-fond-accent: var(--fond-accent); --color-alerte: var(--alerte); --color-fond-alerte: var(--fond-alerte);
+}
+@layer base {
+  html { scroll-padding: 1rem 0 6rem; }
+  body { background: var(--fond); color: var(--texte); overflow-wrap: anywhere; }
+  button, summary, label:has(input[type=radio], input[type=checkbox]) { cursor: pointer; }
+  button { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  h1:focus, h2:focus { outline: 0; }
+  ::placeholder { color: var(--doux); opacity: 1; }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+}

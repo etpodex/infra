@@ -69,6 +69,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | **Homepage** | Tableau de bord, en deux pages : tes applis (`/#applis`) et le code (`/#code`) | `https://vps.<ton-réseau>.ts.net` |
 | **Synchroniser** | Le bouton qui installe ce qui attend dans `main` | Dans Homepage, en haut des deux pages |
 | **Tâches** | Ta todo list : cocher une ligne la confie à Claude ou à Hermes | `https://vps.<ton-réseau>.ts.net:8443/taches/` |
+| **TOEIC** | Réviser le Reading : séance du jour, erreurs, examens blancs ([mode d'emploi](apps/toeic/source/README.md)) | `https://vps.<ton-réseau>.ts.net:8446` |
 | **Claude** | Réalise les tâches cochées pour lui, en administrateur | Dans l'appli Tâches |
 | **Paperclip** | Le bureau des agents : tâches, consignes et droits de chacun | `https://vps.<ton-réseau>.ts.net:8445` |
 | **Dozzle** | Logs en direct des conteneurs | `https://vps.<ton-réseau>.ts.net:10000` |

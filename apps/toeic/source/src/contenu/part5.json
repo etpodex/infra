@@ -1,0 +1,3126 @@
+{
+ "format": 1,
+ "nom": "Part 5 de base",
+ "questions": [
+  {
+   "id": "p5-temps-01",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.preterit",
+   "difficulte": 1,
+   "texte": "Mr. Dubois ------- the Lyon office last Thursday.",
+   "choix": [
+    "will visit",
+    "visits",
+    "visited",
+    "has visited"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Un moment passé et terminé (yesterday, last week, in 2024, ago) demande le prétérit.",
+    "indice": "last Thursday",
+    "choix": [
+     "Will parle du futur, alors que last Thursday est passé.",
+     "Le présent simple décrit une habitude, pas un fait passé.",
+     "Le prétérit raconte un fait daté et terminé.",
+     "Le present perfect ne va jamais avec une date passée précise."
+    ],
+    "traduction": "M. Dubois a visité le bureau de Lyon jeudi dernier."
+   }
+  },
+  {
+   "id": "p5-temps-02",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.preterit",
+   "difficulte": 2,
+   "texte": "The two companies ------- a partnership agreement three years ago.",
+   "choix": [
+    "sign",
+    "have signed",
+    "are signing",
+    "signed"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Un moment passé et terminé (yesterday, last week, in 2024, ago) demande le prétérit.",
+    "indice": "three years ago",
+    "choix": [
+     "Le présent ne convient pas à un fait d'il y a trois ans.",
+     "Ago interdit le present perfect.",
+     "Be + -ing au présent décrit ce qui se passe maintenant.",
+     "Three years ago situe l'action à un moment terminé."
+    ],
+    "traduction": "Les deux entreprises ont signé un accord de partenariat il y a trois ans."
+   }
+  },
+  {
+   "id": "p5-temps-03",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.parfait",
+   "difficulte": 1,
+   "texte": "The company ------- its headquarters since 2019.",
+   "choix": [
+    "has not moved",
+    "did not move",
+    "will not move",
+    "does not move"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Une période qui part du passé et arrive jusqu'à maintenant (since, for, so far, over the past...) demande have ou has + participe passé.",
+    "indice": "since 2019",
+    "choix": [
+     "Since 2019 couvre une période qui dure encore.",
+     "Le prétérit coupe le lien avec le présent, que since exige.",
+     "Will regarde vers le futur, since regarde vers le passé.",
+     "Le présent simple n'exprime pas une durée commencée en 2019."
+    ],
+    "traduction": "L'entreprise n'a pas déplacé son siège depuis 2019."
+   }
+  },
+  {
+   "id": "p5-temps-04",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.parfait",
+   "difficulte": 2,
+   "texte": "The number of online orders ------- steadily over the past six months.",
+   "choix": [
+    "will increase",
+    "has increased",
+    "is increasing",
+    "increases"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Une période qui part du passé et arrive jusqu'à maintenant (since, for, so far, over the past...) demande have ou has + participe passé.",
+    "indice": "over the past six months",
+    "choix": [
+     "Will parle du futur.",
+     "Over the past six months va jusqu'à aujourd'hui.",
+     "Is increasing décrit maintenant, pas les six derniers mois.",
+     "Le présent simple ne couvre pas une période passée."
+    ],
+    "traduction": "Le nombre de commandes en ligne a augmenté régulièrement ces six derniers mois."
+   }
+  },
+  {
+   "id": "p5-temps-05",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.anterieur",
+   "difficulte": 2,
+   "texte": "When the auditors arrived, the accountant ------- all the files.",
+   "choix": [
+    "will already prepare",
+    "had already prepared",
+    "has already prepared",
+    "already prepares"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Entre deux faits passés, le plus ancien se met au past perfect : had + participe passé.",
+    "indice": "When the auditors arrived",
+    "choix": [
+     "Le récit est au passé, pas au futur.",
+     "La préparation est antérieure à l'arrivée, déjà passée.",
+     "Has + participe se rattache au présent, pas à arrived.",
+     "Le présent ne va pas avec arrived."
+    ],
+    "traduction": "Quand les auditeurs sont arrivés, le comptable avait déjà préparé tous les dossiers."
+   }
+  },
+  {
+   "id": "p5-temps-06",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.anterieur",
+   "difficulte": 3,
+   "texte": "The flight ------- by the time Ms. Abbott reached the gate.",
+   "choix": [
+    "has departed",
+    "departs",
+    "had departed",
+    "will have departed"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Entre deux faits passés, le plus ancien se met au past perfect : had + participe passé.",
+    "indice": "by the time ... reached",
+    "choix": [
+     "Has departed se rattache au présent, mais reached est passé.",
+     "Le présent ne peut pas précéder un fait passé.",
+     "Le départ de l'avion a eu lieu avant reached.",
+     "Will have demande une date future, et reached est passé."
+    ],
+    "traduction": "L'avion était parti quand Mme Abbott est arrivée à la porte."
+   }
+  },
+  {
+   "id": "p5-temps-07",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.futur",
+   "difficulte": 2,
+   "texte": "Please call the front desk as soon as the package -------.",
+   "choix": [
+    "arrived",
+    "had arrived",
+    "will arrive",
+    "arrives"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Après when, as soon as, once, until ou before, le futur s'écrit au présent. C'est l'autre partie de la phrase qui prend will.",
+    "indice": "as soon as",
+    "choix": [
+     "Call est un ordre pour l'avenir, pas un récit passé.",
+     "Le past perfect demande un autre fait passé.",
+     "Will est interdit juste après as soon as.",
+     "Après as soon as, le futur s'écrit au présent."
+    ],
+    "traduction": "Veuillez appeler l'accueil dès que le colis arrivera."
+   }
+  },
+  {
+   "id": "p5-temps-08",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.futur",
+   "difficulte": 2,
+   "texte": "We ------- you a confirmation e-mail once your payment is processed.",
+   "choix": [
+    "will send",
+    "have sent",
+    "had sent",
+    "sent"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Après when, as soon as, once, until ou before, le futur s'écrit au présent. C'est l'autre partie de la phrase qui prend will.",
+    "indice": "once ... is processed",
+    "choix": [
+     "Once + présent parle du futur : l'autre verbe prend will.",
+     "Le mail ne peut pas être déjà envoyé avant le paiement.",
+     "Aucun fait passé ne justifie had.",
+     "Le prétérit contredit is processed, qui est à venir."
+    ],
+    "traduction": "Nous vous enverrons un e-mail de confirmation une fois votre paiement traité."
+   }
+  },
+  {
+   "id": "p5-temps-09",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.futurparfait",
+   "difficulte": 3,
+   "texte": "By the end of next month, the contractors ------- the renovation.",
+   "choix": [
+    "have completed",
+    "will have completed",
+    "complete",
+    "completed"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "By + une date future : l'action sera finie avant cette date, donc will have + participe passé.",
+    "indice": "By the end of next month",
+    "choix": [
+     "Have completed s'arrête à maintenant, pas à une date future.",
+     "L'action sera terminée avant une date future.",
+     "Le présent simple ne montre pas que le travail sera déjà fini.",
+     "Le prétérit ne va pas avec next month."
+    ],
+    "traduction": "D'ici la fin du mois prochain, les entrepreneurs auront terminé la rénovation."
+   }
+  },
+  {
+   "id": "p5-temps-10",
+   "part": 5,
+   "competence": "temps",
+   "regle": "temps.futurparfait",
+   "difficulte": 3,
+   "texte": "By next June, Ms. Ferrari ------- for the firm for twenty years.",
+   "choix": [
+    "has worked",
+    "worked",
+    "is working",
+    "will have worked"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "By + une date future : l'action sera finie avant cette date, donc will have + participe passé.",
+    "indice": "By next June",
+    "choix": [
+     "Has worked mesure la durée jusqu'à aujourd'hui, pas jusqu'en juin.",
+     "Le prétérit ne peut pas accompagner next June.",
+     "Is working n'exprime pas une durée accomplie.",
+     "By next June fixe un point futur, for twenty years mesure la durée jusque-là."
+    ],
+    "traduction": "En juin prochain, Mme Ferrari aura travaillé vingt ans pour le cabinet."
+   }
+  },
+  {
+   "id": "p5-passif-01",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.passif",
+   "difficulte": 1,
+   "texte": "The museum ------- by a famous Danish architect in 1998.",
+   "choix": [
+    "was designed",
+    "has designed",
+    "designed",
+    "is designing"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Si le sujet subit l'action, le verbe se met au passif : be + participe passé. Le mot by, ou l'absence de complément, est un bon signe.",
+    "indice": "by a famous Danish architect",
+    "choix": [
+     "Le musée a été conçu par quelqu'un : passif au passé.",
+     "Actif, et incompatible avec in 1998.",
+     "À l'actif, c'est le musée qui aurait dessiné.",
+     "Actif au présent : ni le sens ni la date ne vont."
+    ],
+    "traduction": "Le musée a été conçu par un célèbre architecte danois en 1998."
+   }
+  },
+  {
+   "id": "p5-passif-02",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.passif",
+   "difficulte": 2,
+   "texte": "The new safety guidelines ------- to all staff last Monday.",
+   "choix": [
+    "are distributing",
+    "distributed",
+    "were distributed",
+    "have distributed"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Si le sujet subit l'action, le verbe se met au passif : be + participe passé. Le mot by, ou l'absence de complément, est un bon signe.",
+    "indice": "aucun complément après le trou, last Monday",
+    "choix": [
+     "Actif au présent.",
+     "Actif : les consignes distribueraient quelque chose.",
+     "Les consignes n'agissent pas, on les distribue.",
+     "Actif, et incompatible avec last Monday."
+    ],
+    "traduction": "Les nouvelles consignes de sécurité ont été distribuées à tout le personnel lundi dernier."
+   }
+  },
+  {
+   "id": "p5-passif-03",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.passif",
+   "difficulte": 2,
+   "texte": "Each year, more than two hundred applications ------- by our office.",
+   "choix": [
+    "are received",
+    "receive",
+    "are receiving",
+    "have received"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Si le sujet subit l'action, le verbe se met au passif : be + participe passé. Le mot by, ou l'absence de complément, est un bon signe.",
+    "indice": "by our office",
+    "choix": [
+     "Les candidatures sont reçues par le bureau : passif au présent.",
+     "Actif : les candidatures recevraient quelque chose.",
+     "Actif en be + -ing.",
+     "Actif : have received, c'est « ont reçu »."
+    ],
+    "traduction": "Chaque année, plus de deux cents candidatures sont reçues par notre bureau."
+   }
+  },
+  {
+   "id": "p5-passif-04",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.modal",
+   "difficulte": 2,
+   "texte": "All invoices must ------- by the finance department before payment.",
+   "choix": [
+    "approve",
+    "be approving",
+    "have approved",
+    "be approved"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Après must, will, can ou should, le passif s'écrit be + participe passé.",
+    "indice": "by the finance department",
+    "choix": [
+     "Actif : les factures approuveraient.",
+     "Actif en be + -ing.",
+     "Actif au passé.",
+     "Must + be + participe passé : les factures sont approuvées."
+    ],
+    "traduction": "Toutes les factures doivent être approuvées par le service financier avant paiement."
+   }
+  },
+  {
+   "id": "p5-passif-05",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.modal",
+   "difficulte": 1,
+   "texte": "Refreshments will ------- during the afternoon break.",
+   "choix": [
+    "be serving",
+    "be served",
+    "serve",
+    "have served"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Après must, will, can ou should, le passif s'écrit be + participe passé.",
+    "indice": "Refreshments, sujet qui subit",
+    "choix": [
+     "Actif en be + -ing.",
+     "Les rafraîchissements sont servis par quelqu'un.",
+     "Actif : les boissons serviraient quelqu'un.",
+     "Actif, et l'action serait déjà finie."
+    ],
+    "traduction": "Des rafraîchissements seront servis pendant la pause de l'après-midi."
+   }
+  },
+  {
+   "id": "p5-passif-06",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.modal",
+   "difficulte": 2,
+   "texte": "Personal belongings should not ------- unattended in the lobby.",
+   "choix": [
+    "have left",
+    "leave",
+    "be left",
+    "be leaving"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Après must, will, can ou should, le passif s'écrit be + participe passé.",
+    "indice": "Personal belongings, sujet qui subit",
+    "choix": [
+     "Actif : les affaires seraient parties.",
+     "Actif : les affaires partiraient.",
+     "On laisse les affaires : elles subissent l'action.",
+     "Actif : les affaires seraient en train de partir."
+    ],
+    "traduction": "Les effets personnels ne doivent pas être laissés sans surveillance dans le hall."
+   }
+  },
+  {
+   "id": "p5-passif-07",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.accord",
+   "difficulte": 1,
+   "texte": "The list of approved suppliers ------- available on the intranet.",
+   "choix": [
+    "have been",
+    "are",
+    "were",
+    "is"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Le verbe s'accorde avec le vrai sujet. Ce qui suit of, in ou along with ne compte pas.",
+    "indice": "The list",
+    "choix": [
+     "Pluriel, alors que list est singulier.",
+     "Accordé avec suppliers, qui n'est qu'un complément.",
+     "Pluriel, alors que list est singulier.",
+     "Le sujet est The list, au singulier."
+    ],
+    "traduction": "La liste des fournisseurs agréés est disponible sur l'intranet."
+   }
+  },
+  {
+   "id": "p5-passif-08",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.accord",
+   "difficulte": 3,
+   "texte": "The director, along with two assistants, ------- attending the trade fair.",
+   "choix": [
+    "have been",
+    "were",
+    "is",
+    "are"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Le verbe s'accorde avec le vrai sujet. Ce qui suit of, in ou along with ne compte pas.",
+    "indice": "The director, entre virgules",
+    "choix": [
+     "Pluriel, alors que director est singulier.",
+     "Pluriel, alors que director est singulier.",
+     "Along with two assistants est une parenthèse : le sujet reste The director.",
+     "Along with n'additionne pas les personnes comme and."
+    ],
+    "traduction": "Le directeur, accompagné de deux assistants, participe au salon professionnel."
+   }
+  },
+  {
+   "id": "p5-passif-09",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.number",
+   "difficulte": 2,
+   "texte": "A number of customers ------- about the delay.",
+   "choix": [
+    "have complained",
+    "has complained",
+    "is complaining",
+    "complains"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "A number of (plusieurs) est pluriel. The number of (le nombre de) est singulier.",
+    "indice": "A number of",
+    "choix": [
+     "A number of veut dire « plusieurs » : pluriel.",
+     "Singulier, alors que plusieurs clients se sont plaints.",
+     "Singulier.",
+     "Singulier, à cause du s."
+    ],
+    "traduction": "Plusieurs clients se sont plaints du retard."
+   }
+  },
+  {
+   "id": "p5-passif-10",
+   "part": 5,
+   "competence": "passif",
+   "regle": "passif.number",
+   "difficulte": 3,
+   "texte": "The number of applicants ------- risen sharply this year.",
+   "choix": [
+    "is",
+    "has",
+    "are",
+    "have"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "A number of (plusieurs) est pluriel. The number of (le nombre de) est singulier.",
+    "indice": "The number of, risen",
+    "choix": [
+     "Singulier, mais rise ne se met pas au passif.",
+     "The number est singulier, et risen demande l'auxiliaire have au singulier.",
+     "Pluriel, et rise ne se met pas au passif.",
+     "Pluriel : ce serait correct avec a number of."
+    ],
+    "traduction": "Le nombre de candidats a fortement augmenté cette année."
+   }
+  },
+  {
+   "id": "p5-formes-01",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.adverbe",
+   "difficulte": 1,
+   "texte": "The marketing team responded ------- to the customer's complaint.",
+   "choix": [
+    "promptness",
+    "promptly",
+    "prompt",
+    "prompted"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Pour préciser un verbe, il faut un adverbe. Il finit presque toujours par -ly.",
+    "indice": "responded (verbe) juste avant",
+    "choix": [
+     "Nom : respond n'a pas de complément direct ici.",
+     "On précise comment l'équipe a répondu : adverbe.",
+     "Adjectif : il ne peut pas préciser le verbe responded.",
+     "Verbe : la phrase en a déjà un, responded."
+    ],
+    "traduction": "L'équipe marketing a répondu rapidement à la réclamation du client."
+   }
+  },
+  {
+   "id": "p5-formes-02",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.adverbe",
+   "difficulte": 1,
+   "texte": "The technician checked the equipment ------- before the demonstration.",
+   "choix": [
+    "thorough",
+    "more thorough",
+    "thoroughly",
+    "thoroughness"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Pour préciser un verbe, il faut un adverbe. Il finit presque toujours par -ly.",
+    "indice": "checked the equipment, phrase déjà complète",
+    "choix": [
+     "Adjectif : il devrait être devant un nom.",
+     "Comparatif d'adjectif, sans than ni nom.",
+     "On précise comment il a vérifié : adverbe.",
+     "Nom : checked a déjà son complément, the equipment."
+    ],
+    "traduction": "Le technicien a vérifié le matériel à fond avant la démonstration."
+   }
+  },
+  {
+   "id": "p5-formes-03",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.adverbe",
+   "difficulte": 2,
+   "texte": "The company's profits have risen ------- since the merger.",
+   "choix": [
+    "considerably",
+    "considering",
+    "consideration",
+    "considerable"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Pour préciser un verbe, il faut un adverbe. Il finit presque toujours par -ly.",
+    "indice": "have risen (verbe) juste avant",
+    "choix": [
+     "On précise à quel point les profits ont augmenté.",
+     "Veut dire « étant donné » : il manquerait une suite.",
+     "Nom : rise n'a pas de complément direct.",
+     "Adjectif : aucun nom ne suit."
+    ],
+    "traduction": "Les bénéfices de l'entreprise ont considérablement augmenté depuis la fusion."
+   }
+  },
+  {
+   "id": "p5-formes-04",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.adjectif",
+   "difficulte": 2,
+   "texte": "Ms. Alvarez made a ------- argument for expanding into the Asian market.",
+   "choix": [
+    "persuasion",
+    "persuasively",
+    "persuade",
+    "persuasive"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Juste devant un nom, ou après be, il faut un adjectif.",
+    "indice": "a ------- argument",
+    "choix": [
+     "Nom : persuasion argument ne se dit pas.",
+     "Adverbe : il ne précise pas un nom.",
+     "Verbe : impossible entre a et un nom.",
+     "Entre a et le nom argument : adjectif."
+    ],
+    "traduction": "Mme Alvarez a présenté un argument convaincant en faveur d'une expansion en Asie."
+   }
+  },
+  {
+   "id": "p5-formes-05",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.adjectif",
+   "difficulte": 1,
+   "texte": "All employees must wear ------- clothing in the laboratory.",
+   "choix": [
+    "protects",
+    "protectively",
+    "protect",
+    "protective"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Juste devant un nom, ou après be, il faut un adjectif.",
+    "indice": "------- clothing",
+    "choix": [
+     "Verbe conjugué, impossible devant un nom.",
+     "Adverbe : il ne précise pas un nom.",
+     "Verbe : la phrase en a déjà un, wear.",
+     "Devant le nom clothing : adjectif."
+    ],
+    "traduction": "Tous les employés doivent porter des vêtements de protection dans le laboratoire."
+   }
+  },
+  {
+   "id": "p5-formes-06",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.adjectif",
+   "difficulte": 2,
+   "texte": "The training session was highly ------- for new managers.",
+   "choix": [
+    "information",
+    "informative",
+    "informatively",
+    "inform"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Juste devant un nom, ou après be, il faut un adjectif.",
+    "indice": "was highly",
+    "choix": [
+     "Nom : highly ne peut pas préciser un nom.",
+     "Après was highly : adjectif.",
+     "Adverbe : il ne décrit pas le sujet après was.",
+     "Verbe : was est déjà là."
+    ],
+    "traduction": "La formation a été très instructive pour les nouveaux responsables."
+   }
+  },
+  {
+   "id": "p5-formes-07",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.nom",
+   "difficulte": 1,
+   "texte": "The ------- of the new software will take place over the weekend.",
+   "choix": [
+    "installation",
+    "installed",
+    "install",
+    "installs"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Après the, a, his, your ou un adjectif, et devant of ou to, il faut un nom.",
+    "indice": "The ------- of",
+    "choix": [
+     "Entre The et of : nom.",
+     "Participe : il manquerait un nom après lui.",
+     "Verbe : impossible après The.",
+     "Verbe conjugué : impossible après The."
+    ],
+    "traduction": "L'installation du nouveau logiciel aura lieu pendant le week-end."
+   }
+  },
+  {
+   "id": "p5-formes-08",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.nom",
+   "difficulte": 2,
+   "texte": "Mr. Tanaka was praised for his ------- to the project.",
+   "choix": [
+    "contributed",
+    "contribute",
+    "contribution",
+    "contributory"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Après the, a, his, your ou un adjectif, et devant of ou to, il faut un nom.",
+    "indice": "his ------- to",
+    "choix": [
+     "Verbe au passé : impossible après his.",
+     "Verbe : impossible après his.",
+     "Après his : nom.",
+     "Adjectif : il manquerait un nom après lui."
+    ],
+    "traduction": "M. Tanaka a été félicité pour sa contribution au projet."
+   }
+  },
+  {
+   "id": "p5-formes-09",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.advadj",
+   "difficulte": 2,
+   "texte": "We are looking for a ------- qualified engineer to lead the team.",
+   "choix": [
+    "highest",
+    "highly",
+    "high",
+    "height"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Pour préciser un adjectif ou un participe (qualified, designed), il faut un adverbe.",
+    "indice": "------- qualified",
+    "choix": [
+     "Superlatif : il demande the, pas a.",
+     "On précise l'adjectif qualified : adverbe.",
+     "Adjectif : il qualifierait l'ingénieur (grand), pas qualified.",
+     "Nom : il ne précise pas un adjectif."
+    ],
+    "traduction": "Nous cherchons un ingénieur hautement qualifié pour diriger l'équipe."
+   }
+  },
+  {
+   "id": "p5-formes-10",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.advadj",
+   "difficulte": 3,
+   "texte": "The brochure offers ------- designed tours for business travelers.",
+   "choix": [
+    "specially",
+    "special",
+    "specialty",
+    "specialize"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Pour préciser un adjectif ou un participe (qualified, designed), il faut un adverbe.",
+    "indice": "------- designed",
+    "choix": [
+     "On précise le participe designed : adverbe.",
+     "Adjectif : il ne précise pas designed.",
+     "Nom : il ne précise pas un participe.",
+     "Verbe : offers est déjà le verbe."
+    ],
+    "traduction": "La brochure propose des circuits spécialement conçus pour les voyageurs d'affaires."
+   }
+  },
+  {
+   "id": "p5-formes-11",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.personne",
+   "difficulte": 2,
+   "texte": "Every ------- must submit two letters of recommendation.",
+   "choix": [
+    "application",
+    "apply",
+    "applicant",
+    "applied"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Une même famille donne un nom de personne et un nom de chose : applicant (candidat), application (candidature).",
+    "indice": "Every ------- must submit",
+    "choix": [
+     "C'est la candidature : un document ne remet rien.",
+     "Verbe : impossible après Every.",
+     "C'est une personne qui remet des lettres : le candidat.",
+     "Verbe au passé : impossible après Every."
+    ],
+    "traduction": "Chaque candidat doit remettre deux lettres de recommandation."
+   }
+  },
+  {
+   "id": "p5-formes-12",
+   "part": 5,
+   "competence": "formes",
+   "regle": "formes.personne",
+   "difficulte": 3,
+   "texte": "The building was inspected by a government ------- yesterday.",
+   "choix": [
+    "inspecting",
+    "inspection",
+    "inspect",
+    "inspector"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Une même famille donne un nom de personne et un nom de chose : applicant (candidat), application (candidature).",
+    "indice": "inspected by a",
+    "choix": [
+     "Forme en -ing : elle ne désigne pas une personne.",
+     "C'est l'action : elle ne peut pas inspecter elle-même.",
+     "Verbe : impossible après a government.",
+     "Après by a, c'est la personne qui fait l'inspection."
+    ],
+    "traduction": "Le bâtiment a été inspecté hier par un inspecteur de l'État."
+   }
+  },
+  {
+   "id": "p5-prepositions-01",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.byuntil",
+   "difficulte": 2,
+   "texte": "The quarterly report must be submitted ------- Friday at noon.",
+   "choix": [
+    "by",
+    "in",
+    "since",
+    "until"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "By : au plus tard, l'action se fait une fois avant la date. Until : l'action dure jusqu'à la date.",
+    "indice": "must be submitted : une seule fois",
+    "choix": [
+     "Une échéance à ne pas dépasser.",
+     "In ne va pas devant un jour.",
+     "Since marque un point de départ passé.",
+     "On ne remet pas un rapport sans arrêt jusqu'à vendredi."
+    ],
+    "traduction": "Le rapport trimestriel doit être remis vendredi midi au plus tard."
+   }
+  },
+  {
+   "id": "p5-prepositions-02",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.byuntil",
+   "difficulte": 2,
+   "texte": "The store will remain open ------- 9 P.M. during the holidays.",
+   "choix": [
+    "on",
+    "until",
+    "within",
+    "by"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "By : au plus tard, l'action se fait une fois avant la date. Until : l'action dure jusqu'à la date.",
+    "indice": "remain open",
+    "choix": [
+     "On va devant un jour.",
+     "Remain open est un état qui dure.",
+     "Within demande une durée, pas une heure.",
+     "By fixerait une échéance, or le magasin reste ouvert sans arrêt."
+    ],
+    "traduction": "Le magasin restera ouvert jusqu'à 21 heures pendant les fêtes."
+   }
+  },
+  {
+   "id": "p5-prepositions-03",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.atonin",
+   "difficulte": 1,
+   "texte": "The seminar will be held ------- March 14 at the Grand Hotel.",
+   "choix": [
+    "in",
+    "to",
+    "at",
+    "on"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "At pour une heure, on pour un jour ou une date, in pour un mois, une saison ou une année.",
+    "indice": "March 14 : le jour est donné",
+    "choix": [
+     "In irait avec March seul, sans le jour.",
+     "To marque une direction ou une fin.",
+     "At va avec une heure.",
+     "Une date précise prend on."
+    ],
+    "traduction": "Le séminaire aura lieu le 14 mars au Grand Hotel."
+   }
+  },
+  {
+   "id": "p5-prepositions-04",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.atonin",
+   "difficulte": 1,
+   "texte": "Our busiest period is usually ------- December.",
+   "choix": [
+    "on",
+    "of",
+    "in",
+    "at"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "At pour une heure, on pour un jour ou une date, in pour un mois, une saison ou une année.",
+    "indice": "December : un mois, sans jour",
+    "choix": [
+     "On demanderait un jour précis.",
+     "Of ne situe pas dans le temps.",
+     "Un mois seul prend in.",
+     "At va avec une heure."
+    ],
+    "traduction": "Notre période la plus chargée est généralement en décembre."
+   }
+  },
+  {
+   "id": "p5-prepositions-05",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.duree",
+   "difficulte": 2,
+   "texte": "Orders are usually delivered ------- three business days.",
+   "choix": [
+    "by",
+    "within",
+    "at",
+    "until"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "During + un événement. For + une durée. Within + une durée à ne pas dépasser.",
+    "indice": "three business days : une durée",
+    "choix": [
+     "By demande un moment (Friday), pas une durée.",
+     "Trois jours est un délai maximum.",
+     "At va avec une heure.",
+     "Until demande un moment, et delivered est ponctuel."
+    ],
+    "traduction": "Les commandes sont généralement livrées sous trois jours ouvrés."
+   }
+  },
+  {
+   "id": "p5-prepositions-06",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.duree",
+   "difficulte": 1,
+   "texte": "Please turn off your mobile phone ------- the presentation.",
+   "choix": [
+    "during",
+    "while",
+    "among",
+    "between"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "During + un événement. For + une durée. Within + une durée à ne pas dépasser.",
+    "indice": "the presentation : un nom",
+    "choix": [
+     "Un événement (nom) prend during.",
+     "While doit être suivi d'un sujet et d'un verbe.",
+     "Among veut dire « parmi ».",
+     "Between demande deux repères."
+    ],
+    "traduction": "Veuillez éteindre votre téléphone pendant la présentation."
+   }
+  },
+  {
+   "id": "p5-prepositions-07",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.verbe",
+   "difficulte": 2,
+   "texte": "All visitors must comply ------- the security regulations.",
+   "choix": [
+    "for",
+    "to",
+    "with",
+    "at"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Certains verbes imposent leur préposition : comply with, depend on, apply for, result in.",
+    "indice": "comply",
+    "choix": [
+     "For ne suit jamais comply dans ce sens.",
+     "Erreur classique : obey se passe de préposition, comply veut with.",
+     "Comply with : respecter une règle.",
+     "At ne suit jamais comply."
+    ],
+    "traduction": "Tous les visiteurs doivent respecter les règles de sécurité."
+   }
+  },
+  {
+   "id": "p5-prepositions-08",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.verbe",
+   "difficulte": 2,
+   "texte": "More than sixty people have applied ------- the position of sales manager.",
+   "choix": [
+    "to",
+    "with",
+    "at",
+    "for"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Certains verbes imposent leur préposition : comply with, depend on, apply for, result in.",
+    "indice": "applied ... the position",
+    "choix": [
+     "Apply to va avec l'entreprise, pas avec le poste.",
+     "Apply with irait avec l'organisme, pas avec le poste.",
+     "Apply at va avec un lieu.",
+     "Apply for : postuler à."
+    ],
+    "traduction": "Plus de soixante personnes ont postulé au poste de responsable des ventes."
+   }
+  },
+  {
+   "id": "p5-prepositions-09",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.adjectif",
+   "difficulte": 1,
+   "texte": "Ms. Patel is responsible ------- training new employees.",
+   "choix": [
+    "for",
+    "to",
+    "of",
+    "with"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Certains adjectifs et noms imposent leur préposition : responsible for, familiar with, interest in.",
+    "indice": "responsible",
+    "choix": [
+     "Responsible for : responsable de.",
+     "Responsible to veut dire « devoir rendre des comptes à quelqu'un ».",
+     "Calque du français « responsable de ».",
+     "With ne suit pas responsible."
+    ],
+    "traduction": "Mme Patel est responsable de la formation des nouveaux employés."
+   }
+  },
+  {
+   "id": "p5-prepositions-10",
+   "part": 5,
+   "competence": "prepositions",
+   "regle": "prepositions.adjectif",
+   "difficulte": 2,
+   "texte": "Candidates should be familiar ------- the latest accounting software.",
+   "choix": [
+    "to",
+    "with",
+    "for",
+    "of"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Certains adjectifs et noms imposent leur préposition : responsible for, familiar with, interest in.",
+    "indice": "familiar",
+    "choix": [
+     "Familiar to se dit d'une chose connue de quelqu'un.",
+     "Familiar with : qui connaît bien.",
+     "For ne suit pas familiar.",
+     "Of ne suit pas familiar."
+    ],
+    "traduction": "Les candidats doivent bien connaître les derniers logiciels de comptabilité."
+   }
+  },
+  {
+   "id": "p5-connecteurs-01",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.opposition",
+   "difficulte": 1,
+   "texte": "------- the heavy traffic, the delivery arrived on time.",
+   "choix": [
+    "Even",
+    "Although",
+    "However",
+    "Despite"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Opposition : although + sujet + verbe, mais despite + nom.",
+    "indice": "the heavy traffic : pas de verbe",
+    "choix": [
+     "Even seul n'introduit pas une opposition.",
+     "Although doit être suivi d'un sujet et d'un verbe.",
+     "However est suivi d'une virgule et d'une phrase.",
+     "The heavy traffic est un nom : préposition."
+    ],
+    "traduction": "Malgré la circulation dense, la livraison est arrivée à l'heure."
+   }
+  },
+  {
+   "id": "p5-connecteurs-02",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.opposition",
+   "difficulte": 2,
+   "texte": "------- sales were lower than expected, the company made a profit.",
+   "choix": [
+    "Despite",
+    "Because of",
+    "Although",
+    "Therefore"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Opposition : although + sujet + verbe, mais despite + nom.",
+    "indice": "sales were : sujet et verbe",
+    "choix": [
+     "Despite demande un nom, pas sales were.",
+     "Because of demande un nom et exprime une cause.",
+     "Sujet + verbe (sales were) et opposition.",
+     "Therefore n'introduit pas une première partie de phrase."
+    ],
+    "traduction": "Bien que les ventes aient été plus faibles que prévu, l'entreprise a fait un bénéfice."
+   }
+  },
+  {
+   "id": "p5-connecteurs-03",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.cause",
+   "difficulte": 1,
+   "texte": "The flight was canceled ------- bad weather.",
+   "choix": [
+    "so that",
+    "because",
+    "due to",
+    "although"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Cause : because + sujet + verbe, mais because of ou due to + nom.",
+    "indice": "bad weather : pas de verbe",
+    "choix": [
+     "So that exprime un but et demande un verbe.",
+     "Because demande un sujet et un verbe.",
+     "Bad weather est un nom : due to.",
+     "Although exprime une opposition et demande un verbe."
+    ],
+    "traduction": "Le vol a été annulé à cause du mauvais temps."
+   }
+  },
+  {
+   "id": "p5-connecteurs-04",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.cause",
+   "difficulte": 2,
+   "texte": "The meeting was moved to Room 5 ------- the projector in Room 2 was broken.",
+   "choix": [
+    "despite",
+    "because",
+    "because of",
+    "due to"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Cause : because + sujet + verbe, mais because of ou due to + nom.",
+    "indice": "the projector ... was broken",
+    "choix": [
+     "Despite exprime une opposition et demande un nom.",
+     "Sujet + verbe (the projector was) et cause.",
+     "Because of demande un nom seul, sans verbe.",
+     "Due to demande un nom seul, sans verbe."
+    ],
+    "traduction": "La réunion a été déplacée en salle 5 parce que le projecteur de la salle 2 était en panne."
+   }
+  },
+  {
+   "id": "p5-connecteurs-05",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.paire",
+   "difficulte": 1,
+   "texte": "You may pay ------- by credit card or by bank transfer.",
+   "choix": [
+    "both",
+    "neither",
+    "not only",
+    "either"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Certains mots vont par deux : both... and, either... or, neither... nor, not only... but also.",
+    "indice": "or",
+    "choix": [
+     "Both va avec and.",
+     "Neither va avec nor.",
+     "Not only va avec but also.",
+     "Either... or : soit... soit."
+    ],
+    "traduction": "Vous pouvez payer soit par carte bancaire, soit par virement."
+   }
+  },
+  {
+   "id": "p5-connecteurs-06",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.paire",
+   "difficulte": 2,
+   "texte": "Ms. Ito speaks not only Japanese ------- Portuguese.",
+   "choix": [
+    "but also",
+    "and",
+    "as well",
+    "or"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Certains mots vont par deux : both... and, either... or, neither... nor, not only... but also.",
+    "indice": "not only",
+    "choix": [
+     "Not only... but also : non seulement... mais aussi.",
+     "And va avec both.",
+     "As well se place en fin de phrase.",
+     "Or va avec either."
+    ],
+    "traduction": "Mme Ito parle non seulement japonais, mais aussi portugais."
+   }
+  },
+  {
+   "id": "p5-connecteurs-07",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.but",
+   "difficulte": 2,
+   "texte": "Please arrive early ------- we can start the meeting on time.",
+   "choix": [
+    "as well as",
+    "due to",
+    "so that",
+    "in order to"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "But : so that + sujet + verbe, mais in order to + verbe.",
+    "indice": "we can start : sujet et verbe",
+    "choix": [
+     "As well as ajoute un élément, sans exprimer de but.",
+     "Due to exprime une cause et demande un nom.",
+     "Sujet + verbe (we can start) et but.",
+     "In order to est suivi d'un verbe, sans sujet."
+    ],
+    "traduction": "Merci d'arriver tôt pour que nous puissions commencer la réunion à l'heure."
+   }
+  },
+  {
+   "id": "p5-connecteurs-08",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.but",
+   "difficulte": 2,
+   "texte": "The factory installed new machines ------- increase production.",
+   "choix": [
+    "so that",
+    "in order to",
+    "as a result",
+    "because of"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "But : so that + sujet + verbe, mais in order to + verbe.",
+    "indice": "increase : verbe sans sujet",
+    "choix": [
+     "So that demande un sujet avant le verbe.",
+     "Verbe seul (increase) et but.",
+     "As a result annonce une conséquence et une phrase complète.",
+     "Because of demande un nom et exprime une cause."
+    ],
+    "traduction": "L'usine a installé de nouvelles machines afin d'augmenter la production."
+   }
+  },
+  {
+   "id": "p5-connecteurs-09",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.adverbe",
+   "difficulte": 2,
+   "texte": "The elevator is being repaired; -------, please use the stairs.",
+   "choix": [
+    "therefore",
+    "nevertheless",
+    "although",
+    "because"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "However, therefore et otherwise relient deux phrases. Ils suivent un point ou un point-virgule, avec une virgule après.",
+    "indice": "; -------, entre deux phrases",
+    "choix": [
+     "La seconde phrase est la conséquence de la première.",
+     "Nevertheless veut dire « pourtant » : il n'y a pas d'opposition.",
+     "Although n'est pas suivi d'une virgule.",
+     "Because n'est pas suivi d'une virgule."
+    ],
+    "traduction": "L'ascenseur est en réparation ; veuillez donc utiliser les escaliers."
+   }
+  },
+  {
+   "id": "p5-connecteurs-10",
+   "part": 5,
+   "competence": "connecteurs",
+   "regle": "connecteurs.adverbe",
+   "difficulte": 3,
+   "texte": "The product received excellent reviews; -------, sales have been disappointing.",
+   "choix": [
+    "therefore",
+    "moreover",
+    "despite",
+    "however"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "However, therefore et otherwise relient deux phrases. Ils suivent un point ou un point-virgule, avec une virgule après.",
+    "indice": "excellent, puis disappointing",
+    "choix": [
+     "Therefore annoncerait une conséquence logique.",
+     "Moreover ajoute une idée qui va dans le même sens.",
+     "Despite est suivi d'un nom, pas d'une virgule.",
+     "Bonnes critiques et ventes décevantes s'opposent."
+    ],
+    "traduction": "Le produit a reçu d'excellentes critiques ; pourtant, les ventes sont décevantes."
+   }
+  },
+  {
+   "id": "p5-pronoms-01",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.possessif",
+   "difficulte": 1,
+   "texte": "The managers will present ------- budget proposals on Tuesday.",
+   "choix": [
+    "their",
+    "theirs",
+    "they",
+    "them"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Devant un nom : my, your, his, her, our, their. Sans nom après : mine, yours, his, hers, ours, theirs.",
+    "indice": "------- budget proposals",
+    "choix": [
+     "Devant le nom budget proposals : possessif.",
+     "Theirs remplace un nom, il ne le précède pas.",
+     "Pronom sujet : la phrase a déjà son sujet.",
+     "Pronom complément : il ne se place pas devant un nom."
+    ],
+    "traduction": "Les responsables présenteront leurs propositions de budget mardi."
+   }
+  },
+  {
+   "id": "p5-pronoms-02",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.possessif",
+   "difficulte": 2,
+   "texte": "Our prices are lower than -------.",
+   "choix": [
+    "they",
+    "their",
+    "theirs",
+    "them"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Devant un nom : my, your, his, her, our, their. Sans nom après : mine, yours, his, hers, ours, theirs.",
+    "indice": "than -------. rien après",
+    "choix": [
+     "They est un sujet : il manquerait un verbe.",
+     "Their doit être suivi d'un nom.",
+     "Aucun nom ne suit : theirs remplace their prices.",
+     "On compare des prix, pas des prix et des personnes."
+    ],
+    "traduction": "Nos prix sont plus bas que les leurs."
+   }
+  },
+  {
+   "id": "p5-pronoms-03",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.reflechi",
+   "difficulte": 1,
+   "texte": "Ms. Laurent finished the entire presentation by -------.",
+   "choix": [
+    "hers",
+    "herself",
+    "she",
+    "her"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Himself, herself, themselves renvoient au sujet. By + himself veut dire « tout seul ».",
+    "indice": "by ------- et un sujet féminin",
+    "choix": [
+     "Hers veut dire « le sien ».",
+     "By herself : toute seule.",
+     "She est un sujet, impossible après by.",
+     "By her voudrait dire « par une autre femme »."
+    ],
+    "traduction": "Mme Laurent a terminé toute la présentation seule."
+   }
+  },
+  {
+   "id": "p5-pronoms-04",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.reflechi",
+   "difficulte": 2,
+   "texte": "Guests are invited to help ------- to coffee and pastries.",
+   "choix": [
+    "they",
+    "theirs",
+    "them",
+    "themselves"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Himself, herself, themselves renvoient au sujet. By + himself veut dire « tout seul ».",
+    "indice": "Guests ... help ------- to",
+    "choix": [
+     "They est un sujet, impossible après help.",
+     "Theirs veut dire « les leurs ».",
+     "Them désignerait d'autres personnes que les invités.",
+     "Help oneself to : se servir. Les invités se servent eux-mêmes."
+    ],
+    "traduction": "Les invités sont priés de se servir en café et en pâtisseries."
+   }
+  },
+  {
+   "id": "p5-pronoms-05",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.objet",
+   "difficulte": 1,
+   "texte": "Please contact Mr. Silva or ------- if you have any questions.",
+   "choix": [
+    "mine",
+    "me",
+    "my",
+    "I"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Après un verbe ou une préposition : me, him, her, us, them. Comme sujet : I, he, she, we, they.",
+    "indice": "contact ... or -------",
+    "choix": [
+     "Mine veut dire « le mien ».",
+     "Complément de contact : me.",
+     "My doit être suivi d'un nom.",
+     "I est un sujet, et contact a besoin d'un complément."
+    ],
+    "traduction": "Veuillez contacter M. Silva ou moi si vous avez des questions."
+   }
+  },
+  {
+   "id": "p5-pronoms-06",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.objet",
+   "difficulte": 2,
+   "texte": "The client asked Ms. Ward and ------- to revise the contract.",
+   "choix": [
+    "he",
+    "himself",
+    "his",
+    "him"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Après un verbe ou une préposition : me, him, her, us, them. Comme sujet : I, he, she, we, they.",
+    "indice": "asked Ms. Ward and -------",
+    "choix": [
+     "He est un sujet. Retire « Ms. Ward and » : asked he ne se dit pas.",
+     "Himself renverrait au sujet, the client, qui ne se demande rien à lui-même.",
+     "His doit être suivi d'un nom ou en remplacer un.",
+     "Complément de asked : him."
+    ],
+    "traduction": "Le client a demandé à Mme Ward et à lui de réviser le contrat."
+   }
+  },
+  {
+   "id": "p5-pronoms-07",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.own",
+   "difficulte": 2,
+   "texte": "The interns completed the survey on their -------.",
+   "choix": [
+    "alone",
+    "self",
+    "own",
+    "selves"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "On + possessif + own veut dire « seul, sans aide ».",
+    "indice": "on their",
+    "choix": [
+     "Alone s'emploie sans on their.",
+     "On their self n'existe pas ; on dirait by themselves.",
+     "On their own : seuls, sans aide.",
+     "Selves ne s'emploie pas seul dans cette expression."
+    ],
+    "traduction": "Les stagiaires ont réalisé l'enquête tout seuls."
+   }
+  },
+  {
+   "id": "p5-pronoms-08",
+   "part": 5,
+   "competence": "pronoms",
+   "regle": "pronoms.own",
+   "difficulte": 3,
+   "texte": "Mr. Engel prefers to handle important negotiations on ------- own.",
+   "choix": [
+    "his",
+    "he",
+    "himself",
+    "him"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "On + possessif + own veut dire « seul, sans aide ».",
+    "indice": "on ------- own",
+    "choix": [
+     "On his own : le possessif s'accorde avec le sujet, Mr. Engel.",
+     "He est un sujet, impossible ici.",
+     "Himself va avec by, pas avec own.",
+     "On him own n'existe pas : il faut un possessif."
+    ],
+    "traduction": "M. Engel préfère mener seul les négociations importantes."
+   }
+  },
+  {
+   "id": "p5-relatives-01",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.qui",
+   "difficulte": 1,
+   "texte": "Customers ------- purchase two items will receive a 10 percent discount.",
+   "choix": [
+    "which",
+    "whose",
+    "whom",
+    "who"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Who reprend une personne et which une chose, quand le relatif est sujet du verbe qui suit.",
+    "indice": "Customers, puis un verbe",
+    "choix": [
+     "Which reprend une chose.",
+     "Whose doit être suivi d'un nom, et purchase est ici un verbe.",
+     "Whom est complément, jamais sujet.",
+     "Des personnes, et le trou est sujet de purchase."
+    ],
+    "traduction": "Les clients qui achètent deux articles bénéficieront d'une remise de 10 %."
+   }
+  },
+  {
+   "id": "p5-relatives-02",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.qui",
+   "difficulte": 2,
+   "texte": "The committee chose a design ------- reflects the history of the town.",
+   "choix": [
+    "where",
+    "who",
+    "which",
+    "whose"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Who reprend une personne et which une chose, quand le relatif est sujet du verbe qui suit.",
+    "indice": "a design, puis un verbe",
+    "choix": [
+     "Where serait suivi d'un sujet et d'un verbe.",
+     "Who reprend une personne.",
+     "Une chose (a design), sujet de reflects.",
+     "Whose doit être suivi d'un nom."
+    ],
+    "traduction": "Le comité a choisi un projet qui reflète l'histoire de la ville."
+   }
+  },
+  {
+   "id": "p5-relatives-03",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.whose",
+   "difficulte": 2,
+   "texte": "The architect ------- design won the competition is from Madrid.",
+   "choix": [
+    "which",
+    "whose",
+    "who",
+    "whom"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Whose + nom exprime la possession : dont le, dont la, dont les.",
+    "indice": "------- design won : un nom, puis son verbe",
+    "choix": [
+     "Which reprend une chose, pas un architecte.",
+     "Le projet de l'architecte : whose + nom.",
+     "Who serait suivi d'un verbe, pas du nom design.",
+     "Whom n'exprime pas la possession."
+    ],
+    "traduction": "L'architecte dont le projet a gagné le concours vient de Madrid."
+   }
+  },
+  {
+   "id": "p5-relatives-04",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.whose",
+   "difficulte": 3,
+   "texte": "We work only with suppliers ------- factories meet our safety standards.",
+   "choix": [
+    "whose",
+    "who",
+    "which",
+    "that"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Whose + nom exprime la possession : dont le, dont la, dont les.",
+    "indice": "------- factories meet",
+    "choix": [
+     "Les usines des fournisseurs : whose + nom.",
+     "Who serait suivi d'un verbe.",
+     "Which ne peut pas précéder directement le nom factories.",
+     "That n'exprime pas la possession."
+    ],
+    "traduction": "Nous travaillons uniquement avec des fournisseurs dont les usines respectent nos normes de sécurité."
+   }
+  },
+  {
+   "id": "p5-relatives-05",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.virgule",
+   "difficulte": 2,
+   "texte": "The new printer, ------- was delivered yesterday, is not working.",
+   "choix": [
+    "that",
+    "what",
+    "which",
+    "who"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Après une virgule, that est interdit : which pour une chose, who pour une personne.",
+    "indice": "la virgule avant le trou",
+    "choix": [
+     "That est interdit après une virgule.",
+     "What ne reprend pas un nom déjà cité.",
+     "Une chose, entre virgules.",
+     "Who reprend une personne."
+    ],
+    "traduction": "La nouvelle imprimante, qui a été livrée hier, ne fonctionne pas."
+   }
+  },
+  {
+   "id": "p5-relatives-06",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.virgule",
+   "difficulte": 2,
+   "texte": "Ms. Grant, ------- founded the agency in 2008, will retire next month.",
+   "choix": [
+    "which",
+    "who",
+    "that",
+    "whom"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Après une virgule, that est interdit : which pour une chose, who pour une personne.",
+    "indice": "Ms. Grant, entre virgules",
+    "choix": [
+     "Which reprend une chose.",
+     "Une personne, entre virgules, sujet de founded.",
+     "That est interdit après une virgule.",
+     "Whom est complément, or founded a besoin d'un sujet."
+    ],
+    "traduction": "Mme Grant, qui a fondé l'agence en 2008, prendra sa retraite le mois prochain."
+   }
+  },
+  {
+   "id": "p5-relatives-07",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.lieu",
+   "difficulte": 2,
+   "texte": "The hotel ------- the conference took place has been renovated.",
+   "choix": [
+    "where",
+    "which",
+    "who",
+    "what"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Where reprend un lieu et when un moment, s'ils sont suivis d'une phrase complète.",
+    "indice": "the conference took place : phrase complète",
+    "choix": [
+     "La conférence a eu lieu dans l'hôtel, et la phrase qui suit est complète.",
+     "Il faudrait in which, avec la préposition.",
+     "Who reprend une personne.",
+     "What ne reprend pas un nom déjà cité."
+    ],
+    "traduction": "L'hôtel où la conférence a eu lieu a été rénové."
+   }
+  },
+  {
+   "id": "p5-relatives-08",
+   "part": 5,
+   "competence": "relatives",
+   "regle": "relatives.lieu",
+   "difficulte": 2,
+   "texte": "Mondays are the days ------- most of our deliveries arrive.",
+   "choix": [
+    "where",
+    "which",
+    "whose",
+    "when"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Where reprend un lieu et when un moment, s'ils sont suivis d'une phrase complète.",
+    "indice": "the days, puis une phrase complète",
+    "choix": [
+     "Where reprend un lieu, pas des jours.",
+     "Il faudrait on which, avec la préposition.",
+     "Whose + nom exprimerait la possession.",
+     "Un moment, suivi d'une phrase complète."
+    ],
+    "traduction": "Les lundis sont les jours où arrivent la plupart de nos livraisons."
+   }
+  },
+  {
+   "id": "p5-conditionnels-01",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.possible",
+   "difficulte": 1,
+   "texte": "If the shipment ------- tomorrow, we will notify you immediately.",
+   "choix": [
+    "arrived",
+    "will arrive",
+    "had arrived",
+    "arrives"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Situation possible : if + présent, puis will + verbe.",
+    "indice": "we will notify",
+    "choix": [
+     "Le prétérit irait avec would notify.",
+     "Will ne se met pas juste après if dans une condition.",
+     "Had arrived irait avec would have notified.",
+     "L'autre partie est en will : if + présent."
+    ],
+    "traduction": "Si l'envoi arrive demain, nous vous préviendrons immédiatement."
+   }
+  },
+  {
+   "id": "p5-conditionnels-02",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.possible",
+   "difficulte": 2,
+   "texte": "If you register before Friday, you ------- a reduced rate.",
+   "choix": [
+    "would have paid",
+    "paid",
+    "will pay",
+    "would pay"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Situation possible : if + présent, puis will + verbe.",
+    "indice": "If you register : présent",
+    "choix": [
+     "Would have irait avec if you had registered.",
+     "Le prétérit ne parle pas d'une conséquence à venir.",
+     "If + présent (register) : will + verbe.",
+     "Would irait avec if you registered."
+    ],
+    "traduction": "Si vous vous inscrivez avant vendredi, vous paierez un tarif réduit."
+   }
+  },
+  {
+   "id": "p5-conditionnels-03",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.imaginaire",
+   "difficulte": 1,
+   "texte": "If I ------- you, I would accept the offer.",
+   "choix": [
+    "were",
+    "will be",
+    "am",
+    "have been"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Situation imaginaire : if + prétérit, puis would + verbe. Avec be, on écrit were.",
+    "indice": "I would accept",
+    "choix": [
+     "Situation imaginaire avec would : if I were you.",
+     "Will ne se met pas juste après if.",
+     "Am irait avec will, et je ne suis pas toi.",
+     "Le present perfect ne va pas avec would accept."
+    ],
+    "traduction": "Si j'étais toi, j'accepterais l'offre."
+   }
+  },
+  {
+   "id": "p5-conditionnels-04",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.imaginaire",
+   "difficulte": 2,
+   "texte": "If the company offered flexible hours, more people ------- for jobs there.",
+   "choix": [
+    "apply",
+    "would apply",
+    "will apply",
+    "applied"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Situation imaginaire : if + prétérit, puis would + verbe. Avec be, on écrit were.",
+    "indice": "offered : prétérit",
+    "choix": [
+     "Le présent ne va pas avec une situation imaginaire.",
+     "If + prétérit (offered) : would + verbe.",
+     "Will irait avec if the company offers.",
+     "Il manque would dans la conséquence."
+    ],
+    "traduction": "Si l'entreprise proposait des horaires souples, plus de gens y postuleraient."
+   }
+  },
+  {
+   "id": "p5-conditionnels-05",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.passe",
+   "difficulte": 2,
+   "texte": "If we had left earlier, we ------- the train.",
+   "choix": [
+    "would catch",
+    "will catch",
+    "would have caught",
+    "had caught"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Passé qu'on ne peut plus changer : if + had + participe passé, puis would have + participe passé.",
+    "indice": "had left",
+    "choix": [
+     "Would catch irait avec if we left.",
+     "Will parle d'un futur encore possible, le train est parti.",
+     "If + had left : would have + participe passé.",
+     "Had se met du côté de if, pas dans la conséquence."
+    ],
+    "traduction": "Si nous étions partis plus tôt, nous aurions eu le train."
+   }
+  },
+  {
+   "id": "p5-conditionnels-06",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.passe",
+   "difficulte": 3,
+   "texte": "------- we known about the strike, we would have changed our plans.",
+   "choix": [
+    "Should",
+    "Have",
+    "If",
+    "Had"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Passé qu'on ne peut plus changer : if + had + participe passé, puis would have + participe passé.",
+    "indice": "known, would have changed",
+    "choix": [
+     "Should serait suivi de we know.",
+     "Would have changed demande had, pas have.",
+     "If we known ne se dit pas : il manque had.",
+     "Had we known remplace If we had known."
+    ],
+    "traduction": "Si nous avions su pour la grève, nous aurions changé nos plans."
+   }
+  },
+  {
+   "id": "p5-conditionnels-07",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.subjonctif",
+   "difficulte": 3,
+   "texte": "The manager recommended that every employee ------- the workshop.",
+   "choix": [
+    "attend",
+    "to attend",
+    "attends",
+    "attending"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Après recommend that, request that ou it is essential that, le verbe reste à sa forme de base, même avec he ou she.",
+    "indice": "recommended that",
+    "choix": [
+     "Après recommended that : forme de base, sans s.",
+     "Après that et un sujet, to est impossible.",
+     "Le s est de trop : ce n'est pas un présent ordinaire.",
+     "Il faut un verbe conjugué après every employee."
+    ],
+    "traduction": "Le responsable a recommandé que chaque employé assiste à l'atelier."
+   }
+  },
+  {
+   "id": "p5-conditionnels-08",
+   "part": 5,
+   "competence": "conditionnels",
+   "regle": "conditionnels.subjonctif",
+   "difficulte": 3,
+   "texte": "It is essential that the form ------- completed in full.",
+   "choix": [
+    "being",
+    "be",
+    "to be",
+    "been"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Après recommend that, request that ou it is essential that, le verbe reste à sa forme de base, même avec he ou she.",
+    "indice": "It is essential that",
+    "choix": [
+     "Being n'est pas un verbe conjugué.",
+     "Après it is essential that : forme de base.",
+     "Après that et un sujet, to est impossible.",
+     "Been demande have ou has."
+    ],
+    "traduction": "Il est essentiel que le formulaire soit rempli en entier."
+   }
+  },
+  {
+   "id": "p5-comparatifs-01",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.than",
+   "difficulte": 1,
+   "texte": "The new model is ------- than the previous one.",
+   "choix": [
+    "lighter",
+    "lightest",
+    "most light",
+    "light"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Than demande un comparatif : -er pour un mot court, more pour un mot long. Irréguliers : better, worse.",
+    "indice": "than",
+    "choix": [
+     "Than, et light est court : lighter.",
+     "Superlatif : il demande the.",
+     "Cette forme n'existe pas.",
+     "Forme normale : than demande un comparatif."
+    ],
+    "traduction": "Le nouveau modèle est plus léger que le précédent."
+   }
+  },
+  {
+   "id": "p5-comparatifs-02",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.than",
+   "difficulte": 3,
+   "texte": "Our new supplier delivers ------- than the old one did.",
+   "choix": [
+    "most reliably",
+    "more reliably",
+    "more reliable",
+    "reliable"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Than demande un comparatif : -er pour un mot court, more pour un mot long. Irréguliers : better, worse.",
+    "indice": "delivers (verbe), than",
+    "choix": [
+     "Superlatif : il ne va pas avec than.",
+     "Than, et on précise le verbe delivers : comparatif d'adverbe.",
+     "Adjectif : il ne précise pas un verbe.",
+     "Ni comparatif, ni adverbe."
+    ],
+    "traduction": "Notre nouveau fournisseur livre de façon plus fiable que l'ancien."
+   }
+  },
+  {
+   "id": "p5-comparatifs-03",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.the",
+   "difficulte": 1,
+   "texte": "This is the ------- hotel in the city center.",
+   "choix": [
+    "expensively",
+    "as expensive",
+    "most expensive",
+    "more expensive"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "The + -est ou the most pour « le plus ». Indices : of all, in the city, ever.",
+    "indice": "the ------- in the city center",
+    "choix": [
+     "Adverbe : il ne qualifie pas un nom.",
+     "As demande un second as.",
+     "The... in the city center : superlatif.",
+     "Comparatif : il compare deux choses, avec than."
+    ],
+    "traduction": "C'est l'hôtel le plus cher du centre-ville."
+   }
+  },
+  {
+   "id": "p5-comparatifs-04",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.the",
+   "difficulte": 2,
+   "texte": "It was the ------- event the association has ever organized.",
+   "choix": [
+    "success",
+    "more successful",
+    "successfully",
+    "most successful"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "The + -est ou the most pour « le plus ». Indices : of all, in the city, ever.",
+    "indice": "the ------- ... ever",
+    "choix": [
+     "Nom : success event ne se dit pas.",
+     "Comparatif : il manquerait than.",
+     "Adverbe : il ne qualifie pas le nom event.",
+     "The... ever : superlatif."
+    ],
+    "traduction": "C'était l'événement le plus réussi que l'association ait jamais organisé."
+   }
+  },
+  {
+   "id": "p5-comparatifs-05",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.as",
+   "difficulte": 1,
+   "texte": "Please reply to this message as ------- as possible.",
+   "choix": [
+    "quickly",
+    "quicker",
+    "quickest",
+    "more quickly"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "As... as entoure un adjectif ou un adverbe à sa forme normale.",
+    "indice": "as ------- as",
+    "choix": [
+     "Entre as et as : forme normale.",
+     "Comparatif : il va avec than.",
+     "Superlatif : il va avec the.",
+     "Comparatif : il va avec than."
+    ],
+    "traduction": "Veuillez répondre à ce message aussi vite que possible."
+   }
+  },
+  {
+   "id": "p5-comparatifs-06",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.as",
+   "difficulte": 2,
+   "texte": "The Berlin office is not as ------- as the one in Hamburg.",
+   "choix": [
+    "largely",
+    "large",
+    "larger",
+    "largest"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "As... as entoure un adjectif ou un adverbe à sa forme normale.",
+    "indice": "not as ------- as",
+    "choix": [
+     "Adverbe qui veut dire « en grande partie ».",
+     "Entre as et as, après is : adjectif normal.",
+     "Comparatif : il va avec than.",
+     "Superlatif : il va avec the."
+    ],
+    "traduction": "Le bureau de Berlin n'est pas aussi grand que celui de Hambourg."
+   }
+  },
+  {
+   "id": "p5-comparatifs-07",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.renfort",
+   "difficulte": 2,
+   "texte": "The second interview was ------- more difficult than the first.",
+   "choix": [
+    "so",
+    "many",
+    "much",
+    "very"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Pour renforcer un comparatif : much, far, even ou significantly. Jamais very.",
+    "indice": "------- more difficult",
+    "choix": [
+     "So ne se met pas devant more difficult.",
+     "Many ne va que devant un nom pluriel, ici difficult est un adjectif.",
+     "Much renforce un comparatif.",
+     "Very ne se met jamais devant more."
+    ],
+    "traduction": "Le second entretien était beaucoup plus difficile que le premier."
+   }
+  },
+  {
+   "id": "p5-comparatifs-08",
+   "part": 5,
+   "competence": "comparatifs",
+   "regle": "comparatifs.renfort",
+   "difficulte": 3,
+   "texte": "Shipping by sea is ------- cheaper than shipping by air.",
+   "choix": [
+    "more",
+    "very",
+    "most",
+    "far"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Pour renforcer un comparatif : much, far, even ou significantly. Jamais very.",
+    "indice": "------- cheaper than",
+    "choix": [
+     "More cheaper est une double marque : cheaper suffit.",
+     "Very ne se met jamais devant un comparatif.",
+     "Most sert au superlatif.",
+     "Far renforce un comparatif : bien moins cher."
+    ],
+    "traduction": "Le transport maritime est bien moins cher que le transport aérien."
+   }
+  },
+  {
+   "id": "p5-gerondif-01",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.to",
+   "difficulte": 1,
+   "texte": "The board has decided ------- the launch until spring.",
+   "choix": [
+    "postpone",
+    "to postpone",
+    "postponing",
+    "postponed"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Decide, plan, agree, hope, offer, refuse et would like sont suivis de to + verbe.",
+    "indice": "decided",
+    "choix": [
+     "Il manque to.",
+     "Decide est suivi de to + verbe.",
+     "Decide n'est pas suivi de -ing.",
+     "Un participe ne peut pas suivre decided ici."
+    ],
+    "traduction": "Le conseil a décidé de reporter le lancement au printemps."
+   }
+  },
+  {
+   "id": "p5-gerondif-02",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.to",
+   "difficulte": 2,
+   "texte": "The supplier agreed ------- the damaged parts free of charge.",
+   "choix": [
+    "to replace",
+    "replacing",
+    "replace",
+    "replaced"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Decide, plan, agree, hope, offer, refuse et would like sont suivis de to + verbe.",
+    "indice": "agreed",
+    "choix": [
+     "Agree est suivi de to + verbe.",
+     "Agree n'est pas suivi directement de -ing.",
+     "Il manque to.",
+     "Deux verbes au passé sans lien."
+    ],
+    "traduction": "Le fournisseur a accepté de remplacer gratuitement les pièces endommagées."
+   }
+  },
+  {
+   "id": "p5-gerondif-03",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.ing",
+   "difficulte": 1,
+   "texte": "Drivers should avoid ------- on Main Street during the festival.",
+   "choix": [
+    "to park",
+    "park",
+    "parked",
+    "parking"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Avoid, consider, suggest, finish, enjoy et postpone sont suivis d'un verbe en -ing.",
+    "indice": "avoid",
+    "choix": [
+     "Avoid n'est jamais suivi de to.",
+     "Il manque -ing.",
+     "Un participe ne peut pas suivre avoid ici.",
+     "Avoid est suivi de -ing."
+    ],
+    "traduction": "Les conducteurs devraient éviter de se garer sur Main Street pendant le festival."
+   }
+  },
+  {
+   "id": "p5-gerondif-04",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.ing",
+   "difficulte": 2,
+   "texte": "Mr. Haddad is considering ------- for the position in Toronto.",
+   "choix": [
+    "apply",
+    "applied",
+    "applying",
+    "to apply"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Avoid, consider, suggest, finish, enjoy et postpone sont suivis d'un verbe en -ing.",
+    "indice": "considering",
+    "choix": [
+     "Il manque -ing.",
+     "Un participe ne peut pas suivre considering ici.",
+     "Consider est suivi de -ing : envisager de.",
+     "Consider n'est pas suivi directement de to."
+    ],
+    "traduction": "M. Haddad envisage de postuler au poste de Toronto."
+   }
+  },
+  {
+   "id": "p5-gerondif-05",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.prep",
+   "difficulte": 1,
+   "texte": "Before ------- the contract, please read all the terms carefully.",
+   "choix": [
+    "signing",
+    "signature",
+    "to sign",
+    "sign"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Après une préposition (before, after, by, without), le verbe se met en -ing.",
+    "indice": "Before",
+    "choix": [
+     "Before est suivi de -ing.",
+     "Nom : il ne peut pas être suivi directement de the contract.",
+     "Before n'est pas suivi de to.",
+     "Il manque -ing après une préposition."
+    ],
+    "traduction": "Avant de signer le contrat, veuillez lire attentivement toutes les conditions."
+   }
+  },
+  {
+   "id": "p5-gerondif-06",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.prep",
+   "difficulte": 2,
+   "texte": "The company reduced its costs by ------- its packaging.",
+   "choix": [
+    "simplified",
+    "simplification",
+    "simplifying",
+    "simplify"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Après une préposition (before, after, by, without), le verbe se met en -ing.",
+    "indice": "by ------- its packaging",
+    "choix": [
+     "By simplified ne se dit pas ici : its packaging est complément.",
+     "Nom : il faudrait of avant its packaging.",
+     "By + -ing : en simplifiant.",
+     "Il manque -ing après by."
+    ],
+    "traduction": "L'entreprise a réduit ses coûts en simplifiant ses emballages."
+   }
+  },
+  {
+   "id": "p5-gerondif-07",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.toprep",
+   "difficulte": 3,
+   "texte": "We look forward to ------- you at the opening ceremony.",
+   "choix": [
+    "saw",
+    "seeing",
+    "see",
+    "seen"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Dans look forward to, be committed to et be used to, to est une préposition : le verbe se met en -ing.",
+    "indice": "look forward to",
+    "choix": [
+     "Un verbe au passé ne suit pas to.",
+     "Look forward to est suivi de -ing.",
+     "Piège : ici, to est une préposition.",
+     "Un participe passé ne suit pas to."
+    ],
+    "traduction": "Nous avons hâte de vous voir à la cérémonie d'ouverture."
+   }
+  },
+  {
+   "id": "p5-gerondif-08",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.toprep",
+   "difficulte": 3,
+   "texte": "The company is committed to ------- its energy consumption.",
+   "choix": [
+    "reduced",
+    "reduction",
+    "reduce",
+    "reducing"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Dans look forward to, be committed to et be used to, to est une préposition : le verbe se met en -ing.",
+    "indice": "committed to",
+    "choix": [
+     "Un participe ne suit pas to ici.",
+     "Nom : il faudrait of avant its.",
+     "Piège : ici, to est une préposition.",
+     "Be committed to est suivi de -ing."
+    ],
+    "traduction": "L'entreprise s'engage à réduire sa consommation d'énergie."
+   }
+  },
+  {
+   "id": "p5-gerondif-09",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.base",
+   "difficulte": 2,
+   "texte": "The supervisor let the team ------- early on Friday.",
+   "choix": [
+    "leave",
+    "to leave",
+    "left",
+    "leaving"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Après let, make et les modaux (can, must, should), le verbe reste seul, sans to.",
+    "indice": "let the team",
+    "choix": [
+     "Let + quelqu'un + verbe seul.",
+     "Let n'est jamais suivi de to (contrairement à allow).",
+     "Le second verbe ne se met pas au passé.",
+     "Let n'est pas suivi de -ing."
+    ],
+    "traduction": "Le responsable a laissé l'équipe partir plus tôt vendredi."
+   }
+  },
+  {
+   "id": "p5-gerondif-10",
+   "part": 5,
+   "competence": "gerondif",
+   "regle": "gerondif.base",
+   "difficulte": 2,
+   "texte": "The heavy rain made the driver ------- at the next station.",
+   "choix": [
+    "to stop",
+    "stops",
+    "stopping",
+    "stop"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Après let, make et les modaux (can, must, should), le verbe reste seul, sans to.",
+    "indice": "made the driver",
+    "choix": [
+     "Made the driver to stop : to est de trop.",
+     "Après made the driver, le verbe ne se conjugue pas.",
+     "Make n'est pas suivi de -ing.",
+     "Make + quelqu'un + verbe seul."
+    ],
+    "traduction": "La forte pluie a obligé le conducteur à s'arrêter à la station suivante."
+   }
+  },
+  {
+   "id": "p5-quantites-01",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.indenombrable",
+   "difficulte": 2,
+   "texte": "We did not receive ------- information about the schedule change.",
+   "choix": [
+    "many",
+    "several",
+    "much",
+    "few"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Information, equipment, advice, money et time ne se comptent pas : much, little, an amount of.",
+    "indice": "information, sans s",
+    "choix": [
+     "Many demande un pluriel.",
+     "Several demande un pluriel.",
+     "Information ne se compte pas.",
+     "Few demande un pluriel."
+    ],
+    "traduction": "Nous n'avons pas reçu beaucoup d'informations sur le changement d'horaire."
+   }
+  },
+  {
+   "id": "p5-quantites-02",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.indenombrable",
+   "difficulte": 2,
+   "texte": "The company spent a large ------- of money on advertising.",
+   "choix": [
+    "number",
+    "amount",
+    "many",
+    "few"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Information, equipment, advice, money et time ne se comptent pas : much, little, an amount of.",
+    "indice": "of money",
+    "choix": [
+     "Number demande un pluriel (a number of clients).",
+     "Money ne se compte pas : amount.",
+     "Many ne se met pas après a large.",
+     "Few ne se met pas après a large."
+    ],
+    "traduction": "L'entreprise a dépensé une grosse somme d'argent en publicité."
+   }
+  },
+  {
+   "id": "p5-quantites-03",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.denombrable",
+   "difficulte": 1,
+   "texte": "Only ------- seats are still available for tonight's concert.",
+   "choix": [
+    "every",
+    "much",
+    "a few",
+    "a little"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Un nom qui se compte, au pluriel : many, few, a few, several.",
+    "indice": "seats, au pluriel",
+    "choix": [
+     "Every demande un singulier.",
+     "Much va avec un nom qui ne se compte pas.",
+     "Seats se compte : a few.",
+     "A little va avec un nom qui ne se compte pas."
+    ],
+    "traduction": "Il ne reste que quelques places pour le concert de ce soir."
+   }
+  },
+  {
+   "id": "p5-quantites-04",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.denombrable",
+   "difficulte": 2,
+   "texte": "How ------- copies of the report will you need for the meeting?",
+   "choix": [
+    "much",
+    "many",
+    "long",
+    "often"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Un nom qui se compte, au pluriel : many, few, a few, several.",
+    "indice": "copies, au pluriel",
+    "choix": [
+     "Much va avec un nom qui ne se compte pas.",
+     "Copies se compte : many.",
+     "How long demande une durée.",
+     "How often demande une fréquence."
+    ],
+    "traduction": "De combien d'exemplaires du rapport aurez-vous besoin pour la réunion ?"
+   }
+  },
+  {
+   "id": "p5-quantites-05",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.singulier",
+   "difficulte": 1,
+   "texte": "------- employee is required to wear an identification badge.",
+   "choix": [
+    "Every",
+    "All",
+    "Several",
+    "Most"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Every et each sont suivis d'un nom au singulier. All, most et several, d'un pluriel.",
+    "indice": "employee, sans s",
+    "choix": [
+     "Employee est au singulier.",
+     "All demande employees, au pluriel.",
+     "Several demande employees, au pluriel.",
+     "Most demande employees, au pluriel."
+    ],
+    "traduction": "Chaque employé doit porter un badge d'identification."
+   }
+  },
+  {
+   "id": "p5-quantites-06",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.singulier",
+   "difficulte": 1,
+   "texte": "------- participants will receive a certificate at the end of the course.",
+   "choix": [
+    "Much",
+    "Every",
+    "Each",
+    "All"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Every et each sont suivis d'un nom au singulier. All, most et several, d'un pluriel.",
+    "indice": "participants, avec s",
+    "choix": [
+     "Much va avec un nom qui ne se compte pas.",
+     "Every demande participant, au singulier.",
+     "Each demande participant, au singulier.",
+     "Participants est au pluriel."
+    ],
+    "traduction": "Tous les participants recevront un certificat à la fin de la formation."
+   }
+  },
+  {
+   "id": "p5-quantites-07",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.autre",
+   "difficulte": 2,
+   "texte": "If this date is not convenient, we can suggest ------- time.",
+   "choix": [
+    "others",
+    "other",
+    "the others",
+    "another"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Another + singulier. Other + pluriel. The other : celui qui reste sur deux.",
+    "indice": "------- time, singulier",
+    "choix": [
+     "Others remplace un nom, il ne le précède pas.",
+     "Other seul demande un pluriel (other times).",
+     "The others remplace un nom, il ne le précède pas.",
+     "Time est ici au singulier : another."
+    ],
+    "traduction": "Si cette date ne convient pas, nous pouvons proposer un autre moment."
+   }
+  },
+  {
+   "id": "p5-quantites-08",
+   "part": 5,
+   "competence": "quantites",
+   "regle": "quantites.autre",
+   "difficulte": 3,
+   "texte": "Mr. Lee has two assistants: one works in Seoul and ------- works in Busan.",
+   "choix": [
+    "the other",
+    "others",
+    "other",
+    "another"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Another + singulier. Other + pluriel. The other : celui qui reste sur deux.",
+    "indice": "two assistants: one...",
+    "choix": [
+     "Sur deux, celui qui reste : the other.",
+     "Others est pluriel, or works est au singulier.",
+     "Other ne s'emploie pas seul comme sujet.",
+     "Another en suppose plus de deux."
+    ],
+    "traduction": "M. Lee a deux assistants : l'un travaille à Séoul et l'autre à Busan."
+   }
+  },
+  {
+   "id": "p5-participes-01",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.adjectif",
+   "difficulte": 1,
+   "texte": "Employees ------- in the program should contact human resources.",
+   "choix": [
+    "interesting",
+    "interest",
+    "interested",
+    "interests"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "La personne ressent : interested, surprised. La chose provoque : interesting, surprising.",
+    "indice": "Employees ------- in",
+    "choix": [
+     "Les employés seraient eux-mêmes intéressants, et in ne suivrait pas.",
+     "Verbe ou nom : should contact est déjà le verbe.",
+     "Les employés ressentent l'intérêt : interested in.",
+     "Verbe ou nom : should contact est déjà le verbe."
+    ],
+    "traduction": "Les employés intéressés par le programme doivent contacter les ressources humaines."
+   }
+  },
+  {
+   "id": "p5-participes-02",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.adjectif",
+   "difficulte": 2,
+   "texte": "The results of the customer survey were -------.",
+   "choix": [
+    "surprised",
+    "surprising",
+    "surprise",
+    "surprisingly"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "La personne ressent : interested, surprised. La chose provoque : interesting, surprising.",
+    "indice": "The results ... were",
+    "choix": [
+     "Des résultats ne ressentent rien.",
+     "Les résultats provoquent la surprise.",
+     "Nom ou verbe : il faut un adjectif après were.",
+     "Adverbe : il ne décrit pas le sujet après were."
+    ],
+    "traduction": "Les résultats de l'enquête auprès des clients étaient surprenants."
+   }
+  },
+  {
+   "id": "p5-participes-03",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.passif",
+   "difficulte": 2,
+   "texte": "The products ------- at this plant are exported to twelve countries.",
+   "choix": [
+    "manufactured",
+    "manufactures",
+    "manufacture",
+    "manufacturing"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Après un nom, -ed veut dire « qui a été fait » : goods ordered online.",
+    "indice": "The products ------- at this plant",
+    "choix": [
+     "Les produits sont fabriqués par l'usine.",
+     "Verbe : are exported est déjà le verbe.",
+     "Verbe : are exported est déjà le verbe.",
+     "Les produits ne fabriquent rien."
+    ],
+    "traduction": "Les produits fabriqués dans cette usine sont exportés vers douze pays."
+   }
+  },
+  {
+   "id": "p5-participes-04",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.passif",
+   "difficulte": 2,
+   "texte": "We apologize for any inconvenience ------- by the construction work.",
+   "choix": [
+    "cause",
+    "causing",
+    "causes",
+    "caused"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Après un nom, -ed veut dire « qui a été fait » : goods ordered online.",
+    "indice": "by",
+    "choix": [
+     "Verbe : apologize est déjà le verbe.",
+     "Actif : le désagrément causerait quelque chose.",
+     "Verbe conjugué : il manquerait un relatif (which causes).",
+     "Le désagrément est causé par les travaux."
+    ],
+    "traduction": "Nous vous prions de nous excuser pour tout désagrément causé par les travaux."
+   }
+  },
+  {
+   "id": "p5-participes-05",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.actif",
+   "difficulte": 2,
+   "texte": "Anyone ------- to work overtime must inform the supervisor.",
+   "choix": [
+    "wishes",
+    "wish",
+    "wishing",
+    "wished"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Après un nom, -ing veut dire « qui fait » : passengers traveling to Oslo.",
+    "indice": "Anyone ------- to work",
+    "choix": [
+     "Verbe conjugué : il manquerait who.",
+     "Verbe : must inform est déjà le verbe.",
+     "Anyone wishing = anyone who wishes : la personne agit.",
+     "Passif : la personne serait souhaitée."
+    ],
+    "traduction": "Toute personne souhaitant faire des heures supplémentaires doit prévenir le responsable."
+   }
+  },
+  {
+   "id": "p5-participes-06",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.actif",
+   "difficulte": 2,
+   "texte": "Passengers ------- to Oslo should proceed to Gate 12.",
+   "choix": [
+    "traveled",
+    "traveling",
+    "travel",
+    "travels"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Après un nom, -ing veut dire « qui fait » : passengers traveling to Oslo.",
+    "indice": "Passengers ------- to Oslo",
+    "choix": [
+     "Passif : on ne « voyage » pas un passager.",
+     "Passengers traveling = who are traveling : ils agissent.",
+     "Verbe : should proceed est déjà le verbe.",
+     "Verbe : should proceed est déjà le verbe."
+    ],
+    "traduction": "Les passagers à destination d'Oslo doivent se rendre porte 12."
+   }
+  },
+  {
+   "id": "p5-participes-07",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.tete",
+   "difficulte": 3,
+   "texte": "------- in 1925, the bakery is the oldest shop on the street.",
+   "choix": [
+    "Founded",
+    "Found",
+    "Founding",
+    "To found"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "En début de phrase, le participe se rapporte au sujet qui suit la virgule : Founded (fondée), Having finished (ayant fini).",
+    "indice": "in 1925, the bakery",
+    "choix": [
+     "La boulangerie a été fondée : sens passif.",
+     "Passé de find (trouver), pas de found (fonder).",
+     "Actif : la boulangerie fonderait quelque chose.",
+     "To + verbe exprimerait un but."
+    ],
+    "traduction": "Fondée en 1925, la boulangerie est le plus ancien commerce de la rue."
+   }
+  },
+  {
+   "id": "p5-participes-08",
+   "part": 5,
+   "competence": "participes",
+   "regle": "participes.tete",
+   "difficulte": 3,
+   "texte": "------- the application, Mr. Costa realized he had forgotten a signature.",
+   "choix": [
+    "Has submitted",
+    "Having submitted",
+    "Submitted",
+    "Submit"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "En début de phrase, le participe se rapporte au sujet qui suit la virgule : Founded (fondée), Having finished (ayant fini).",
+    "indice": "the application, Mr. Costa realized",
+    "choix": [
+     "Verbe conjugué sans sujet.",
+     "Action finie avant realized, faite par M. Costa.",
+     "Passif : M. Costa aurait été remis, et the application ne pourrait pas suivre.",
+     "Forme d'ordre : impossible avant une virgule et un autre sujet."
+    ],
+    "traduction": "Après avoir remis le dossier, M. Costa s'est rendu compte qu'il avait oublié une signature."
+   }
+  },
+  {
+   "id": "p5-lexique-01",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.groupe",
+   "difficulte": 1,
+   "texte": "The team worked overtime in order to ------- the deadline.",
+   "choix": [
+    "catch",
+    "arrive",
+    "meet",
+    "join"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "En anglais, certains mots vont ensemble : meet a deadline, place an order, reach an agreement. Apprends le groupe entier.",
+    "indice": "the deadline",
+    "choix": [
+     "Catch va avec un train ou un avion.",
+     "Arrive ne prend pas de complément direct.",
+     "Meet a deadline : respecter une échéance.",
+     "Join veut dire « rejoindre » une équipe ou un groupe."
+    ],
+    "traduction": "L'équipe a fait des heures supplémentaires pour respecter l'échéance."
+   }
+  },
+  {
+   "id": "p5-lexique-02",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.groupe",
+   "difficulte": 1,
+   "texte": "Customers can ------- an order online or by telephone.",
+   "choix": [
+    "put",
+    "pass",
+    "do",
+    "place"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "En anglais, certains mots vont ensemble : meet a deadline, place an order, reach an agreement. Apprends le groupe entier.",
+    "indice": "an order",
+    "choix": [
+     "Calque : put an order ne se dit pas.",
+     "Calque du français « passer une commande ».",
+     "Do an order ne se dit pas.",
+     "Place an order : passer une commande."
+    ],
+    "traduction": "Les clients peuvent passer commande en ligne ou par téléphone."
+   }
+  },
+  {
+   "id": "p5-lexique-03",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.groupe",
+   "difficulte": 2,
+   "texte": "After long negotiations, the two parties finally ------- an agreement.",
+   "choix": [
+    "reached",
+    "arrived",
+    "came",
+    "touched"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "En anglais, certains mots vont ensemble : meet a deadline, place an order, reach an agreement. Apprends le groupe entier.",
+    "indice": "an agreement",
+    "choix": [
+     "Reach an agreement : parvenir à un accord.",
+     "Il faudrait arrived at.",
+     "Il faudrait came to.",
+     "Touch veut dire « toucher » au sens physique."
+    ],
+    "traduction": "Après de longues négociations, les deux parties sont enfin parvenues à un accord."
+   }
+  },
+  {
+   "id": "p5-lexique-04",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.fauxami",
+   "difficulte": 2,
+   "texte": "After several delays, the two sides ------- signed the contract in June.",
+   "choix": [
+    "annually",
+    "currently",
+    "eventually",
+    "hardly"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Certains mots ressemblent au français mais ont un autre sens : actually (en fait), currently (en ce moment), attend (assister à).",
+    "indice": "After several delays",
+    "choix": [
+     "Annually veut dire « chaque année », or le contrat est signé une seule fois.",
+     "Currently veut dire « en ce moment », or signed est passé.",
+     "Eventually : finalement. Faux ami : ce n'est pas « éventuellement », qui se dit possibly.",
+     "Hardly veut dire « à peine » : on ne signe pas à peine un contrat."
+    ],
+    "traduction": "Après plusieurs retards, les deux parties ont finalement signé le contrat en juin."
+   }
+  },
+  {
+   "id": "p5-lexique-05",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.fauxami",
+   "difficulte": 2,
+   "texte": "Ms. Morgan will ------- the annual shareholders' meeting in Geneva.",
+   "choix": [
+    "enroll",
+    "attend",
+    "participate",
+    "assist"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Certains mots ressemblent au français mais ont un autre sens : actually (en fait), currently (en ce moment), attend (assister à).",
+    "indice": "the ... meeting",
+    "choix": [
+     "Enroll in veut dire « s'inscrire à » un cours.",
+     "Attend : assister à.",
+     "Il faudrait participate in.",
+     "Faux ami : assist veut dire « aider »."
+    ],
+    "traduction": "Mme Morgan assistera à l'assemblée annuelle des actionnaires à Genève."
+   }
+  },
+  {
+   "id": "p5-lexique-06",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.ressemblance",
+   "difficulte": 1,
+   "texte": "Please keep your ------- as proof of purchase.",
+   "choix": [
+    "recipe",
+    "reception",
+    "recipient",
+    "receipt"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Le TOEIC mélange des mots qui se ressemblent : receipt, recipe, recipient. Le sens de la phrase décide.",
+    "indice": "proof of purchase",
+    "choix": [
+     "Recipe : une recette de cuisine.",
+     "Reception : l'accueil ou une réception.",
+     "Recipient : le destinataire.",
+     "Receipt : le reçu, preuve d'achat."
+    ],
+    "traduction": "Veuillez conserver votre reçu comme preuve d'achat."
+   }
+  },
+  {
+   "id": "p5-lexique-07",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.ressemblance",
+   "difficulte": 2,
+   "texte": "The price of the room ------- breakfast and use of the swimming pool.",
+   "choix": [
+    "increases",
+    "excuses",
+    "includes",
+    "concludes"
+   ],
+   "reponse": 2,
+   "explications": {
+    "regle": "Le TOEIC mélange des mots qui se ressemblent : receipt, recipe, recipient. Le sens de la phrase décide.",
+    "indice": "breakfast and use of the pool",
+    "choix": [
+     "Increase : augmenter.",
+     "Excuse : excuser.",
+     "Include : comprendre, inclure.",
+     "Conclude : conclure."
+    ],
+    "traduction": "Le prix de la chambre comprend le petit-déjeuner et l'accès à la piscine."
+   }
+  },
+  {
+   "id": "p5-lexique-08",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.contexte",
+   "difficulte": 1,
+   "texte": "Our firm plans to ------- twenty new engineers this spring.",
+   "choix": [
+    "hire",
+    "rent",
+    "lend",
+    "earn"
+   ],
+   "reponse": 0,
+   "explications": {
+    "regle": "Les quatre mots ont la même nature : seul le sens des voisins permet de choisir.",
+    "indice": "twenty new engineers",
+    "choix": [
+     "Hire : embaucher.",
+     "Rent : louer un logement ou du matériel.",
+     "Lend : prêter.",
+     "Earn : gagner de l'argent."
+    ],
+    "traduction": "Notre société prévoit d'embaucher vingt nouveaux ingénieurs ce printemps."
+   }
+  },
+  {
+   "id": "p5-lexique-09",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.contexte",
+   "difficulte": 2,
+   "texte": "The conference has been ------- until further notice because of the storm.",
+   "choix": [
+    "attended",
+    "postponed",
+    "reminded",
+    "delivered"
+   ],
+   "reponse": 1,
+   "explications": {
+    "regle": "Les quatre mots ont la même nature : seul le sens des voisins permet de choisir.",
+    "indice": "until further notice",
+    "choix": [
+     "Attended : suivi par des participants.",
+     "Until further notice (jusqu'à nouvel ordre) va avec un report.",
+     "Reminded : on rappelle quelque chose à une personne.",
+     "Delivered : livré, ou prononcé pour un discours."
+    ],
+    "traduction": "La conférence a été reportée jusqu'à nouvel ordre à cause de la tempête."
+   }
+  },
+  {
+   "id": "p5-lexique-10",
+   "part": 5,
+   "competence": "lexique",
+   "regle": "lexique.contexte",
+   "difficulte": 2,
+   "texte": "The warranty ------- all repairs for up to two years.",
+   "choix": [
+    "discovers",
+    "removes",
+    "recovers",
+    "covers"
+   ],
+   "reponse": 3,
+   "explications": {
+    "regle": "Les quatre mots ont la même nature : seul le sens des voisins permet de choisir.",
+    "indice": "The warranty ... repairs",
+    "choix": [
+     "Discover : découvrir.",
+     "Remove : enlever.",
+     "Recover : récupérer.",
+     "Une garantie couvre des réparations."
+    ],
+    "traduction": "La garantie couvre toutes les réparations pendant deux ans au maximum."
+   }
+  }
+ ]
+}

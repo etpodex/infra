@@ -1,0 +1,2406 @@
+{
+ "format": 1,
+ "nom": "Vocabulaire de base",
+ "vocabulaire": [
+  {
+   "id": "v-contrats-01",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "agreement",
+   "fr": "accord",
+   "exemple": "The two companies signed an agreement."
+  },
+  {
+   "id": "v-contrats-02",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "clause",
+   "fr": "clause",
+   "exemple": "This clause protects both parties."
+  },
+  {
+   "id": "v-contrats-03",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "deadline",
+   "fr": "date limite",
+   "exemple": "The deadline is next Friday."
+  },
+  {
+   "id": "v-contrats-04",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "signature",
+   "fr": "signature",
+   "exemple": "The contract needs your signature."
+  },
+  {
+   "id": "v-contrats-05",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "party",
+   "fr": "partie (à un contrat)",
+   "exemple": "Each party keeps one copy."
+  },
+  {
+   "id": "v-contrats-06",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "breach",
+   "fr": "rupture, non-respect",
+   "exemple": "A late payment is a breach of contract."
+  },
+  {
+   "id": "v-contrats-07",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "liability",
+   "fr": "responsabilité légale",
+   "exemple": "The company accepts no liability for lost items."
+  },
+  {
+   "id": "v-contrats-08",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "lawyer",
+   "fr": "avocat",
+   "exemple": "Our lawyer will review the document."
+  },
+  {
+   "id": "v-contrats-09",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "amendment",
+   "fr": "modification, avenant",
+   "exemple": "They added an amendment to the lease."
+  },
+  {
+   "id": "v-contrats-10",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "lease",
+   "fr": "bail",
+   "exemple": "The lease ends in December."
+  },
+  {
+   "id": "v-contrats-11",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "tenant",
+   "fr": "locataire",
+   "exemple": "The tenant pays the electricity."
+  },
+  {
+   "id": "v-contrats-12",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "landlord",
+   "fr": "propriétaire (d'un logement loué)",
+   "exemple": "The landlord must repair the roof."
+  },
+  {
+   "id": "v-contrats-13",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "warranty",
+   "fr": "garantie",
+   "exemple": "The warranty covers all parts for two years."
+  },
+  {
+   "id": "v-contrats-14",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "dispute",
+   "fr": "litige",
+   "exemple": "The dispute was settled quickly."
+  },
+  {
+   "id": "v-contrats-15",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "settlement",
+   "fr": "règlement à l'amiable",
+   "exemple": "Both sides accepted the settlement."
+  },
+  {
+   "id": "v-contrats-16",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "requirement",
+   "fr": "exigence",
+   "exemple": "Experience is not a requirement."
+  },
+  {
+   "id": "v-contrats-17",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "copyright",
+   "fr": "droit d'auteur",
+   "exemple": "The photo is protected by copyright."
+  },
+  {
+   "id": "v-contrats-18",
+   "theme": "contrats",
+   "nature": "nom",
+   "en": "witness",
+   "fr": "témoin",
+   "exemple": "A witness must be present."
+  },
+  {
+   "id": "v-contrats-19",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to sign",
+   "fr": "signer",
+   "exemple": "Please sign on the last page."
+  },
+  {
+   "id": "v-contrats-20",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to renew",
+   "fr": "renouveler",
+   "exemple": "We renewed the contract for a year."
+  },
+  {
+   "id": "v-contrats-21",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to terminate",
+   "fr": "résilier, mettre fin à",
+   "exemple": "Either party may terminate the contract."
+  },
+  {
+   "id": "v-contrats-22",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to comply with",
+   "fr": "respecter (une règle)",
+   "exemple": "All suppliers must comply with this rule."
+  },
+  {
+   "id": "v-contrats-23",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to enforce",
+   "fr": "faire appliquer",
+   "exemple": "The city will enforce the new law."
+  },
+  {
+   "id": "v-contrats-24",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to negotiate",
+   "fr": "négocier",
+   "exemple": "They negotiated a better price."
+  },
+  {
+   "id": "v-contrats-25",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to draft",
+   "fr": "rédiger une première version",
+   "exemple": "She drafted the contract yesterday."
+  },
+  {
+   "id": "v-contrats-26",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to amend",
+   "fr": "modifier (un texte)",
+   "exemple": "The law was amended last year."
+  },
+  {
+   "id": "v-contrats-27",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to grant",
+   "fr": "accorder",
+   "exemple": "The bank granted them more time."
+  },
+  {
+   "id": "v-contrats-28",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to expire",
+   "fr": "arriver à expiration",
+   "exemple": "My passport expires in May."
+  },
+  {
+   "id": "v-contrats-29",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to waive",
+   "fr": "renoncer à",
+   "exemple": "The hotel waived the cancellation fee."
+  },
+  {
+   "id": "v-contrats-30",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to entitle",
+   "fr": "donner droit à",
+   "exemple": "This card entitles you to a discount."
+  },
+  {
+   "id": "v-contrats-31",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to prohibit",
+   "fr": "interdire",
+   "exemple": "Smoking is prohibited in the building."
+  },
+  {
+   "id": "v-contrats-32",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to disclose",
+   "fr": "divulguer",
+   "exemple": "Do not disclose your password."
+  },
+  {
+   "id": "v-contrats-33",
+   "theme": "contrats",
+   "nature": "verbe",
+   "en": "to acknowledge",
+   "fr": "accuser réception de",
+   "exemple": "Please acknowledge this letter."
+  },
+  {
+   "id": "v-contrats-34",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "binding",
+   "fr": "qui engage juridiquement",
+   "exemple": "This is a binding agreement."
+  },
+  {
+   "id": "v-contrats-35",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "valid",
+   "fr": "valable",
+   "exemple": "The offer is valid until June."
+  },
+  {
+   "id": "v-contrats-36",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "void",
+   "fr": "nul, sans effet",
+   "exemple": "Without a signature, the contract is void."
+  },
+  {
+   "id": "v-contrats-37",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "mandatory",
+   "fr": "obligatoire",
+   "exemple": "The training is mandatory."
+  },
+  {
+   "id": "v-contrats-38",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "confidential",
+   "fr": "confidentiel",
+   "exemple": "This report is confidential."
+  },
+  {
+   "id": "v-contrats-39",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "prior",
+   "fr": "préalable",
+   "exemple": "Prior approval is necessary."
+  },
+  {
+   "id": "v-contrats-40",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "mutual",
+   "fr": "réciproque",
+   "exemple": "It was a mutual decision."
+  },
+  {
+   "id": "v-contrats-41",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "eligible",
+   "fr": "qui remplit les conditions",
+   "exemple": "New staff are eligible after three months."
+  },
+  {
+   "id": "v-contrats-42",
+   "theme": "contrats",
+   "nature": "adjectif",
+   "en": "temporary",
+   "fr": "temporaire",
+   "exemple": "She has a temporary contract."
+  },
+  {
+   "id": "v-contrats-43",
+   "theme": "contrats",
+   "nature": "expression",
+   "en": "on behalf of",
+   "fr": "au nom de",
+   "exemple": "I am writing on behalf of Mr. Ross."
+  },
+  {
+   "id": "v-rh-01",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "applicant",
+   "fr": "candidat",
+   "exemple": "Each applicant will be interviewed."
+  },
+  {
+   "id": "v-rh-02",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "résumé",
+   "fr": "CV",
+   "exemple": "Please attach your résumé."
+  },
+  {
+   "id": "v-rh-03",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "cover letter",
+   "fr": "lettre de motivation",
+   "exemple": "The cover letter was very convincing."
+  },
+  {
+   "id": "v-rh-04",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "hiring",
+   "fr": "embauche",
+   "exemple": "Hiring will begin in March."
+  },
+  {
+   "id": "v-rh-05",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "salary",
+   "fr": "salaire",
+   "exemple": "The salary depends on experience."
+  },
+  {
+   "id": "v-rh-06",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "raise",
+   "fr": "augmentation de salaire",
+   "exemple": "He asked for a raise."
+  },
+  {
+   "id": "v-rh-07",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "promotion",
+   "fr": "promotion",
+   "exemple": "Her promotion was announced today."
+  },
+  {
+   "id": "v-rh-08",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "benefits",
+   "fr": "avantages sociaux",
+   "exemple": "The benefits include health insurance."
+  },
+  {
+   "id": "v-rh-09",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "shift",
+   "fr": "poste, tranche horaire",
+   "exemple": "I work the night shift."
+  },
+  {
+   "id": "v-rh-10",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "overtime",
+   "fr": "heures supplémentaires",
+   "exemple": "Overtime is paid double."
+  },
+  {
+   "id": "v-rh-11",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "sick leave",
+   "fr": "congé maladie",
+   "exemple": "He is on sick leave this week."
+  },
+  {
+   "id": "v-rh-12",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "retirement",
+   "fr": "retraite",
+   "exemple": "She is planning her retirement."
+  },
+  {
+   "id": "v-rh-13",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "resignation",
+   "fr": "démission",
+   "exemple": "We accepted his resignation."
+  },
+  {
+   "id": "v-rh-14",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "supervisor",
+   "fr": "responsable direct",
+   "exemple": "Ask your supervisor first."
+  },
+  {
+   "id": "v-rh-15",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "coworker",
+   "fr": "collègue",
+   "exemple": "A coworker helped me."
+  },
+  {
+   "id": "v-rh-16",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "workforce",
+   "fr": "effectif, main-d'œuvre",
+   "exemple": "The workforce has doubled."
+  },
+  {
+   "id": "v-rh-17",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "trainee",
+   "fr": "stagiaire, personne en formation",
+   "exemple": "Every trainee receives a guide."
+  },
+  {
+   "id": "v-rh-18",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "skill",
+   "fr": "compétence",
+   "exemple": "Writing is an important skill."
+  },
+  {
+   "id": "v-rh-19",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "opening",
+   "fr": "poste à pourvoir",
+   "exemple": "There is an opening in sales."
+  },
+  {
+   "id": "v-rh-20",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "performance review",
+   "fr": "entretien d'évaluation",
+   "exemple": "Your performance review is on Monday."
+  },
+  {
+   "id": "v-rh-21",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "commute",
+   "fr": "trajet domicile-travail",
+   "exemple": "My commute takes an hour."
+  },
+  {
+   "id": "v-rh-22",
+   "theme": "rh",
+   "nature": "nom",
+   "en": "payroll",
+   "fr": "service ou gestion de la paie",
+   "exemple": "Payroll is closed on Fridays."
+  },
+  {
+   "id": "v-rh-23",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to hire",
+   "fr": "embaucher",
+   "exemple": "They hired ten people."
+  },
+  {
+   "id": "v-rh-24",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to lay off",
+   "fr": "licencier (raison économique)",
+   "exemple": "The factory laid off fifty workers."
+  },
+  {
+   "id": "v-rh-25",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to resign",
+   "fr": "démissionner",
+   "exemple": "The director resigned yesterday."
+  },
+  {
+   "id": "v-rh-26",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to apply for",
+   "fr": "postuler à",
+   "exemple": "She applied for the job."
+  },
+  {
+   "id": "v-rh-27",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to train",
+   "fr": "former",
+   "exemple": "We train all new employees."
+  },
+  {
+   "id": "v-rh-28",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to supervise",
+   "fr": "encadrer",
+   "exemple": "He supervises a team of six."
+  },
+  {
+   "id": "v-rh-29",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to appoint",
+   "fr": "nommer (à un poste)",
+   "exemple": "Ms. Hall was appointed manager."
+  },
+  {
+   "id": "v-rh-30",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to retire",
+   "fr": "prendre sa retraite",
+   "exemple": "Mr. Ford will retire in June."
+  },
+  {
+   "id": "v-rh-31",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to reward",
+   "fr": "récompenser",
+   "exemple": "The company rewards good ideas."
+  },
+  {
+   "id": "v-rh-32",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to replace",
+   "fr": "remplacer",
+   "exemple": "Who will replace her?"
+  },
+  {
+   "id": "v-rh-33",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to assign",
+   "fr": "affecter, confier",
+   "exemple": "I was assigned to a new project."
+  },
+  {
+   "id": "v-rh-34",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to motivate",
+   "fr": "motiver",
+   "exemple": "A good leader motivates people."
+  },
+  {
+   "id": "v-rh-35",
+   "theme": "rh",
+   "nature": "verbe",
+   "en": "to transfer",
+   "fr": "muter",
+   "exemple": "He was transferred to Rome."
+  },
+  {
+   "id": "v-rh-36",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "qualified",
+   "fr": "qualifié",
+   "exemple": "We need a qualified electrician."
+  },
+  {
+   "id": "v-rh-37",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "experienced",
+   "fr": "expérimenté",
+   "exemple": "She is an experienced nurse."
+  },
+  {
+   "id": "v-rh-38",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "full-time",
+   "fr": "à temps plein",
+   "exemple": "It is a full-time job."
+  },
+  {
+   "id": "v-rh-39",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "reliable",
+   "fr": "fiable",
+   "exemple": "He is a reliable worker."
+  },
+  {
+   "id": "v-rh-40",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "skilled",
+   "fr": "qualifié, habile",
+   "exemple": "Skilled workers are hard to find."
+  },
+  {
+   "id": "v-rh-41",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "available",
+   "fr": "disponible",
+   "exemple": "I am available on Monday."
+  },
+  {
+   "id": "v-rh-42",
+   "theme": "rh",
+   "nature": "adjectif",
+   "en": "dedicated",
+   "fr": "dévoué",
+   "exemple": "They are a dedicated team."
+  },
+  {
+   "id": "v-rh-43",
+   "theme": "rh",
+   "nature": "expression",
+   "en": "in charge of",
+   "fr": "chargé de",
+   "exemple": "Ana is in charge of the project."
+  },
+  {
+   "id": "v-finance-01",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "budget",
+   "fr": "budget",
+   "exemple": "The budget was approved."
+  },
+  {
+   "id": "v-finance-02",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "invoice",
+   "fr": "facture",
+   "exemple": "The invoice was sent on Monday."
+  },
+  {
+   "id": "v-finance-03",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "receipt",
+   "fr": "reçu",
+   "exemple": "Keep the receipt."
+  },
+  {
+   "id": "v-finance-04",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "revenue",
+   "fr": "chiffre d'affaires",
+   "exemple": "Revenue rose by 5 percent."
+  },
+  {
+   "id": "v-finance-05",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "profit",
+   "fr": "bénéfice",
+   "exemple": "The profit was higher than expected."
+  },
+  {
+   "id": "v-finance-06",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "loss",
+   "fr": "perte",
+   "exemple": "The company reported a loss."
+  },
+  {
+   "id": "v-finance-07",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "expense",
+   "fr": "dépense",
+   "exemple": "Travel is our biggest expense."
+  },
+  {
+   "id": "v-finance-08",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "income",
+   "fr": "revenu",
+   "exemple": "His income has doubled."
+  },
+  {
+   "id": "v-finance-09",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "tax",
+   "fr": "impôt, taxe",
+   "exemple": "The price includes tax."
+  },
+  {
+   "id": "v-finance-10",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "loan",
+   "fr": "prêt",
+   "exemple": "They repaid the loan early."
+  },
+  {
+   "id": "v-finance-11",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "interest rate",
+   "fr": "taux d'intérêt",
+   "exemple": "The interest rate is low."
+  },
+  {
+   "id": "v-finance-12",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "shareholder",
+   "fr": "actionnaire",
+   "exemple": "Every shareholder can vote."
+  },
+  {
+   "id": "v-finance-13",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "accountant",
+   "fr": "comptable",
+   "exemple": "The accountant found an error."
+  },
+  {
+   "id": "v-finance-14",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "audit",
+   "fr": "contrôle des comptes",
+   "exemple": "The audit will last a week."
+  },
+  {
+   "id": "v-finance-15",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "account",
+   "fr": "compte",
+   "exemple": "She opened an account."
+  },
+  {
+   "id": "v-finance-16",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "balance",
+   "fr": "solde",
+   "exemple": "The balance is shown on the screen."
+  },
+  {
+   "id": "v-finance-17",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "currency",
+   "fr": "monnaie, devise",
+   "exemple": "Which currency do they use?"
+  },
+  {
+   "id": "v-finance-18",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "debt",
+   "fr": "dette",
+   "exemple": "The firm has no debt."
+  },
+  {
+   "id": "v-finance-19",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "fiscal year",
+   "fr": "exercice comptable",
+   "exemple": "The fiscal year ends in March."
+  },
+  {
+   "id": "v-finance-20",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "forecast",
+   "fr": "prévision",
+   "exemple": "The sales forecast is good."
+  },
+  {
+   "id": "v-finance-21",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "bankruptcy",
+   "fr": "faillite",
+   "exemple": "The store is close to bankruptcy."
+  },
+  {
+   "id": "v-finance-22",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "asset",
+   "fr": "actif, bien",
+   "exemple": "The building is our main asset."
+  },
+  {
+   "id": "v-finance-23",
+   "theme": "finance",
+   "nature": "nom",
+   "en": "share",
+   "fr": "action (en bourse)",
+   "exemple": "The price of one share fell."
+  },
+  {
+   "id": "v-finance-24",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to invest",
+   "fr": "investir",
+   "exemple": "They invested in a new factory."
+  },
+  {
+   "id": "v-finance-25",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to borrow",
+   "fr": "emprunter",
+   "exemple": "We borrowed money from the bank."
+  },
+  {
+   "id": "v-finance-26",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to lend",
+   "fr": "prêter",
+   "exemple": "The bank lent us money."
+  },
+  {
+   "id": "v-finance-27",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to owe",
+   "fr": "devoir (de l'argent)",
+   "exemple": "He owes me ten dollars."
+  },
+  {
+   "id": "v-finance-28",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to afford",
+   "fr": "avoir les moyens de",
+   "exemple": "We cannot afford a new car."
+  },
+  {
+   "id": "v-finance-29",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to reimburse",
+   "fr": "rembourser (des frais)",
+   "exemple": "Your travel costs will be reimbursed."
+  },
+  {
+   "id": "v-finance-30",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to withdraw",
+   "fr": "retirer (de l'argent)",
+   "exemple": "She withdrew 50 euros."
+  },
+  {
+   "id": "v-finance-31",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to earn",
+   "fr": "gagner (de l'argent)",
+   "exemple": "He earns a good salary."
+  },
+  {
+   "id": "v-finance-32",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to estimate",
+   "fr": "évaluer, estimer",
+   "exemple": "They estimate the cost at $900."
+  },
+  {
+   "id": "v-finance-33",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to increase",
+   "fr": "augmenter",
+   "exemple": "Prices increased in May."
+  },
+  {
+   "id": "v-finance-34",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to decrease",
+   "fr": "diminuer",
+   "exemple": "Sales decreased last year."
+  },
+  {
+   "id": "v-finance-35",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to exceed",
+   "fr": "dépasser",
+   "exemple": "The costs exceeded the budget."
+  },
+  {
+   "id": "v-finance-36",
+   "theme": "finance",
+   "nature": "verbe",
+   "en": "to allocate",
+   "fr": "répartir, attribuer (un budget)",
+   "exemple": "Funds were allocated to research."
+  },
+  {
+   "id": "v-finance-37",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "profitable",
+   "fr": "rentable",
+   "exemple": "The new store is profitable."
+  },
+  {
+   "id": "v-finance-38",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "due",
+   "fr": "à payer, dû",
+   "exemple": "The payment is due today."
+  },
+  {
+   "id": "v-finance-39",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "outstanding",
+   "fr": "impayé (facture)",
+   "exemple": "You have two outstanding invoices."
+  },
+  {
+   "id": "v-finance-40",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "annual",
+   "fr": "annuel",
+   "exemple": "The annual report is ready."
+  },
+  {
+   "id": "v-finance-41",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "quarterly",
+   "fr": "trimestriel",
+   "exemple": "We hold quarterly meetings."
+  },
+  {
+   "id": "v-finance-42",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "wealthy",
+   "fr": "fortuné",
+   "exemple": "The bank has wealthy clients."
+  },
+  {
+   "id": "v-finance-43",
+   "theme": "finance",
+   "nature": "adjectif",
+   "en": "overall",
+   "fr": "global",
+   "exemple": "The overall cost is low."
+  },
+  {
+   "id": "v-voyages-01",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "itinerary",
+   "fr": "itinéraire détaillé",
+   "exemple": "Your itinerary is attached."
+  },
+  {
+   "id": "v-voyages-02",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "boarding pass",
+   "fr": "carte d'embarquement",
+   "exemple": "Show your boarding pass."
+  },
+  {
+   "id": "v-voyages-03",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "luggage",
+   "fr": "bagages",
+   "exemple": "My luggage is lost."
+  },
+  {
+   "id": "v-voyages-04",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "flight",
+   "fr": "vol",
+   "exemple": "The flight was late."
+  },
+  {
+   "id": "v-voyages-05",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "delay",
+   "fr": "retard",
+   "exemple": "We apologize for the delay."
+  },
+  {
+   "id": "v-voyages-06",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "departure",
+   "fr": "départ",
+   "exemple": "Departure is at noon."
+  },
+  {
+   "id": "v-voyages-07",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "arrival",
+   "fr": "arrivée",
+   "exemple": "Call me on arrival."
+  },
+  {
+   "id": "v-voyages-08",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "aisle",
+   "fr": "couloir, allée",
+   "exemple": "I prefer a seat on the aisle."
+  },
+  {
+   "id": "v-voyages-09",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "layover",
+   "fr": "escale",
+   "exemple": "We had a layover in Dublin."
+  },
+  {
+   "id": "v-voyages-10",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "customs",
+   "fr": "douane",
+   "exemple": "Customs opened my suitcase."
+  },
+  {
+   "id": "v-voyages-11",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "accommodation",
+   "fr": "hébergement",
+   "exemple": "Accommodation is included."
+  },
+  {
+   "id": "v-voyages-12",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "fare",
+   "fr": "prix du trajet",
+   "exemple": "The bus fare is two dollars."
+  },
+  {
+   "id": "v-voyages-13",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "round trip",
+   "fr": "aller-retour",
+   "exemple": "A round trip costs $80."
+  },
+  {
+   "id": "v-voyages-14",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "destination",
+   "fr": "destination",
+   "exemple": "Our destination is Tokyo."
+  },
+  {
+   "id": "v-voyages-15",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "reservation",
+   "fr": "réservation",
+   "exemple": "I have a reservation for two."
+  },
+  {
+   "id": "v-voyages-16",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "sightseeing",
+   "fr": "visite touristique",
+   "exemple": "There is no time for sightseeing."
+  },
+  {
+   "id": "v-voyages-17",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "traffic jam",
+   "fr": "embouteillage",
+   "exemple": "We were stuck in a traffic jam."
+  },
+  {
+   "id": "v-voyages-18",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "vehicle",
+   "fr": "véhicule",
+   "exemple": "Park your vehicle here."
+  },
+  {
+   "id": "v-voyages-19",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "driver's license",
+   "fr": "permis de conduire",
+   "exemple": "Bring your driver's license."
+  },
+  {
+   "id": "v-voyages-20",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "passenger",
+   "fr": "passager",
+   "exemple": "One passenger was missing."
+  },
+  {
+   "id": "v-voyages-21",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "front desk",
+   "fr": "accueil, réception",
+   "exemple": "Leave the key at the front desk."
+  },
+  {
+   "id": "v-voyages-22",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "amenities",
+   "fr": "équipements, services (hôtel)",
+   "exemple": "The hotel amenities include a gym."
+  },
+  {
+   "id": "v-voyages-23",
+   "theme": "voyages",
+   "nature": "nom",
+   "en": "souvenir",
+   "fr": "objet rapporté de voyage",
+   "exemple": "She bought a souvenir for her son."
+  },
+  {
+   "id": "v-voyages-24",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to book",
+   "fr": "réserver",
+   "exemple": "I booked a room."
+  },
+  {
+   "id": "v-voyages-25",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to board",
+   "fr": "embarquer",
+   "exemple": "We board in ten minutes."
+  },
+  {
+   "id": "v-voyages-26",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to depart",
+   "fr": "partir (train, avion)",
+   "exemple": "The train departs at six."
+  },
+  {
+   "id": "v-voyages-27",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to land",
+   "fr": "atterrir",
+   "exemple": "The plane landed safely."
+  },
+  {
+   "id": "v-voyages-28",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to take off",
+   "fr": "décoller",
+   "exemple": "We took off on time."
+  },
+  {
+   "id": "v-voyages-29",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to cancel",
+   "fr": "annuler",
+   "exemple": "The trip was canceled."
+  },
+  {
+   "id": "v-voyages-30",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to miss",
+   "fr": "manquer, rater",
+   "exemple": "I missed my train."
+  },
+  {
+   "id": "v-voyages-31",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to rent",
+   "fr": "louer",
+   "exemple": "They rented a car."
+  },
+  {
+   "id": "v-voyages-32",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to check in",
+   "fr": "s'enregistrer",
+   "exemple": "You can check in online."
+  },
+  {
+   "id": "v-voyages-33",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to pack",
+   "fr": "faire sa valise",
+   "exemple": "I packed last night."
+  },
+  {
+   "id": "v-voyages-34",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to declare",
+   "fr": "déclarer",
+   "exemple": "Do you have anything to declare?"
+  },
+  {
+   "id": "v-voyages-35",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to accommodate",
+   "fr": "accueillir, loger",
+   "exemple": "The room can accommodate six people."
+  },
+  {
+   "id": "v-voyages-36",
+   "theme": "voyages",
+   "nature": "verbe",
+   "en": "to commute",
+   "fr": "faire le trajet domicile-travail",
+   "exemple": "She commutes by train."
+  },
+  {
+   "id": "v-voyages-37",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "overseas",
+   "fr": "à l'étranger",
+   "exemple": "He is on an overseas trip."
+  },
+  {
+   "id": "v-voyages-38",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "crowded",
+   "fr": "bondé",
+   "exemple": "The station was crowded."
+  },
+  {
+   "id": "v-voyages-39",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "direct",
+   "fr": "sans escale, direct",
+   "exemple": "Is there a direct flight?"
+  },
+  {
+   "id": "v-voyages-40",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "nearby",
+   "fr": "proche, à proximité",
+   "exemple": "We ate in a nearby café."
+  },
+  {
+   "id": "v-voyages-41",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "scenic",
+   "fr": "pittoresque",
+   "exemple": "Take the scenic road."
+  },
+  {
+   "id": "v-voyages-42",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "domestic",
+   "fr": "intérieur (vol, marché)",
+   "exemple": "Domestic flights leave from Hall B."
+  },
+  {
+   "id": "v-voyages-43",
+   "theme": "voyages",
+   "nature": "adjectif",
+   "en": "jet-lagged",
+   "fr": "en décalage horaire",
+   "exemple": "I was jet-lagged for three days."
+  },
+  {
+   "id": "v-achats-01",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "purchase",
+   "fr": "achat",
+   "exemple": "Keep proof of purchase."
+  },
+  {
+   "id": "v-achats-02",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "order",
+   "fr": "commande",
+   "exemple": "Your order is ready."
+  },
+  {
+   "id": "v-achats-03",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "refund",
+   "fr": "remboursement",
+   "exemple": "She asked for a refund."
+  },
+  {
+   "id": "v-achats-04",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "discount",
+   "fr": "remise",
+   "exemple": "Members get a discount."
+  },
+  {
+   "id": "v-achats-05",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "supplier",
+   "fr": "fournisseur",
+   "exemple": "We changed our supplier."
+  },
+  {
+   "id": "v-achats-06",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "customer",
+   "fr": "client",
+   "exemple": "The customer is waiting."
+  },
+  {
+   "id": "v-achats-07",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "retailer",
+   "fr": "détaillant",
+   "exemple": "The retailer has forty stores."
+  },
+  {
+   "id": "v-achats-08",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "brand",
+   "fr": "marque",
+   "exemple": "It is a famous brand."
+  },
+  {
+   "id": "v-achats-09",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "sample",
+   "fr": "échantillon",
+   "exemple": "They sent a free sample."
+  },
+  {
+   "id": "v-achats-10",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "quote",
+   "fr": "devis",
+   "exemple": "We asked for a quote."
+  },
+  {
+   "id": "v-achats-11",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "bargain",
+   "fr": "bonne affaire",
+   "exemple": "This coat was a bargain."
+  },
+  {
+   "id": "v-achats-12",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "cashier",
+   "fr": "caissier",
+   "exemple": "Pay the cashier."
+  },
+  {
+   "id": "v-achats-13",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "aftersales service",
+   "fr": "service après-vente",
+   "exemple": "Their aftersales service is excellent."
+  },
+  {
+   "id": "v-achats-14",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "complaint",
+   "fr": "réclamation",
+   "exemple": "We received one complaint."
+  },
+  {
+   "id": "v-achats-15",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "feature",
+   "fr": "caractéristique",
+   "exemple": "The best feature is the camera."
+  },
+  {
+   "id": "v-achats-16",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "range",
+   "fr": "gamme",
+   "exemple": "We have a wide range of lamps."
+  },
+  {
+   "id": "v-achats-17",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "voucher",
+   "fr": "bon d'achat",
+   "exemple": "The voucher is worth $20."
+  },
+  {
+   "id": "v-achats-18",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "label",
+   "fr": "étiquette",
+   "exemple": "Read the label first."
+  },
+  {
+   "id": "v-achats-19",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "bid",
+   "fr": "offre (appel d'offres)",
+   "exemple": "Our bid was the lowest."
+  },
+  {
+   "id": "v-achats-20",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "demand",
+   "fr": "demande (du marché)",
+   "exemple": "Demand is high in summer."
+  },
+  {
+   "id": "v-achats-21",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "competitor",
+   "fr": "concurrent",
+   "exemple": "Our main competitor lowered its prices."
+  },
+  {
+   "id": "v-achats-22",
+   "theme": "achats",
+   "nature": "nom",
+   "en": "catalog",
+   "fr": "catalogue",
+   "exemple": "The new catalog is online."
+  },
+  {
+   "id": "v-achats-23",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to purchase",
+   "fr": "acheter",
+   "exemple": "He purchased two tickets."
+  },
+  {
+   "id": "v-achats-24",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to order",
+   "fr": "commander",
+   "exemple": "I ordered a desk."
+  },
+  {
+   "id": "v-achats-25",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to return",
+   "fr": "renvoyer, rapporter",
+   "exemple": "You can return the item."
+  },
+  {
+   "id": "v-achats-26",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to exchange",
+   "fr": "échanger",
+   "exemple": "I exchanged the shirt."
+  },
+  {
+   "id": "v-achats-27",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to compare",
+   "fr": "comparer",
+   "exemple": "Compare the prices first."
+  },
+  {
+   "id": "v-achats-28",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to advertise",
+   "fr": "faire de la publicité pour",
+   "exemple": "They advertise on the radio."
+  },
+  {
+   "id": "v-achats-29",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to launch",
+   "fr": "lancer (un produit)",
+   "exemple": "The phone was launched in May."
+  },
+  {
+   "id": "v-achats-30",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to charge",
+   "fr": "faire payer",
+   "exemple": "They charge five dollars for delivery."
+  },
+  {
+   "id": "v-achats-31",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to recommend",
+   "fr": "recommander",
+   "exemple": "I recommend this model."
+  },
+  {
+   "id": "v-achats-32",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to satisfy",
+   "fr": "satisfaire",
+   "exemple": "We want to satisfy every client."
+  },
+  {
+   "id": "v-achats-33",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to browse",
+   "fr": "parcourir, feuilleter",
+   "exemple": "You can browse our Web site."
+  },
+  {
+   "id": "v-achats-34",
+   "theme": "achats",
+   "nature": "verbe",
+   "en": "to run out of",
+   "fr": "ne plus avoir de",
+   "exemple": "We ran out of paper."
+  },
+  {
+   "id": "v-achats-35",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "affordable",
+   "fr": "abordable",
+   "exemple": "The hotel is affordable."
+  },
+  {
+   "id": "v-achats-36",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "defective",
+   "fr": "défectueux",
+   "exemple": "The lamp was defective."
+  },
+  {
+   "id": "v-achats-37",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "complimentary",
+   "fr": "offert, gratuit",
+   "exemple": "Breakfast is complimentary."
+  },
+  {
+   "id": "v-achats-38",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "genuine",
+   "fr": "authentique",
+   "exemple": "The bag is genuine leather."
+  },
+  {
+   "id": "v-achats-39",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "durable",
+   "fr": "résistant",
+   "exemple": "We need a durable material."
+  },
+  {
+   "id": "v-achats-40",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "loyal",
+   "fr": "fidèle",
+   "exemple": "She is a loyal customer."
+  },
+  {
+   "id": "v-achats-41",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "out of stock",
+   "fr": "en rupture de stock",
+   "exemple": "The blue one is out of stock."
+  },
+  {
+   "id": "v-achats-42",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "refundable",
+   "fr": "remboursable",
+   "exemple": "The ticket is not refundable."
+  },
+  {
+   "id": "v-achats-43",
+   "theme": "achats",
+   "nature": "adjectif",
+   "en": "brand-new",
+   "fr": "tout neuf",
+   "exemple": "He drives a brand-new car."
+  },
+  {
+   "id": "v-reunions-01",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "agenda",
+   "fr": "ordre du jour",
+   "exemple": "The first item on the agenda is safety."
+  },
+  {
+   "id": "v-reunions-02",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "minutes",
+   "fr": "compte rendu de réunion",
+   "exemple": "Who will write the minutes?"
+  },
+  {
+   "id": "v-reunions-03",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "attendee",
+   "fr": "participant",
+   "exemple": "Every attendee gets a badge."
+  },
+  {
+   "id": "v-reunions-04",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "handout",
+   "fr": "document distribué",
+   "exemple": "The handout has two pages."
+  },
+  {
+   "id": "v-reunions-05",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "venue",
+   "fr": "lieu (d'un événement)",
+   "exemple": "The venue is near the station."
+  },
+  {
+   "id": "v-reunions-06",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "keynote speaker",
+   "fr": "intervenant principal",
+   "exemple": "The keynote speaker is a doctor."
+  },
+  {
+   "id": "v-reunions-07",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "schedule",
+   "fr": "emploi du temps",
+   "exemple": "The schedule has changed."
+  },
+  {
+   "id": "v-reunions-08",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "proposal",
+   "fr": "proposition",
+   "exemple": "The proposal was accepted."
+  },
+  {
+   "id": "v-reunions-09",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "board",
+   "fr": "conseil d'administration",
+   "exemple": "The board meets on Friday."
+  },
+  {
+   "id": "v-reunions-10",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "feedback",
+   "fr": "retour, avis",
+   "exemple": "We need your feedback."
+  },
+  {
+   "id": "v-reunions-11",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "slide",
+   "fr": "diapositive",
+   "exemple": "Look at the next slide."
+  },
+  {
+   "id": "v-reunions-12",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "workshop",
+   "fr": "atelier (formation)",
+   "exemple": "The workshop lasts a day."
+  },
+  {
+   "id": "v-reunions-13",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "issue",
+   "fr": "problème, question",
+   "exemple": "We discussed the issue."
+  },
+  {
+   "id": "v-reunions-14",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "outcome",
+   "fr": "résultat, issue",
+   "exemple": "The outcome was positive."
+  },
+  {
+   "id": "v-reunions-15",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "headquarters",
+   "fr": "siège social",
+   "exemple": "Our headquarters are in Paris."
+  },
+  {
+   "id": "v-reunions-16",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "department",
+   "fr": "service (d'une entreprise)",
+   "exemple": "Call the legal department."
+  },
+  {
+   "id": "v-reunions-17",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "goal",
+   "fr": "objectif",
+   "exemple": "Our goal is clear."
+  },
+  {
+   "id": "v-reunions-18",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "survey",
+   "fr": "enquête, sondage",
+   "exemple": "The survey has ten questions."
+  },
+  {
+   "id": "v-reunions-19",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "summary",
+   "fr": "résumé",
+   "exemple": "Send me a summary."
+  },
+  {
+   "id": "v-reunions-20",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "break",
+   "fr": "pause",
+   "exemple": "Let's take a break."
+  },
+  {
+   "id": "v-reunions-21",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "suggestion",
+   "fr": "suggestion",
+   "exemple": "Thank you for your suggestion."
+  },
+  {
+   "id": "v-reunions-22",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "notice",
+   "fr": "préavis, avis",
+   "exemple": "The meeting was canceled without notice."
+  },
+  {
+   "id": "v-reunions-23",
+   "theme": "reunions",
+   "nature": "nom",
+   "en": "chairperson",
+   "fr": "président de séance",
+   "exemple": "The chairperson opened the meeting."
+  },
+  {
+   "id": "v-reunions-24",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to attend",
+   "fr": "assister à",
+   "exemple": "Ten people attended."
+  },
+  {
+   "id": "v-reunions-25",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to postpone",
+   "fr": "reporter",
+   "exemple": "The meeting was postponed."
+  },
+  {
+   "id": "v-reunions-26",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to schedule",
+   "fr": "programmer, fixer",
+   "exemple": "The call is scheduled for noon."
+  },
+  {
+   "id": "v-reunions-27",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to discuss",
+   "fr": "discuter de",
+   "exemple": "We discussed the plan."
+  },
+  {
+   "id": "v-reunions-28",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to reach",
+   "fr": "parvenir à, atteindre",
+   "exemple": "They reached a decision."
+  },
+  {
+   "id": "v-reunions-29",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to approve",
+   "fr": "approuver",
+   "exemple": "The plan was approved."
+  },
+  {
+   "id": "v-reunions-30",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to reject",
+   "fr": "rejeter",
+   "exemple": "The idea was rejected."
+  },
+  {
+   "id": "v-reunions-31",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to remind",
+   "fr": "rappeler (à quelqu'un)",
+   "exemple": "Remind me to call her."
+  },
+  {
+   "id": "v-reunions-32",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to submit",
+   "fr": "remettre, soumettre",
+   "exemple": "Submit the form today."
+  },
+  {
+   "id": "v-reunions-33",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to interrupt",
+   "fr": "interrompre",
+   "exemple": "Please do not interrupt the speaker."
+  },
+  {
+   "id": "v-reunions-34",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to take place",
+   "fr": "avoir lieu",
+   "exemple": "The event takes place in May."
+  },
+  {
+   "id": "v-reunions-35",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to agree",
+   "fr": "être d'accord",
+   "exemple": "I agree with you."
+  },
+  {
+   "id": "v-reunions-36",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to conclude",
+   "fr": "conclure",
+   "exemple": "She concluded with a question."
+  },
+  {
+   "id": "v-reunions-37",
+   "theme": "reunions",
+   "nature": "verbe",
+   "en": "to clarify",
+   "fr": "clarifier",
+   "exemple": "Could you clarify this point?"
+  },
+  {
+   "id": "v-reunions-38",
+   "theme": "reunions",
+   "nature": "adjectif",
+   "en": "upcoming",
+   "fr": "à venir",
+   "exemple": "The upcoming event is free."
+  },
+  {
+   "id": "v-reunions-39",
+   "theme": "reunions",
+   "nature": "adjectif",
+   "en": "brief",
+   "fr": "bref",
+   "exemple": "He gave a brief speech."
+  },
+  {
+   "id": "v-reunions-40",
+   "theme": "reunions",
+   "nature": "adjectif",
+   "en": "productive",
+   "fr": "productif",
+   "exemple": "It was a productive day."
+  },
+  {
+   "id": "v-reunions-41",
+   "theme": "reunions",
+   "nature": "adjectif",
+   "en": "relevant",
+   "fr": "pertinent",
+   "exemple": "This is not relevant."
+  },
+  {
+   "id": "v-reunions-42",
+   "theme": "reunions",
+   "nature": "adjectif",
+   "en": "unanimous",
+   "fr": "unanime",
+   "exemple": "The vote was unanimous."
+  },
+  {
+   "id": "v-reunions-43",
+   "theme": "reunions",
+   "nature": "adjectif",
+   "en": "tentative",
+   "fr": "provisoire, à confirmer",
+   "exemple": "This is a tentative date."
+  },
+  {
+   "id": "v-logistique-01",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "shipment",
+   "fr": "envoi, cargaison",
+   "exemple": "The shipment left on Monday."
+  },
+  {
+   "id": "v-logistique-02",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "delivery",
+   "fr": "livraison",
+   "exemple": "Delivery takes two days."
+  },
+  {
+   "id": "v-logistique-03",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "warehouse",
+   "fr": "entrepôt",
+   "exemple": "The warehouse is full."
+  },
+  {
+   "id": "v-logistique-04",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "inventory",
+   "fr": "stock, inventaire",
+   "exemple": "We check the inventory monthly."
+  },
+  {
+   "id": "v-logistique-05",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "freight",
+   "fr": "fret",
+   "exemple": "Freight costs are rising."
+  },
+  {
+   "id": "v-logistique-06",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "package",
+   "fr": "colis",
+   "exemple": "A package arrived for you."
+  },
+  {
+   "id": "v-logistique-07",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "carrier",
+   "fr": "transporteur",
+   "exemple": "The carrier lost the box."
+  },
+  {
+   "id": "v-logistique-08",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "truck",
+   "fr": "camion",
+   "exemple": "The truck is being loaded."
+  },
+  {
+   "id": "v-logistique-09",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "factory",
+   "fr": "usine",
+   "exemple": "The factory makes shoes."
+  },
+  {
+   "id": "v-logistique-10",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "equipment",
+   "fr": "matériel",
+   "exemple": "The equipment is new."
+  },
+  {
+   "id": "v-logistique-11",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "facility",
+   "fr": "site, installation",
+   "exemple": "The new facility opens in May."
+  },
+  {
+   "id": "v-logistique-12",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "assembly line",
+   "fr": "chaîne de montage",
+   "exemple": "The assembly line stopped."
+  },
+  {
+   "id": "v-logistique-13",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "shortage",
+   "fr": "pénurie",
+   "exemple": "There is a shortage of paper."
+  },
+  {
+   "id": "v-logistique-14",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "raw material",
+   "fr": "matière première",
+   "exemple": "Cotton is a raw material."
+  },
+  {
+   "id": "v-logistique-15",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "maintenance",
+   "fr": "entretien",
+   "exemple": "The elevator needs maintenance."
+  },
+  {
+   "id": "v-logistique-16",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "tool",
+   "fr": "outil",
+   "exemple": "This tool is dangerous."
+  },
+  {
+   "id": "v-logistique-17",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "safety",
+   "fr": "sécurité",
+   "exemple": "Safety comes first."
+  },
+  {
+   "id": "v-logistique-18",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "container",
+   "fr": "conteneur, récipient",
+   "exemple": "The container is empty."
+  },
+  {
+   "id": "v-logistique-19",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "tracking number",
+   "fr": "numéro de suivi",
+   "exemple": "Here is your tracking number."
+  },
+  {
+   "id": "v-logistique-20",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "output",
+   "fr": "production, rendement",
+   "exemple": "Output has doubled."
+  },
+  {
+   "id": "v-logistique-21",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "storage",
+   "fr": "stockage",
+   "exemple": "Storage is expensive here."
+  },
+  {
+   "id": "v-logistique-22",
+   "theme": "logistique",
+   "nature": "nom",
+   "en": "power failure",
+   "fr": "panne de courant",
+   "exemple": "A power failure stopped the machines."
+  },
+  {
+   "id": "v-logistique-23",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to ship",
+   "fr": "expédier",
+   "exemple": "We ship to forty countries."
+  },
+  {
+   "id": "v-logistique-24",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to deliver",
+   "fr": "livrer",
+   "exemple": "They delivered the chairs."
+  },
+  {
+   "id": "v-logistique-25",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to load",
+   "fr": "charger",
+   "exemple": "The men loaded the van."
+  },
+  {
+   "id": "v-logistique-26",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to store",
+   "fr": "stocker, conserver",
+   "exemple": "Store the boxes here."
+  },
+  {
+   "id": "v-logistique-27",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to assemble",
+   "fr": "assembler",
+   "exemple": "The desk is easy to assemble."
+  },
+  {
+   "id": "v-logistique-28",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to manufacture",
+   "fr": "fabriquer",
+   "exemple": "They manufacture engines."
+  },
+  {
+   "id": "v-logistique-29",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to repair",
+   "fr": "réparer",
+   "exemple": "The roof was repaired."
+  },
+  {
+   "id": "v-logistique-30",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to handle",
+   "fr": "manipuler, gérer",
+   "exemple": "Handle the glass with care."
+  },
+  {
+   "id": "v-logistique-31",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to inspect",
+   "fr": "inspecter",
+   "exemple": "They inspect every bag."
+  },
+  {
+   "id": "v-logistique-32",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to track",
+   "fr": "suivre (un colis)",
+   "exemple": "You can track your parcel."
+  },
+  {
+   "id": "v-logistique-33",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to upgrade",
+   "fr": "moderniser, améliorer",
+   "exemple": "We upgraded the system."
+  },
+  {
+   "id": "v-logistique-34",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to install",
+   "fr": "installer",
+   "exemple": "The printer was installed today."
+  },
+  {
+   "id": "v-logistique-35",
+   "theme": "logistique",
+   "nature": "verbe",
+   "en": "to damage",
+   "fr": "endommager",
+   "exemple": "Water damaged the boxes."
+  },
+  {
+   "id": "v-logistique-36",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "fragile",
+   "fr": "fragile",
+   "exemple": "The vase is fragile."
+  },
+  {
+   "id": "v-logistique-37",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "bulky",
+   "fr": "volumineux",
+   "exemple": "The sofa is too bulky."
+  },
+  {
+   "id": "v-logistique-38",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "damaged",
+   "fr": "abîmé",
+   "exemple": "The box was damaged."
+  },
+  {
+   "id": "v-logistique-39",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "prompt",
+   "fr": "rapide, sans délai",
+   "exemple": "Thank you for your prompt reply."
+  },
+  {
+   "id": "v-logistique-40",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "hazardous",
+   "fr": "dangereux (produit)",
+   "exemple": "Hazardous waste is stored outside."
+  },
+  {
+   "id": "v-logistique-41",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "efficient",
+   "fr": "efficace, qui ne gaspille pas",
+   "exemple": "The new engine is efficient."
+  },
+  {
+   "id": "v-logistique-42",
+   "theme": "logistique",
+   "nature": "adjectif",
+   "en": "empty",
+   "fr": "vide",
+   "exemple": "The shelves were empty."
+  }
+ ]
+}

@@ -1,0 +1,1070 @@
+{
+ "format": 1,
+ "nom": "Part 6 de base",
+ "textes": [
+  {
+   "id": "p6-parking",
+   "part": 6,
+   "genre": "email",
+   "titre": "Travaux dans le parking",
+   "documents": [
+    {
+     "type": "Memo",
+     "texte": "To: All employees\nFrom: Facilities Department\nSubject: Parking area\n\nThe parking area behind Building B will be closed from April 3 to April 7. During this period, the surface will be repaired and new lights will be [1].\n\nEmployees who usually park there should use the public garage on Mill Street. The company will [2] the full cost of parking. Simply keep your tickets and give them to the front desk at the end of the week. [3].\n\nWe apologize for the inconvenience and thank you for your [4].",
+     "traduction": "À : tous les employés\nDe : services généraux\nObjet : parking\n\nLe parking situé derrière le bâtiment B sera fermé du 3 au 7 avril. Pendant cette période, le sol sera réparé et de nouvelles lampes seront installées.\n\nLes employés qui s'y garent d'habitude doivent utiliser le parking public de Mill Street. L'entreprise prendra en charge la totalité des frais. Gardez simplement vos tickets et remettez-les à l'accueil à la fin de la semaine. Vous serez remboursés sous dix jours.\n\nVeuillez nous excuser pour ce désagrément. Merci de votre patience."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-parking-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 1,
+     "texte": "",
+     "choix": [
+      "installed",
+      "installs",
+      "installing",
+      "installation"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "will be, puis rien après le trou",
+      "choix": [
+       "Will be + participe passé : les lampes sont installées par quelqu'un (passif).",
+       "Un verbe conjugué ne suit pas will be.",
+       "Will be installing serait actif : les lampes installeraient quelque chose.",
+       "Un nom ne peut pas suivre will be ici."
+      ],
+      "traduction": "de nouvelles lampes seront installées"
+     }
+    },
+    {
+     "id": "p6-parking-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "collect",
+      "charge",
+      "cover",
+      "discover"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "the full cost, puis keep your tickets",
+      "choix": [
+       "Collect : percevoir l'argent, le contraire de ce qui est dit.",
+       "Charge the cost ferait payer les employés, or ils rendent leurs tickets.",
+       "Cover the cost : prendre les frais en charge. La suite (gardez vos tickets) le confirme.",
+       "Discover : découvrir, sans rapport avec des frais."
+      ],
+      "traduction": "L'entreprise prendra en charge la totalité des frais."
+     }
+    },
+    {
+     "id": "p6-parking-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "Your new ticket will be more expensive",
+      "The garage has been closed since March",
+      "Building B was constructed in 1985",
+      "You will be reimbursed within ten days"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "keep your tickets and give them to the front desk",
+      "choix": [
+       "Aucun nouveau ticket n'est annoncé, et l'entreprise paie.",
+       "Le garage est conseillé aux employés : il est donc ouvert.",
+       "La date de construction n'a aucun lien avec les tickets.",
+       "On vient de parler de rendre les tickets : la suite logique est le remboursement."
+      ],
+      "traduction": "Vous serez remboursés sous dix jours."
+     }
+    },
+    {
+     "id": "p6-parking-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "patiently",
+      "patience",
+      "patients",
+      "patient"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "thank you for your",
+      "choix": [
+       "Adverbe : your demande un nom.",
+       "Après « your », il faut un nom : patience. Patients est aussi un nom, mais veut dire « des malades ».",
+       "Nom, mais il veut dire « des malades ».",
+       "Adjectif : your demande un nom."
+      ],
+      "traduction": "Merci de votre patience."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "facilities",
+     "fr": "locaux, services généraux"
+    },
+    {
+     "en": "to reimburse",
+     "fr": "rembourser"
+    },
+    {
+     "en": "inconvenience",
+     "fr": "désagrément"
+    },
+    {
+     "en": "front desk",
+     "fr": "accueil"
+    }
+   ]
+  },
+  {
+   "id": "p6-abonnement",
+   "part": 6,
+   "genre": "email",
+   "titre": "Renouveler un abonnement",
+   "documents": [
+    {
+     "type": "E-mail",
+     "texte": "To: Daniel Reyes\nFrom: Modern Kitchen Magazine\nSubject: Your subscription\n\nDear Mr. Reyes,\n\nThank you for being a loyal reader of Modern Kitchen. Our records show that your subscription [1] on June 30. To continue receiving the magazine without interruption, please renew it [2] that date.\n\nReaders who renew early receive a 20 percent discount. [3], they are given free access to our online library of more than 2,000 recipes.\n\nTo renew, visit our Web site and enter your customer number. [4]. If you have already renewed, please disregard this message.\n\nSincerely,\nCustomer Service",
+     "traduction": "À : Daniel Reyes\nDe : magazine Modern Kitchen\nObjet : votre abonnement\n\nCher Monsieur Reyes,\n\nMerci d'être un lecteur fidèle de Modern Kitchen. D'après nos dossiers, votre abonnement prendra fin le 30 juin. Pour continuer à recevoir le magazine sans interruption, veuillez le renouveler avant cette date.\n\nLes lecteurs qui renouvellent tôt bénéficient de 20 % de remise. De plus, ils ont un accès gratuit à notre bibliothèque en ligne de plus de 2 000 recettes.\n\nPour renouveler, rendez-vous sur notre site et saisissez votre numéro de client. La démarche prend moins de deux minutes. Si vous avez déjà renouvelé, ne tenez pas compte de ce message.\n\nCordialement,\nLe service client"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-abonnement-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "will expire",
+      "expired",
+      "has expired",
+      "expiring"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "To continue receiving ... without interruption",
+      "choix": [
+       "« Pour continuer à recevoir le magazine » : la fin est dans le futur, donc will expire.",
+       "Le prétérit dirait que c'est déjà fini, or on propose d'éviter une interruption.",
+       "Has expired dirait que c'est déjà fini.",
+       "Expiring seul n'est pas un verbe conjugué."
+      ],
+      "traduction": "votre abonnement prendra fin le 30 juin"
+     }
+    },
+    {
+     "id": "p6-abonnement-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 1,
+     "texte": "",
+     "choix": [
+      "between",
+      "before",
+      "since",
+      "during"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "without interruption",
+      "choix": [
+       "Between demande deux repères.",
+       "Il faut renouveler avant cette date : before.",
+       "Since demande un point de départ et un temps en have.",
+       "During demande un événement qui dure, pas une date."
+      ],
+      "traduction": "veuillez le renouveler avant cette date"
+     }
+    },
+    {
+     "id": "p6-abonnement-3",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "Otherwise",
+      "However",
+      "For example",
+      "In addition"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "receive a 20 percent discount, puis are given free access",
+      "choix": [
+       "Otherwise veut dire « sinon ».",
+       "However annoncerait une opposition, or c'est un second avantage.",
+       "L'accès gratuit n'est pas un exemple de remise.",
+       "Un second avantage s'ajoute au premier : In addition (de plus)."
+      ],
+      "traduction": "De plus, ils ont un accès gratuit."
+     }
+    },
+    {
+     "id": "p6-abonnement-4",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "We regret that the recipe was incorrect",
+      "The magazine was first published in 1990",
+      "The process takes less than two minutes",
+      "Our chefs come from many countries"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "visit our Web site and enter your customer number",
+      "choix": [
+       "Aucune recette fausse n'a été mentionnée.",
+       "L'histoire du magazine n'aide pas à renouveler.",
+       "Le paragraphe explique comment renouveler : on précise que c'est rapide.",
+       "Les chefs ne sont pas le sujet : on explique comment renouveler."
+      ],
+      "traduction": "La démarche prend moins de deux minutes."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "subscription",
+     "fr": "abonnement"
+    },
+    {
+     "en": "to renew",
+     "fr": "renouveler"
+    },
+    {
+     "en": "to expire",
+     "fr": "arriver à échéance"
+    },
+    {
+     "en": "to disregard",
+     "fr": "ne pas tenir compte de"
+    }
+   ]
+  },
+  {
+   "id": "p6-bibliotheque",
+   "part": 6,
+   "genre": "article",
+   "titre": "La bibliothèque rouvre",
+   "documents": [
+    {
+     "type": "Article",
+     "texte": "RIVERTON (May 12) - After eighteen months of construction, the Riverton Public Library will reopen its doors on Saturday. The [1] building now includes a children's area, six study rooms, and a small café.\n\n\"We listened [2] to what our visitors wanted,\" said library director Helen Moss. \"Above all, they asked for quiet places to work.\" [3].\n\nTo celebrate, the library is organizing a series of free events throughout the month, including readings by local authors. Seats are limited, [4] visitors are encouraged to register in advance.",
+     "traduction": "RIVERTON (12 mai) - Après dix-huit mois de travaux, la bibliothèque publique de Riverton rouvrira ses portes samedi. Le bâtiment rénové comprend désormais un espace enfants, six salles d'étude et un petit café.\n\n« Nous avons écouté attentivement ce que voulaient nos visiteurs », a déclaré la directrice Helen Moss. « Ils ont surtout demandé des endroits calmes pour travailler. » Les salles d'étude peuvent être réservées jusqu'à trois heures.\n\nPour fêter l'événement, la bibliothèque organise des animations gratuites tout au long du mois, dont des lectures par des auteurs locaux. Les places sont limitées, il est donc conseillé de s'inscrire à l'avance."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-bibliotheque-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "renovate",
+      "renovating",
+      "renovation",
+      "renovated"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "After eighteen months of construction",
+      "choix": [
+       "Verbe : impossible entre The et building.",
+       "Actif : le bâtiment ne rénove rien.",
+       "A renovation building serait un bâtiment servant à rénover.",
+       "Le bâtiment a été rénové : participe passé utilisé comme adjectif, renovated."
+      ],
+      "traduction": "Le bâtiment rénové comprend désormais..."
+     }
+    },
+    {
+     "id": "p6-bibliotheque-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 1,
+     "texte": "",
+     "choix": [
+      "caring",
+      "carefully",
+      "care",
+      "careful"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "listened ------- to",
+      "choix": [
+       "Adjectif (bienveillant) : il ne précise pas listened.",
+       "On précise comment ils ont écouté (listened) : adverbe, carefully.",
+       "Nom ou verbe : listened est déjà le verbe.",
+       "Adjectif : il ne précise pas le verbe listened."
+      ],
+      "traduction": "Nous avons écouté attentivement..."
+     }
+    },
+    {
+     "id": "p6-bibliotheque-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "The construction will begin next year",
+      "Ms. Moss has never visited Riverton",
+      "The study rooms can be reserved for up to three hours",
+      "The café will no longer serve hot drinks"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "quiet places to work",
+      "choix": [
+       "Les travaux sont terminés : la bibliothèque rouvre.",
+       "Mme Moss dirige la bibliothèque de Riverton.",
+       "La phrase d'avant parle d'endroits calmes pour travailler : les study rooms en sont la suite.",
+       "Le café vient d'ouvrir, et la phrase d'avant parle de calme, pas de boissons."
+      ],
+      "traduction": "Les salles d'étude peuvent être réservées jusqu'à trois heures."
+     }
+    },
+    {
+     "id": "p6-bibliotheque-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "so",
+      "but",
+      "because",
+      "or"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "Seats are limited, puis register in advance",
+      "choix": [
+       "Les places sont limitées, donc il faut s'inscrire : so.",
+       "But marquerait une opposition, or l'un entraîne l'autre.",
+       "Because inverserait la cause et la conséquence.",
+       "Or proposerait un choix."
+      ],
+      "traduction": "Les places sont limitées, il est donc conseillé de s'inscrire."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "to reopen",
+     "fr": "rouvrir"
+    },
+    {
+     "en": "throughout",
+     "fr": "pendant tout"
+    },
+    {
+     "en": "to register",
+     "fr": "s'inscrire"
+    },
+    {
+     "en": "in advance",
+     "fr": "à l'avance"
+    }
+   ]
+  },
+  {
+   "id": "p6-candidature",
+   "part": 6,
+   "genre": "email",
+   "titre": "Réponse à une candidature",
+   "documents": [
+    {
+     "type": "Letter",
+     "texte": "Dear Ms. Novak,\n\nThank you for your interest in the position of Assistant Accountant at Hartwell Foods. We were impressed [1] your qualifications and would like to invite you for an interview at our main office.\n\nThe interview will last [2] one hour and will include a short practical test. Please bring a copy of your diploma and the names of two references. [3].\n\nIf the proposed time is not convenient, please let us know as soon as possible so that we can [4] another appointment.\n\nWe look forward to meeting you.\n\nRobert Lindqvist\nHuman Resources",
+     "traduction": "Chère Madame Novak,\n\nMerci de l'intérêt que vous portez au poste d'assistante comptable chez Hartwell Foods. Nous avons été impressionnés par vos compétences et aimerions vous recevoir en entretien dans nos bureaux principaux.\n\nL'entretien durera environ une heure et comprendra un court test pratique. Merci d'apporter une copie de votre diplôme et les noms de deux personnes pouvant vous recommander. Il peut s'agir d'anciens employeurs ou de professeurs.\n\nSi l'horaire proposé ne vous convient pas, prévenez-nous dès que possible afin que nous puissions fixer un autre rendez-vous.\n\nAu plaisir de vous rencontrer.\n\nRobert Lindqvist\nRessources humaines"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-candidature-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "for",
+      "from",
+      "of",
+      "by"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "impressed",
+      "choix": [
+       "For ne suit pas impressed.",
+       "From ne suit pas impressed.",
+       "Of est un calque : on dit impressed by.",
+       "Impressed by : impressionné par."
+      ],
+      "traduction": "Nous avons été impressionnés par vos compétences."
+     }
+    },
+    {
+     "id": "p6-candidature-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "approximate",
+      "approximation",
+      "approximately",
+      "approximated"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "last ------- one hour",
+      "choix": [
+       "Adjectif : il faudrait un nom juste après.",
+       "Nom : il ne précise pas one hour.",
+       "Devant « one hour », un adverbe : approximately (environ).",
+       "Verbe au passé : will last est déjà le verbe."
+      ],
+      "traduction": "L'entretien durera environ une heure."
+     }
+    },
+    {
+     "id": "p6-candidature-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "These may be former employers or teachers",
+      "The test was easier than expected",
+      "You will find the results below",
+      "The position has already been filled"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "two references, repris par These",
+      "choix": [
+       "« These » renvoie aux deux références qu'on vient de demander.",
+       "Le test n'a pas encore eu lieu.",
+       "Aucun résultat ne suit.",
+       "Si le poste était pourvu, il n'y aurait pas d'entretien."
+      ],
+      "traduction": "Il peut s'agir d'anciens employeurs ou de professeurs."
+     }
+    },
+    {
+     "id": "p6-candidature-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "cancel",
+      "arrange",
+      "remember",
+      "attend"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "If the proposed time is not convenient",
+      "choix": [
+       "Annuler un autre rendez-vous n'aiderait pas.",
+       "Arrange an appointment : fixer un rendez-vous. C'est la solution si l'horaire ne convient pas.",
+       "Remember : se souvenir, sans rapport.",
+       "Attend : assister. Il faut d'abord fixer ce rendez-vous."
+      ],
+      "traduction": "afin que nous puissions fixer un autre rendez-vous"
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "qualifications",
+     "fr": "diplômes et compétences"
+    },
+    {
+     "en": "reference",
+     "fr": "personne qui peut te recommander"
+    },
+    {
+     "en": "convenient",
+     "fr": "qui convient"
+    },
+    {
+     "en": "former",
+     "fr": "ancien"
+    }
+   ]
+  },
+  {
+   "id": "p6-logiciel",
+   "part": 6,
+   "genre": "annonce",
+   "titre": "Mise à jour du logiciel",
+   "documents": [
+    {
+     "type": "Notice",
+     "texte": "Scheduled maintenance\n\nThe time-tracking system will be unavailable on Sunday from 6 A.M. to 11 A.M. [1] we install an important security update. You will not be able to enter or change your hours during this time.\n\nPlease make sure that all hours for the current week [2] before Saturday evening. Any information that has not been saved may be lost. [3].\n\nAfter the update, you will be asked to choose a new password. It must be at least twelve characters [4] and include one number. If you experience any problems, contact the IT help desk at extension 400.",
+     "traduction": "Maintenance prévue\n\nLe système de suivi du temps sera indisponible dimanche de 6 h à 11 h, pendant que nous installerons une mise à jour de sécurité importante. Vous ne pourrez ni saisir ni modifier vos heures pendant ce temps.\n\nAssurez-vous que toutes les heures de la semaine en cours sont saisies avant samedi soir. Toute information non enregistrée risque d'être perdue. Nous vous recommandons donc d'enregistrer régulièrement votre travail.\n\nAprès la mise à jour, il vous sera demandé de choisir un nouveau mot de passe. Il doit comporter au moins douze caractères et un chiffre. En cas de problème, contactez l'assistance informatique au poste 400."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-logiciel-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "while",
+      "until",
+      "during",
+      "despite"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "we install : sujet et verbe",
+      "choix": [
+       "Sujet + verbe (we install) et deux actions en même temps : while. During serait suivi d'un nom.",
+       "Le système est coupé pendant l'installation, pas avant.",
+       "During est suivi d'un nom, pas de we install.",
+       "Despite est suivi d'un nom et marque une opposition."
+      ],
+      "traduction": "pendant que nous installerons une mise à jour"
+     }
+    },
+    {
+     "id": "p6-logiciel-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "entering",
+      "entry",
+      "have entered",
+      "are entered"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "all hours, sujet qui subit",
+      "choix": [
+       "Entering seul n'est pas un verbe conjugué.",
+       "Nom : il manquerait un verbe après all hours.",
+       "Actif : les heures ne saisissent rien.",
+       "Les heures sont saisies par les salariés : passif, are entered."
+      ],
+      "traduction": "que toutes les heures sont saisies"
+     }
+    },
+    {
+     "id": "p6-logiciel-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "Our help desk is looking for volunteers",
+      "The new password was sent by mail",
+      "We therefore recommend that you save your work regularly",
+      "The office will be painted on Sunday"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "may be lost",
+      "choix": [
+       "Aucun volontaire n'est recherché dans cette annonce.",
+       "Le mot de passe sera choisi après la mise à jour.",
+       "On vient de dire que des informations peuvent être perdues : le conseil logique est d'enregistrer.",
+       "La peinture n'a aucun lien avec les données perdues."
+      ],
+      "traduction": "Nous vous recommandons donc d'enregistrer régulièrement votre travail."
+     }
+    },
+    {
+     "id": "p6-logiciel-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "lengthen",
+      "long",
+      "length",
+      "longer"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "twelve characters -------",
+      "choix": [
+       "Verbe : must be est déjà là.",
+       "Nombre + unité + adjectif : twelve characters long. Il n'y a pas de than, donc pas de comparatif.",
+       "Nom : on dirait twelve characters in length.",
+       "Comparatif : il manquerait than."
+      ],
+      "traduction": "Il doit comporter au moins douze caractères."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "scheduled",
+     "fr": "prévu"
+    },
+    {
+     "en": "unavailable",
+     "fr": "indisponible"
+    },
+    {
+     "en": "current",
+     "fr": "en cours"
+    },
+    {
+     "en": "extension",
+     "fr": "numéro de poste"
+    }
+   ]
+  },
+  {
+   "id": "p6-hotel",
+   "part": 6,
+   "genre": "email",
+   "titre": "Avis sur un hôtel",
+   "documents": [
+    {
+     "type": "E-mail",
+     "texte": "To: Priya Nair\nFrom: Seaview Hotel\nSubject: Your recent stay\n\nDear Ms. Nair,\n\nThank you for taking the time to complete our guest survey. We were delighted to read that you found our staff friendly and [1].\n\nWe were sorry to learn, however, that your room was noisy. The hotel next door was [2] being renovated at the time of your visit. The work is now finished. [3].\n\nAs an apology, we would like to offer you a free upgrade on your next stay. This offer is valid [4] the end of the year. Simply mention this e-mail when you make your reservation.\n\nKind regards,\nTom Ashby, Manager",
+     "traduction": "À : Priya Nair\nDe : hôtel Seaview\nObjet : votre récent séjour\n\nChère Madame Nair,\n\nMerci d'avoir pris le temps de remplir notre questionnaire. Nous avons été ravis de lire que vous aviez trouvé notre personnel aimable et serviable.\n\nNous avons toutefois été désolés d'apprendre que votre chambre était bruyante. L'hôtel voisin était encore en rénovation au moment de votre séjour. Les travaux sont maintenant terminés. Les clients peuvent de nouveau passer une nuit tranquille.\n\nPour nous faire pardonner, nous aimerions vous offrir un surclassement lors de votre prochain séjour. Cette offre est valable jusqu'à la fin de l'année. Mentionnez simplement cet e-mail lors de votre réservation.\n\nCordialement,\nTom Ashby, directeur"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-hotel-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "helpful",
+      "helpfully",
+      "helping",
+      "help"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "friendly and -------",
+      "choix": [
+       "Friendly and ... : deux adjectifs reliés par and. Friendly est un adjectif malgré sa fin en -ly.",
+       "Adverbe : and relie deux éléments de même nature, ici deux adjectifs.",
+       "Forme en -ing : elle ne veut pas dire « serviable ».",
+       "Nom ou verbe : il faut un adjectif comme friendly."
+      ],
+      "traduction": "vous aviez trouvé notre personnel aimable et serviable"
+     }
+    },
+    {
+     "id": "p6-hotel-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "ever",
+      "yet",
+      "still",
+      "soon"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "at the time of your visit, puis now finished",
+      "choix": [
+       "Ever s'emploie dans une question ou avec un superlatif.",
+       "Yet s'emploie surtout avec une négation (not yet).",
+       "Les travaux étaient encore en cours pendant le séjour : still.",
+       "Les travaux étaient en cours, pas à venir."
+      ],
+      "traduction": "L'hôtel voisin était encore en rénovation."
+     }
+    },
+    {
+     "id": "p6-hotel-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "Breakfast is served on the first floor",
+      "The survey contains ten questions",
+      "You should have arrived earlier",
+      "Guests can once again enjoy a quiet night"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "noisy, puis The work is now finished",
+      "choix": [
+       "Le petit-déjeuner n'a aucun lien avec le bruit.",
+       "Le questionnaire est déjà rempli.",
+       "Reprocher son heure d'arrivée au client n'a pas de sens ici.",
+       "Les travaux sont finis, donc le calme est revenu."
+      ],
+      "traduction": "Les clients peuvent de nouveau passer une nuit tranquille."
+     }
+    },
+    {
+     "id": "p6-hotel-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "by",
+      "until",
+      "since",
+      "at"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "valid : un état qui dure",
+      "choix": [
+       "By fixerait une échéance, or valid est un état qui dure.",
+       "L'offre dure jusqu'à la fin de l'année : until.",
+       "Since marque un point de départ passé.",
+       "At the end limiterait l'offre à un seul moment."
+      ],
+      "traduction": "Cette offre est valable jusqu'à la fin de l'année."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "guest survey",
+     "fr": "questionnaire client"
+    },
+    {
+     "en": "delighted",
+     "fr": "ravi"
+    },
+    {
+     "en": "upgrade",
+     "fr": "surclassement"
+    },
+    {
+     "en": "valid",
+     "fr": "valable"
+    }
+   ]
+  },
+  {
+   "id": "p6-restaurant",
+   "part": 6,
+   "genre": "annonce",
+   "titre": "Un restaurant d'entreprise change",
+   "documents": [
+    {
+     "type": "Notice",
+     "texte": "New cafeteria hours\n\nStarting Monday, the staff cafeteria will open at 7:30 A.M. instead of 8:30 A.M. This change was made in response to [1] from employees who begin work early.\n\nBreakfast will include hot drinks, fresh fruit, and a daily special. Payment is possible by employee card only; cash is [2] longer accepted. [3].\n\nLunch hours remain the same. However, we ask that large groups [4] a table at least one day ahead. Thank you for your cooperation.",
+     "traduction": "Nouveaux horaires de la cafétéria\n\nÀ partir de lundi, la cafétéria du personnel ouvrira à 7 h 30 au lieu de 8 h 30. Ce changement répond aux demandes d'employés qui commencent tôt.\n\nLe petit-déjeuner comprendra des boissons chaudes, des fruits frais et un plat du jour. Le paiement se fait uniquement par carte d'employé ; les espèces ne sont plus acceptées. Vous pouvez recharger votre carte à la machine près de l'entrée.\n\nLes horaires du déjeuner ne changent pas. Nous demandons toutefois aux grands groupes de réserver une table au moins un jour à l'avance. Merci de votre coopération."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-restaurant-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "requesting",
+      "requested",
+      "requests",
+      "requester"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "in response to ------- from",
+      "choix": [
+       "Forme en -ing : from employees montre qu'on parle de demandes, un nom.",
+       "Verbe au passé : impossible après to.",
+       "Après in response to, il faut un nom : des demandes.",
+       "C'est une personne : il faudrait un article, et le sens ne va pas."
+      ],
+      "traduction": "en réponse aux demandes d'employés"
+     }
+    },
+    {
+     "id": "p6-restaurant-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "none",
+      "no",
+      "not",
+      "never"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "------- longer",
+      "choix": [
+       "None remplace un nom.",
+       "No longer : ne... plus. L'expression est figée.",
+       "Not longer ne se dit pas dans ce sens.",
+       "Never longer ne se dit pas."
+      ],
+      "traduction": "les espèces ne sont plus acceptées"
+     }
+    },
+    {
+     "id": "p6-restaurant-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "Breakfast will be canceled next week",
+      "Employees who begin late must use the stairs",
+      "The cafeteria is looking for a new chef",
+      "You can add money to your card at the machine near the entrance"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "by employee card only",
+      "choix": [
+       "Le petit-déjeuner vient d'être annoncé, pas supprimé.",
+       "Les escaliers n'ont aucun lien avec le paiement.",
+       "Aucun recrutement n'est évoqué.",
+       "On ne peut payer que par carte : la suite explique comment la recharger."
+      ],
+      "traduction": "Vous pouvez recharger votre carte à la machine près de l'entrée."
+     }
+    },
+    {
+     "id": "p6-restaurant-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "reserves",
+      "reserved",
+      "reserve",
+      "reserving"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "we ask that",
+      "choix": [
+       "Groups est pluriel, et après ask that on garde la forme de base.",
+       "Le passé ne convient pas à une demande.",
+       "Après we ask that, le verbe reste à sa forme de base.",
+       "Reserving n'est pas un verbe conjugué."
+      ],
+      "traduction": "Nous demandons aux grands groupes de réserver une table."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "instead of",
+     "fr": "au lieu de"
+    },
+    {
+     "en": "cash",
+     "fr": "espèces"
+    },
+    {
+     "en": "daily special",
+     "fr": "plat du jour"
+    },
+    {
+     "en": "ahead",
+     "fr": "à l'avance"
+    }
+   ]
+  },
+  {
+   "id": "p6-fusion",
+   "part": 6,
+   "genre": "article",
+   "titre": "Deux entreprises s'associent",
+   "documents": [
+    {
+     "type": "Press release",
+     "texte": "OSLO (September 4) - Shipping company Norvik announced today that it will acquire Baltic Freight, a smaller competitor [1] in Gdansk. The agreement, which still needs to be approved by the authorities, should be completed by January.\n\n\"Our two companies have worked together for many years,\" said Norvik president Ingrid Dahl. \"This is a [2] step for both teams.\" [3].\n\nBaltic Freight will keep its name and its current management. Customers will not notice any change in service. [4], they will have access to twelve additional routes in northern Europe.",
+     "traduction": "OSLO (4 septembre) - La compagnie de transport maritime Norvik a annoncé aujourd'hui qu'elle allait racheter Baltic Freight, un concurrent plus petit installé à Gdansk. L'accord, qui doit encore être approuvé par les autorités, devrait être finalisé d'ici janvier.\n\n« Nos deux entreprises travaillent ensemble depuis de nombreuses années », a déclaré la présidente de Norvik, Ingrid Dahl. « C'est une étape logique pour les deux équipes. » Elle a ajouté qu'aucun emploi ne serait supprimé.\n\nBaltic Freight gardera son nom et sa direction actuelle. Les clients ne remarqueront aucun changement dans le service. Ils auront toutefois accès à douze liaisons supplémentaires en Europe du Nord."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p6-fusion-1",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "based",
+      "bases",
+      "base",
+      "basing"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "a smaller competitor ------- in",
+      "choix": [
+       "A competitor based in Gdansk = which is based : participe passé.",
+       "Verbe conjugué : il manquerait which.",
+       "Verbe ou nom : impossible directement après competitor.",
+       "Actif : base demande un complément."
+      ],
+      "traduction": "un concurrent plus petit installé à Gdansk"
+     }
+    },
+    {
+     "id": "p6-fusion-2",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 1,
+     "texte": "",
+     "choix": [
+      "logic",
+      "logical",
+      "logically",
+      "logician"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "a ------- step",
+      "choix": [
+       "Nom : logic step ne se dit pas.",
+       "Entre a et le nom step, il faut un adjectif.",
+       "Adverbe : il ne qualifie pas un nom.",
+       "Nom de personne : un logicien."
+      ],
+      "traduction": "C'est une étape logique pour les deux équipes."
+     }
+    },
+    {
+     "id": "p6-fusion-3",
+     "part": 6,
+     "competence": "insertion",
+     "difficulte": 2,
+     "texte": "",
+     "choix": [
+      "The ship arrived in Oslo two days late",
+      "Baltic Freight was the larger of the two",
+      "She added that no jobs would be lost",
+      "The president has never met the other team"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "for both teams, puis She",
+      "choix": [
+       "Aucun navire en retard n'est évoqué.",
+       "Le texte dit que Baltic Freight est plus petite.",
+       "« She » renvoie à Ingrid Dahl, et la phrase rassure les deux équipes.",
+       "Les deux entreprises travaillent ensemble depuis des années."
+      ],
+      "traduction": "Elle a ajouté qu'aucun emploi ne serait supprimé."
+     }
+    },
+    {
+     "id": "p6-fusion-4",
+     "part": 6,
+     "competence": "coherence",
+     "difficulte": 3,
+     "texte": "",
+     "choix": [
+      "Similarly",
+      "For instance",
+      "Otherwise",
+      "However"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Le trou se remplit avec les phrases d'avant et d'après, pas seulement avec la phrase où il se trouve.",
+      "indice": "will not notice any change, puis will have access",
+      "choix": [
+       "Similarly annoncerait une idée semblable, or on oppose « aucun changement » à un gain.",
+       "Les nouvelles liaisons ne sont pas un exemple d'absence de changement.",
+       "Otherwise veut dire « sinon ».",
+       "Aucun changement dans le service, mais un avantage en plus : However marque ce contraste."
+      ],
+      "traduction": "Ils auront toutefois accès à douze liaisons supplémentaires."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "to acquire",
+     "fr": "racheter"
+    },
+    {
+     "en": "competitor",
+     "fr": "concurrent"
+    },
+    {
+     "en": "management",
+     "fr": "direction"
+    },
+    {
+     "en": "route",
+     "fr": "liaison, itinéraire"
+    }
+   ]
+  }
+ ]
+}

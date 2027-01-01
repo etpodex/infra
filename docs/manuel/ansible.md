@@ -566,7 +566,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les adresses
 
-@@ ansible/acces/adresses-web.yml 8 25
+@@ ansible/acces/adresses-web.yml 8 26
 
 - **Effet** : fait de Tailscale un *reverse proxy*. Il reçoit la requête en HTTPS, la déchiffre, puis la transmet en HTTP au port local.
 
@@ -578,13 +578,13 @@ ton téléphone → https://<serveur>:8444 → Tailscale → 127.0.0.1:8081 → 
 - Tailscale obtient et renouvelle le certificat HTTPS tout seul. Rien n'est ouvert sur Internet : seul un appareil de ton réseau Tailscale peut se connecter.
 - `--bg` enregistre le réglage : il survit à un redémarrage. `timeout 30` abandonne après 30 secondes, car la commande attendrait sans fin si HTTPS n'était pas activé dans ton compte.
 - `chemin` range deux applis sous la même adresse, comme `/sync`. Pour le navigateur, c'est alors le **même site** : l'appli Tâches réutilise ton cookie de connexion à Hermes.
-- **Ajouter une appli** : `- { appli: Notes, adresse: 8446, conteneur: 8085 }`, avec `ports: ["127.0.0.1:8085:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
-- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8446 off`.
+- **Ajouter une appli** : `- { appli: Notes, adresse: 8447, conteneur: 8086 }`, avec `ports: ["127.0.0.1:8086:80"]` dans son `compose.yaml` si elle écoute sur le port 80.
+- **À savoir** : effacer une ligne ne retire pas l'adresse du serveur. Il faut aussi lancer `sudo tailscale serve --https=8447 off`.
 - **Vérifier** : `tailscale serve status`
 
 ### Le message d'aide
 
-@@ ansible/acces/adresses-web.yml 27 32
+@@ ansible/acces/adresses-web.yml 28 33
 
 - **Effet** : affiche un conseil dans le journal si au moins une adresse a échoué. `rc` est le code de retour de chaque commande, et `rejectattr` écarte celles qui valent 0.
 - **À savoir** : la tâche d'avant ne s'arrête jamais en erreur (`failed_when: false`). Tes conteneurs tournent donc même si une adresse manque.

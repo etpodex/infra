@@ -1,0 +1,1891 @@
+{
+ "format": 1,
+ "nom": "Part 7 de base",
+ "textes": [
+  {
+   "id": "p7-salle",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Louer une salle",
+   "documents": [
+    {
+     "type": "Advertisement",
+     "texte": "THE GLASS ROOM\nA bright space for your next event\n\nLocated on the top floor of the former Harris textile factory, the Glass Room offers a view of the whole harbor. It can welcome up to 120 seated guests and is ideal for conferences, product launches, and private celebrations.\n\nEvery rental includes:\n- tables, chairs, and a sound system\n- wireless Internet access\n- a staff member on site throughout your event\n\nCatering is not provided, but we will gladly send you a list of recommended local companies.\n\nBook at least three months ahead and receive 15 percent off the rental price. To arrange a visit, call 555-0142. Visits are possible on weekdays only.",
+     "traduction": "THE GLASS ROOM\nUn espace lumineux pour votre prochain événement\n\nSituée au dernier étage de l'ancienne usine textile Harris, la Glass Room offre une vue sur tout le port. Elle peut accueillir jusqu'à 120 invités assis et convient parfaitement aux conférences, aux lancements de produits et aux fêtes privées.\n\nChaque location comprend :\n- des tables, des chaises et une sono\n- un accès Internet sans fil\n- un membre du personnel sur place pendant tout l'événement\n\nLe service de repas n'est pas fourni, mais nous vous enverrons volontiers une liste d'entreprises locales recommandées.\n\nRéservez au moins trois mois à l'avance et bénéficiez de 15 % de remise sur la location. Pour organiser une visite, appelez le 555-0142. Visites possibles en semaine uniquement."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-salle-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What is NOT included in the rental price?",
+     "choix": [
+      "Furniture",
+      "The presence of an employee",
+      "Internet access",
+      "Food service"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Catering is not provided",
+      "choix": [
+       "Les tables et les chaises sont dans la liste.",
+       "Un membre du personnel sur place est dans la liste.",
+       "L'accès Internet sans fil est dans la liste.",
+       "« Catering is not provided » : catering, c'est le service de repas. Les trois autres sont dans la liste."
+      ],
+      "traduction": "Qu'est-ce qui n'est PAS compris dans le prix ? Le service de repas."
+     }
+    },
+    {
+     "id": "p7-salle-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "How can customers obtain a discount?",
+     "choix": [
+      "By recommending a local company",
+      "By inviting more than 120 guests",
+      "By reserving early",
+      "By visiting on a weekday"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "receive 15 percent off",
+      "choix": [
+       "Ce sont eux qui recommandent des entreprises, pas le client.",
+       "120 est la capacité maximale, pas une condition de remise.",
+       "« Book at least three months ahead and receive 15 percent off » : il faut réserver tôt.",
+       "Le jour de la visite ne change pas le prix."
+      ],
+      "traduction": "Comment obtenir une remise ? En réservant tôt."
+     }
+    },
+    {
+     "id": "p7-salle-3",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested about the building?",
+     "choix": [
+      "It was once used for manufacturing",
+      "It was recently built",
+      "It has a private parking area",
+      "It belongs to a hotel"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "the former Harris textile factory",
+      "choix": [
+       "« The former Harris textile factory » : une ancienne usine.",
+       "Le mot former montre que le bâtiment est ancien.",
+       "Aucun parking n'est cité.",
+       "Aucun hôtel n'est cité."
+      ],
+      "traduction": "Que peut-on dire du bâtiment ? Il servait autrefois à la fabrication."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "harbor",
+     "fr": "port"
+    },
+    {
+     "en": "catering",
+     "fr": "traiteur"
+    },
+    {
+     "en": "rental",
+     "fr": "location"
+    },
+    {
+     "en": "ahead",
+     "fr": "à l'avance"
+    }
+   ]
+  },
+  {
+   "id": "p7-messages",
+   "part": 7,
+   "genre": "chat",
+   "titre": "Un échange de messages",
+   "documents": [
+    {
+     "type": "Text-message chain",
+     "texte": "Karen Wolfe (9:12 A.M.)\nHi Luis. I'm at the client's office, but I can't find the printed brochures. Did you put them in my car?\n\nLuis Ortega (9:14 A.M.)\nOh no. The box is still next to my desk. When does your presentation start?\n\nKaren Wolfe (9:15 A.M.)\nAt 10. There will be about fifteen people.\n\nLuis Ortega (9:16 A.M.)\nI could take a taxi. I'd be there in twenty-five minutes.\n\nKaren Wolfe (9:17 A.M.)\nThat works. Please ask for me at the reception desk. They won't let you go up without a badge.\n\nLuis Ortega (9:18 A.M.)\nWill do. I'm leaving now.",
+     "traduction": "Karen Wolfe (9 h 12)\nSalut Luis. Je suis dans les bureaux du client, mais je ne trouve pas les brochures imprimées. Tu les as mises dans ma voiture ?\n\nLuis Ortega (9 h 14)\nOh non. Le carton est encore à côté de mon bureau. Ta présentation commence quand ?\n\nKaren Wolfe (9 h 15)\nÀ 10 h. Il y aura une quinzaine de personnes.\n\nLuis Ortega (9 h 16)\nJe pourrais prendre un taxi. J'y serais dans vingt-cinq minutes.\n\nKaren Wolfe (9 h 17)\nÇa me va. Demande-moi à l'accueil. Ils ne te laisseront pas monter sans badge.\n\nLuis Ortega (9 h 18)\nD'accord. Je pars maintenant."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-messages-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "Why did Ms. Wolfe contact Mr. Ortega?",
+     "choix": [
+      "She needs directions to an office",
+      "Some documents are missing",
+      "A meeting has been canceled",
+      "Her car is not working"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "I can't find the printed brochures",
+      "choix": [
+       "Elle est déjà chez le client.",
+       "Elle ne trouve pas les brochures : des documents manquent.",
+       "La réunion a bien lieu, à 10 h.",
+       "La voiture est citée, mais elle n'est pas en panne."
+      ],
+      "traduction": "Pourquoi Mme Wolfe contacte-t-elle M. Ortega ? Il manque des documents."
+     }
+    },
+    {
+     "id": "p7-messages-2",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "At 9:17 A.M., what does Ms. Wolfe most likely mean when she writes, \"That works\"?",
+     "choix": [
+      "The brochures look good",
+      "Mr. Ortega will arrive early enough",
+      "The printer has been repaired",
+      "The taxi is not expensive"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "At 10, puis twenty-five minutes",
+      "choix": [
+       "Elle n'a pas encore vu les brochures.",
+       "Il propose d'arriver en 25 minutes. Il est 9 h 17 et la présentation commence à 10 h : c'est à temps.",
+       "Aucune imprimante n'est en panne dans l'échange.",
+       "Le prix du taxi n'est pas évoqué."
+      ],
+      "traduction": "Que veut dire « That works » ? M. Ortega arrivera assez tôt."
+     }
+    },
+    {
+     "id": "p7-messages-3",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What will Mr. Ortega probably do when he arrives?",
+     "choix": [
+      "Print a badge",
+      "Park the car",
+      "Give a presentation",
+      "Speak to a receptionist"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "Please ask for me at the reception desk",
+      "choix": [
+       "Il n'a pas de badge, et rien ne dit qu'il en imprimera un.",
+       "Il vient en taxi.",
+       "C'est Mme Wolfe qui fait la présentation.",
+       "« Please ask for me at the reception desk » : il devra s'adresser à l'accueil."
+      ],
+      "traduction": "Que fera sans doute M. Ortega en arrivant ? Il parlera à un réceptionniste."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "brochure",
+     "fr": "dépliant"
+    },
+    {
+     "en": "That works.",
+     "fr": "Ça me va."
+    },
+    {
+     "en": "Will do.",
+     "fr": "D'accord, je le fais."
+    },
+    {
+     "en": "to go up",
+     "fr": "monter"
+    }
+   ]
+  },
+  {
+   "id": "p7-velo",
+   "part": 7,
+   "genre": "article",
+   "titre": "Une entreprise de vélos",
+   "documents": [
+    {
+     "type": "Article",
+     "texte": "Local Bicycle Maker Looks Abroad\n\nWhen Ines Carvalho opened a small repair shop on Dock Street twelve years ago, she had no plans to build bicycles. - [1] - \"Customers kept asking me for something strong but light,\" she recalls. \"Nothing on the market was right, so I made one myself.\"\n\nThat first model was sold to a neighbor. - [2] - Today, Carvalho Cycles employs 45 people and sells around 6,000 bicycles a year, mostly to commuters in large cities.\n\nThe company is now preparing to enter the Canadian market. - [3] - To meet the expected demand, it will open a second workshop in September and recruit fifteen mechanics.\n\nMs. Carvalho insists that growth will not change the way her products are made. Each bicycle is still assembled by a single mechanic, who signs the frame by hand. - [4] -",
+     "traduction": "Un fabricant local de vélos regarde à l'étranger\n\nQuand Ines Carvalho a ouvert un petit atelier de réparation dans Dock Street il y a douze ans, elle n'avait pas l'intention de fabriquer des vélos. « Les clients me demandaient sans cesse quelque chose de solide mais léger », se souvient-elle. « Rien sur le marché ne convenait, alors j'en ai fabriqué un moi-même. »\n\nCe premier modèle a été vendu à un voisin. Aujourd'hui, Carvalho Cycles emploie 45 personnes et vend environ 6 000 vélos par an, surtout à des citadins qui vont au travail.\n\nL'entreprise se prépare maintenant à entrer sur le marché canadien. Pour répondre à la demande attendue, elle ouvrira un second atelier en septembre et recrutera quinze mécaniciens.\n\nMme Carvalho assure que la croissance ne changera pas sa façon de fabriquer. Chaque vélo est toujours assemblé par un seul mécanicien, qui signe le cadre à la main."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-velo-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 2,
+     "texte": "What is the article mainly about?",
+     "choix": [
+      "The price of bicycles in Canada",
+      "The retirement of a business owner",
+      "The growth of a company",
+      "A new type of repair service"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "le titre, Looks Abroad",
+      "choix": [
+       "Aucun prix n'est donné.",
+       "Mme Carvalho dirige toujours l'entreprise.",
+       "L'article va de la petite boutique à l'arrivée au Canada : c'est la croissance de l'entreprise.",
+       "La réparation est le point de départ, pas le sujet principal."
+      ],
+      "traduction": "De quoi parle surtout l'article ? De la croissance d'une entreprise."
+     }
+    },
+    {
+     "id": "p7-velo-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "Why did Ms. Carvalho build her first bicycle?",
+     "choix": [
+      "Existing products did not meet her customers' needs",
+      "She wanted to move to Canada",
+      "Her repair shop had closed",
+      "A neighbor offered to finance it"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Nothing on the market was right",
+      "choix": [
+       "« Nothing on the market was right » : rien de ce qui existait ne convenait.",
+       "Le Canada arrive douze ans plus tard.",
+       "Rien ne dit que l'atelier a fermé.",
+       "Le voisin a acheté le vélo, il ne l'a pas financé."
+      ],
+      "traduction": "Pourquoi a-t-elle fabriqué son premier vélo ? Les produits existants ne convenaient pas à ses clients."
+     }
+    },
+    {
+     "id": "p7-velo-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What will happen in September?",
+     "choix": [
+      "A new workshop will open",
+      "Ms. Carvalho will visit Canada",
+      "Fifteen employees will retire",
+      "A new model will be sold"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "in September",
+      "choix": [
+       "« It will open a second workshop in September ».",
+       "Aucun voyage n'est annoncé.",
+       "Quinze mécaniciens seront recrutés, pas mis à la retraite.",
+       "Aucun nouveau modèle n'est annoncé."
+      ],
+      "traduction": "Que se passera-t-il en septembre ? Un nouvel atelier ouvrira."
+     }
+    },
+    {
+     "id": "p7-velo-4",
+     "part": 7,
+     "competence": "insertion",
+     "difficulte": 3,
+     "texte": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Two stores in Montreal have already agreed to sell its products.\"",
+     "choix": [
+      "[1]",
+      "[2]",
+      "[3]",
+      "[4]"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La phrase à placer doit prolonger l'idée juste avant. Cherche le mot qu'elle reprend : this, these, she, its, ou un nom déjà cité.",
+      "indice": "Montreal, donc le marché canadien",
+      "choix": [
+       "Le début raconte l'ouverture de l'atelier, sans aucun magasin.",
+       "On parle du tout premier vélo, vendu à un voisin.",
+       "Montréal est au Canada : la phrase suit l'annonce de l'arrivée sur le marché canadien. « Its » renvoie à The company.",
+       "On parle de la fabrication à la main, pas de la vente."
+      ],
+      "traduction": "Où placer « Deux magasins de Montréal ont déjà accepté de vendre ses produits » ? En [3]."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "abroad",
+     "fr": "à l'étranger"
+    },
+    {
+     "en": "commuter",
+     "fr": "personne qui fait le trajet domicile-travail"
+    },
+    {
+     "en": "workshop",
+     "fr": "atelier"
+    },
+    {
+     "en": "frame",
+     "fr": "cadre"
+    }
+   ]
+  },
+  {
+   "id": "p7-livraison",
+   "part": 7,
+   "genre": "email",
+   "titre": "Une commande abîmée",
+   "documents": [
+    {
+     "type": "E-mail",
+     "texte": "To: support@lumenhome.example\nFrom: Greg Patterson\nDate: October 4\nSubject: Order 48213\n\nHello,\n\nOn September 28, I ordered four desk lamps and a floor lamp from your Web site. The package arrived yesterday, two days earlier than announced, which was a nice surprise. Unfortunately, one of the desk lamps does not turn on, even with a new bulb.\n\nI do not need a refund, but I would like to receive a replacement before October 15, as the lamps are for a meeting room that we will start using on that day. Could you also tell me whether I have to return the faulty lamp?\n\nI have attached a photograph of the label, which shows the serial number.\n\nThank you,\nGreg Patterson",
+     "traduction": "À : support@lumenhome.example\nDe : Greg Patterson\nDate : 4 octobre\nObjet : commande 48213\n\nBonjour,\n\nLe 28 septembre, j'ai commandé quatre lampes de bureau et un lampadaire sur votre site. Le colis est arrivé hier, deux jours plus tôt que prévu, ce qui était une bonne surprise. Malheureusement, l'une des lampes de bureau ne s'allume pas, même avec une ampoule neuve.\n\nJe n'ai pas besoin d'un remboursement, mais j'aimerais recevoir un remplacement avant le 15 octobre, car les lampes sont destinées à une salle de réunion que nous utiliserons à partir de ce jour. Pourriez-vous aussi me dire si je dois renvoyer la lampe défectueuse ?\n\nJ'ai joint une photo de l'étiquette, qui montre le numéro de série.\n\nMerci,\nGreg Patterson"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-livraison-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "What is the purpose of the e-mail?",
+     "choix": [
+      "To complain about a late delivery",
+      "To cancel an order",
+      "To ask for a price list",
+      "To report a defective item"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "does not turn on",
+      "choix": [
+       "Le colis est arrivé en avance.",
+       "Il veut un remplacement, pas une annulation.",
+       "Il ne demande aucun prix.",
+       "Une lampe ne s'allume pas : defective item, un article défectueux."
+      ],
+      "traduction": "Quel est le but de l'e-mail ? Signaler un article défectueux."
+     }
+    },
+    {
+     "id": "p7-livraison-2",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "When did Mr. Patterson receive his order?",
+     "choix": [
+      "On September 28",
+      "On October 15",
+      "On October 3",
+      "On October 4"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "yesterday, et la date de l'e-mail",
+      "choix": [
+       "Le 28 septembre est la date de la commande.",
+       "Le 15 octobre est la limite pour le remplacement.",
+       "L'e-mail est du 4 octobre, et le colis est arrivé « yesterday » : le 3.",
+       "Le 4 octobre est la date de l'e-mail."
+      ],
+      "traduction": "Quand a-t-il reçu sa commande ? Le 3 octobre."
+     }
+    },
+    {
+     "id": "p7-livraison-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What did Mr. Patterson send with his e-mail?",
+     "choix": [
+      "A floor plan",
+      "A picture",
+      "A light bulb",
+      "A receipt"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "I have attached",
+      "choix": [
+       "Floor lamp est un lampadaire ; floor plan, un plan d'étage.",
+       "« I have attached a photograph » : une photo. Le mot photograph devient picture dans la réponse.",
+       "L'ampoule neuve a servi à son essai.",
+       "Aucun reçu n'est cité."
+      ],
+      "traduction": "Qu'a-t-il joint à son e-mail ? Une photo."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "faulty",
+     "fr": "défectueux"
+    },
+    {
+     "en": "replacement",
+     "fr": "remplacement"
+    },
+    {
+     "en": "bulb",
+     "fr": "ampoule"
+    },
+    {
+     "en": "label",
+     "fr": "étiquette"
+    }
+   ]
+  },
+  {
+   "id": "p7-formation",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Programme de formation",
+   "documents": [
+    {
+     "type": "Schedule",
+     "texte": "NORTHGATE BANK - New Employee Training\nTuesday, Room 204\n\n8:30  Welcome coffee (cafeteria)\n9:00  Company history - Olivia Brandt, Communications\n10:00  Data security: protecting customer information - Samir Haddad, IT\n11:30  Visit of the building, in two groups\n12:30  Lunch (vouchers will be given out at 9:00)\n2:00  Role play: dealing with difficult calls - Ana Petrov, Customer Relations\n4:00  Questions and evaluation form\n\nPlease bring your employee badge. A laptop is required for the 10:00 session only. Anyone who cannot attend should write to training@northgate.example by Monday noon.",
+     "traduction": "NORTHGATE BANK - Formation des nouveaux employés\nMardi, salle 204\n\n8 h 30  Café d'accueil (cafétéria)\n9 h  Histoire de l'entreprise - Olivia Brandt, communication\n10 h  Sécurité des données : protéger les informations des clients - Samir Haddad, informatique\n11 h 30  Visite du bâtiment, en deux groupes\n12 h 30  Déjeuner (les tickets seront distribués à 9 h)\n14 h  Mise en situation : gérer les appels difficiles - Ana Petrov, relation client\n16 h  Questions et formulaire d'évaluation\n\nMerci d'apporter votre badge. Un ordinateur portable est nécessaire pour la séance de 10 h seulement. Toute personne ne pouvant pas venir doit écrire à training@northgate.example avant lundi midi."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-formation-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "For which session do participants need a computer?",
+     "choix": [
+      "The building visit",
+      "The role play",
+      "Data security",
+      "Company history"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "A laptop is required for the 10:00 session only",
+      "choix": [
+       "La visite est à 11 h 30.",
+       "La mise en situation est à 14 h.",
+       "L'ordinateur est demandé à 10 h : c'est la séance Data security.",
+       "Histoire de l'entreprise est à 9 h."
+      ],
+      "traduction": "Pour quelle séance faut-il un ordinateur ? La sécurité des données."
+     }
+    },
+    {
+     "id": "p7-formation-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What will participants receive in the first session?",
+     "choix": [
+      "An evaluation form",
+      "An employee badge",
+      "A map of the building",
+      "A lunch voucher"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "vouchers will be given out at 9:00",
+      "choix": [
+       "Le formulaire d'évaluation est à 16 h.",
+       "Le badge doit être apporté par les participants.",
+       "Aucun plan n'est cité.",
+       "Les vouchers sont distribués à 9 h, pendant Company history."
+      ],
+      "traduction": "Que recevront les participants à la première séance ? Un ticket pour le déjeuner."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "voucher",
+     "fr": "bon, ticket"
+    },
+    {
+     "en": "role play",
+     "fr": "jeu de rôle, mise en situation"
+    },
+    {
+     "en": "to deal with",
+     "fr": "gérer, s'occuper de"
+    },
+    {
+     "en": "required",
+     "fr": "obligatoire"
+    }
+   ]
+  },
+  {
+   "id": "p7-teletravail",
+   "part": 7,
+   "genre": "email",
+   "titre": "Nouvelle règle de télétravail",
+   "documents": [
+    {
+     "type": "Memo",
+     "texte": "To: All staff\nFrom: Nadia Rahman, Human Resources\nSubject: Remote work\n\nFollowing the six-month trial in the sales department, management has decided to extend remote work to the entire company from January 1.\n\nEmployees may work from home up to two days a week, provided that their supervisor agrees. Wednesdays are excluded, because this is when most team meetings take place. New employees will become eligible after three months with the company.\n\nTo apply, complete the form on the intranet by December 10. Requests received after that date will be considered in the spring. The company will supply a laptop, but not a desk or a chair.\n\nAn information session will be held in the auditorium on December 2. It will also be recorded for those who are traveling.",
+     "traduction": "À : tout le personnel\nDe : Nadia Rahman, ressources humaines\nObjet : télétravail\n\nAprès l'essai de six mois dans le service des ventes, la direction a décidé d'étendre le télétravail à toute l'entreprise à partir du 1er janvier.\n\nLes employés pourront travailler chez eux jusqu'à deux jours par semaine, à condition que leur responsable soit d'accord. Le mercredi est exclu, car c'est le jour de la plupart des réunions d'équipe. Les nouveaux employés y auront droit après trois mois dans l'entreprise.\n\nPour en faire la demande, remplissez le formulaire sur l'intranet avant le 10 décembre. Les demandes reçues après cette date seront étudiées au printemps. L'entreprise fournira un ordinateur portable, mais ni bureau ni chaise.\n\nUne réunion d'information aura lieu dans l'auditorium le 2 décembre. Elle sera aussi enregistrée pour ceux qui sont en déplacement."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-teletravail-1",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is indicated about the sales department?",
+     "choix": [
+      "It has already tested remote work",
+      "It is not concerned by the new rule",
+      "It will move to another building",
+      "It holds meetings on Fridays"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "six-month trial in the sales department",
+      "choix": [
+       "« The six-month trial in the sales department » : il a testé le télétravail pendant six mois.",
+       "La règle s'étend à toute l'entreprise, ventes comprises.",
+       "Aucun déménagement n'est cité.",
+       "Le vendredi n'est pas cité ; les réunions ont lieu le mercredi."
+      ],
+      "traduction": "Que dit-on du service des ventes ? Il a déjà testé le télétravail."
+     }
+    },
+    {
+     "id": "p7-teletravail-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "Why is remote work not allowed on Wednesdays?",
+     "choix": [
+      "The intranet is unavailable",
+      "Teams usually meet on that day",
+      "Supervisors are traveling",
+      "Clients visit the offices"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "this is when most team meetings take place",
+      "choix": [
+       "L'intranet sert à la demande, il n'est pas en panne.",
+       "« This is when most team meetings take place ».",
+       "Ce sont certains employés qui voyagent, à propos de la réunion.",
+       "Aucun client n'est cité."
+      ],
+      "traduction": "Pourquoi pas le mercredi ? Les équipes se réunissent ce jour-là."
+     }
+    },
+    {
+     "id": "p7-teletravail-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What will the company provide?",
+     "choix": [
+      "A chair",
+      "A desk",
+      "A telephone",
+      "A computer"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "The company will supply",
+      "choix": [
+       "« Or a chair » : la chaise est exclue.",
+       "« But not a desk » : le bureau est exclu.",
+       "Aucun téléphone n'est cité.",
+       "« The company will supply a laptop, but not a desk or a chair »."
+      ],
+      "traduction": "Que fournira l'entreprise ? Un ordinateur."
+     }
+    },
+    {
+     "id": "p7-teletravail-4",
+     "part": 7,
+     "competence": "synonyme",
+     "difficulte": 3,
+     "texte": "The word \"eligible\" in paragraph 2 is closest in meaning to",
+     "choix": [
+      "elected",
+      "responsible",
+      "qualified",
+      "easy to read"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+      "indice": "after three months with the company : une condition à remplir",
+      "choix": [
+       "Elected (élu) ressemble au mot, sans avoir le même sens.",
+       "Responsible : responsable. Ce n'est pas l'idée d'un droit.",
+       "Eligible : qui remplit les conditions, donc qualified. « Easy to read » serait legible.",
+       "« Facile à lire » serait legible."
+      ],
+      "traduction": "« Eligible » est le plus proche de : qualified, qui remplit les conditions."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "remote work",
+     "fr": "télétravail"
+    },
+    {
+     "en": "trial",
+     "fr": "essai"
+    },
+    {
+     "en": "provided that",
+     "fr": "à condition que"
+    },
+    {
+     "en": "to supply",
+     "fr": "fournir"
+    }
+   ]
+  },
+  {
+   "id": "p7-musee",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Informations du musée",
+   "documents": [
+    {
+     "type": "Web page",
+     "texte": "HOLLIS MARITIME MUSEUM\nPlan your visit\n\nOpening hours: 10 A.M. to 6 P.M., Tuesday through Sunday. Last entry is 45 minutes before closing.\n\nTickets: adults $14, students $9, children under 12 free. Members enter free of charge and may bring one guest.\n\nGuided tours start at 11 A.M. and 3 P.M. and last 75 minutes. They cost $5 in addition to the entry ticket. Places cannot be reserved: please come to the ticket desk ten minutes before the start.\n\nLarge bags must be left in the lockers near the entrance. Photography is welcome, but without flash.\n\nPlease note that the lighthouse is closed for repairs until the end of May. The rest of the museum is open as usual.",
+     "traduction": "MUSÉE MARITIME HOLLIS\nPréparez votre visite\n\nHoraires : de 10 h à 18 h, du mardi au dimanche. Dernière entrée 45 minutes avant la fermeture.\n\nBillets : adultes 14 $, étudiants 9 $, gratuit pour les moins de 12 ans. Les membres entrent gratuitement et peuvent amener un invité.\n\nLes visites guidées commencent à 11 h et à 15 h et durent 75 minutes. Elles coûtent 5 $ en plus du billet d'entrée. Les places ne peuvent pas être réservées : présentez-vous à la billetterie dix minutes avant le début.\n\nLes grands sacs doivent être laissés dans les casiers près de l'entrée. Les photos sont autorisées, mais sans flash.\n\nAttention, le phare est fermé pour réparations jusqu'à fin mai. Le reste du musée est ouvert comme d'habitude."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-musee-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "How much does a student pay to visit the museum with a guide?",
+     "choix": [
+      "$14",
+      "$9",
+      "$5",
+      "$19"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "in addition to the entry ticket",
+      "choix": [
+       "Entrée étudiant 9 $ + visite guidée 5 $ = 14 $. Le prix de la visite s'ajoute à l'entrée.",
+       "9 $ est le prix de l'entrée seule.",
+       "5 $ est le prix de la visite guidée seule.",
+       "19 $ serait le prix pour un adulte avec guide."
+      ],
+      "traduction": "Combien paie un étudiant avec un guide ? 9 + 5 = 14 $."
+     }
+    },
+    {
+     "id": "p7-musee-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What is the latest time a visitor can enter?",
+     "choix": [
+      "5:45 P.M.",
+      "5:15 P.M.",
+      "4:45 P.M.",
+      "6:00 P.M."
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Last entry is 45 minutes before closing",
+      "choix": [
+       "17 h 45 serait quinze minutes avant la fermeture.",
+       "Dernière entrée 45 minutes avant 18 h : 17 h 15.",
+       "16 h 45 serait une heure et quart avant la fermeture.",
+       "18 h est l'heure de fermeture."
+      ],
+      "traduction": "Jusqu'à quelle heure peut-on entrer ? 17 h 15."
+     }
+    },
+    {
+     "id": "p7-musee-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What is stated about the lighthouse?",
+     "choix": [
+      "It is temporarily closed",
+      "It will be removed in May",
+      "It is only open to members",
+      "It requires a special ticket"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "closed for repairs until the end of May",
+      "choix": [
+       "« Closed for repairs until the end of May » : fermé pour un temps.",
+       "Il rouvrira après mai, il ne sera pas retiré.",
+       "Les membres ont l'entrée gratuite, sans accès réservé au phare.",
+       "Aucun billet spécial n'est cité pour le phare."
+      ],
+      "traduction": "Que dit-on du phare ? Il est fermé temporairement."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "free of charge",
+     "fr": "gratuitement"
+    },
+    {
+     "en": "locker",
+     "fr": "casier"
+    },
+    {
+     "en": "lighthouse",
+     "fr": "phare"
+    },
+    {
+     "en": "as usual",
+     "fr": "comme d'habitude"
+    }
+   ]
+  },
+  {
+   "id": "p7-avis",
+   "part": 7,
+   "genre": "article",
+   "titre": "Avis sur un restaurant",
+   "documents": [
+    {
+     "type": "Review",
+     "texte": "The Copper Spoon ★★★★☆\nReviewed by Hannah Lindberg\n\nMy colleagues and I have eaten at the Copper Spoon every Friday since it opened in March. The menu is short, but it changes each week according to what is available at the market, so we never get bored. The mushroom soup is outstanding.\n\nThe dining room is small and fills up quickly. We learned to reserve after waiting forty minutes on our second visit. The staff handled the situation well and brought us free drinks.\n\nMy only regret is that the restaurant closes at 3 P.M. I would love to take my family there for dinner. According to the owner, this may be possible from next year, once she has found a second chef.",
+     "traduction": "The Copper Spoon ★★★★☆\nAvis de Hannah Lindberg\n\nMes collègues et moi déjeunons au Copper Spoon tous les vendredis depuis son ouverture en mars. La carte est courte, mais elle change chaque semaine selon ce qu'on trouve au marché, donc nous ne nous lassons jamais. La soupe aux champignons est exceptionnelle.\n\nLa salle est petite et se remplit vite. Nous avons appris à réserver après avoir attendu quarante minutes lors de notre deuxième visite. Le personnel a bien géré la situation et nous a offert des boissons.\n\nMon seul regret est que le restaurant ferme à 15 h. J'adorerais y emmener ma famille pour dîner. Selon la propriétaire, ce sera peut-être possible à partir de l'année prochaine, quand elle aura trouvé un second chef."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-avis-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What does Ms. Lindberg like about the menu?",
+     "choix": [
+      "It includes desserts",
+      "It is inexpensive",
+      "It is very long",
+      "It varies regularly"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "it changes each week",
+      "choix": [
+       "Les desserts ne sont pas évoqués.",
+       "Les prix ne sont pas évoqués.",
+       "« The menu is short » : elle est courte.",
+       "« It changes each week » : il varie régulièrement."
+      ],
+      "traduction": "Qu'est-ce qui plaît à Mme Lindberg dans la carte ? Elle varie régulièrement."
+     }
+    },
+    {
+     "id": "p7-avis-2",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested about the restaurant?",
+     "choix": [
+      "It opened last year",
+      "It does not serve dinner",
+      "It has several dining rooms",
+      "It is closed on Fridays"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "closes at 3 P.M., et le regret pour le dîner",
+      "choix": [
+       "Il a ouvert en mars, et rien ne dit que c'était l'an dernier.",
+       "Il ferme à 15 h et elle aimerait y venir dîner : il n'y a pas de service le soir.",
+       "« The dining room is small » : il n'y en a qu'une.",
+       "Elle y mange tous les vendredis."
+      ],
+      "traduction": "Que comprend-on du restaurant ? Il ne sert pas le soir."
+     }
+    },
+    {
+     "id": "p7-avis-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What does the owner need to do in order to extend the opening hours?",
+     "choix": [
+      "Find a larger building",
+      "Buy a new oven",
+      "Hire another chef",
+      "Change the menu"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "once she has found",
+      "choix": [
+       "La salle est petite, mais ce n'est pas la condition donnée.",
+       "Aucun four n'est cité.",
+       "« Once she has found a second chef » : elle doit recruter un chef.",
+       "La carte change déjà, sans lien avec les horaires."
+      ],
+      "traduction": "Que doit faire la propriétaire pour ouvrir plus longtemps ? Recruter un autre chef."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "outstanding",
+     "fr": "exceptionnel"
+    },
+    {
+     "en": "to fill up",
+     "fr": "se remplir"
+    },
+    {
+     "en": "to handle",
+     "fr": "gérer"
+    },
+    {
+     "en": "according to",
+     "fr": "selon"
+    }
+   ]
+  },
+  {
+   "id": "p7-salon",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Inscription à un salon",
+   "documents": [
+    {
+     "type": "Web page",
+     "texte": "GREEN PACKAGING EXPO\nValencia Convention Center, June 9 to 11\n\nExhibitor options\nBasic: 6 square meters, one table, two entry passes - €900\nStandard: 12 square meters, two tables, four entry passes - €1,600\nPremium: 20 square meters, four tables, eight entry passes, and your logo on our Web site - €2,800\n\nRegister before March 31 and take 10 percent off any option. Electricity is available in all spaces for an additional €80. Payment is due within 30 days of registration.",
+     "traduction": "GREEN PACKAGING EXPO\nPalais des congrès de Valence, du 9 au 11 juin\n\nFormules exposant\nBasic : 6 m², une table, deux badges d'entrée - 900 €\nStandard : 12 m², deux tables, quatre badges - 1 600 €\nPremium : 20 m², quatre tables, huit badges, et votre logo sur notre site - 2 800 €\n\nInscrivez-vous avant le 31 mars et bénéficiez de 10 % de remise sur toutes les formules. L'électricité est disponible partout pour 80 € de plus. Le paiement est dû dans les 30 jours suivant l'inscription."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: exhibitors@greenpackaging.example\nFrom: Marta Olsen, Nordpak\nDate: March 18\nSubject: Registration\n\nHello,\n\nI would like to register my company for the Green Packaging Expo. We attended last year as visitors and were impressed by the number of professionals we met.\n\nThere will be four of us, and we need two tables to show our new line of paper bottles. We will also need electricity for a screen.\n\nCould you confirm whether we can set up our space on the evening of June 8? Our train arrives at 4 P.M. that day.\n\nBest regards,\nMarta Olsen",
+     "traduction": "À : exhibitors@greenpackaging.example\nDe : Marta Olsen, Nordpak\nDate : 18 mars\nObjet : inscription\n\nBonjour,\n\nJ'aimerais inscrire mon entreprise à la Green Packaging Expo. Nous y sommes venus l'an dernier en visiteurs et avons été impressionnés par le nombre de professionnels rencontrés.\n\nNous serons quatre, et il nous faut deux tables pour présenter notre nouvelle gamme de bouteilles en papier. Nous aurons aussi besoin d'électricité pour un écran.\n\nPourriez-vous confirmer que nous pouvons installer notre espace le 8 juin au soir ? Notre train arrive à 16 h ce jour-là.\n\nCordialement,\nMarta Olsen"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-salon-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What is included only in the Premium option?",
+     "choix": [
+      "Electricity",
+      "Online publicity",
+      "Entry passes",
+      "A table"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "your logo on our Web site",
+      "choix": [
+       "L'électricité est en supplément dans toutes les formules.",
+       "« Your logo on our Web site » n'apparaît que dans l'option Premium.",
+       "Toutes les formules ont des badges.",
+       "Toutes les formules ont au moins une table."
+      ],
+      "traduction": "Qu'est-ce qui n'existe qu'en Premium ? La publicité en ligne."
+     }
+    },
+    {
+     "id": "p7-salon-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Which option will Ms. Olsen most likely choose?",
+     "choix": [
+      "Basic",
+      "None of them",
+      "Premium",
+      "Standard"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "four of us, two tables, puis le tableau des formules",
+      "choix": [
+       "Basic n'a qu'une table et deux badges.",
+       "Standard répond exactement à sa demande.",
+       "Premium dépasse son besoin : quatre tables et huit badges.",
+       "Quatre personnes et deux tables : c'est exactement l'option Standard. Il faut croiser les deux documents."
+      ],
+      "traduction": "Quelle formule choisira-t-elle sans doute ? Standard."
+     }
+    },
+    {
+     "id": "p7-salon-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "What is true about Ms. Olsen's registration?",
+     "choix": [
+      "She is registering too late",
+      "She has already paid",
+      "She qualifies for a discount",
+      "She is registering for the first day only"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "March 18, et before March 31",
+      "choix": [
+       "Elle écrit avant la date du 31 mars.",
+       "Le paiement est dû dans les 30 jours, et elle n'en parle pas.",
+       "Son e-mail est du 18 mars, avant le 31 mars : elle a droit aux 10 %.",
+       "Elle ne parle pas d'un seul jour."
+      ],
+      "traduction": "Que peut-on dire de son inscription ? Elle a droit à une remise."
+     }
+    },
+    {
+     "id": "p7-salon-4",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What does Nordpak want to present?",
+     "choix": [
+      "Paper bottles",
+      "Electric screens",
+      "Train equipment",
+      "Plastic tables"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "our new line of",
+      "choix": [
+       "« Our new line of paper bottles ».",
+       "L'écran sert à la présentation, il n'est pas le produit.",
+       "Le train est son moyen de transport.",
+       "Les tables servent à exposer."
+      ],
+      "traduction": "Que veut présenter Nordpak ? Des bouteilles en papier."
+     }
+    },
+    {
+     "id": "p7-salon-5",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "What does Ms. Olsen ask about?",
+     "choix": [
+      "Booking a hotel room",
+      "Inviting more visitors",
+      "Changing the date of the event",
+      "Preparing her space the day before"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "the evening of June 8, et June 9 to 11",
+      "choix": [
+       "Aucun hôtel n'est cité.",
+       "Elle ne parle pas d'autres visiteurs.",
+       "Elle ne demande pas de changer les dates du salon.",
+       "Le salon commence le 9 juin, et elle veut s'installer le 8 au soir : la veille."
+      ],
+      "traduction": "Que demande-t-elle ? À préparer son espace la veille."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "exhibitor",
+     "fr": "exposant"
+    },
+    {
+     "en": "additional",
+     "fr": "supplémentaire"
+    },
+    {
+     "en": "due",
+     "fr": "à payer"
+    },
+    {
+     "en": "to set up",
+     "fr": "installer"
+    }
+   ]
+  },
+  {
+   "id": "p7-vol",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Un vol modifié",
+   "documents": [
+    {
+     "type": "Notice",
+     "texte": "SKYBRIDGE AIRLINES - Schedule change\n\nDear passenger,\n\nFlight SB 417 from Dublin to Lisbon on November 6 will now depart at 1:40 P.M. instead of 9:20 A.M.\n\nYou may:\nA. keep your reservation (no action is needed);\nB. move to another Skybridge flight on November 5, 6, or 7 at no extra cost;\nC. request a full refund through our Web site.\n\nPlease choose option B or C before October 30. Passengers who keep their reservation will receive a €20 meal voucher at the check-in desk.",
+     "traduction": "SKYBRIDGE AIRLINES - Changement d'horaire\n\nCher passager,\n\nLe vol SB 417 de Dublin à Lisbonne du 6 novembre partira à 13 h 40 au lieu de 9 h 20.\n\nVous pouvez :\nA. garder votre réservation (rien à faire) ;\nB. passer sur un autre vol Skybridge les 5, 6 ou 7 novembre, sans supplément ;\nC. demander un remboursement complet sur notre site.\n\nMerci de choisir l'option B ou C avant le 30 octobre. Les passagers qui gardent leur réservation recevront un bon repas de 20 € au comptoir d'enregistrement."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: Skybridge Customer Care\nFrom: Conor Byrne\nDate: October 27\nSubject: Flight SB 417\n\nHello,\n\nI have just read your message about flight SB 417. I have to give a speech in Lisbon at 3 P.M. on November 6, so the new departure time is impossible for me.\n\nI see that you have an evening flight on November 5. Could you please book me a seat on that one? I would prefer an aisle seat, as I had on my original flight.\n\nAlso, I paid for one checked bag. Will this be transferred automatically to the new booking?\n\nThank you for your help,\nConor Byrne",
+     "traduction": "À : service client Skybridge\nDe : Conor Byrne\nDate : 27 octobre\nObjet : vol SB 417\n\nBonjour,\n\nJe viens de lire votre message sur le vol SB 417. Je dois faire un discours à Lisbonne à 15 h le 6 novembre : le nouvel horaire est donc impossible pour moi.\n\nJe vois que vous avez un vol le soir du 5 novembre. Pourriez-vous m'y réserver une place ? Je préférerais un siège côté couloir, comme sur mon vol d'origine.\n\nJ'ai aussi payé un bagage en soute. Sera-t-il transféré automatiquement sur la nouvelle réservation ?\n\nMerci de votre aide,\nConor Byrne"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-vol-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "What is the notice about?",
+     "choix": [
+      "A canceled flight",
+      "A later departure",
+      "A new destination",
+      "A lost reservation"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "will now depart at ... instead of",
+      "choix": [
+       "Le vol est décalé, pas annulé.",
+       "Le vol part à 13 h 40 au lieu de 9 h 20 : un départ plus tardif.",
+       "La destination reste Lisbonne.",
+       "Aucune réservation n'est perdue."
+      ],
+      "traduction": "De quoi parle l'avis ? D'un départ plus tardif."
+     }
+    },
+    {
+     "id": "p7-vol-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What will passengers who choose option A receive?",
+     "choix": [
+      "A refund",
+      "A free checked bag",
+      "A meal voucher",
+      "A better seat"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Passengers who keep their reservation",
+      "choix": [
+       "Le remboursement correspond à l'option C.",
+       "Le bagage est cité dans l'e-mail, pas comme cadeau.",
+       "L'option A est de garder sa réservation, et ces passagers reçoivent un « meal voucher ».",
+       "Aucun meilleur siège n'est promis."
+      ],
+      "traduction": "Que recevront ceux qui choisissent l'option A ? Un bon repas."
+     }
+    },
+    {
+     "id": "p7-vol-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Which option does Mr. Byrne choose?",
+     "choix": [
+      "Option B",
+      "Option C",
+      "He has not decided",
+      "Option A"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "an evening flight on November 5, et move to another flight",
+      "choix": [
+       "Il demande une place sur un autre vol, le 5 novembre : c'est l'option B.",
+       "Il ne demande pas de remboursement.",
+       "Il demande clairement une place le 5 novembre.",
+       "Il refuse le nouvel horaire, donc il ne garde pas son vol."
+      ],
+      "traduction": "Quelle option choisit-il ? L'option B."
+     }
+    },
+    {
+     "id": "p7-vol-4",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "Why can Mr. Byrne not take the 1:40 P.M. flight?",
+     "choix": [
+      "He would miss a professional engagement",
+      "He does not like flying in the afternoon",
+      "He has too much luggage",
+      "He has another flight"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "I have to give a speech",
+      "choix": [
+       "Il doit faire un discours à 15 h à Lisbonne.",
+       "Ses goûts ne sont pas en cause, c'est l'heure du discours.",
+       "Il a un seul bagage, et ce n'est pas la raison.",
+       "Il ne cite aucun autre vol ce jour-là."
+      ],
+      "traduction": "Pourquoi ne peut-il pas prendre le vol de 13 h 40 ? Il manquerait un engagement professionnel."
+     }
+    },
+    {
+     "id": "p7-vol-5",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What does Mr. Byrne want to know?",
+     "choix": [
+      "How much the new flight costs",
+      "Where he can find the check-in desk",
+      "Whether his baggage payment is still valid",
+      "When his refund will arrive"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Will this be transferred",
+      "choix": [
+       "Le changement est gratuit, et il ne demande pas le prix.",
+       "Le comptoir est cité dans l'avis, il n'en parle pas.",
+       "Il demande si le bagage déjà payé sera transféré sur la nouvelle réservation.",
+       "Il ne demande pas de remboursement."
+      ],
+      "traduction": "Que veut-il savoir ? Si son bagage payé est toujours valable."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "instead of",
+     "fr": "au lieu de"
+    },
+    {
+     "en": "aisle seat",
+     "fr": "siège côté couloir"
+    },
+    {
+     "en": "checked bag",
+     "fr": "bagage en soute"
+    },
+    {
+     "en": "booking",
+     "fr": "réservation"
+    }
+   ]
+  },
+  {
+   "id": "p7-atelier",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Un atelier de photographie",
+   "documents": [
+    {
+     "type": "Flyer",
+     "texte": "BRIGHTWATER ARTS CENTER\nAutumn workshops\n\nPortrait photography - Saturdays, 10 A.M. to noon - Instructor: Leo Marsh\nWatercolor for beginners - Mondays, 6 P.M. to 8 P.M. - Instructor: Yuki Mori\nStreet photography - Sundays, 2 P.M. to 5 P.M. - Instructor: Dana Okoye\nPottery - Wednesdays, 7 P.M. to 9 P.M. - Instructor: Paul Renner\n\nEach workshop runs for six weeks and costs $180. All materials are provided except cameras.",
+     "traduction": "CENTRE D'ARTS BRIGHTWATER\nAteliers d'automne\n\nPhotographie de portrait - samedi, 10 h à 12 h - animateur : Leo Marsh\nAquarelle pour débutants - lundi, 18 h à 20 h - animatrice : Yuki Mori\nPhotographie de rue - dimanche, 14 h à 17 h - animatrice : Dana Okoye\nPoterie - mercredi, 19 h à 21 h - animateur : Paul Renner\n\nChaque atelier dure six semaines et coûte 180 $. Tout le matériel est fourni, sauf les appareils photo."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: Brightwater Arts Center\nFrom: Alice Fontaine\nDate: September 2\nSubject: Workshops\n\nHello,\n\nI would like to join one of your photography workshops. I work on Saturdays, so only one of them is possible for me. I have a camera, but it is quite old. Is it possible to borrow one?\n\nAlso, I will be away for the second week of the program. Can I make up the class that I miss?\n\nAlice Fontaine",
+     "traduction": "À : centre d'arts Brightwater\nDe : Alice Fontaine\nDate : 2 septembre\nObjet : ateliers\n\nBonjour,\n\nJ'aimerais suivre l'un de vos ateliers de photographie. Je travaille le samedi, donc un seul est possible pour moi. J'ai un appareil photo, mais il est assez vieux. Est-il possible d'en emprunter un ?\n\nJe serai aussi absente la deuxième semaine du programme. Puis-je rattraper le cours manqué ?\n\nAlice Fontaine"
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: Alice Fontaine\nFrom: Brightwater Arts Center\nDate: September 3\nSubject: RE: Workshops\n\nDear Ms. Fontaine,\n\nThank you for your message. We still have three places in the workshop you are interested in. We have a small number of cameras that can be borrowed for a deposit of $50, which is returned at the end of the program.\n\nAs for the class you will miss, your instructor has offered to meet you one hour before the third class to go over the main points.\n\nTo reserve your place, please complete the form on our Web site by September 10.\n\nMarcus Hale, Program Coordinator",
+     "traduction": "À : Alice Fontaine\nDe : centre d'arts Brightwater\nDate : 3 septembre\nObjet : RE : ateliers\n\nChère Madame Fontaine,\n\nMerci pour votre message. Il reste trois places dans l'atelier qui vous intéresse. Nous avons quelques appareils photo à prêter contre une caution de 50 $, rendue à la fin du programme.\n\nQuant au cours que vous manquerez, votre animatrice propose de vous retrouver une heure avant le troisième cours pour revoir les points principaux.\n\nPour réserver votre place, remplissez le formulaire sur notre site avant le 10 septembre.\n\nMarcus Hale, coordinateur des programmes"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-atelier-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What is stated about all the workshops?",
+     "choix": [
+      "They include the use of a camera",
+      "They last six weeks",
+      "They are for beginners",
+      "They take place in the evening"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Each workshop",
+      "choix": [
+       "« Except cameras » : les appareils ne sont pas fournis.",
+       "« Each workshop runs for six weeks ». Les appareils photo, eux, ne sont pas fournis.",
+       "Seule l'aquarelle est annoncée pour débutants.",
+       "Deux ateliers ont lieu en journée, le week-end."
+      ],
+      "traduction": "Que dit-on de tous les ateliers ? Ils durent six semaines."
+     }
+    },
+    {
+     "id": "p7-atelier-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Which instructor will Ms. Fontaine most likely have?",
+     "choix": [
+      "Leo Marsh",
+      "Yuki Mori",
+      "Paul Renner",
+      "Dana Okoye"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "photography, et I work on Saturdays",
+      "choix": [
+       "Son atelier est le samedi, et Mme Fontaine travaille ce jour-là.",
+       "Yuki Mori enseigne l'aquarelle.",
+       "Paul Renner enseigne la poterie.",
+       "Photographie, mais pas le samedi : il reste Street photography, le dimanche, avec Dana Okoye."
+      ],
+      "traduction": "Quelle animatrice aura-t-elle sans doute ? Dana Okoye."
+     }
+    },
+    {
+     "id": "p7-atelier-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "At what time will Ms. Fontaine probably arrive for her third class?",
+     "choix": [
+      "2 P.M.",
+      "5 P.M.",
+      "9 A.M.",
+      "1 P.M."
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "one hour before the third class, et 2 P.M. to 5 P.M.",
+      "choix": [
+       "14 h est l'heure normale du cours, sans le rattrapage.",
+       "17 h est la fin du cours.",
+       "9 h serait une heure avant l'atelier du samedi.",
+       "Le cours du dimanche commence à 14 h, et le rattrapage a lieu une heure avant : 13 h. Il faut croiser deux documents."
+      ],
+      "traduction": "À quelle heure arrivera-t-elle au troisième cours ? 13 h."
+     }
+    },
+    {
+     "id": "p7-atelier-4",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What must Ms. Fontaine do to borrow a camera?",
+     "choix": [
+      "Arrive one hour early",
+      "Pay a deposit",
+      "Bring her old camera",
+      "Pay an extra $180"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "for a deposit of $50",
+      "choix": [
+       "L'heure d'avance concerne le rattrapage du cours.",
+       "« Borrowed for a deposit of $50 » : elle doit verser une caution.",
+       "Son vieil appareil n'est pas demandé.",
+       "180 $ est le prix de l'atelier."
+      ],
+      "traduction": "Que doit-elle faire pour emprunter un appareil ? Verser une caution."
+     }
+    },
+    {
+     "id": "p7-atelier-5",
+     "part": 7,
+     "competence": "synonyme",
+     "difficulte": 2,
+     "texte": "In the second e-mail, the phrase \"go over\" in paragraph 2 is closest in meaning to",
+     "choix": [
+      "review",
+      "exceed",
+      "travel",
+      "cancel"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+      "indice": "go over the main points",
+      "choix": [
+       "Go over the main points : revoir les points principaux, donc review.",
+       "Exceed : dépasser. C'est un sens de over, pas ici.",
+       "Go seul peut évoquer un voyage, pas go over the points.",
+       "Cancel : annuler, le contraire du but."
+      ],
+      "traduction": "« Go over » est le plus proche de : review, revoir."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "to borrow",
+     "fr": "emprunter"
+    },
+    {
+     "en": "deposit",
+     "fr": "caution"
+    },
+    {
+     "en": "to make up a class",
+     "fr": "rattraper un cours"
+    },
+    {
+     "en": "as for",
+     "fr": "quant à"
+    }
+   ]
+  },
+  {
+   "id": "p7-facture",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Une facture de réparation",
+   "documents": [
+    {
+     "type": "Invoice",
+     "texte": "DELMAR OFFICE EQUIPMENT\nInvoice 7719 - May 6\n\nCustomer: Finch & Partners, 18 Canal Road\nService: repair of one color copier (on site)\n\nLabor, 2 hours        $130\nReplacement drum      $85\nTravel                no charge\nTotal                 $215\n\nPayment is due by June 5. Customers who pay within ten days may deduct 5 percent from the cost of labor. All parts are guaranteed for twelve months.",
+     "traduction": "DELMAR OFFICE EQUIPMENT\nFacture 7719 - 6 mai\n\nClient : Finch & Partners, 18 Canal Road\nPrestation : réparation d'un photocopieur couleur (sur place)\n\nMain-d'œuvre, 2 heures   130 $\nTambour de rechange      85 $\nDéplacement              gratuit\nTotal                    215 $\n\nPaiement dû au plus tard le 5 juin. Les clients qui paient sous dix jours peuvent déduire 5 % du coût de la main-d'œuvre. Toutes les pièces sont garanties douze mois."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-facture-1",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is indicated about the repair?",
+     "choix": [
+      "It was done at the customer's office",
+      "It took a full day",
+      "It was covered by a guarantee",
+      "It concerned two machines"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "on site, et la ligne Travel",
+      "choix": [
+       "« On site » : sur place, chez le client.",
+       "La main-d'œuvre est de deux heures.",
+       "Le client paie la réparation ; la garantie couvre les pièces à venir.",
+       "Un seul photocopieur est cité."
+      ],
+      "traduction": "Que dit-on de la réparation ? Elle a été faite chez le client."
+     }
+    },
+    {
+     "id": "p7-facture-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "On which amount can an early discount be calculated?",
+     "choix": [
+      "$5",
+      "$130",
+      "$85",
+      "$215"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "deduct 5 percent from the cost of labor",
+      "choix": [
+       "5 est le pourcentage, pas un montant.",
+       "La remise de 5 % porte sur « the cost of labor », la main-d'œuvre : 130 $.",
+       "85 $ est le prix de la pièce.",
+       "215 $ est le total, or la remise ne porte que sur la main-d'œuvre."
+      ],
+      "traduction": "Sur quel montant se calcule la remise ? 130 $."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "labor",
+     "fr": "main-d'œuvre"
+    },
+    {
+     "en": "on site",
+     "fr": "sur place"
+    },
+    {
+     "en": "to deduct",
+     "fr": "déduire"
+    },
+    {
+     "en": "no charge",
+     "fr": "gratuit"
+    }
+   ]
+  },
+  {
+   "id": "p7-groupe",
+   "part": 7,
+   "genre": "chat",
+   "titre": "Une discussion de groupe",
+   "documents": [
+    {
+     "type": "Online chat discussion",
+     "texte": "Maya Flores [2:05 P.M.]\nHi, everyone. The client moved the product demonstration from Thursday to Wednesday. Can we be ready by then?\n\nBen Adler [2:07 P.M.]\nThe slides are finished. I only have to add the new prices.\n\nSofia Lund [2:08 P.M.]\nI'm still waiting for the samples. The supplier promised them for Wednesday afternoon.\n\nMaya Flores [2:09 P.M.]\nThat's a problem. The demonstration starts at 10 in the morning.\n\nBen Adler [2:11 P.M.]\nWe have samples from the March trade fair in the storage room. The color is slightly different, but the product is the same.\n\nSofia Lund [2:12 P.M.]\nWhy didn't I think of that? I'll go and get them now.",
+     "traduction": "Maya Flores [14 h 05]\nBonjour à tous. Le client a avancé la démonstration du produit de jeudi à mercredi. Pouvons-nous être prêts ?\n\nBen Adler [14 h 07]\nLes diapositives sont finies. Il me reste à ajouter les nouveaux prix.\n\nSofia Lund [14 h 08]\nJ'attends encore les échantillons. Le fournisseur les a promis pour mercredi après-midi.\n\nMaya Flores [14 h 09]\nC'est un problème. La démonstration commence à 10 h du matin.\n\nBen Adler [14 h 11]\nNous avons des échantillons du salon de mars dans la réserve. La couleur est un peu différente, mais c'est le même produit.\n\nSofia Lund [14 h 12]\nComment n'y ai-je pas pensé ? Je vais les chercher tout de suite."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-groupe-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 2,
+     "texte": "What problem does the team have?",
+     "choix": [
+      "The storage room is locked",
+      "The slides contain errors",
+      "Some items will arrive too late",
+      "A client has canceled an order"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "Wednesday afternoon, et 10 in the morning",
+      "choix": [
+       "La réserve est accessible : elle y va.",
+       "Les diapositives sont finies, il reste les prix à ajouter.",
+       "Les échantillons arrivent mercredi après-midi, et la démonstration est mercredi à 10 h.",
+       "Le client a changé la date, il n'a rien annulé."
+      ],
+      "traduction": "Quel problème a l'équipe ? Des articles arriveront trop tard."
+     }
+    },
+    {
+     "id": "p7-groupe-2",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "At 2:12 P.M., what does Ms. Lund most likely mean when she writes, \"Why didn't I think of that\"?",
+     "choix": [
+      "She does not understand the question",
+      "She forgot to call the supplier",
+      "She prefers the new color",
+      "She approves of Mr. Adler's idea"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "I'll go and get them now",
+      "choix": [
+       "Sa phrase a la forme d'une question, mais elle a tout compris.",
+       "Elle attend déjà la livraison : l'appel n'est pas en cause.",
+       "La couleur différente est un petit défaut, pas une préférence.",
+       "Elle part aussitôt chercher les échantillons : l'idée de M. Adler lui plaît."
+      ],
+      "traduction": "Que veut dire Mme Lund ? Elle approuve l'idée de M. Adler."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "sample",
+     "fr": "échantillon"
+    },
+    {
+     "en": "slide",
+     "fr": "diapositive"
+    },
+    {
+     "en": "storage room",
+     "fr": "réserve"
+    },
+    {
+     "en": "slightly",
+     "fr": "légèrement"
+    }
+   ]
+  },
+  {
+   "id": "p7-bureaux",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Un déménagement de bureaux",
+   "documents": [
+    {
+     "type": "Advertisement",
+     "texte": "PORTER & SONS - Office moving made easy\n\nSmall office (up to 10 desks): $800\nMedium office (11 to 25 desks): $1,500\nLarge office (26 desks or more): price on request\n\nOur prices include boxes, delivered one week before the move, and insurance. Weekend moves cost an additional $200. We do not transport plants or works of art.",
+     "traduction": "PORTER & SONS - Le déménagement de bureaux en toute simplicité\n\nPetit bureau (jusqu'à 10 postes) : 800 $\nBureau moyen (11 à 25 postes) : 1 500 $\nGrand bureau (26 postes ou plus) : prix sur demande\n\nNos prix comprennent les cartons, livrés une semaine avant le déménagement, et l'assurance. Un déménagement le week-end coûte 200 $ de plus. Nous ne transportons ni plantes ni œuvres d'art."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: info@porterandsons.example\nFrom: Elena Vargas, Brightline Design\nDate: July 2\nSubject: Office move\n\nHello,\n\nOur agency is moving to 40 Harbor Street at the end of the month. We have eighteen desks, a meeting table, and about thirty plants. To avoid disturbing our clients, we would like to move on Saturday, July 27.\n\nThe elevator in our current building is rather small. Would one of your employees be able to come and check it before we sign anything?\n\nElena Vargas",
+     "traduction": "À : info@porterandsons.example\nDe : Elena Vargas, Brightline Design\nDate : 2 juillet\nObjet : déménagement de bureaux\n\nBonjour,\n\nNotre agence s'installe au 40 Harbor Street à la fin du mois. Nous avons dix-huit bureaux, une table de réunion et une trentaine de plantes. Pour ne pas déranger nos clients, nous aimerions déménager le samedi 27 juillet.\n\nL'ascenseur de notre immeuble actuel est assez petit. L'un de vos employés pourrait-il venir le vérifier avant que nous signions quoi que ce soit ?\n\nElena Vargas"
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: Elena Vargas\nFrom: Jack Porter\nDate: July 3\nSubject: RE: Office move\n\nDear Ms. Vargas,\n\nThank you for contacting us. We are available on the date you suggest. My colleague Rita Cole can visit your office on July 9 at 10 A.M. She will measure the elevator and prepare a detailed estimate.\n\nPlease note that there is one category of items on your list that we cannot carry. I can recommend a specialized company if you wish.\n\nJack Porter",
+     "traduction": "À : Elena Vargas\nDe : Jack Porter\nDate : 3 juillet\nObjet : RE : déménagement de bureaux\n\nChère Madame Vargas,\n\nMerci de nous avoir contactés. Nous sommes disponibles à la date que vous proposez. Ma collègue Rita Cole peut passer dans vos bureaux le 9 juillet à 10 h. Elle mesurera l'ascenseur et préparera un devis détaillé.\n\nVeuillez noter qu'une catégorie d'objets de votre liste ne peut pas être transportée par nos soins. Je peux vous recommander une entreprise spécialisée si vous le souhaitez.\n\nJack Porter"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-bureaux-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What is included in the price of every move?",
+     "choix": [
+      "Insurance",
+      "Weekend service",
+      "Cleaning",
+      "Furniture assembly"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Our prices include",
+      "choix": [
+       "« Our prices include boxes ... and insurance ».",
+       "Le week-end coûte 200 $ de plus.",
+       "Le nettoyage n'est pas cité.",
+       "Le montage des meubles n'est pas cité."
+      ],
+      "traduction": "Qu'est-ce qui est toujours compris ? L'assurance."
+     }
+    },
+    {
+     "id": "p7-bureaux-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "How much will Brightline Design most likely pay?",
+     "choix": [
+      "$1,000",
+      "$800",
+      "$1,500",
+      "$1,700"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "eighteen desks, Saturday, et la grille de prix",
+      "choix": [
+       "1 000 $ serait un petit bureau le week-end.",
+       "800 $ est pour dix bureaux au plus.",
+       "Il manque le supplément du samedi.",
+       "18 bureaux : bureau moyen, 1 500 $. Un samedi : 200 $ de plus. Total : 1 700 $."
+      ],
+      "traduction": "Combien paiera sans doute Brightline Design ? 1 700 $."
+     }
+    },
+    {
+     "id": "p7-bureaux-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What does Ms. Vargas ask the company to do?",
+     "choix": [
+      "Inspect an elevator",
+      "Contact her clients",
+      "Lend her some boxes",
+      "Change the address"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "come and check it",
+      "choix": [
+       "Elle demande si quelqu'un peut venir vérifier l'ascenseur.",
+       "Elle veut justement ne pas déranger ses clients.",
+       "Les cartons sont déjà compris.",
+       "La nouvelle adresse est fixée."
+      ],
+      "traduction": "Que demande Mme Vargas ? De vérifier un ascenseur."
+     }
+    },
+    {
+     "id": "p7-bureaux-4",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "What items will Porter & Sons refuse to move?",
+     "choix": [
+      "The meeting table",
+      "The desks",
+      "The plants",
+      "The boxes"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "one category of items on your list, et We do not transport",
+      "choix": [
+       "Aucune exclusion ne concerne une table.",
+       "Les bureaux sont le cœur du service.",
+       "La publicité exclut les plantes, et Mme Vargas en a une trentaine.",
+       "Les cartons sont fournis par l'entreprise."
+      ],
+      "traduction": "Que refusera de transporter l'entreprise ? Les plantes."
+     }
+    },
+    {
+     "id": "p7-bureaux-5",
+     "part": 7,
+     "competence": "synonyme",
+     "difficulte": 2,
+     "texte": "In the second e-mail, the word \"estimate\" in paragraph 1 is closest in meaning to",
+     "choix": [
+      "opinion",
+      "price proposal",
+      "map",
+      "delay"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+      "indice": "prepare a detailed estimate",
+      "choix": [
+       "Estimate peut évoquer un avis, mais ici on prépare un document chiffré.",
+       "Un detailed estimate, c'est un devis : une proposition de prix.",
+       "Map : un plan. Elle mesure, mais ne dessine pas.",
+       "Delay : un retard, sans rapport."
+      ],
+      "traduction": "« Estimate » est le plus proche de : proposition de prix, devis."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "estimate",
+     "fr": "devis"
+    },
+    {
+     "en": "insurance",
+     "fr": "assurance"
+    },
+    {
+     "en": "on request",
+     "fr": "sur demande"
+    },
+    {
+     "en": "to disturb",
+     "fr": "déranger"
+    }
+   ]
+  },
+  {
+   "id": "p7-produit",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Un rappel de produit",
+   "documents": [
+    {
+     "type": "Notice",
+     "texte": "PRODUCT RECALL - AquaHeat electric kettle\n\nAquaHeat is recalling kettles with model numbers AH-200 to AH-240, sold between February and June. The handle may become loose when the kettle is hot. No injuries have been reported.\n\nCustomers should stop using the product immediately. They may choose between a new kettle and a voucher of $60. To make a claim, send the model number and a copy of the receipt to recall@aquaheat.example.",
+     "traduction": "RAPPEL DE PRODUIT - Bouilloire électrique AquaHeat\n\nAquaHeat rappelle les bouilloires des modèles AH-200 à AH-240, vendues entre février et juin. La poignée peut se desserrer quand la bouilloire est chaude. Aucun blessé n'a été signalé.\n\nLes clients doivent cesser immédiatement d'utiliser le produit. Ils peuvent choisir entre une nouvelle bouilloire et un bon de 60 $. Pour faire une demande, envoyez le numéro du modèle et une copie du reçu à recall@aquaheat.example."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: recall@aquaheat.example\nFrom: Thomas Keller\nDate: July 15\nSubject: My kettle\n\nHello,\n\nI bought an AquaHeat kettle (model AH-230) in April at the Homestore in Denton. I would like a new one, please, as I use it every day at work.\n\nUnfortunately, I no longer have the receipt. Would a bank statement be acceptable? It shows the date, the amount, and the name of the store.\n\nThomas Keller",
+     "traduction": "À : recall@aquaheat.example\nDe : Thomas Keller\nDate : 15 juillet\nObjet : ma bouilloire\n\nBonjour,\n\nJ'ai acheté une bouilloire AquaHeat (modèle AH-230) en avril au Homestore de Denton. J'en voudrais une nouvelle, s'il vous plaît, car je l'utilise tous les jours au travail.\n\nMalheureusement, je n'ai plus le reçu. Un relevé bancaire serait-il accepté ? Il indique la date, le montant et le nom du magasin.\n\nThomas Keller"
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: Thomas Keller\nFrom: Ruth Simmons, AquaHeat\nDate: July 16\nSubject: RE: My kettle\n\nDear Mr. Keller,\n\nThank you for your message. The document you mention is perfectly acceptable. Please send us a copy, and hide any personal information that we do not need.\n\nBecause of high demand, the item you requested will not be in stock until mid-August. If you would rather not wait, we can send you the other option by e-mail today.\n\nWe apologize again for this situation.\n\nRuth Simmons",
+     "traduction": "À : Thomas Keller\nDe : Ruth Simmons, AquaHeat\nDate : 16 juillet\nObjet : RE : ma bouilloire\n\nCher Monsieur Keller,\n\nMerci pour votre message. Le document que vous citez est tout à fait accepté. Envoyez-nous-en une copie, en masquant les informations personnelles dont nous n'avons pas besoin.\n\nEn raison d'une forte demande, l'article que vous avez demandé ne sera pas en stock avant la mi-août. Si vous préférez ne pas attendre, nous pouvons vous envoyer l'autre option par e-mail dès aujourd'hui.\n\nNous vous prions encore de nous excuser pour cette situation.\n\nRuth Simmons"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-produit-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "Why is the product being recalled?",
+     "choix": [
+      "It does not heat water",
+      "The model number is wrong",
+      "It has injured several customers",
+      "A part is not secure"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "The handle may become loose",
+      "choix": [
+       "Elle chauffe : le problème survient quand elle est chaude.",
+       "Le numéro sert à repérer les appareils, il n'est pas faux.",
+       "« No injuries have been reported ».",
+       "« The handle may become loose » : la poignée peut se desserrer."
+      ],
+      "traduction": "Pourquoi ce rappel ? Une pièce n'est pas bien fixée."
+     }
+    },
+    {
+     "id": "p7-produit-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "What is true about Mr. Keller's kettle?",
+     "choix": [
+      "It is one of the recalled models",
+      "It was sold after the recall period",
+      "It has never been used",
+      "It was bought online"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "AH-230 et April, puis AH-200 to AH-240",
+      "choix": [
+       "AH-230 est entre AH-200 et AH-240, et avril est entre février et juin.",
+       "Avril est dans la période de vente concernée.",
+       "Il l'utilise tous les jours.",
+       "Il l'a achetée dans un magasin de Denton."
+      ],
+      "traduction": "Que peut-on dire de sa bouilloire ? Elle fait partie des modèles rappelés."
+     }
+    },
+    {
+     "id": "p7-produit-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "What will Mr. Keller probably send to AquaHeat?",
+     "choix": [
+      "A photograph of the store",
+      "A copy of a receipt",
+      "A copy of a bank statement",
+      "The kettle"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "The document you mention",
+      "choix": [
+       "Aucune photo du magasin n'est demandée.",
+       "« I no longer have the receipt ».",
+       "Il n'a plus le reçu. Mme Simmons accepte le document cité, le relevé bancaire.",
+       "Personne ne lui demande de renvoyer l'appareil."
+      ],
+      "traduction": "Qu'enverra-t-il sans doute ? Une copie de son relevé bancaire."
+     }
+    },
+    {
+     "id": "p7-produit-4",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "What can Mr. Keller receive immediately?",
+     "choix": [
+      "A new kettle",
+      "A $60 voucher",
+      "A cash payment",
+      "A different model"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "the other option, et choose between a new kettle and a voucher",
+      "choix": [
+       "La bouilloire ne sera pas en stock avant la mi-août.",
+       "« The other option » : l'avis propose une bouilloire ou un bon de 60 $. Il a demandé la bouilloire, l'autre option est le bon.",
+       "Aucun paiement en espèces n'est proposé.",
+       "Aucun autre modèle n'est proposé."
+      ],
+      "traduction": "Que peut-il recevoir tout de suite ? Un bon de 60 $."
+     }
+    },
+    {
+     "id": "p7-produit-5",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested in the second e-mail?",
+     "choix": [
+      "The company will stop selling kettles",
+      "Many customers want a replacement",
+      "Mr. Keller wrote too late",
+      "The store in Denton has closed"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "high demand",
+      "choix": [
+       "L'article reviendra en stock en août.",
+       "« Because of high demand » : beaucoup de clients demandent une nouvelle bouilloire.",
+       "Sa demande est acceptée.",
+       "Le magasin n'est pas évoqué dans cet e-mail."
+      ],
+      "traduction": "Que laisse entendre le second e-mail ? Beaucoup de clients veulent un remplacement."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "recall",
+     "fr": "rappel de produit"
+    },
+    {
+     "en": "loose",
+     "fr": "desserré"
+    },
+    {
+     "en": "bank statement",
+     "fr": "relevé bancaire"
+    },
+    {
+     "en": "claim",
+     "fr": "demande, réclamation"
+    }
+   ]
+  }
+ ]
+}
