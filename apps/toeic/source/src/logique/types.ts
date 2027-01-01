@@ -79,7 +79,7 @@ export interface Lecon {
   exemple: { document?: string; texte: string; choix: string[]; reponse: number; etapes: string[]; traduction: string }
 }
 
-// ---------- Progression (gardée dans le navigateur) ----------
+// ---------- Progression (gardée dans le navigateur et sur le serveur) ----------
 
 /** Un jour s'écrit « 2027-01-31 » : il se compare et se trie comme un texte. */
 export type Jour = string

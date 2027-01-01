@@ -27,7 +27,7 @@ Chaque ligne est un conteneur : un programme enfermé dans sa boîte, avec seule
 | `tableau-de-bord` | La page d'accueil du serveur | `https://<serveur>` |
 | `bouton-synchroniser` | Installer ce qui attend dans `main` | dans le tableau de bord |
 | `taches` | Ta todo list : cocher une ligne la confie à Claude ou à Hermes | `https://<serveur>:8443/taches/` |
-| `toeic` | Réviser le Reading du TOEIC. Ta progression reste dans ton navigateur | `https://<serveur>:8446` |
+| `toeic` | Réviser le Reading du TOEIC. Ta progression te suit sur chaque appareil | `https://<serveur>:8446` |
 | `hermes` | L'agent permanent, qui répond et propose des PR | `https://<serveur>:8443` |
 | `paperclip` | Le bureau des agents : tâches, consignes et droits de chacun | `https://<serveur>:8445` |
 | `paperclip-atelier` | La pièce isolée où travaillent les agents de Paperclip | aucune |

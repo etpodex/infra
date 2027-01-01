@@ -90,7 +90,7 @@ Un dossier par appli. En ajouter un suffit pour l'installer.
 | `apps/taches/nginx.conf` | Règle son petit serveur web | Au démarrage du conteneur |
 | `apps/taches/site/` | La todo list que tu vois | À l'ouverture de l'appli |
 | `apps/toeic/compose.yaml` | Décrit le conteneur de l'appli TOEIC | À chaque « Synchroniser » |
-| `apps/toeic/nginx.conf` | Règle son petit serveur web | Au démarrage du conteneur |
+| `apps/toeic/nginx.conf` | Règle son petit serveur web, et la seule adresse où ta progression peut être écrite | Au démarrage du conteneur |
 | `apps/toeic/source/` | Le code de l'appli et ses questions (détail dans son README) | À la main, pour fabriquer `site/` |
 | `apps/toeic/site/` | L'appli fabriquée, que tu vois | À l'ouverture de l'appli |
 | `apps/doc/compose.yaml` | Décrit le conteneur de cette doc | À chaque « Synchroniser » |

@@ -5,7 +5,7 @@ import { lancer, repondre } from '../logique/actions'
 import { creerCatalogue } from '../logique/catalogue'
 import { seanceDuJour } from '../logique/composer'
 import { BASE, LECONS } from '../logique/magasin'
-import { ecrire, lire } from '../logique/stockage'
+import { SYNCHRO_VIDE, ecrire, lire } from '../logique/stockage'
 import { COMPETENCES, ETAT_VIDE, type Etat, type Paquet } from '../logique/types'
 import { ecrireSauvegarde, lirePaquet, lireSauvegarde, sansDoublons } from '../logique/valider'
 
@@ -79,7 +79,7 @@ describe('sauvegarde', () => {
   it('se relit dans la base du navigateur, séance en cours comprise', async () => {
     const { journal, ...parties } = etat
     await ecrire(parties, journal, 'v1')
-    expect(await lire()).toEqual({ etat, version: 'v1' })
+    expect(await lire()).toEqual({ etat, version: 'v1', synchro: SYNCHRO_VIDE })
     await ecrire(ETAT_VIDE, [], 'v2', true)
     expect((await lire()).etat).toMatchObject({ journal: [], enCours: [] })
   })
