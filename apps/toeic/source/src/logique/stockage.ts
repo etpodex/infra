@@ -6,10 +6,10 @@ const BASE = 'toeic'
 type Parties = Omit<Etat, 'journal'>
 /**
  * Ce que cet appareil sait du serveur. base : la dernière progression lue là-bas, null si jamais synchronisé.
- * envoi : le numéro de son dernier envoi.
+ * envoi : le numéro de son dernier envoi. epoque et retirees : voir fusion.ts.
  */
-export interface Synchro { base: Etat | null; epoque: number; envoi: string }
-export const SYNCHRO_VIDE: Synchro = { base: null, epoque: 0, envoi: '' }
+export interface Synchro { base: Etat | null; epoque: number; envoi: string; retirees: string[] }
+export const SYNCHRO_VIDE: Synchro = { base: null, epoque: 0, envoi: '', retirees: [] }
 
 const fini = <T,>(r: IDBRequest<T>) => new Promise<T>((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error) })
 

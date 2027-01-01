@@ -136,7 +136,7 @@ Quand : à l'ouverture, au retour sur l'appli, au retour du réseau, et 3 second
 3. Elle enregistre le tout ici, puis le renvoie s'il y a du nouveau.
 
 Sans réseau, l'appli continue et réessaie plus tard. Un fichier illisible n'est jamais remplacé. « Tout effacer »
-et « Restaurer » s'appliquent à tous les appareils déjà synchronisés.
+et « Restaurer » s'appliquent à tous les appareils déjà synchronisés. Ce qui a été fait ailleurs après ce moment est gardé.
 
 Avec `npm run dev`, il n'y a pas de serveur de données : la synchronisation affiche un problème, c'est normal.
 

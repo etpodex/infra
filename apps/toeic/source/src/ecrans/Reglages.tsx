@@ -12,6 +12,7 @@ const ETATS = {
   ok: '✓ Synchronisé avec ton serveur.',
   injoignable: '✗ Serveur injoignable. Ta progression est gardée ici en attendant. Vérifie que Tailscale est actif.',
   illisible: '✗ La progression du serveur est illisible. Rien n\'a été remplacé, ni ici ni là-bas.',
+  refusee: '✗ La progression de cet appareil contient une erreur : elle reste ici et n\'est pas envoyée. Exporte une sauvegarde par précaution.',
 }
 
 export function Reglages() {

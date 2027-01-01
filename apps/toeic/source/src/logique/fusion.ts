@@ -2,11 +2,17 @@
 // Quand : à chaque synchronisation, appelé par magasin.ts.
 //
 // Comme Git, on compare à un point commun : « base », la dernière progression lue sur le serveur.
-// Sans elle, une séance absente d'un côté serait ambiguë : terminée ici, ou commencée là-bas ?
+// Il dit quel côté a changé. En cas d'égalité, le choix ne dépend jamais de l'appareil : sinon deux
+// appareils se renverraient leur version sans fin.
+import { jourDe } from './dates'
 import type { Etat, Paquet, Profil, Revision, Seance } from './types'
 
-/** epoque : heure du dernier « tout effacer » ou de la dernière restauration. 0 si jamais. */
-export interface Copie { etat: Etat; epoque: number }
+/**
+ * epoque : heure du dernier « tout effacer » ou de la dernière restauration. 0 si jamais.
+ * retirees : les séances abandonnées. Les noter évite de deviner : une séance absente peut aussi être trop récente.
+ */
+export interface Copie { etat: Etat; epoque: number; retirees: string[] }
+export const RETIREES_MAX = 300
 
 /** Le même texte pour deux contenus égaux, quel que soit l'ordre des champs. */
 export const empreinte = (x: unknown): string =>
@@ -30,16 +36,26 @@ function reunir<T>(ici: Fiches<T>, serveur: Fiches<T>, base: Fiches<T> | undefin
 }
 const ranger = <T,>(liste: T[], cle: (x: T) => string): Fiches<T> => Object.fromEntries(liste.map((x) => [cle(x), x]))
 
+/** Départage fixe : le même gagnant sur tous les appareils. */
+const premier = <T,>(a: T, b: T): T => (empreinte(a) <= empreinte(b) ? a : b)
+/** La même chose finie sur deux appareils : la première, et à la même heure la plus remplie. */
+const plusAncien = <T extends { date: number }>(a: T, b: T, rempli: (x: T) => number): T =>
+  a.date !== b.date ? (a.date < b.date ? a : b) : rempli(a) !== rempli(b) ? (rempli(a) > rempli(b) ? a : b) : premier(a, b)
+
 /** Dans le doute, on garde la révision la moins avancée : revoir une fois de trop ne coûte rien. */
 function revision(a: Revision, b: Revision, base?: Revision): Revision {
-  const reportee = (r: Revision) => base !== undefined && r.etape === base.etape && r.echecs === base.echecs
-  if (reportee(a) !== reportee(b)) return reportee(a) ? b : a   // simple report de date contre vraie réponse
-  const choisie = a.etape !== b.etape ? (a.etape < b.etape ? a : b) : a.du <= b.du ? a : b
+  if (base) {
+    const reportee = (r: Revision) => r.etape === base.etape && r.echecs === base.echecs
+    if (reportee(a) !== reportee(b)) return reportee(a) ? b : a   // simple report de date contre vraie réponse
+    if (reportee(a) && (a.du === base.du) !== (b.du === base.du)) return a.du === base.du ? b : a   // un seul côté a reporté
+  }
+  const choisie = a.etape !== b.etape ? (a.etape < b.etape ? a : b) : a.du !== b.du ? (a.du < b.du ? a : b) : premier(a, b)
   return { ...choisie, echecs: Math.max(a.echecs, b.echecs) }
 }
 /** La même séance avancée sur deux appareils : la plus récente, complétée par les réponses de l'autre. */
 function seance(a: Seance, b: Seance): Seance {
-  const [neuve, autre] = a.maj >= b.maj ? [a, b] : [b, a]
+  const neuve = a.maj !== b.maj ? (a.maj > b.maj ? a : b) : premier(a, b)
+  const autre = neuve === a ? b : a
   return {
     ...neuve, reponses: neuve.reponses.map((r, i) => r ?? autre.reponses[i] ?? null),
     ms: neuve.ms.map((m, i) => Math.max(m, autre.ms[i] ?? 0)), drapeaux: [...new Set([...neuve.drapeaux, ...autre.drapeaux])],
@@ -59,26 +75,41 @@ function profil(a: Profil | null, b: Profil | null, base: Profil | null | undefi
 const clePaquet = (p: Paquet) => empreinte([p.questions, p.textes, p.vocabulaire].map((l) => (l ?? []).map((x) => x.id)))
 const parDate = (a: { date: number }, b: { date: number }) => a.date - b.date
 
+/** Après un « tout effacer » ou une restauration : l'époque la plus récente gagne, avec ce qui a été fait depuis ailleurs. */
+function remplacer(gagnant: Copie, perdant: Copie): Copie {
+  const depuis = <T extends { date: number }>(l: T[]) => l.filter((x) => x.date > gagnant.epoque)
+  const p = perdant.etat
+  const journal = depuis(p.journal), resultats = depuis(p.resultats)
+  const vues = new Set(journal.map((r) => r.question))
+  const recentes: Etat = {
+    ...p, profil: null, paquets: [], journal, resultats, joursFaits: resultats.map((r) => jourDe(r.date)),
+    revisions: Object.fromEntries(Object.entries(p.revisions).filter(([cle, r]) => vues.has(r.ratee) || vues.has(cle.slice(cle.indexOf(':') + 1)))),
+    enCours: p.enCours.filter((s) => s.debut > gagnant.epoque),
+  }
+  return fusionner(gagnant, { etat: recentes, epoque: gagnant.epoque, retirees: [] }, null)
+}
+
 /** base : null si cet appareil n'a encore jamais été synchronisé. */
 export function fusionner(ici: Copie, serveur: Copie, base: Etat | null): Copie {
   // Tout effacer ou restaurer remplace la progression partout, sauf sur un appareil qui arrive avec la sienne.
-  if (base && ici.epoque !== serveur.epoque) return ici.epoque > serveur.epoque ? ici : serveur
+  if (base && ici.epoque !== serveur.epoque) return ici.epoque > serveur.epoque ? remplacer(ici, serveur) : remplacer(serveur, ici)
   const a = ici.etat, b = serveur.etat
   const id = (x: { id: string }) => x.id
-  // Réponses, résultats, jours faits et révisions ne se suppriment jamais un par un : pas de base, on garde tout.
+  const retirees = [...new Set([...serveur.retirees, ...ici.retirees])].slice(-RETIREES_MAX)
+  // Seul un paquet de questions peut disparaître par comparaison avec la base. Le reste : on garde tout.
+  const fermees = new Set([...retirees, ...a.resultats.map(id), ...b.resultats.map(id)])
   const etat: Etat = {
     profil: profil(a.profil, b.profil, base?.profil),
     revisions: reunir(a.revisions, b.revisions, undefined, (x, y) => revision(x, y, base?.revisions[x.cle])),
-    enCours: uneParType(Object.values(reunir(ranger(a.enCours, id), ranger(b.enCours, id), base ? ranger(base.enCours, id) : undefined, seance))),
+    // Terminée ou abandonnée sur un appareil : elle ne doit pas rester ouverte sur l'autre.
+    enCours: uneParType(Object.values(reunir(ranger(a.enCours, id), ranger(b.enCours, id), undefined, seance)).filter((s) => !fermees.has(s.id))),
     journal: Object.values(reunir(ranger(a.journal, id), ranger(b.journal, id), undefined, (x, y) => {
       const avant = base?.journal.find((r) => r.id === x.id)
-      return avant && pareil(y, avant) ? x : avant && pareil(x, avant) ? y : x.date <= y.date ? x : y
+      return avant && pareil(y, avant) ? x : avant && pareil(x, avant) ? y : plusAncien(x, y, (r) => (r.choix === null ? 0 : 1))
     })).sort(parDate),
     joursFaits: [...new Set([...a.joursFaits, ...b.joursFaits])].sort(),
-    resultats: Object.values(reunir(ranger(a.resultats, id), ranger(b.resultats, id), undefined, (x, y) => (x.date <= y.date ? x : y))).sort(parDate),
+    resultats: Object.values(reunir(ranger(a.resultats, id), ranger(b.resultats, id), undefined, (x, y) => plusAncien(x, y, (r) => r.reponses.filter((z) => z !== null).length))).sort(parDate),
     paquets: Object.values(reunir(ranger(a.paquets, clePaquet), ranger(b.paquets, clePaquet), base ? ranger(base.paquets, clePaquet) : undefined, (x) => x)),
   }
-  // Une séance terminée sur un appareil ne doit pas rester ouverte sur l'autre.
-  etat.enCours = etat.enCours.filter((s) => !etat.resultats.some((r) => r.id === s.id))
-  return { etat, epoque: Math.max(ici.epoque, serveur.epoque) }
+  return { etat, epoque: Math.max(ici.epoque, serveur.epoque), retirees }
 }

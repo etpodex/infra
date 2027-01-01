@@ -172,7 +172,7 @@ La fin du fichier place le bouton « Synchroniser » : une ligne, en haut à dro
 
 - `PUT` est la demande « remplace ce fichier ». Elle n'est acceptée qu'à une seule adresse : impossible de modifier les pages de l'appli ou d'écrire ailleurs.
 - **Deux appareils à la fois** : le serveur ne réfléchit pas, il range. C'est l'appli qui lit le fichier, le réunit avec ses propres réponses, puis le renvoie (`source/src/logique/fusion.ts`). Comme Git, elle compare avec le dernier point commun pour savoir qui a changé quoi.
-- **Qui peut lire ou remplacer ce fichier** : tes appareils Tailscale, comme pour la doc. Il n'y a pas de mot de passe. L'appli vérifie tout ce qu'elle reçoit avant de l'utiliser.
+- **Qui peut lire ou remplacer ce fichier** : tes appareils Tailscale, comme pour la doc, et les autres conteneurs du réseau `apps` (Tâches, Doc et tes applis). Hermes et Paperclip n'y sont pas. Il n'y a pas de mot de passe. L'appli vérifie tout ce qu'elle reçoit avant de l'utiliser.
 - **Vérifier** : `sudo ls -l /srv/data/toeic`
 - **Hors ligne** : un *service worker*, un petit programme gardé par le navigateur, sert une copie de l'appli quand le réseau manque.
 - **À savoir** : après une mise à jour, la nouvelle version apparaît à l'ouverture suivante.

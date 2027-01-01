@@ -2,7 +2,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 import type { Etat, Reponse } from '../logique/types'
 
-const stockage = vi.hoisted(() => ({ ecrire: vi.fn(), lire: vi.fn(), lireVersion: vi.fn(), SYNCHRO_VIDE: { base: null, epoque: 0, envoi: '' } }))
+const stockage = vi.hoisted(() => ({ ecrire: vi.fn(), lire: vi.fn(), lireVersion: vi.fn(), SYNCHRO_VIDE: { base: null, epoque: 0, envoi: '', retirees: [] } }))
 vi.mock('../logique/stockage', () => stockage)
 const { agir, charger, rafraichir } = await import('../logique/magasin')
 const { ETAT_VIDE } = await import('../logique/types')
