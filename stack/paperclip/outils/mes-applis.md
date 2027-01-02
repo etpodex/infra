@@ -15,6 +15,7 @@ dépôt: etpodex/infra
 - L'appli de révision du TOEIC est dans `apps/toeic/source`. Son mode d'emploi est `README.md`, dans ce dossier.
 - Les questions, le vocabulaire et les cours sont dans `src/contenu`. Garde leur format.
 - Une question ajoutée n'a qu'une seule bonne réponse possible, et n'existe pas déjà.
+- Chaque changement augmente la version, une fois par PR : `npm version minor --no-git-tag-version`, avant la fabrication.
 - `npm ci`, `npm test` et `npm run build` réussissent. `apps/toeic/site`, refabriqué, fait partie du travail.
 
 ## appli tâches, appli de tâches, appli todo, ma todo, ma todolist

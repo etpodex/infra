@@ -60,10 +60,11 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 - `docker compose config --quiet` lit et valide sans rien démarrer.
 - Ce qui n'est **pas** vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.
 
-### Lignes 117 à 131 : l'appli TOEIC
+### Lignes 117 à 137 : l'appli TOEIC
 
-@@ .github/workflows/check.yml 117 131
+@@ .github/workflows/check.yml 117 137
 
+- Si le code ou les questions changent, la version doit changer aussi. L'appli l'affiche en bas de l'accueil : tu sais si la mise à jour est passée.
 - Le serveur distribue `apps/toeic/site/` sans le fabriquer. Cette étape refabrique l'appli à partir de `source/` et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.
 - `npm ci` installe les versions exactes de `package-lock.json`. `--ignore-scripts` empêche un paquet piégé de lancer une commande pendant son installation.
 - `git status --porcelain` liste les fichiers modifiés ou nouveaux. Vide : tout correspond.

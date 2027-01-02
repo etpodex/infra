@@ -121,6 +121,12 @@ jobs:
       - name: Appli TOEIC, tests et fabrication
         working-directory: apps/toeic/source
         run: |
+          # La version affichée dans l'appli dit à ethan si la mise à jour est passée. HEAD^1 est main.
+          if ! git diff --quiet HEAD^1 HEAD -- . ':!README.md' ':!src/tests' \
+            && [ "$(git show HEAD^1:./package.json | jq -r .version)" = "$(jq -r .version package.json)" ]; then
+            echo "::error::Augmente la version de l'appli : npm version minor --no-git-tag-version, puis npm run build"
+            exit 1
+          fi
           npm ci --ignore-scripts   # versions exactes, sans lancer les scripts des paquets
           npm test
           npm run build

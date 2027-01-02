@@ -6755,14 +6755,14 @@ Host atelier
 <span id="paperclip-cb27-15"><span class="ss">- </span>L&#39;appli de révision du TOEIC est dans <span class="in">`apps/toeic/source`</span>. Son mode d&#39;emploi est <span class="in">`README.md`</span>, dans ce dossier.</span>
 <span id="paperclip-cb27-16"><span class="ss">- </span>Les questions, le vocabulaire et les cours sont dans <span class="in">`src/contenu`</span>. Garde leur format.</span>
 <span id="paperclip-cb27-17"><span class="ss">- </span>Une question ajoutée n&#39;a qu&#39;une seule bonne réponse possible, et n&#39;existe pas déjà.</span>
-<span id="paperclip-cb27-18"><span class="ss">- </span><span class="in">`npm ci`</span>, <span class="in">`npm test`</span> et <span class="in">`npm run build`</span> réussissent. <span class="in">`apps/toeic/site`</span>, refabriqué, fait partie du travail.</span>
-<span id="paperclip-cb27-19"></span>
-<span id="paperclip-cb27-20"><span class="fu">## appli tâches, appli de tâches, appli todo, ma todo, ma todolist</span></span>
-<span id="paperclip-cb27-21"></span>
-<span id="paperclip-cb27-22">dépôt: etpodex/infra</span>
-<span id="paperclip-cb27-23"></span>
-<span id="paperclip-cb27-24"><span class="ss">- </span>L&#39;appli « Tâches », ma todo list, est dans <span class="in">`apps/taches`</span>. Ses pages sont dans <span class="in">`apps/taches/site`</span>.</span>
-<span id="paperclip-cb27-25"><span class="ss">- </span>Elle sert surtout sur téléphone.</span></code></pre></div>
+<span id="paperclip-cb27-18"><span class="ss">- </span>Chaque changement augmente la version, une fois par PR : <span class="in">`npm version minor --no-git-tag-version`</span>, avant la fabrication.</span>
+<span id="paperclip-cb27-19"><span class="ss">- </span><span class="in">`npm ci`</span>, <span class="in">`npm test`</span> et <span class="in">`npm run build`</span> réussissent. <span class="in">`apps/toeic/site`</span>, refabriqué, fait partie du travail.</span>
+<span id="paperclip-cb27-20"></span>
+<span id="paperclip-cb27-21"><span class="fu">## appli tâches, appli de tâches, appli todo, ma todo, ma todolist</span></span>
+<span id="paperclip-cb27-22"></span>
+<span id="paperclip-cb27-23">dépôt: etpodex/infra</span>
+<span id="paperclip-cb27-24"></span>
+<span id="paperclip-cb27-25"><span class="ss">- </span>L&#39;appli « Tâches », ma todo list, est dans <span class="in">`apps/taches`</span>. Ses pages sont dans <span class="in">`apps/taches/site`</span>.</span></code></pre></div>
 <ul>
 <li>Un titre <code>##</code> contient les mots qui font reconnaître l'appli, séparés par des virgules. La partie « Toujours » sert à chaque demande.</li>
 <li><code>dépôt:</code> dit où est le code. Les lignes suivantes deviennent des exigences, que les juges vérifient.</li>
@@ -7001,8 +7001,8 @@ Host atelier
 <li><code>docker compose config --quiet</code> lit et valide sans rien démarrer.</li>
 <li>Ce qui n'est <strong>pas</strong> vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.</li>
 </ul>
-<h3 id="github-lignes-117-à-131--lappli-toeic">Lignes 117 à 131 : l'appli TOEIC</h3>
-<p><em>.github/workflows/check.yml, lignes 117 à 131</em></p>
+<h3 id="github-lignes-117-à-137--lappli-toeic">Lignes 117 à 137 : l'appli TOEIC</h3>
+<p><em>.github/workflows/check.yml, lignes 117 à 137</em></p>
 <div class="sourceCode" id="github-cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="github-cb7-1"><span class="co">      # 8. L&#39;appli TOEIC rangée dans Git (site/) vient-elle bien de son code (source/) ?</span></span>
 <span id="github-cb7-2"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-node@v4</span></span>
 <span id="github-cb7-3"><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
@@ -7010,15 +7010,22 @@ Host atelier
 <span id="github-cb7-5"><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Appli TOEIC, tests et fabrication</span></span>
 <span id="github-cb7-6"><span class="at">        </span><span class="fu">working-directory</span><span class="kw">:</span><span class="at"> apps/toeic/source</span></span>
 <span id="github-cb7-7"><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="github-cb7-8">          npm ci --ignore-scripts   # versions exactes, sans lancer les scripts des paquets</span>
-<span id="github-cb7-9">          npm test</span>
-<span id="github-cb7-10">          npm run build</span>
-<span id="github-cb7-11">          if [ -n &quot;$(git status --porcelain ../site)&quot; ]; then</span>
-<span id="github-cb7-12">            git status --short ../site</span>
-<span id="github-cb7-13">            echo &quot;::error::apps/toeic/site ne correspond plus au code : lance npm run build, puis commite le résultat&quot;</span>
-<span id="github-cb7-14">            exit 1</span>
-<span id="github-cb7-15">          fi</span></code></pre></div>
+<span id="github-cb7-8">          # La version affichée dans l&#39;appli dit à ethan si la mise à jour est passée. HEAD^1 est main.</span>
+<span id="github-cb7-9">          if ! git diff --quiet HEAD^1 HEAD -- . &#39;:!README.md&#39; &#39;:!src/tests&#39; \</span>
+<span id="github-cb7-10">            &amp;&amp; [ &quot;$(git show HEAD^1:./package.json | jq -r .version)&quot; = &quot;$(jq -r .version package.json)&quot; ]; then</span>
+<span id="github-cb7-11">            echo &quot;::error::Augmente la version de l&#39;appli : npm version minor --no-git-tag-version, puis npm run build&quot;</span>
+<span id="github-cb7-12">            exit 1</span>
+<span id="github-cb7-13">          fi</span>
+<span id="github-cb7-14">          npm ci --ignore-scripts   # versions exactes, sans lancer les scripts des paquets</span>
+<span id="github-cb7-15">          npm test</span>
+<span id="github-cb7-16">          npm run build</span>
+<span id="github-cb7-17">          if [ -n &quot;$(git status --porcelain ../site)&quot; ]; then</span>
+<span id="github-cb7-18">            git status --short ../site</span>
+<span id="github-cb7-19">            echo &quot;::error::apps/toeic/site ne correspond plus au code : lance npm run build, puis commite le résultat&quot;</span>
+<span id="github-cb7-20">            exit 1</span>
+<span id="github-cb7-21">          fi</span></code></pre></div>
 <ul>
+<li>Si le code ou les questions changent, la version doit changer aussi. L'appli l'affiche en bas de l'accueil : tu sais si la mise à jour est passée.</li>
 <li>Le serveur distribue <code>apps/toeic/site/</code> sans le fabriquer. Cette étape refabrique l'appli à partir de <code>source/</code> et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.</li>
 <li><code>npm ci</code> installe les versions exactes de <code>package-lock.json</code>. <code>--ignore-scripts</code> empêche un paquet piégé de lancer une commande pendant son installation.</li>
 <li><code>git status --porcelain</code> liste les fichiers modifiés ou nouveaux. Vide : tout correspond.</li>
