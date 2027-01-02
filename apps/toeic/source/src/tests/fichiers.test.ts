@@ -23,7 +23,7 @@ describe('contenu fourni', () => {
   })
   it('a la taille prévue et une leçon par compétence', () => {
     const n = (p: number) => [...c.questions.values()].filter((q) => q.part === p).length
-    expect([n(5), n(6), n(7), c.mots.size]).toEqual([120, 32, 54, 300])
+    expect([n(5), n(6), n(7), c.mots.size]).toEqual([240, 32, 54, 300])
     expect(LECONS.map((l) => l.competence).sort()).toEqual(Object.keys(COMPETENCES).sort())
   })
   it('a des leçons complètes, dont aucun exemple ne reprend une question', () => {
