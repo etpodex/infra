@@ -1,6 +1,7 @@
 // L'accueil : un seul gros bouton, qui lance la bonne activité.
 import { useState } from 'react'
 import { Bouton, Carte, Doux, Fenetre, Lien, pluriel, SousTitre, Titre } from '../composants/base'
+import { Version } from '../composants/Version'
 import { abandonner, lancer, rappelListeningDu, replanifier } from '../logique/actions'
 import { composerTest, demarrer, seanceDuJour } from '../logique/composer'
 import { chrono, ecart, enFrancais, jourDe } from '../logique/dates'
@@ -97,6 +98,7 @@ export function Accueil() {
           </div>
         </Carte>
       )}
+      <Version />
     </div>
   )
 }

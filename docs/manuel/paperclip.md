@@ -327,7 +327,7 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 **Rôle global** : ta fiche de contexte, ce que tu n'as plus à répéter. **Quand** : lue par l'Arbitre, au début de chaque boucle.
 
-@@ stack/paperclip/outils/mes-applis.md 1 25
+@@ stack/paperclip/outils/mes-applis.md 1 26
 
 - Un titre `##` contient les mots qui font reconnaître l'appli, séparés par des virgules. La partie « Toujours » sert à chaque demande.
 - `dépôt:` dit où est le code. Les lignes suivantes deviennent des exigences, que les juges vérifient.

@@ -12,11 +12,12 @@ cd apps/toeic/source
 npm ci          # installe les outils aux versions exactes de package-lock.json
 npm run dev     # ouvre l'appli sur ton PC, et la recharge à chaque modification
 npm test        # lance les tests automatiques
+npm version minor --no-git-tag-version   # augmente la version affichée dans l'appli
 npm run build   # vérifie les types, puis refabrique ../site/
 ```
 
 Après une modification, commite aussi `../site/`. Le contrôle `check` de GitHub refuse une PR où il ne
-correspond plus au code.
+correspond plus au code, ou si la version n'a pas changé.
 
 ## Les fichiers
 
@@ -79,6 +80,7 @@ correspond plus au code.
 | `composants/Document.tsx` | Un texte à lire, ses trous et sa traduction |
 | `composants/ProfilForm.tsx` | Le formulaire du profil |
 | `composants/Fichiers.tsx` | Les boutons d'import et d'export |
+| `composants/Version.tsx` | La version de l'appli, et le bouton quand le serveur en a une plus récente |
 
 ### `src/tests/` : lancés par `npm test` et par GitHub
 
