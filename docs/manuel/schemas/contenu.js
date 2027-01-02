@@ -248,7 +248,7 @@ const CARTE = [
     bouton: { nom: 'Bouton', role: 'Montre ce qui attend, et sonne quand tu cliques.', ou: '`stack/dashboard/bouton/`', quand: 'En permanence', parle: ['tailscale', 'donnees', 'sonnette'] },
     dozzle: { nom: 'Logs', role: 'Dozzle : les journaux des conteneurs, en direct.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['tailscale', 'proxy'] },
     paperclip: { nom: 'Paperclip', role: 'Le bureau des agents : leurs tâches, leurs consignes, leurs droits. Avec sa base de données à part.', ou: '`stack/paperclip/`', quand: 'En permanence', parle: ['tailscale', 'atelier', 'donnees'] },
-    atelier: { nom: 'Atelier', role: 'La pièce isolée où travaillent les agents de Paperclip : ni secrets de Paperclip, ni Internet.', ou: '`stack/paperclip/atelier/`', quand: 'Quand un agent travaille', parle: ['paperclip', 'donnees'] },
+    atelier: { nom: 'Atelier', role: 'La pièce isolée où travaillent les agents de Paperclip : ni secrets de Paperclip, ni Internet, sauf 12 sites.', ou: '`stack/paperclip/atelier/`', quand: 'Quand un agent travaille', parle: ['paperclip', 'donnees'] },
     proxy: { nom: 'Filtre Docker', role: 'Laisse lire l\'état de Docker, sans pouvoir lui donner d\'ordre.', ou: '`stack/dashboard/`', quand: 'En permanence', parle: ['docker', 'homepage', 'dozzle'] },
     hermes: { nom: 'Hermes', role: 'Ton agent IA. Isolé des autres applis, sans accès à Docker.', ou: '`stack/hermes/`', quand: 'En permanence', parle: ['tailscale', 'claude', 'github', 'donnees'] },
     taches: { nom: 'Tâches', role: 'Ta todo list : cocher une ligne la confie à Hermes.', ou: '`apps/taches/`', quand: 'En permanence', parle: ['tailscale'] },

@@ -15,6 +15,7 @@
     - { dossier: /srv/data/hermes/skills, a: "{{ hermes_uid }}", droits: "0700" }
     - { dossier: /srv/data/paperclip, a: "{{ paperclip_uid }}", droits: "0700" }
     - { dossier: /srv/data/paperclip-atelier, a: "{{ paperclip_uid }}", droits: "0700" }
+    - { dossier: /srv/data/paperclip-notes, a: "{{ paperclip_uid }}", droits: "0700" }
     - { dossier: /srv/data/paperclip-base, a: "{{ paperclip_base_uid }}", droits: "0700" }
     - { dossier: /srv/data/bouton, a: "65534", droits: "0700" }     # le bouton écrit ici
     - { dossier: /srv/data/toeic, a: "65534", droits: "0700" }      # la progression du TOEIC

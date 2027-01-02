@@ -2,7 +2,8 @@
 # (ansible/conteneurs/lancer.yml). Décision et limites : docs/adr/0007-paperclip.md.
 #
 # Sécurité : ni socket Docker, ni sudo, ni dossier du serveur. Les agents travaillent dans un
-# conteneur à part, l'atelier : ni secrets de Paperclip, ni base, ni Internet.
+# conteneur à part, l'atelier : ni secrets de Paperclip, ni base. Il n'atteint Internet qu'à travers la
+# passerelle, et seulement quelques sites.
 
 services:
   paperclip:
@@ -30,7 +31,7 @@ services:
       PAPERCLIP_DB_BACKUP_ENABLED: "false"
     volumes:
       - /srv/data/paperclip:/paperclip   # consignes, skills, fichiers des agents, clé des secrets
-      - ./outils:/outils:ro              # le faux agent « Recherche », en lecture seule
+      - ./outils:/outils:ro              # les programmes des agents, en lecture seule
       - /etc/infra/secrets/paperclip/bureau:/cles:ro   # sa clé pour entrer dans l'atelier
     # Sur la boucle locale seulement : Tailscale la publie dans ton réseau privé, port 8445
     ports: ["127.0.0.1:3100:3100"]
@@ -69,13 +70,54 @@ services:
     volumes:
       - /etc/infra/secrets/paperclip/atelier:/cles:ro
       - ./outils:/outils:ro
-      - /srv/data/paperclip-atelier:/travail   # le seul dossier où un agent peut écrire, avec /tmp
+      # Les seuls dossiers où un agent peut écrire, avec /tmp. Les notes sont à part, pas dans /travail : un
+      # agent pourrait y remplacer leur dossier par un lien vers un dossier du serveur
+      - /srv/data/paperclip-atelier:/travail
+      - /srv/data/paperclip-notes:/obsidian
     read_only: true
     tmpfs: [/tmp]
-    networks: [atelier]                  # il ne joint que Paperclip
-    mem_limit: 2g
+    networks: [atelier]                  # il ne joint que Paperclip et la passerelle
+    mem_limit: 4g                        # trois juges y travaillent en même temps
     cpus: 2
-    pids_limit: 256
+    pids_limit: 512
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # La seule sortie des agents vers Internet. La liste des sites permis est dans atelier/passerelle.mjs.
+  passerelle:
+    build: ./atelier
+    container_name: paperclip-passerelle
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: [node, /opt/coffre/passerelle.mjs]
+    read_only: true
+    init: true                           # s'arrête tout de suite quand Docker le demande
+    networks: [atelier, internet]
+    dns: [1.1.1.1, 9.9.9.9]
+    mem_limit: 128m
+    pids_limit: 64
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  # Envoie les notes des agents vers ton dépôt GitHub privé, pour Obsidian. Hors de portée des agents :
+  # lui seul a la clé de ce dépôt.
+  notes:
+    build: ./atelier
+    container_name: paperclip-notes
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: [/opt/coffre/envoyer-notes.sh]
+    environment: { HOME: /tmp }
+    volumes:
+      - /srv/data/paperclip-notes:/obsidian:ro
+      - /etc/infra/secrets/paperclip/notes:/cles:ro   # rempli par scripts/paperclip.sh notes
+    read_only: true
+    tmpfs: [/tmp]
+    init: true
+    networks: [internet]
+    dns: [1.1.1.1, 9.9.9.9]
+    mem_limit: 256m
+    pids_limit: 64
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
 
@@ -107,9 +149,10 @@ services:
 
 networks:
   sortie: {}
+  internet: {}                           # à part de « sortie » : la passerelle et les notes, sans Paperclip
   base:
     internal: true                       # coupé d'Internet
   atelier:
-    internal: true                       # coupé d'Internet, tant qu'aucune vraie IA n'est choisie
+    internal: true                       # coupé d'Internet : il faut passer par la passerelle
     driver_opts:
       com.docker.network.bridge.gateway_mode_ipv4: isolated   # coupé aussi du serveur lui-même

@@ -17,3 +17,12 @@
       mv paperclip.tmp paperclip
     chdir: /etc/infra/secrets
     creates: paperclip
+
+# Après la tâche du dessus, qui ne fait rien si « paperclip » existe déjà
+- name: Préparer la place de la clé GitHub des notes
+  ansible.builtin.file:
+    path: /etc/infra/secrets/paperclip/notes
+    state: directory
+    owner: "{{ paperclip_uid }}"
+    group: "{{ paperclip_uid }}"
+    mode: "0700"

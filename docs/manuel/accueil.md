@@ -31,6 +31,8 @@ Chaque ligne est un conteneur : un programme enfermé dans sa boîte, avec seule
 | `hermes` | L'agent permanent, qui répond et propose des PR | `https://<serveur>:8443` |
 | `paperclip` | Le bureau des agents : tâches, consignes et droits de chacun | `https://<serveur>:8445` |
 | `paperclip-atelier` | La pièce isolée où travaillent les agents de Paperclip | aucune |
+| `paperclip-passerelle` | La seule sortie des agents vers Internet, limitée à 12 sites | aucune |
+| `paperclip-notes` | Envoie les notes des agents vers ton dépôt privé, pour Obsidian | aucune |
 | `paperclip-base` | La base de données de Paperclip | aucune |
 | `doc-du-code` | Cette page | `https://<serveur>:8444` |
 | `journaux` | Les journaux de tous les conteneurs | `https://<serveur>:10000` |

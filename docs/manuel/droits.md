@@ -12,7 +12,8 @@ Un **droit**, c'est une porte qu'un programme peut ouvrir. La règle du serveur 
 | **Claude** (serveur) | ✓ Oui, avec `sudo` | ✓ Oui, avec `sudo` | ✓ Oui | ◐ Propose, ne fusionne pas |
 | **Hermes** | ✕ Non | ✕ Non | ✓ Oui | ◐ Propose ; fusionne applis et doc après ton oui |
 | **Paperclip** | ✕ Non | ✕ Non | ✓ Oui | ✕ Non |
-| **Atelier** (ses agents) | ✕ Non | ✕ Non | ✕ Non | ✕ Non |
+| **Atelier** (ses agents) | ✕ Non | ✕ Non | ◐ 12 sites, par la passerelle | ✕ Non |
+| **Notes** (`paperclip-notes`) | ✕ Non | ✕ Non | ✓ Oui | ✕ Non, seulement ton dépôt de notes |
 | **Base de Paperclip** | ✕ Non | ✕ Non | ✕ Non | ✕ Non |
 | **Bouton Synchroniser** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
 | **Filtre Docker** | ◐ Privilégié dans sa boîte | ◐ Lecture seule | ✕ Non | ✕ Non |
@@ -29,7 +30,9 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | Limite | Nature | Pourquoi |
 | --- | --- | --- |
 | Hermes ne commande pas Docker | ✓ Mur | Docker n'est pas dans sa boîte |
-| L'atelier ne voit ni les secrets de Paperclip, ni sa base, ni Internet | ✓ Mur | Autre conteneur, réseau fermé |
+| L'atelier ne voit ni les secrets de Paperclip, ni sa base, ni la clé de tes notes | ✓ Mur | Autre conteneur, réseau fermé |
+| L'atelier n'atteint que 12 sites | ✓ Mur | La [passerelle](#code:stack/paperclip/atelier/passerelle.mjs) est sa seule sortie. Mais GitHub en fait partie : un agent piégé pourrait y envoyer ce qu'il lit |
+| Un juge ne modifie pas le travail | ◐ Contrôlé par l'Arbitre | Il a un terminal. Si un fichier change, les avis sont annulés |
 | Le tableau de bord et les journaux ne lisent ni les variables, ni les fichiers des conteneurs, donc pas leurs mots de passe | ✓ Mur | Le [filtre](#code:stack/dashboard/filtre-docker/demandes-permises.cfg) refuse ces demandes |
 | Le bouton ne sait que « sonner » | ✓ Mur | Un seul dossier où écrire, sans secret |
 | Hermes ne fusionne pas ce qui touche au système | ✓ Mur, si `main` est protégée | GitHub bloque la fusion quand `accord-ethan` est rouge. À activer une fois (`README.md`) |
@@ -64,10 +67,12 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 ### Paperclip et ses agents
 
 - **Paperclip** garde les comptes, les tâches et les droits. Il a une clé pour entrer dans l'atelier.
-- **Un agent** travaille dans l'**atelier**. Il reçoit une clé pour la tâche en cours, et ne peut joindre que Paperclip.
+- **Un agent** travaille dans l'**atelier**. Il reçoit une clé pour la tâche en cours, et ne peut joindre que Paperclip et la passerelle.
 - **Recherche**, le premier agent, peut répondre à sa tâche et te la rendre. Il peut aussi lire les autres tâches et créer un skill.
-- **Il ne peut pas** : embaucher, distribuer du travail, modifier les autres tâches ou les autres agents.
-- **Où c'est écrit** : [compose.yaml](#code:stack/paperclip/compose.yaml) et [recherche.mjs](#code:stack/paperclip/outils/recherche.mjs).
+- **Arbitre** est le seul qui peut confier une tâche à un autre agent. Ce n'est pas une IA.
+- **Éclaireur, Artisan et les juges** lisent et écrivent dans l'atelier, et peuvent y lire la connexion Claude.
+- **Ils ne peuvent pas** : embaucher, distribuer du travail, modifier les autres tâches ou les autres agents.
+- **Où c'est écrit** : [compose.yaml](#code:stack/paperclip/compose.yaml) et [commun.mjs](#code:stack/paperclip/outils/commun.mjs).
 
 ### Le bouton « Synchroniser »
 
@@ -83,7 +88,8 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | `/var/backups/infra` | Les sauvegardes, secrets compris | root seulement |
 | `/srv/data/hermes` | Mémoire, réglages et connexion Claude d'Hermes | Hermes |
 | `/srv/data/paperclip` | Consignes, skills et fichiers de Paperclip | Paperclip |
-| `/srv/data/paperclip-atelier` | Les fichiers de travail des agents | L'atelier |
+| `/srv/data/paperclip-atelier` | Les projets et la connexion Claude des agents | L'atelier |
+| `/srv/data/paperclip-notes` | Les notes des agents | L'atelier, et `paperclip-notes` en lecture |
 | `/srv/data/paperclip-base` | La base de données | La base de Paperclip |
 | `/srv/data/toeic` | Ta progression au TOEIC | L'appli TOEIC |
 | `/srv/data/bouton` | Le fichier « clic » | Le bouton |

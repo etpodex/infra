@@ -10,7 +10,9 @@ UsePAM no
 DisableForwarding yes
 # Ce que Paperclip a le droit de transmettre : l'identité de l'agent et sa clé, valable pour lui seul
 AcceptEnv PAPERCLIP_API_KEY PAPERCLIP_RUN_ID PAPERCLIP_AGENT_ID PAPERCLIP_COMPANY_ID
-SetEnv HOME=/travail
+# Ce que reçoit chaque agent : son dossier, la seule sortie vers Internet, et un Claude sans statistiques ni
+# mise à jour automatique. Tout sur une ligne : sshd ne lit que le premier SetEnv
+SetEnv HOME=/travail HTTPS_PROXY=http://passerelle:3128 NO_PROXY=paperclip CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 PidFile none
 # Les clés sont montées en lecture seule et appartiennent déjà au bon compte
 StrictModes no
