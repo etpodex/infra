@@ -38,7 +38,7 @@ correspond plus au code.
 
 | Fichier | Contenu |
 | --- | --- |
-| `part5.json` | 120 questions, rangées par compétence et par règle |
+| `part5.json` | 240 questions, rangées par compétence et par règle |
 | `part6.json` | 8 textes à trous, 32 questions |
 | `part7.json` | 15 groupes de documents, 54 questions |
 | `vocabulaire.json` | 300 mots en 7 thèmes |
