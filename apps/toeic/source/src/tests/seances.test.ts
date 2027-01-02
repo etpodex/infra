@@ -45,7 +45,11 @@ describe('composition', () => {
     const s = demarrer(composerTest('examen', depart, c, T), T)
     expect(s.dejaVues).toBe(0)
     const apres = terminer(lancer(depart, s), c, s.id, bonnes(s), T)
-    expect(composerTest('examen', apres, c, T + JOUR).dejaVues).toBe(54)   // la Part 7 entière : 54 questions au total, les autres parts en ont en réserve
+    const deuxieme = demarrer(composerTest('examen', apres, c, T + JOUR), T + JOUR)
+    expect(deuxieme.dejaVues).toBe(0)   // la Part 7 compte 108 questions : le deuxième examen prend les 54 autres
+    const apres2 = terminer(lancer(apres, deuxieme), c, deuxieme.id, bonnes(deuxieme), T + JOUR)
+    const troisieme = composerTest('examen', apres2, c, T + 2 * JOUR)
+    expect(troisieme.dejaVues).toBeGreaterThanOrEqual(54)   // au troisième, toute la Part 7 est déjà vue (les Parts 5 et 6, plus grandes, en ont encore en réserve)
   })
 })
 

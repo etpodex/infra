@@ -41,7 +41,7 @@ correspond plus au code, ou si la version n'a pas changé.
 | --- | --- |
 | `part5.json` | 240 questions, rangées par compétence et par règle |
 | `part6.json` | 8 textes à trous, 32 questions |
-| `part7.json` | 15 groupes de documents, 54 questions |
+| `part7.json` | 30 groupes de documents, 108 questions (deux examens complets) |
 | `vocabulaire.json` | 300 mots en 7 thèmes |
 | `lecons.json` | Un cours par compétence : idée, mots de grammaire, règles, pièges, méthode, exemple guidé |
 
@@ -145,7 +145,7 @@ Avec `npm run dev`, il n'y a pas de serveur de données : la synchronisation aff
 
 ## À savoir
 
-- La Part 7 fournie contient 54 questions, soit un examen exactement. Dès le deuxième examen complet, elles sont
+- La Part 7 fournie contient 108 questions, soit deux examens exactement. Dès le troisième examen complet, elles sont
   donc déjà vues : l'appli le signale.
 - L'estimation du score est **non officielle** : ETS ne publie pas son barème.
 - Le fichier du serveur a la forme d'une sauvegarde exportée : il peut être restauré depuis les réglages.
