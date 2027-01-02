@@ -86,6 +86,7 @@ Lu à chaque « Synchroniser ». `installer.yml` donne l'ordre, chaque étape es
 | `stack/paperclip/outils/commun.mjs` | Ce que les deux scripts suivants partagent : parler à Paperclip, limiter les droits | Jamais seul |
 | `stack/paperclip/outils/gauntlet.mjs` | Crée les agents de la gauntlet loop, puis joue l'Arbitre | Une fois à la main, puis à chaque étape d'une boucle |
 | `stack/paperclip/outils/roles/` | Les consignes de l'éclaireur, de l'artisan et des trois juges | Données à l'agent avec chaque tâche |
+| `stack/paperclip/outils/mes-applis.md` | Ce que tu n'as pas à répéter dans tes demandes : tes applis et tes règles | Au début de chaque boucle |
 | `stack/paperclip/outils/recherche.mjs` | Crée le faux agent « Recherche », puis répond à sa place | Une fois à la main, puis à chaque tâche confiée |
 
 ## apps/ : tes applis
@@ -121,5 +122,6 @@ Un dossier par appli. En ajouter un suffit pour l'installer.
 | `tailscale/policy.hujson` | Les règles d'accès du réseau privé | Jamais lancé : à coller à la main chez Tailscale |
 | `docs/adr/` | Les décisions d'architecture et leurs raisons | Lu avant un changement important |
 | `docs/serveur-maison.md` | Le guide pour transformer un PC en serveur | Avant `install.sh` |
+| `docs/lexique.md` | Dix mots techniques du dépôt, expliqués | Quand un mot te bloque |
 | `docs/manuel/` | Les textes de cette doc | Lus par `construire.py` |
 | `docs/manuel/construire.py` | Fabrique cette page | À la main, après un changement |
