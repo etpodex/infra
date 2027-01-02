@@ -1886,6 +1886,1891 @@
      "fr": "demande, réclamation"
     }
    ]
+  },
+  {
+   "id": "p7-paiement",
+   "part": 7,
+   "genre": "email",
+   "titre": "Un retard de paiement",
+   "documents": [
+    {
+     "type": "E-mail",
+     "texte": "To: Ms. Dana Whitfield\nFrom: Hugo Brandt, Accounts Department, Northway Supplies\nSubject: Invoice 2209\nDate: March 4\n\nDear Ms. Whitfield,\n\nOur records show that invoice 2209 for $1,840 was due on February 20 and has not yet been paid. This may be an oversight, as you have always paid on time in the past.\n\nPlease send the payment by March 11. After that date, a late fee of 2 percent will be added each month. If you have already made the payment, please ignore this message and accept our thanks.\n\nIf there is a problem with the invoice, you can reach me at 555-0187 before Friday.\n\nSincerely,\nHugo Brandt",
+     "traduction": "À : Mme Dana Whitfield\nDe : Hugo Brandt, service comptabilité, Northway Supplies\nObjet : Facture 2209\nDate : 4 mars\n\nChère Madame Whitfield,\n\nNos dossiers montrent que la facture 2209, d'un montant de 1 840 $, devait être payée le 20 février et ne l'a pas encore été. Il peut s'agir d'un oubli, car vous avez toujours payé à temps par le passé.\n\nMerci d'envoyer le paiement avant le 11 mars. Après cette date, des frais de retard de 2 % seront ajoutés chaque mois. Si vous avez déjà payé, veuillez ignorer ce message et recevoir nos remerciements.\n\nS'il y a un problème avec la facture, vous pouvez me joindre au 555-0187 avant vendredi.\n\nCordialement,\nHugo Brandt"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-paiement-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "Why did Mr. Brandt write to Ms. Whitfield?",
+     "choix": [
+      "To remind her of an unpaid invoice",
+      "To offer her a discount",
+      "To announce a new price list",
+      "To correct her address"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "has not yet been paid",
+      "choix": [
+       "« Has not yet been paid » : la facture n'est pas réglée, il le lui rappelle.",
+       "Aucune remise n'est proposée.",
+       "Aucune liste de prix n'est citée.",
+       "Aucune adresse n'est mentionnée."
+      ],
+      "traduction": "Pourquoi M. Brandt a-t-il écrit ? Pour lui rappeler une facture impayée."
+     }
+    },
+    {
+     "id": "p7-paiement-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What will happen if payment is sent after March 11?",
+     "choix": [
+      "The account will be closed",
+      "A late fee will be added",
+      "The order will be canceled",
+      "The invoice will be sent again"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "a late fee of 2 percent will be added each month",
+      "choix": [
+       "Rien n'annonce la fermeture du compte.",
+       "« A late fee of 2 percent will be added each month » : des frais de retard s'ajoutent.",
+       "Aucune commande n'est citée.",
+       "Rien n'annonce un nouvel envoi."
+      ],
+      "traduction": "Que se passera-t-il si le paiement arrive après le 11 mars ? Des frais de retard seront ajoutés."
+     }
+    },
+    {
+     "id": "p7-paiement-3",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested about Ms. Whitfield?",
+     "choix": [
+      "She disputes the amount",
+      "She is usually a reliable customer",
+      "She has moved to a new address",
+      "She works in the accounts department"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "you have always paid on time in the past",
+      "choix": [
+       "Rien ne dit qu'elle conteste le montant.",
+       "« You have always paid on time in the past » : elle paie d'habitude à temps.",
+       "Aucun déménagement n'est cité.",
+       "Le service comptabilité est celui de M. Brandt."
+      ],
+      "traduction": "Que suggère-t-on de Mme Whitfield ? C'est en général une cliente fiable."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "invoice",
+     "fr": "facture"
+    },
+    {
+     "en": "overdue",
+     "fr": "en retard"
+    },
+    {
+     "en": "late fee",
+     "fr": "frais de retard"
+    },
+    {
+     "en": "oversight",
+     "fr": "oubli"
+    }
+   ]
+  },
+  {
+   "id": "p7-emploi",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Une offre d'emploi",
+   "documents": [
+    {
+     "type": "Advertisement",
+     "texte": "JOIN OUR TEAM: ACCOUNTING ASSISTANT\n\nHarbor Lane Dental Clinic is looking for a part-time accounting assistant to start in May.\n\nResponsibilities include preparing invoices, answering insurance questions, and updating patient files. Candidates should have at least two years of experience in an office and be comfortable using spreadsheet software. Knowledge of medical billing is helpful but not required; training will be provided.\n\nThe position is for twenty hours a week, with flexible hours from Monday to Thursday. To apply, send your résumé and one letter of recommendation to jobs@harborlane.example by April 15. Only candidates selected for an interview will be contacted.",
+     "traduction": "REJOIGNEZ NOTRE ÉQUIPE : ASSISTANT COMPTABLE\n\nLa clinique dentaire Harbor Lane recherche un assistant comptable à temps partiel pour commencer en mai.\n\nLes tâches comprennent la préparation des factures, les réponses aux questions d'assurance et la mise à jour des dossiers des patients. Les candidats doivent avoir au moins deux ans d'expérience de bureau et être à l'aise avec les tableurs. La connaissance de la facturation médicale est utile mais pas obligatoire ; une formation sera donnée.\n\nLe poste est de vingt heures par semaine, avec des horaires flexibles du lundi au jeudi. Pour postuler, envoyez votre CV et une lettre de recommandation à jobs@harborlane.example avant le 15 avril. Seuls les candidats retenus pour un entretien seront contactés."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-emploi-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What is NOT required of applicants?",
+     "choix": [
+      "Office experience",
+      "Use of spreadsheet software",
+      "A letter of recommendation",
+      "Knowledge of medical billing"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Knowledge of medical billing is helpful but not required",
+      "choix": [
+       "Deux ans d'expérience de bureau sont demandés.",
+       "Être à l'aise avec les tableurs est demandé.",
+       "Une lettre de recommandation doit être envoyée.",
+       "« Helpful but not required » : utile, mais pas obligatoire. Les trois autres sont demandés."
+      ],
+      "traduction": "Qu'est-ce qui n'est PAS exigé des candidats ? La connaissance de la facturation médicale."
+     }
+    },
+    {
+     "id": "p7-emploi-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What should applicants do by April 15?",
+     "choix": [
+      "Begin their training",
+      "Attend an interview",
+      "Send their application",
+      "Call the clinic"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "send your résumé and one letter of recommendation",
+      "choix": [
+       "La formation vient après l'embauche.",
+       "L'entretien n'a lieu que pour les candidats retenus.",
+       "« Send your résumé and one letter of recommendation » : il faut envoyer son dossier avant le 15 avril.",
+       "Aucun appel n'est demandé."
+      ],
+      "traduction": "Que doivent faire les candidats avant le 15 avril ? Envoyer leur dossier."
+     }
+    },
+    {
+     "id": "p7-emploi-3",
+     "part": 7,
+     "competence": "synonyme",
+     "difficulte": 2,
+     "texte": "The word \"selected\" in the last sentence is closest in meaning to",
+     "choix": [
+      "chosen",
+      "sorted",
+      "sold",
+      "improved"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+      "indice": "Only candidates selected for an interview will be contacted",
+      "choix": [
+       "Selected : choisi, donc chosen.",
+       "Sorted veut dire trié ou rangé.",
+       "Sold veut dire vendu.",
+       "Improved veut dire amélioré."
+      ],
+      "traduction": "« Selected » est le plus proche de : chosen (choisi)."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "applicant",
+     "fr": "candidat"
+    },
+    {
+     "en": "résumé",
+     "fr": "CV"
+    },
+    {
+     "en": "part-time",
+     "fr": "à temps partiel"
+    },
+    {
+     "en": "billing",
+     "fr": "facturation"
+    }
+   ]
+  },
+  {
+   "id": "p7-parc",
+   "part": 7,
+   "genre": "article",
+   "titre": "Un nouveau parc en ville",
+   "documents": [
+    {
+     "type": "Article",
+     "texte": "City Opens Park on Former Rail Yard\n\nRIVERTON (June 3) - After three years of construction, Millstone Park opened to the public on Saturday. The park stands on land that was a rail yard until 2015 and had been empty ever since.\n\nMayor Elena Costa said the project cost $4.2 million, half of which came from a regional grant. \"Residents asked for green space near the station, and we listened,\" she said.\n\nThe park includes a playground, a walking path of two kilometers, and a small café run by a local bakery. Visitors can also borrow bicycles free of charge at the entrance. The city plans to add a community garden next spring, if enough volunteers sign up.\n\nThe park is open daily from 6 A.M. to 10 P.M.",
+     "traduction": "La ville ouvre un parc sur une ancienne gare de triage\n\nRIVERTON (3 juin) - Après trois ans de travaux, le parc Millstone a ouvert au public samedi. Le parc s'étend sur un terrain qui était une gare de triage jusqu'en 2015 et qui était resté vide depuis.\n\nLa maire Elena Costa a indiqué que le projet avait coûté 4,2 millions de dollars, dont la moitié venait d'une subvention régionale. « Les habitants voulaient un espace vert près de la gare, et nous les avons écoutés », a-t-elle dit.\n\nLe parc comprend une aire de jeux, un chemin de promenade de deux kilomètres et un petit café tenu par une boulangerie locale. Les visiteurs peuvent aussi emprunter gratuitement des vélos à l'entrée. La ville prévoit d'ajouter un jardin partagé au printemps prochain, si assez de bénévoles s'inscrivent.\n\nLe parc est ouvert tous les jours de 6 h à 22 h."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-parc-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "What is the article mainly about?",
+     "choix": [
+      "The sale of city land",
+      "A new public park",
+      "A bakery moving to a new location",
+      "A plan to replace the train station"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "Millstone Park opened to the public on Saturday",
+      "choix": [
+       "Aucune vente de terrain n'est citée.",
+       "« Millstone Park opened to the public on Saturday » : l'article annonce l'ouverture d'un parc.",
+       "La boulangerie n'est qu'un détail : elle tient le café.",
+       "La gare n'est citée que comme repère."
+      ],
+      "traduction": "De quoi parle surtout l'article ? De l'ouverture d'un nouveau parc public."
+     }
+    },
+    {
+     "id": "p7-parc-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "How was the project partly paid for?",
+     "choix": [
+      "By entrance fees",
+      "By gifts from volunteers",
+      "By a regional grant",
+      "By the bakery"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "half of which came from a regional grant",
+      "choix": [
+       "L'entrée n'est pas payante : aucun tarif n'est cité.",
+       "Les bénévoles sont attendus pour le jardin, pas pour le financement.",
+       "« Half of which came from a regional grant » : la moitié vient d'une subvention.",
+       "La boulangerie tient le café, elle ne finance pas le parc."
+      ],
+      "traduction": "Comment le projet a-t-il été en partie payé ? Par une subvention régionale."
+     }
+    },
+    {
+     "id": "p7-parc-3",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested about the land before the park was built?",
+     "choix": [
+      "It was a public garden",
+      "It belonged to the mayor",
+      "It was used by a bakery",
+      "It was unused for several years"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "had been empty ever since",
+      "choix": [
+       "Le jardin partagé est un projet futur.",
+       "Rien ne dit qu'elle appartenait à la maire.",
+       "La boulangerie n'est citée que pour le café.",
+       "« Had been empty ever since » : le terrain était vide depuis 2015."
+      ],
+      "traduction": "Que suggère-t-on du terrain avant le parc ? Il n'était pas utilisé depuis plusieurs années."
+     }
+    },
+    {
+     "id": "p7-parc-4",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What will happen if enough people volunteer?",
+     "choix": [
+      "A community garden will be added",
+      "The park will open earlier",
+      "The bicycles will no longer be free",
+      "The café will close"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "add a community garden next spring, if enough volunteers sign up",
+      "choix": [
+       "« Add a community garden next spring, if enough volunteers sign up » : un jardin partagé sera ajouté.",
+       "Les horaires ne dépendent pas des bénévoles.",
+       "Les vélos restent gratuits.",
+       "Rien ne parle de la fermeture du café."
+      ],
+      "traduction": "Que se passera-t-il si assez de gens se portent volontaires ? Un jardin partagé sera ajouté."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "grant",
+     "fr": "subvention"
+    },
+    {
+     "en": "volunteer",
+     "fr": "bénévole"
+    },
+    {
+     "en": "green space",
+     "fr": "espace vert"
+    },
+    {
+     "en": "to borrow",
+     "fr": "emprunter"
+    }
+   ]
+  },
+  {
+   "id": "p7-imprimante",
+   "part": 7,
+   "genre": "chat",
+   "titre": "Une imprimante en panne",
+   "documents": [
+    {
+     "type": "Online chat discussion",
+     "texte": "Mei Tanaka [10:02 A.M.]\nThe printer on the third floor is showing an error again. I need forty copies of the agenda before the 11:00 meeting.\n\nPaul Reyes [10:04 A.M.]\nDid you try turning it off and on?\n\nMei Tanaka [10:05 A.M.]\nYes, twice. The screen says \"paper jam,\" but I can't find any paper stuck inside.\n\nPaul Reyes [10:07 A.M.]\nThen it may be the sensor. Use the one on the second floor. I'll call the repair company this afternoon.\n\nMei Tanaka [10:08 A.M.]\nThanks. Could you also ask them to check the scanner? It has been slow all week.\n\nPaul Reyes [10:09 A.M.]\nWill do.",
+     "traduction": "Mei Tanaka [10 h 02]\nL'imprimante du troisième étage affiche encore une erreur. J'ai besoin de quarante exemplaires de l'ordre du jour avant la réunion de 11 h.\n\nPaul Reyes [10 h 04]\nTu as essayé de l'éteindre et de la rallumer ?\n\nMei Tanaka [10 h 05]\nOui, deux fois. L'écran indique « bourrage papier », mais je ne vois aucun papier coincé à l'intérieur.\n\nPaul Reyes [10 h 07]\nAlors c'est peut-être le capteur. Utilise celle du deuxième étage. J'appellerai l'entreprise de réparation cet après-midi.\n\nMei Tanaka [10 h 08]\nMerci. Pourrais-tu aussi leur demander de vérifier le scanner ? Il est lent toute la semaine.\n\nPaul Reyes [10 h 09]\nJe le ferai."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-imprimante-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "What problem does Ms. Tanaka report?",
+     "choix": [
+      "A meeting has been canceled",
+      "A printer is not working",
+      "Some agendas are missing",
+      "A scanner has been stolen"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "The printer on the third floor is showing an error again",
+      "choix": [
+       "La réunion a lieu à 11 h, elle n'est pas annulée.",
+       "« The printer on the third floor is showing an error again » : une imprimante est en panne.",
+       "Elle veut en imprimer, elles ne sont pas perdues.",
+       "Le scanner est seulement lent."
+      ],
+      "traduction": "Quel problème Mme Tanaka signale-t-elle ? Une imprimante ne fonctionne pas."
+     }
+    },
+    {
+     "id": "p7-imprimante-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What does Mr. Reyes suggest that Ms. Tanaka do?",
+     "choix": [
+      "Wait until the afternoon",
+      "Replace the paper",
+      "Postpone the meeting",
+      "Use a printer on another floor"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Use the one on the second floor",
+      "choix": [
+       "Il appellera les réparateurs l'après-midi, mais elle ne doit pas attendre.",
+       "Elle ne trouve pas de papier coincé : changer le papier n'est pas proposé.",
+       "Le report de la réunion n'est jamais évoqué.",
+       "« Use the one on the second floor » : elle doit utiliser l'imprimante d'un autre étage."
+      ],
+      "traduction": "Que suggère M. Reyes à Mme Tanaka ? D'utiliser une imprimante d'un autre étage."
+     }
+    },
+    {
+     "id": "p7-imprimante-3",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "At 10:09 A.M., what does Mr. Reyes mean when he writes \"Will do\"?",
+     "choix": [
+      "He will print the agenda",
+      "He will attend the meeting",
+      "He will buy a new printer",
+      "He will ask the repair company to check the scanner"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "Could you also ask them to check the scanner?",
+      "choix": [
+       "Il n'a pas proposé d'imprimer l'ordre du jour.",
+       "Il n'est pas question de sa présence à la réunion.",
+       "Il n'est pas question d'acheter.",
+       "« Will do » répond à « Could you also ask them to check the scanner? » : il le demandera."
+      ],
+      "traduction": "À 10 h 09, que veut dire « Will do » ? Qu'il demandera à l'entreprise de vérifier le scanner."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "printer",
+     "fr": "imprimante"
+    },
+    {
+     "en": "paper jam",
+     "fr": "bourrage papier"
+    },
+    {
+     "en": "repair",
+     "fr": "réparation"
+    },
+    {
+     "en": "agenda",
+     "fr": "ordre du jour"
+    }
+   ]
+  },
+  {
+   "id": "p7-traiteur",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Une facture de traiteur",
+   "documents": [
+    {
+     "type": "Invoice",
+     "texte": "GREENFORK CATERING\nInvoice no. 3471\nDate: October 9\nCustomer: Calder & Moss Law Office\nEvent: Staff lunch, October 6\n\nSandwich platter, 4 at $45.00 each: $180.00\nFruit tray, 2 at $35.00 each: $70.00\nDelivery: $25.00\nSubtotal: $275.00\nDeposit paid (September 29): -$80.00\nBalance due: $195.00\n\nPayment is due within 15 days of the invoice date.",
+     "traduction": "GREENFORK CATERING\nFacture n° 3471\nDate : 9 octobre\nClient : cabinet d'avocats Calder & Moss\nÉvénement : déjeuner du personnel, 6 octobre\n\nPlateau de sandwichs, 4 à 45,00 $ pièce : 180,00 $\nPlateau de fruits, 2 à 35,00 $ pièce : 70,00 $\nLivraison : 25,00 $\nSous-total : 275,00 $\nAcompte versé (29 septembre) : -80,00 $\nSolde à payer : 195,00 $\n\nLe paiement est dû dans les 15 jours suivant la date de la facture."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-traiteur-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "How much does Calder & Moss still owe?",
+     "choix": [
+      "$80.00",
+      "$275.00",
+      "$70.00",
+      "$195.00"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Balance due: $195.00",
+      "choix": [
+       "80 $ est l'acompte déjà payé.",
+       "275 $ est le sous-total, avant l'acompte.",
+       "70 $ est le prix des plateaux de fruits.",
+       "« Balance due: $195.00 » : c'est le solde à payer."
+      ],
+      "traduction": "Combien Calder & Moss doit-il encore ? 195 $."
+     }
+    },
+    {
+     "id": "p7-traiteur-2",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested about the order?",
+     "choix": [
+      "The delivery was free",
+      "The event took place on October 9",
+      "The customer paid part of it in advance",
+      "The customer ordered only fruit"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "Deposit paid (September 29)",
+      "choix": [
+       "La livraison coûte 25 $.",
+       "Le 9 octobre est la date de la facture ; le déjeuner était le 6.",
+       "« Deposit paid (September 29) » : un acompte a été versé avant l'événement.",
+       "Des sandwichs sont aussi commandés."
+      ],
+      "traduction": "Que suggère-t-on de la commande ? Le client en a payé une partie à l'avance."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "deposit",
+     "fr": "acompte"
+    },
+    {
+     "en": "balance",
+     "fr": "solde"
+    },
+    {
+     "en": "catering",
+     "fr": "service de traiteur"
+    },
+    {
+     "en": "due",
+     "fr": "à payer"
+    }
+   ]
+  },
+  {
+   "id": "p7-parking",
+   "part": 7,
+   "genre": "email",
+   "titre": "Un parking fermé",
+   "documents": [
+    {
+     "type": "Memo",
+     "texte": "TO: All employees\nFROM: Facilities Office\nDATE: August 22\nRE: Parking lot closure\n\nStarting September 3, Lot B behind the main building will be closed for repaving. The work is expected to take two weeks. During this period, employees who usually park in Lot B may use Lot C, which is a five-minute walk from the main entrance. A free shuttle will run every ten minutes from 7:30 A.M. to 9:30 A.M. and from 4:30 P.M. to 6:30 P.M.\n\nEmployees who carpool may still use the visitor spaces in front of the building, but must register their vehicle at the reception desk by August 30.\n\nWe apologize for the inconvenience.",
+     "traduction": "À : tous les employés\nDE : service des installations\nDATE : 22 août\nOBJET : fermeture du parking\n\nÀ partir du 3 septembre, le parking B, derrière le bâtiment principal, sera fermé pour être refait. Les travaux devraient durer deux semaines. Pendant cette période, les employés qui se garent d'habitude sur le parking B peuvent utiliser le parking C, à cinq minutes à pied de l'entrée principale. Une navette gratuite passera toutes les dix minutes de 7 h 30 à 9 h 30 et de 16 h 30 à 18 h 30.\n\nLes employés qui font du covoiturage peuvent toujours utiliser les places visiteurs devant le bâtiment, mais doivent enregistrer leur véhicule à l'accueil avant le 30 août.\n\nNous nous excusons de la gêne occasionnée."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-parking-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "Why was the memo written?",
+     "choix": [
+      "To announce a temporary change in parking",
+      "To introduce a new shuttle company",
+      "To ask employees to carpool",
+      "To report a traffic accident"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "Lot B behind the main building will be closed for repaving",
+      "choix": [
+       "« Lot B ... will be closed for repaving » : un changement temporaire de parking est annoncé.",
+       "La navette est une solution, pas le sujet.",
+       "Le covoiturage n'est pas demandé, il est seulement permis.",
+       "Aucun accident n'est cité."
+      ],
+      "traduction": "Pourquoi la note a-t-elle été écrite ? Pour annoncer un changement temporaire de parking."
+     }
+    },
+    {
+     "id": "p7-parking-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "How long will the work last?",
+     "choix": [
+      "Five days",
+      "About two weeks",
+      "One month",
+      "Until September 30"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "expected to take two weeks",
+      "choix": [
+       "Cinq minutes est le temps de marche jusqu'à l'entrée.",
+       "« Expected to take two weeks » : environ deux semaines.",
+       "Un mois n'est pas cité.",
+       "Le 30 septembre n'est pas cité ; le 30 août est la date d'enregistrement."
+      ],
+      "traduction": "Combien de temps dureront les travaux ? Environ deux semaines."
+     }
+    },
+    {
+     "id": "p7-parking-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What must employees who carpool do by August 30?",
+     "choix": [
+      "Take the shuttle",
+      "Park in Lot C",
+      "Pay a parking fee",
+      "Register their vehicle"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "must register their vehicle at the reception desk by August 30",
+      "choix": [
+       "La navette est destinée à ceux qui utilisent le parking C.",
+       "Les covoitureurs utilisent les places visiteurs.",
+       "Aucun paiement n'est cité.",
+       "« Must register their vehicle at the reception desk by August 30 » : ils doivent enregistrer leur véhicule."
+      ],
+      "traduction": "Que doivent faire les covoitureurs avant le 30 août ? Enregistrer leur véhicule."
+     }
+    },
+    {
+     "id": "p7-parking-4",
+     "part": 7,
+     "competence": "synonyme",
+     "difficulte": 3,
+     "texte": "The word \"period\" in paragraph 1 is closest in meaning to",
+     "choix": [
+      "sentence",
+      "time span",
+      "lesson",
+      "distance"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+      "indice": "During this period",
+      "choix": [
+       "Sentence est une phrase : « period » peut aussi être un point, mais pas ici.",
+       "Période : time span, une durée de temps.",
+       "Lesson veut dire leçon.",
+       "Distance veut dire distance."
+      ],
+      "traduction": "« Period » est le plus proche de : time span (durée)."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "repaving",
+     "fr": "refaire la chaussée"
+    },
+    {
+     "en": "shuttle",
+     "fr": "navette"
+    },
+    {
+     "en": "carpool",
+     "fr": "covoiturer"
+    },
+    {
+     "en": "inconvenience",
+     "fr": "gêne"
+    }
+   ]
+  },
+  {
+   "id": "p7-logiciel",
+   "part": 7,
+   "genre": "article",
+   "titre": "Avis sur un logiciel",
+   "documents": [
+    {
+     "type": "Review",
+     "texte": "TaskBoard: Useful, but not for beginners\nRating: 4 out of 5 stars\nPosted by Anita R., May 12\n\nI have used TaskBoard for our small design studio for six months. The program makes it easy to share deadlines, and the calendar view is clear. Customer support answered my question within an hour, which impressed me.\n\nHowever, setting up the first project took me nearly a full day, because the instructions are short and the menus are confusing. A video guide would help. Also, the monthly price rose from $8 to $12 per user in March.\n\nI would recommend it to teams that already know this type of software. Overall, good value, but I hope the company improves its tutorial.",
+     "traduction": "TaskBoard : utile, mais pas pour les débutants\nNote : 4 étoiles sur 5\nPublié par Anita R., 12 mai\n\nJ'utilise TaskBoard depuis six mois dans notre petit studio de design. Le programme permet de partager facilement les échéances, et l'affichage calendrier est clair. Le service client a répondu à ma question en moins d'une heure, ce qui m'a impressionnée.\n\nCependant, la mise en place du premier projet m'a pris presque une journée entière, car les instructions sont courtes et les menus déroutants. Un guide vidéo aiderait. De plus, le prix mensuel est passé de 8 $ à 12 $ par utilisateur en mars.\n\nJe le recommande aux équipes qui connaissent déjà ce type de logiciel. Globalement, bon rapport qualité-prix, mais j'espère que l'entreprise améliorera son tutoriel."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-logiciel-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What did Anita like about TaskBoard?",
+     "choix": [
+      "Its low price",
+      "Its detailed instructions",
+      "Its quick customer support",
+      "Its video guide"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Customer support answered my question within an hour",
+      "choix": [
+       "Le prix a augmenté ; elle ne le loue pas.",
+       "Elle trouve les instructions courtes.",
+       "« Customer support answered my question within an hour » : le support est rapide.",
+       "Elle souhaite un guide vidéo : il n'existe pas."
+      ],
+      "traduction": "Qu'a aimé Anita dans TaskBoard ? La rapidité du service client."
+     }
+    },
+    {
+     "id": "p7-logiciel-2",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "Who would probably be the best user of TaskBoard?",
+     "choix": [
+      "A first-time user of such programs",
+      "A person looking for free software",
+      "A large company with no computers",
+      "A team that has used similar programs"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "I would recommend it to teams that already know this type of software",
+      "choix": [
+       "Elle déconseille le logiciel aux débutants.",
+       "Le logiciel est payant.",
+       "Le texte ne parle pas de grandes entreprises.",
+       "« I would recommend it to teams that already know this type of software » : des équipes habituées à ce genre de logiciel."
+      ],
+      "traduction": "Qui serait probablement le meilleur utilisateur ? Une équipe qui a déjà utilisé des logiciels semblables."
+     }
+    },
+    {
+     "id": "p7-logiciel-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What changed in March?",
+     "choix": [
+      "The support team",
+      "The price per user",
+      "The calendar view",
+      "The menus"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "the monthly price rose from $8 to $12 per user in March",
+      "choix": [
+       "Rien n'est dit de l'équipe du support.",
+       "« The monthly price rose from $8 to $12 per user in March » : le prix a augmenté.",
+       "L'affichage calendrier est jugé clair, sans changement cité.",
+       "Les menus sont déroutants, sans changement cité."
+      ],
+      "traduction": "Qu'est-ce qui a changé en mars ? Le prix par utilisateur."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "deadline",
+     "fr": "échéance"
+    },
+    {
+     "en": "beginner",
+     "fr": "débutant"
+    },
+    {
+     "en": "tutorial",
+     "fr": "tutoriel"
+    },
+    {
+     "en": "value",
+     "fr": "rapport qualité-prix"
+    }
+   ]
+  },
+  {
+   "id": "p7-sport",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Une salle de sport",
+   "documents": [
+    {
+     "type": "Web page",
+     "texte": "FITNESS FIRST: Membership Options\n\nBasic ($25 a month): Use of the gym and locker rooms from 6 A.M. to 9 P.M.\nPlus ($40 a month): Everything in Basic, plus unlimited group classes and one free session with a personal trainer each month.\nFamily ($70 a month): Plus membership for up to four people living at the same address.\n\nAll memberships require a three-month minimum. New members pay a one-time $30 registration fee, which is waived for anyone who joins before the end of January. Memberships can be paused for up to 60 days for medical reasons with a doctor's note.",
+     "traduction": "FITNESS FIRST : formules d'abonnement\n\nBasic (25 $ par mois) : accès à la salle et aux vestiaires de 6 h à 21 h.\nPlus (40 $ par mois) : tout ce qui est dans Basic, plus des cours collectifs illimités et une séance gratuite avec un coach personnel chaque mois.\nFamily (70 $ par mois) : abonnement Plus pour jusqu'à quatre personnes vivant à la même adresse.\n\nTous les abonnements demandent un minimum de trois mois. Les nouveaux membres paient 30 $ de frais d'inscription uniques, supprimés pour toute personne qui s'inscrit avant la fin janvier. Un abonnement peut être suspendu jusqu'à 60 jours pour raison médicale, avec un certificat du médecin."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-sport-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What is the advantage of joining before the end of January?",
+     "choix": [
+      "The monthly price is $30 lower",
+      "The registration fee is not charged",
+      "A free session is added each week",
+      "The minimum period is shorter"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "which is waived for anyone who joins before the end of January",
+      "choix": [
+       "Les 30 $ sont des frais uniques, pas une baisse mensuelle.",
+       "« Which is waived » : les frais d'inscription ne sont pas facturés.",
+       "La séance gratuite est mensuelle et réservée à la formule Plus.",
+       "Le minimum de trois mois ne change pas."
+      ],
+      "traduction": "Quel est l'avantage de s'inscrire avant fin janvier ? Les frais d'inscription ne sont pas facturés."
+     }
+    },
+    {
+     "id": "p7-sport-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What is needed to pause a membership?",
+     "choix": [
+      "A $30 payment",
+      "Three months of membership",
+      "A note from a doctor",
+      "A second family member"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "with a doctor's note",
+      "choix": [
+       "30 $ sont les frais d'inscription, pas une condition de suspension.",
+       "Le minimum de trois mois n'est pas lié à la suspension.",
+       "« With a doctor's note » : il faut un certificat du médecin.",
+       "Aucun autre membre n'est demandé."
+      ],
+      "traduction": "Que faut-il pour suspendre un abonnement ? Un certificat du médecin."
+     }
+    },
+    {
+     "id": "p7-sport-3",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "What is suggested about the Basic membership?",
+     "choix": [
+      "It includes unlimited group classes",
+      "It has no minimum period",
+      "It is open around the clock",
+      "It does not include group classes"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "Everything in Basic, plus unlimited group classes",
+      "choix": [
+       "Ce sont les cours de la formule Plus, en plus de Basic.",
+       "Tous les abonnements ont un minimum de trois mois.",
+       "La salle ouvre de 6 h à 21 h.",
+       "« Everything in Basic, plus unlimited group classes » : les cours illimités s'ajoutent à Basic, donc Basic n'en a pas."
+      ],
+      "traduction": "Que suggère-t-on de la formule Basic ? Elle n'inclut pas les cours collectifs."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "membership",
+     "fr": "abonnement"
+    },
+    {
+     "en": "fee",
+     "fr": "frais"
+    },
+    {
+     "en": "waived",
+     "fr": "supprimé"
+    },
+    {
+     "en": "to pause",
+     "fr": "suspendre"
+    }
+   ]
+  },
+  {
+   "id": "p7-travaux",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Des travaux dans l'immeuble",
+   "documents": [
+    {
+     "type": "Notice",
+     "texte": "NOTICE TO RESIDENTS: Elm Court Apartments\n\nOn Tuesday, June 18, from 9 A.M. to 1 P.M., the water supply to all apartments will be shut off while workers replace a pipe in the basement. Please fill containers in advance if you need water during these hours.\n\nThe front door will remain open, but the elevator will be out of service for the whole day. Residents who need help carrying items upstairs should contact the building manager, Mr. Osei, at least one day earlier.",
+     "traduction": "AVIS AUX RÉSIDENTS : résidence Elm Court\n\nLe mardi 18 juin, de 9 h à 13 h, l'eau sera coupée dans tous les appartements pendant que des ouvriers remplacent un tuyau au sous-sol. Veuillez remplir des récipients à l'avance si vous avez besoin d'eau pendant ces heures.\n\nLa porte d'entrée restera ouverte, mais l'ascenseur sera hors service toute la journée. Les résidents qui ont besoin d'aide pour monter des affaires doivent contacter le gestionnaire de l'immeuble, M. Osei, au moins un jour avant."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-travaux-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What will be unavailable all day on June 18?",
+     "choix": [
+      "The water supply",
+      "The front door",
+      "The basement",
+      "The elevator"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "the elevator will be out of service for the whole day",
+      "choix": [
+       "L'eau est coupée seulement de 9 h à 13 h.",
+       "La porte d'entrée restera ouverte.",
+       "Les ouvriers travaillent au sous-sol, rien ne dit qu'il est fermé.",
+       "« The elevator will be out of service for the whole day » : l'ascenseur est hors service toute la journée."
+      ],
+      "traduction": "Qu'est-ce qui sera indisponible toute la journée du 18 juin ? L'ascenseur."
+     }
+    },
+    {
+     "id": "p7-travaux-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What are residents who need help asked to do?",
+     "choix": [
+      "Contact the manager a day earlier",
+      "Fill containers at the front door",
+      "Visit the basement",
+      "Call the workers on June 18"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "contact the building manager, Mr. Osei, at least one day earlier",
+      "choix": [
+       "« Contact the building manager, Mr. Osei, at least one day earlier » : prévenir le gestionnaire la veille au plus tard.",
+       "Les récipients servent à stocker de l'eau.",
+       "Rien ne demande d'aller au sous-sol.",
+       "Il faut contacter le gestionnaire, pas les ouvriers, et avant le jour J."
+      ],
+      "traduction": "Que doivent faire les résidents qui ont besoin d'aide ? Contacter le gestionnaire un jour avant."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "resident",
+     "fr": "résident"
+    },
+    {
+     "en": "pipe",
+     "fr": "tuyau"
+    },
+    {
+     "en": "out of service",
+     "fr": "hors service"
+    },
+    {
+     "en": "building manager",
+     "fr": "gestionnaire de l'immeuble"
+    }
+   ]
+  },
+  {
+   "id": "p7-marche",
+   "part": 7,
+   "genre": "annonce",
+   "titre": "Un marché de producteurs",
+   "documents": [
+    {
+     "type": "Flyer",
+     "texte": "SATURDAY FARMERS' MARKET\nEvery Saturday from April to October, 8 A.M. to 1 P.M., Cedar Square\n\nFresh vegetables, eggs, cheese, bread, and flowers from farms within 50 miles.\nLive music at 10 A.M. on the first Saturday of each month.\n\nBring your own bags: plastic bags are no longer available. Parking is free in the Lincoln Street garage for the first two hours when you show a market receipt.\n\nFarmers interested in a stall should contact the market office before March 1.",
+     "traduction": "MARCHÉ DE PRODUCTEURS DU SAMEDI\nChaque samedi d'avril à octobre, de 8 h à 13 h, place Cedar\n\nLégumes frais, œufs, fromage, pain et fleurs de fermes situées à moins de 80 km.\nMusique en direct à 10 h le premier samedi de chaque mois.\n\nApportez vos propres sacs : les sacs en plastique ne sont plus disponibles. Le parking de la rue Lincoln est gratuit pendant les deux premières heures si vous présentez un ticket du marché.\n\nLes agriculteurs intéressés par un stand doivent contacter le bureau du marché avant le 1er mars."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-marche-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "What must shoppers do to park for free?",
+     "choix": [
+      "Arrive before 8 A.M.",
+      "Show a receipt from the market",
+      "Bring their own bags",
+      "Attend the music show"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "when you show a market receipt",
+      "choix": [
+       "Aucune heure d'arrivée n'est imposée pour le parking.",
+       "« When you show a market receipt » : il faut présenter un ticket du marché.",
+       "Les sacs sont demandés, mais sans lien avec le parking.",
+       "La musique n'a aucun lien avec le parking."
+      ],
+      "traduction": "Que doivent faire les clients pour se garer gratuitement ? Présenter un ticket du marché."
+     }
+    },
+    {
+     "id": "p7-marche-2",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "What will shoppers probably need to bring?",
+     "choix": [
+      "Their own bags",
+      "Plastic bags",
+      "Cash only",
+      "Their own chairs"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "Bring your own bags",
+      "choix": [
+       "« Bring your own bags » : les clients doivent apporter leurs sacs.",
+       "Les sacs en plastique ne sont plus disponibles.",
+       "Rien ne dit que seul l'argent liquide est accepté.",
+       "Aucune chaise n'est citée."
+      ],
+      "traduction": "Que devront probablement apporter les clients ? Leurs propres sacs."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "farmer",
+     "fr": "agriculteur"
+    },
+    {
+     "en": "stall",
+     "fr": "stand"
+    },
+    {
+     "en": "receipt",
+     "fr": "ticket de caisse"
+    },
+    {
+     "en": "vendor",
+     "fr": "vendeur"
+    }
+   ]
+  },
+  {
+   "id": "p7-hotel",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Une réservation d'hôtel",
+   "documents": [
+    {
+     "type": "Web page",
+     "texte": "LAKESIDE INN: Booking Conditions\n\nRooms: Standard room $110 per night; lake-view room $150 per night. Breakfast is $12 per person for each night of the stay when added at booking.\n\nCheck-in is from 3 P.M.; check-out is by 11 A.M. Early check-in is possible when a room is ready, at no charge.\n\nCancellations made at least 72 hours before arrival are free. After that, the first night is charged.\n\nPets are not allowed, except service animals.",
+     "traduction": "LAKESIDE INN : conditions de réservation\n\nChambres : chambre standard 110 $ la nuit ; chambre avec vue sur le lac 150 $ la nuit. Le petit-déjeuner coûte 12 $ par personne et par nuit de séjour, s'il est ajouté à la réservation.\n\nL'arrivée se fait à partir de 15 h ; le départ avant 11 h. L'arrivée anticipée est possible quand une chambre est prête, sans frais.\n\nLes annulations faites au moins 72 heures avant l'arrivée sont gratuites. Après, la première nuit est facturée.\n\nLes animaux ne sont pas acceptés, sauf les animaux d'assistance."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: reservations@lakesideinn.example\nFrom: Carlos Mendes\nDate: July 2\nSubject: Reservation 5520\n\nHello,\n\nI booked a lake-view room for three nights, starting July 10. My train arrives earlier than expected, so I will reach the hotel around 1 P.M. Would it be possible to enter my room then? Also, I would like to add breakfast for myself and my wife, who will join me. Unfortunately we cannot bring our dog, so a neighbor will look after her.\n\nThank you,\nCarlos Mendes",
+     "traduction": "À : reservations@lakesideinn.example\nDe : Carlos Mendes\nDate : 2 juillet\nObjet : Réservation 5520\n\nBonjour,\n\nJ'ai réservé une chambre avec vue sur le lac pour trois nuits, à partir du 10 juillet. Mon train arrive plus tôt que prévu, donc j'arriverai à l'hôtel vers 13 h. Serait-il possible d'entrer dans ma chambre à ce moment-là ? Je voudrais aussi ajouter le petit-déjeuner pour moi et ma femme, qui me rejoindra. Malheureusement, nous ne pouvons pas emmener notre chienne, un voisin s'en occupera.\n\nMerci,\nCarlos Mendes"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-hotel-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "Why did Mr. Mendes write the e-mail?",
+     "choix": [
+      "To cancel his reservation",
+      "To ask about changes to his stay",
+      "To complain about a charge",
+      "To request a refund"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "Would it be possible to enter my room then?",
+      "choix": [
+       "Il ne veut pas annuler, il garde sa réservation.",
+       "Il demande une arrivée anticipée et ajoute un petit-déjeuner : ce sont des changements à son séjour.",
+       "Aucun frais n'est contesté.",
+       "Aucun remboursement n'est demandé."
+      ],
+      "traduction": "Pourquoi M. Mendes a-t-il écrit ? Pour poser des questions sur des changements à son séjour."
+     }
+    },
+    {
+     "id": "p7-hotel-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "How much will breakfast cost Mr. Mendes for the whole stay?",
+     "choix": [
+      "$36",
+      "$72",
+      "$24",
+      "$110"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Breakfast is $12 per person for each night of the stay",
+      "choix": [
+       "36 $ serait le prix pour une seule personne pendant trois nuits.",
+       "12 $ × 2 personnes × 3 nuits = 72 $.",
+       "24 $ serait le prix pour deux personnes et une seule nuit.",
+       "110 $ est le prix d'une chambre standard."
+      ],
+      "traduction": "Combien le petit-déjeuner coûtera-t-il à M. Mendes pour tout le séjour ? 72 $."
+     }
+    },
+    {
+     "id": "p7-hotel-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "What is true about Mr. Mendes's plan to enter his room at 1 P.M.?",
+     "choix": [
+      "It will cost extra",
+      "It is not allowed",
+      "It is possible if the room is ready",
+      "It requires a cancellation"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Early check-in is possible when a room is ready, at no charge",
+      "choix": [
+       "L'arrivée anticipée est gratuite.",
+       "Elle est permise, sous condition.",
+       "« Early check-in is possible when a room is ready, at no charge » : possible si la chambre est prête.",
+       "Aucune annulation n'est nécessaire."
+      ],
+      "traduction": "Que peut-on dire de son projet d'entrer à 13 h ? C'est possible si la chambre est prête."
+     }
+    },
+    {
+     "id": "p7-hotel-4",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Why will a neighbor look after Mr. Mendes's dog?",
+     "choix": [
+      "The inn does not accept pets",
+      "The neighbor lives nearby",
+      "The dog is sick",
+      "The inn is too far away"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Pets are not allowed, except service animals",
+      "choix": [
+       "« Pets are not allowed, except service animals » : l'hôtel refuse les animaux.",
+       "Le voisin est seulement la personne qui la garde.",
+       "Rien ne dit que la chienne est malade.",
+       "La distance n'est jamais citée."
+      ],
+      "traduction": "Pourquoi un voisin gardera-t-il le chien ? L'hôtel n'accepte pas les animaux."
+     }
+    },
+    {
+     "id": "p7-hotel-5",
+     "part": 7,
+     "competence": "synonyme",
+     "difficulte": 2,
+     "texte": "In the e-mail, the word \"reach\" in paragraph 1 is closest in meaning to",
+     "choix": [
+      "stretch to",
+      "contact",
+      "arrive at",
+      "pass"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Remplace le mot par chaque choix dans sa phrase, et garde celui qui ne change pas le sens.",
+      "indice": "I will reach the hotel around 1 P.M.",
+      "choix": [
+       "Stretch to veut dire s'étendre jusqu'à.",
+       "Contact veut dire joindre quelqu'un.",
+       "Reach the hotel : arriver à l'hôtel, donc arrive at.",
+       "Pass veut dire passer devant."
+      ],
+      "traduction": "« Reach » est le plus proche de : arrive at (arriver à)."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "booking",
+     "fr": "réservation"
+    },
+    {
+     "en": "check-in",
+     "fr": "arrivée"
+    },
+    {
+     "en": "cancellation",
+     "fr": "annulation"
+    },
+    {
+     "en": "service animal",
+     "fr": "animal d'assistance"
+    }
+   ]
+  },
+  {
+   "id": "p7-candidature",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Une candidature",
+   "documents": [
+    {
+     "type": "Advertisement",
+     "texte": "SALES COORDINATOR: Brightmoor Furniture\n\nBrightmoor Furniture, a family company with six stores, is seeking a sales coordinator for its central office.\n\nRequirements: at least three years of experience in retail or distribution; fluent English and Spanish; ability to travel up to two days a month.\n\nSalary: $48,000 to $55,000, depending on experience. Benefits include health insurance after 60 days and twenty paid vacation days per year.\n\nApplications received before October 1 will be given priority. Send a letter and your résumé to Ms. Okafor, Human Resources.",
+     "traduction": "COORDINATEUR DES VENTES : Brightmoor Furniture\n\nBrightmoor Furniture, entreprise familiale de six magasins, recherche un coordinateur des ventes pour son siège.\n\nConditions : au moins trois ans d'expérience dans le commerce de détail ou la distribution ; anglais et espagnol courants ; capacité à voyager jusqu'à deux jours par mois.\n\nSalaire : de 48 000 $ à 55 000 $, selon l'expérience. Les avantages comprennent une assurance santé après 60 jours et vingt jours de congés payés par an.\n\nLes candidatures reçues avant le 1er octobre seront traitées en priorité. Envoyez une lettre et votre CV à Mme Okafor, ressources humaines."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: Ms. Okafor\nFrom: Jean-Pierre Lavoie\nDate: September 24\nSubject: Sales coordinator position\n\nDear Ms. Okafor,\n\nI am writing to apply for the sales coordinator position. For the past four years I have managed orders for a kitchen supply distributor in Montreal, where I use English daily and Spanish with our suppliers in Mexico. I am willing to travel, although I will be unable to do so in December.\n\nMy résumé is attached. I currently earn $50,000 and would expect a similar salary. I am available for an interview on any afternoon next week.\n\nSincerely,\nJean-Pierre Lavoie",
+     "traduction": "À : Mme Okafor\nDe : Jean-Pierre Lavoie\nDate : 24 septembre\nObjet : Poste de coordinateur des ventes\n\nChère Madame Okafor,\n\nJe vous écris pour postuler au poste de coordinateur des ventes. Depuis quatre ans, je gère les commandes d'un distributeur d'articles de cuisine à Montréal, où j'utilise l'anglais tous les jours et l'espagnol avec nos fournisseurs au Mexique. Je suis prêt à voyager, mais je ne pourrai pas le faire en décembre.\n\nMon CV est joint. Je gagne actuellement 50 000 $ et m'attendrais à un salaire similaire. Je suis disponible pour un entretien n'importe quel après-midi la semaine prochaine.\n\nCordialement,\nJean-Pierre Lavoie"
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-candidature-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "What is the purpose of the e-mail?",
+     "choix": [
+      "To ask for a salary increase",
+      "To apply for a job",
+      "To request a day off",
+      "To order furniture"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "I am writing to apply for the sales coordinator position",
+      "choix": [
+       "Il n'est pas encore employé par Brightmoor.",
+       "« I am writing to apply for the sales coordinator position » : il postule.",
+       "Aucun congé n'est demandé.",
+       "Il ne commande aucun meuble."
+      ],
+      "traduction": "Quel est le but du courriel ? Postuler à un emploi."
+     }
+    },
+    {
+     "id": "p7-candidature-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Which requirement does Mr. Lavoie clearly meet?",
+     "choix": [
+      "A degree in business",
+      "Experience in distribution",
+      "A driver's license",
+      "Management of six stores"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "at least three years of experience in retail or distribution",
+      "choix": [
+       "Aucun diplôme n'est demandé ni cité.",
+       "Il a quatre ans dans la distribution, alors que l'annonce en demande trois.",
+       "Aucun permis n'est cité.",
+       "Les six magasins sont ceux de Brightmoor, pas les siens."
+      ],
+      "traduction": "Quelle condition M. Lavoie remplit-il clairement ? L'expérience dans la distribution."
+     }
+    },
+    {
+     "id": "p7-candidature-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "How will Mr. Lavoie's application probably be treated?",
+     "choix": [
+      "It will get priority",
+      "It will be refused",
+      "It will be considered after October 1",
+      "It will be sent to the stores"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Applications received before October 1 will be given priority",
+      "choix": [
+       "« Received before October 1 will be given priority » : son e-mail est daté du 24 septembre.",
+       "Rien ne justifie un refus.",
+       "Il écrit avant le 1er octobre, pas après.",
+       "Le siège traite les candidatures, pas les magasins."
+      ],
+      "traduction": "Comment sa candidature sera-t-elle probablement traitée ? En priorité."
+     }
+    },
+    {
+     "id": "p7-candidature-4",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "What is suggested about Mr. Lavoie's salary expectation?",
+     "choix": [
+      "It is above the maximum",
+      "It is below the minimum",
+      "It is within the advertised range",
+      "It depends on health insurance"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "$48,000 to $55,000",
+      "choix": [
+       "50 000 $ est inférieur à 55 000 $.",
+       "50 000 $ est supérieur à 48 000 $.",
+       "50 000 $ est entre 48 000 $ et 55 000 $.",
+       "L'assurance santé est un avantage séparé du salaire."
+      ],
+      "traduction": "Que suggère-t-on de ses attentes de salaire ? Elles sont dans la fourchette annoncée."
+     }
+    },
+    {
+     "id": "p7-candidature-5",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "When is Mr. Lavoie available for an interview?",
+     "choix": [
+      "Any morning this week",
+      "Any afternoon next week",
+      "Only in December",
+      "Only on October 1"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "I am available for an interview on any afternoon next week",
+      "choix": [
+       "Il parle d'après-midi, pas de matin.",
+       "« Any afternoon next week » : n'importe quel après-midi la semaine prochaine.",
+       "En décembre, il ne peut pas voyager : ce n'est pas une date d'entretien.",
+       "Le 1er octobre est la date limite des candidatures."
+      ],
+      "traduction": "Quand M. Lavoie est-il disponible pour un entretien ? N'importe quel après-midi la semaine prochaine."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "requirement",
+     "fr": "condition requise"
+    },
+    {
+     "en": "benefit",
+     "fr": "avantage"
+    },
+    {
+     "en": "distributor",
+     "fr": "distributeur"
+    },
+    {
+     "en": "to apply",
+     "fr": "postuler"
+    }
+   ]
+  },
+  {
+   "id": "p7-ordinateurs",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Un achat d'ordinateurs",
+   "documents": [
+    {
+     "type": "Advertisement",
+     "texte": "TECHNOVA OFFICE: Spring Sale\n\nLaptop Model L5: $780 (regular price $900)\nMonitor, 24-inch: $150 (regular price $190)\nWireless keyboard and mouse set: $40\n\nBusinesses that buy ten or more items receive free delivery and a one-year extended warranty. Sale ends April 30.",
+     "traduction": "TECHNOVA OFFICE : soldes de printemps\n\nOrdinateur portable modèle L5 : 780 $ (prix normal 900 $)\nÉcran 24 pouces : 150 $ (prix normal 190 $)\nEnsemble clavier et souris sans fil : 40 $\n\nLes entreprises qui achètent dix articles ou plus bénéficient de la livraison gratuite et d'une garantie prolongée d'un an. Fin des soldes le 30 avril."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: sales@technova.example\nFrom: Rita Gomez, Office Manager, Bluebird Travel\nDate: April 22\nSubject: Order for our new office\n\nHello,\n\nWe are opening a second office in May and need equipment for six employees. We would like six laptops and six monitors. We do not need keyboards. Could you confirm that delivery will be free? Our new address is 48 Mill Road. Please deliver before May 2.\n\nThank you,\nRita Gomez",
+     "traduction": "À : sales@technova.example\nDe : Rita Gomez, responsable de bureau, Bluebird Travel\nDate : 22 avril\nObjet : Commande pour notre nouveau bureau\n\nBonjour,\n\nNous ouvrons un deuxième bureau en mai et avons besoin de matériel pour six employés. Nous voudrions six ordinateurs portables et six écrans. Nous n'avons pas besoin de claviers. Pouvez-vous confirmer que la livraison sera gratuite ? Notre nouvelle adresse est 48 Mill Road. Merci de livrer avant le 2 mai.\n\nMerci,\nRita Gomez"
+    },
+    {
+     "type": "Invoice",
+     "texte": "TECHNOVA OFFICE\nInvoice 8815\nDate: April 24\nCustomer: Bluebird Travel, 48 Mill Road\n\n6 Laptop Model L5 at $780.00: $4,680.00\n6 Monitor, 24-inch at $150.00: $900.00\nSubtotal: $5,580.00\nDelivery: $0.00\nExtended warranty: 1 year included\nTotal due: $5,580.00\n\nPayment due by May 8.",
+     "traduction": "TECHNOVA OFFICE\nFacture 8815\nDate : 24 avril\nClient : Bluebird Travel, 48 Mill Road\n\n6 ordinateurs portables L5 à 780,00 $ : 4 680,00 $\n6 écrans 24 pouces à 150,00 $ : 900,00 $\nSous-total : 5 580,00 $\nLivraison : 0,00 $\nGarantie prolongée : 1 an incluse\nTotal à payer : 5 580,00 $\n\nPaiement à effectuer avant le 8 mai."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-ordinateurs-1",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 1,
+     "texte": "Why does Bluebird Travel need the equipment?",
+     "choix": [
+      "It is replacing broken items",
+      "It is opening a second office",
+      "It is starting a sale",
+      "It is hiring a new manager"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "We are opening a second office in May and need equipment for six employees",
+      "choix": [
+       "Rien ne dit que l'ancien matériel est cassé.",
+       "« We are opening a second office in May » : c'est pour un nouveau bureau.",
+       "La vente est celle de Technova, pas de Bluebird.",
+       "Aucun recrutement de responsable n'est cité."
+      ],
+      "traduction": "Pourquoi Bluebird Travel a-t-elle besoin du matériel ? Elle ouvre un deuxième bureau."
+     }
+    },
+    {
+     "id": "p7-ordinateurs-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Why is delivery free for Bluebird Travel?",
+     "choix": [
+      "It ordered before April 30",
+      "It is a new customer",
+      "It bought at least ten items",
+      "It lives close to the store"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Businesses that buy ten or more items receive free delivery",
+      "choix": [
+       "La date de commande ne donne pas la livraison gratuite.",
+       "Rien ne dit que la livraison est offerte aux nouveaux clients.",
+       "Elle a acheté douze articles (six ordinateurs et six écrans) : l'annonce offre la livraison à partir de dix.",
+       "La distance n'est pas citée."
+      ],
+      "traduction": "Pourquoi la livraison est-elle gratuite ? Bluebird a acheté au moins dix articles."
+     }
+    },
+    {
+     "id": "p7-ordinateurs-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "How much did Bluebird Travel save on each laptop compared with the regular price?",
+     "choix": [
+      "$40",
+      "$90",
+      "$120",
+      "$150"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Laptop Model L5: $780 (regular price $900)",
+      "choix": [
+       "40 $ est l'économie sur un écran (190 - 150).",
+       "90 $ n'est pas un écart du texte.",
+       "900 - 780 = 120 $.",
+       "150 $ est le prix d'un écran."
+      ],
+      "traduction": "Combien Bluebird a-t-elle économisé par ordinateur portable ? 120 $."
+     }
+    },
+    {
+     "id": "p7-ordinateurs-4",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "What was included in the order although Ms. Gomez did not ask for it?",
+     "choix": [
+      "Two keyboards",
+      "A discount card",
+      "Installation service",
+      "A one-year extended warranty"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Extended warranty: 1 year included",
+      "choix": [
+       "Elle a dit qu'elle n'avait pas besoin de claviers.",
+       "Aucune carte de remise n'est citée.",
+       "Aucune installation n'est citée.",
+       "« Extended warranty: 1 year included » : la garantie n'était pas demandée dans l'e-mail."
+      ],
+      "traduction": "Qu'est-ce qui était inclus sans que Mme Gomez l'ait demandé ? Une garantie prolongée d'un an."
+     }
+    },
+    {
+     "id": "p7-ordinateurs-5",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "By what date must Bluebird Travel pay?",
+     "choix": [
+      "April 30",
+      "May 2",
+      "May 8",
+      "April 24"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Payment due by May 8",
+      "choix": [
+       "Le 30 avril est la fin des soldes.",
+       "Le 2 mai est la date de livraison demandée.",
+       "« Payment due by May 8 » : paiement avant le 8 mai.",
+       "Le 24 avril est la date de la facture."
+      ],
+      "traduction": "Avant quelle date Bluebird doit-elle payer ? Le 8 mai."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "laptop",
+     "fr": "ordinateur portable"
+    },
+    {
+     "en": "warranty",
+     "fr": "garantie"
+    },
+    {
+     "en": "delivery",
+     "fr": "livraison"
+    },
+    {
+     "en": "equipment",
+     "fr": "matériel"
+    }
+   ]
+  },
+  {
+   "id": "p7-conference",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Une conférence annuelle",
+   "documents": [
+    {
+     "type": "Schedule",
+     "texte": "HARTFORD LOGISTICS FORUM: Friday, September 20\n\n9:00 A.M. Opening talk: The Future of Warehouses (Main Hall)\n10:30 A.M. Workshop: Reducing Delivery Costs (Room 2)\n12:00 P.M. Lunch (Garden Terrace)\n1:30 P.M. Panel: Hiring in Logistics (Main Hall)\n3:00 P.M. Workshop: Tracking Software (Room 2)\n4:30 P.M. Closing remarks (Main Hall)\n\nWorkshops are limited to 30 participants. Register at the front desk.",
+     "traduction": "FORUM LOGISTIQUE DE HARTFORD : vendredi 20 septembre\n\n9 h 00 Conférence d'ouverture : l'avenir des entrepôts (grande salle)\n10 h 30 Atelier : réduire les coûts de livraison (salle 2)\n12 h 00 Déjeuner (terrasse du jardin)\n13 h 30 Table ronde : recruter dans la logistique (grande salle)\n15 h 00 Atelier : logiciels de suivi (salle 2)\n16 h 30 Mots de clôture (grande salle)\n\nLes ateliers sont limités à 30 participants. Inscrivez-vous à l'accueil."
+    },
+    {
+     "type": "E-mail",
+     "texte": "From: Olivia Hart\nTo: Greg Lindqvist\nDate: September 17\nSubject: Forum on Friday\n\nGreg,\n\nI have registered us both for the forum. I will be at the workshop on costs, but I would like you to attend the software one, since you manage our tracking system. I must leave by 1:00 P.M. for a client meeting, so I will miss the panel. Could you take notes there?\n\nOlivia",
+     "traduction": "De : Olivia Hart\nÀ : Greg Lindqvist\nDate : 17 septembre\nObjet : Forum de vendredi\n\nGreg,\n\nJe nous ai inscrits tous les deux au forum. Je serai à l'atelier sur les coûts, mais je voudrais que tu assistes à celui sur les logiciels, puisque tu gères notre système de suivi. Je dois partir avant 13 h pour un rendez-vous client, donc je manquerai la table ronde. Pourrais-tu y prendre des notes ?\n\nOlivia"
+    },
+    {
+     "type": "Text-message chain",
+     "texte": "Greg Lindqvist (12:10 P.M.)\nOlivia, I'm at the terrace. The line for lunch is long. Where are you?\n\nOlivia Hart (12:12 P.M.)\nStill in the Main Hall. I'm talking to this morning's speaker. Save me a seat.\n\nGreg Lindqvist (12:13 P.M.)\nWill do. By the way, I saw the list at the front desk: the software workshop is already full.\n\nOlivia Hart (12:15 P.M.)\nOh no. Ask to be put on the waiting list. I'll be there in five minutes.",
+     "traduction": "Greg Lindqvist (12 h 10)\nOlivia, je suis sur la terrasse. La file pour le déjeuner est longue. Où es-tu ?\n\nOlivia Hart (12 h 12)\nToujours dans la grande salle. Je parle avec l'intervenant de ce matin. Garde-moi une place.\n\nGreg Lindqvist (12 h 13)\nJe n'y manquerai pas. Au fait, j'ai vu la liste à l'accueil : l'atelier sur les logiciels est déjà complet.\n\nOlivia Hart (12 h 15)\nOh non. Demande à être mis sur la liste d'attente. J'arrive dans cinq minutes."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-conference-1",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Where will the workshop Ms. Hart plans to attend take place?",
+     "choix": [
+      "Main Hall",
+      "Room 2",
+      "Garden Terrace",
+      "Front desk"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Workshop: Reducing Delivery Costs (Room 2)",
+      "choix": [
+       "La grande salle accueille l'ouverture, la table ronde et la clôture.",
+       "Elle assiste à l'atelier sur les coûts : « Workshop: Reducing Delivery Costs (Room 2) ».",
+       "La terrasse est l'endroit du déjeuner.",
+       "L'accueil sert à s'inscrire."
+      ],
+      "traduction": "Où aura lieu l'atelier auquel Mme Hart compte assister ? Dans la salle 2."
+     }
+    },
+    {
+     "id": "p7-conference-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "Which session does Ms. Hart want Mr. Lindqvist to take notes on?",
+     "choix": [
+      "The opening talk",
+      "Reducing Delivery Costs",
+      "Hiring in Logistics",
+      "Tracking Software"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "1:30 P.M. Panel: Hiring in Logistics (Main Hall)",
+      "choix": [
+       "Elle sera là le matin pour l'ouverture.",
+       "Elle y assiste elle-même.",
+       "Elle part avant 13 h et manque « the panel » : c'est la table ronde de 13 h 30, « Hiring in Logistics ».",
+       "Greg y assistera déjà, ce n'est pas pour en prendre des notes à sa place."
+      ],
+      "traduction": "Sur quelle séance Mme Hart veut-elle que M. Lindqvist prenne des notes ? Recruter dans la logistique."
+     }
+    },
+    {
+     "id": "p7-conference-3",
+     "part": 7,
+     "competence": "detail",
+     "difficulte": 2,
+     "texte": "Why does Ms. Hart want Mr. Lindqvist to attend the software workshop?",
+     "choix": [
+      "He manages the company's tracking system",
+      "He is the speaker",
+      "He registered first",
+      "He prefers small rooms"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse est écrite dans le texte, mais presque toujours avec d'autres mots.",
+      "indice": "since you manage our tracking system",
+      "choix": [
+       "« Since you manage our tracking system » : il gère le système de suivi.",
+       "Le texte ne dit pas qu'il est intervenant.",
+       "Elle les a inscrits tous les deux, sans ordre cité.",
+       "Aucune préférence de salle n'est citée."
+      ],
+      "traduction": "Pourquoi veut-elle que M. Lindqvist assiste à l'atelier sur les logiciels ? Il gère le système de suivi."
+     }
+    },
+    {
+     "id": "p7-conference-4",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 2,
+     "texte": "At 12:13 P.M., what does Mr. Lindqvist mean when he writes \"Will do\"?",
+     "choix": [
+      "He will keep a seat for Ms. Hart",
+      "He will leave the forum",
+      "He will speak at the panel",
+      "He will register for lunch"
+     ],
+     "reponse": 0,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "Save me a seat",
+      "choix": [
+       "« Will do » répond à « Save me a seat » : il gardera une place.",
+       "Il n'annonce aucun départ.",
+       "Il n'est pas intervenant.",
+       "Il est déjà sur la terrasse pour le déjeuner."
+      ],
+      "traduction": "À 12 h 13, que veut dire « Will do » ? Qu'il gardera une place à Mme Hart."
+     }
+    },
+    {
+     "id": "p7-conference-5",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 3,
+     "texte": "What is suggested about the software workshop?",
+     "choix": [
+      "It takes place in the Main Hall",
+      "It has a limited number of places",
+      "It is led by Ms. Hart",
+      "It starts after the closing remarks"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Workshops are limited to 30 participants",
+      "choix": [
+       "Il a lieu dans la salle 2.",
+       "« Workshops are limited to 30 participants » : l'atelier est complet parce qu'il n'a que 30 places.",
+       "Mme Hart n'en est pas l'intervenante.",
+       "Il commence à 15 h, avant la clôture de 16 h 30."
+      ],
+      "traduction": "Que suggère-t-on de l'atelier sur les logiciels ? Il a un nombre de places limité."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "workshop",
+     "fr": "atelier"
+    },
+    {
+     "en": "panel",
+     "fr": "table ronde"
+    },
+    {
+     "en": "waiting list",
+     "fr": "liste d'attente"
+    },
+    {
+     "en": "to register",
+     "fr": "s'inscrire"
+    }
+   ]
+  },
+  {
+   "id": "p7-bibliotheque",
+   "part": 7,
+   "genre": "multiple",
+   "titre": "Les règles de la bibliothèque",
+   "documents": [
+    {
+     "type": "Notice",
+     "texte": "MAPLE HILL LIBRARY: NEW BORROWING RULES, effective November 1\n\nBooks may be borrowed for 21 days and renewed twice online.\nEach card holder may borrow up to 10 items at a time.\nLate fees are now 10 cents per day for each book. The fee for DVDs stays at $1 per day.\nThe reading room is open Monday to Saturday, 9 A.M. to 8 P.M., and is closed on Sunday.\nCards must be renewed every two years at the front desk. Renewal is free for residents of Maple Hill.",
+     "traduction": "BIBLIOTHÈQUE DE MAPLE HILL : NOUVELLES RÈGLES D'EMPRUNT, à partir du 1er novembre\n\nLes livres peuvent être empruntés pendant 21 jours et renouvelés deux fois en ligne.\nChaque titulaire de carte peut emprunter jusqu'à 10 documents à la fois.\nLes frais de retard sont désormais de 10 centimes par jour et par livre. Le tarif des DVD reste à 1 $ par jour.\nLa salle de lecture est ouverte du lundi au samedi, de 9 h à 20 h, et fermée le dimanche.\nLes cartes doivent être renouvelées tous les deux ans à l'accueil. Le renouvellement est gratuit pour les résidents de Maple Hill."
+    },
+    {
+     "type": "E-mail",
+     "texte": "To: info@maplehill.example\nFrom: Sandra Kowalski\nDate: November 6\nSubject: Late fee\n\nHello,\n\nLast week I returned two books and one DVD four days late. I was charged $4.80. Could you confirm that the amount is correct? I also need to renew my card, and I live in Oakvale.\n\nThank you,\nSandra Kowalski",
+     "traduction": "À : info@maplehill.example\nDe : Sandra Kowalski\nDate : 6 novembre\nObjet : Frais de retard\n\nBonjour,\n\nLa semaine dernière, j'ai rendu deux livres et un DVD avec quatre jours de retard. On m'a facturé 4,80 $. Pouvez-vous confirmer que le montant est correct ? Je dois aussi renouveler ma carte, et j'habite à Oakvale.\n\nMerci,\nSandra Kowalski"
+    },
+    {
+     "type": "Online chat discussion",
+     "texte": "Ahmed, Library Assistant [2:05 P.M.]\nGood afternoon, Ms. Kowalski. I received your e-mail about the late fee.\n\nSandra Kowalski [2:06 P.M.]\nThank you. Is the charge correct?\n\nAhmed [2:08 P.M.]\nYes: two books at 40 cents each and one DVD at $4.00. Non-residents can renew their card for a fee of $15, at the front desk only.\n\nSandra Kowalski [2:09 P.M.]\nI see. I will come this Saturday.\n\nAhmed [2:10 P.M.]\nGood. The reading room is open until 8 P.M. that day.",
+     "traduction": "Ahmed, assistant de bibliothèque [14 h 05]\nBonjour Mme Kowalski. J'ai bien reçu votre e-mail sur les frais de retard.\n\nSandra Kowalski [14 h 06]\nMerci. Le montant est-il correct ?\n\nAhmed [14 h 08]\nOui : deux livres à 40 centimes chacun et un DVD à 4,00 $. Les non-résidents peuvent renouveler leur carte pour 15 $, uniquement à l'accueil.\n\nSandra Kowalski [14 h 09]\nJe vois. Je viendrai ce samedi.\n\nAhmed [14 h 10]\nTrès bien. La salle de lecture est ouverte jusqu'à 20 h ce jour-là."
+    }
+   ],
+   "questions": [
+    {
+     "id": "p7-bibliotheque-1",
+     "part": 7,
+     "competence": "idee",
+     "difficulte": 1,
+     "texte": "Why did Ms. Kowalski write to the library?",
+     "choix": [
+      "To borrow ten items",
+      "To ask about a charge for late returns",
+      "To join a reading group",
+      "To report a lost card"
+     ],
+     "reponse": 1,
+     "explications": {
+      "regle": "L'idée principale se trouve dans le titre, l'objet ou les deux premières phrases.",
+      "indice": "Could you confirm that the amount is correct?",
+      "choix": [
+       "Elle ne demande pas d'emprunt.",
+       "« Could you confirm that the amount is correct? » : elle veut vérifier des frais de retard.",
+       "Aucun groupe de lecture n'est cité.",
+       "Elle veut renouveler sa carte, pas la déclarer perdue."
+      ],
+      "traduction": "Pourquoi Mme Kowalski a-t-elle écrit ? Pour poser une question sur des frais de retard."
+     }
+    },
+    {
+     "id": "p7-bibliotheque-2",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "How much of the charge was for the DVD?",
+     "choix": [
+      "$0.40",
+      "$0.80",
+      "$4.00",
+      "$4.80"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "The fee for DVDs stays at $1 per day",
+      "choix": [
+       "40 centimes est le tarif d'un livre pour quatre jours.",
+       "80 centimes est le total des deux livres.",
+       "1 $ par jour pendant quatre jours = 4,00 $.",
+       "4,80 $ est le total des frais."
+      ],
+      "traduction": "Quelle part des frais concernait le DVD ? 4,00 $."
+     }
+    },
+    {
+     "id": "p7-bibliotheque-3",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "How much will Ms. Kowalski probably pay to renew her card?",
+     "choix": [
+      "Nothing",
+      "$4.80",
+      "$10",
+      "$15"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Non-residents can renew their card for a fee of $15",
+      "choix": [
+       "Le renouvellement n'est gratuit que pour les résidents de Maple Hill ; elle habite à Oakvale.",
+       "4,80 $ sont les frais de retard.",
+       "10 $ n'est cité nulle part comme tarif.",
+       "« Non-residents can renew their card for a fee of $15 » : elle habite à Oakvale, donc elle est non-résidente."
+      ],
+      "traduction": "Combien Mme Kowalski paiera-t-elle probablement pour renouveler sa carte ? 15 $."
+     }
+    },
+    {
+     "id": "p7-bibliotheque-4",
+     "part": 7,
+     "competence": "croisement",
+     "difficulte": 2,
+     "texte": "What will Ms. Kowalski do on Saturday?",
+     "choix": [
+      "Pay her fee online",
+      "Return a DVD",
+      "Attend a class",
+      "Renew her card at the front desk"
+     ],
+     "reponse": 3,
+     "explications": {
+      "regle": "Il faut relier un détail d'un document à un détail d'un autre : une date, un prix, un nom ou une condition.",
+      "indice": "Cards must be renewed every two years at the front desk",
+      "choix": [
+       "Elle a déjà payé ses frais de retard, et le renouvellement se fait à l'accueil.",
+       "Elle a déjà rendu le DVD.",
+       "Aucun cours n'est cité.",
+       "Elle viendra samedi, et le renouvellement de la carte se fait uniquement à l'accueil."
+      ],
+      "traduction": "Que fera Mme Kowalski samedi ? Renouveler sa carte à l'accueil."
+     }
+    },
+    {
+     "id": "p7-bibliotheque-5",
+     "part": 7,
+     "competence": "inference",
+     "difficulte": 3,
+     "texte": "What is implied about the reading room?",
+     "choix": [
+      "It is closed on Saturdays",
+      "It closes at 6 P.M.",
+      "It is open on Saturday evening",
+      "It is only for residents"
+     ],
+     "reponse": 2,
+     "explications": {
+      "regle": "La réponse n'est pas écrite telle quelle : elle se déduit d'un indice précis du texte, jamais de ton imagination.",
+      "indice": "Monday to Saturday, 9 A.M. to 8 P.M.",
+      "choix": [
+       "Elle est ouverte du lundi au samedi.",
+       "Elle ferme à 20 h.",
+       "Elle est ouverte le samedi jusqu'à 20 h, donc en soirée.",
+       "Aucune réserve aux résidents n'est citée."
+      ],
+      "traduction": "Que laisse entendre le texte de la salle de lecture ? Elle est ouverte le samedi soir."
+     }
+    }
+   ],
+   "vocabulaire": [
+    {
+     "en": "borrowing",
+     "fr": "emprunt"
+    },
+    {
+     "en": "card holder",
+     "fr": "titulaire de carte"
+    },
+    {
+     "en": "to renew",
+     "fr": "renouveler"
+    },
+    {
+     "en": "non-resident",
+     "fr": "non-résident"
+    }
+   ]
   }
  ]
 }
