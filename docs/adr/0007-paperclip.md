@@ -1,6 +1,6 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Proposé (mise à jour du 2 janvier 2027 : la gauntlet loop, une vraie IA et Obsidian). Le reste est approuvé depuis le 29 décembre 2026
+- **Statut** : Approuvé (29 décembre 2026 ; mise à jour de la gauntlet loop, d'une vraie IA et d'Obsidian le 2 janvier 2027)
 - **Date** : 2026-12-28
 - **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`, `scripts/paperclip.sh`
 
