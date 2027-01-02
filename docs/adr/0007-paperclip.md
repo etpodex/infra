@@ -1,6 +1,6 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Proposé (mise à jour du 2 janvier 2027 : la boucle ouvre des PR). Le reste est approuvé, gauntlet loop et Obsidian compris
+- **Statut** : Approuvé (29 décembre 2026 ; gauntlet loop, Obsidian et PR de la boucle le 2 janvier 2027)
 - **Date** : 2026-12-28
 - **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`, `scripts/paperclip.sh`, `.github/workflows/check.yml`
 
@@ -51,7 +51,7 @@ pour du code, sur le serveur, avec des agents dans Paperclip et la documentation
 | Limite | 4 tours par défaut, puis ethan reprend la main. Il valide aussi chaque réussite |
 | Internet | L'atelier reste coupé. Une passerelle, `paperclip-passerelle`, ouvre 12 sites : Claude, GitHub, npm et PyPI |
 | Obsidian | Un dépôt GitHub privé. Un conteneur à part, `paperclip-notes`, y copie les notes : lui seul a la clé |
-| Publier (proposé) | Un conteneur à part, `paperclip-pr`, ouvre une PR avec le travail validé. Lui seul a la clé, limitée au dépôt `infra`, sans le droit `workflow`. ethan seul fusionne |
+| Publier | Un conteneur à part, `paperclip-pr`, ouvre une PR avec le travail validé. Lui seul a la clé, limitée au dépôt `infra`, sans le droit `workflow`. ethan seul fusionne |
 
 Écarté : la boucle dans Claude du serveur, qui a `sudo` (ADR 0006), et un accès libre à Internet.
 
