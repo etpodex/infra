@@ -4,7 +4,7 @@ Dix mots techniques de ce dépôt (le dépôt est l'endroit où sont rangés les
 
 - **ADR** : fiche qui garde une décision sur l'architecture et la raison de ce choix.
 - **Ansible** : outil qui installe et règle le serveur en suivant des fichiers écrits à l'avance.
-- **Compose** : fichier qui décrit comment lancer ensemble plusieurs conteneurs.
+- **Compose** : outil qui lance plusieurs conteneurs ensemble, à partir du fichier `compose.yaml`.
 - **Conteneur** : petit espace isolé où tourne un programme, créé à partir d'une image.
 - **Docker** : logiciel qui fabrique et fait tourner des conteneurs.
 - **GitOps** : façon de travailler où les fichiers du projet décrivent le serveur, et où chaque changement du serveur passe d'abord par une modification de ces fichiers.
