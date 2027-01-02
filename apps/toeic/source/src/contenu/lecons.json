@@ -3,6 +3,7 @@
   "competence": "temps",
   "resume": "Le mot de temps dans la phrase (_yesterday, since, by next June_) donne presque toujours la réponse.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « participe passé » est la forme du verbe qu'on place après _have_ : _signed, gone, written_. Le « prétérit » est le verbe au passé pour une action finie et datée : _I signed, she left_ ; la forme ne change pas selon qui fait l'action (_I, he, they_). Le « present perfect » est _have_ ou _has_ + participe passé. Le « past perfect » est _had_ + participe passé. Le « futur antérieur » est _will have_ + participe passé. Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _I work, he works_. Un « indice » est un petit mot de la phrase qui donne la réponse : _yesterday, since_.",
    "Un temps anglais répond à une question simple : où se trouve l'action sur la ligne du temps, et touche-t-elle encore le présent ?",
    "Pense à un dossier. Classé à une date précise, il est fermé : c'est le prétérit. Encore ouvert sur ton bureau aujourd'hui, c'est le present perfect.",
    "Le français trompe ici : « j'ai signé » se traduit par _I signed_ ou par _I have signed_ selon le contexte. Ne traduis donc pas le verbe. Cherche le mot de temps."
@@ -12,6 +13,7 @@
     "titre": "Prétérit : fini et daté",
     "forme": "verbe + -ed, ou forme irrégulière (sign → signed, go → went)",
     "texte": "L'action est terminée et on sait quand elle a eu lieu. Indices : _yesterday, last week, in_ 2024, _two days ago_. Ces mots ferment la période : elle n'a plus de lien avec aujourd'hui.",
+    "retenir": "Date passée et terminée : prétérit.",
     "exemples": [
      {
       "en": "We *signed* the lease *last month*.",
@@ -22,6 +24,11 @@
       "en": "The store *opened* ten years *ago*.",
       "fr": "Le magasin a ouvert il y a dix ans.",
       "note": "_Ago_ compte toujours à partir d'un point passé précis."
+     },
+     {
+      "en": "Ms. Tan *joined* the firm *in 2019*.",
+      "fr": "Mme Tan est entrée dans l'entreprise en 2019.",
+      "note": "_In 2019_ est une date passée : prétérit."
      }
     ]
    },
@@ -29,6 +36,7 @@
     "titre": "Present perfect : le passé qui touche le présent",
     "forme": "have / has + participe passé",
     "texte": "L'action a commencé dans le passé et continue, ou bien son résultat compte maintenant. Indices : _since_ + point de départ, _for_ + durée, _already, yet, recently, so far, over the past year_. La période citée va jusqu'à aujourd'hui.",
+    "retenir": "Depuis ou jusqu'à maintenant : have ou has + participe passé.",
     "exemples": [
      {
       "en": "She *has worked* here *since* 2020.",
@@ -39,6 +47,11 @@
       "en": "Sales *have doubled over the past year*.",
       "fr": "Les ventes ont doublé au cours de l'année écoulée.",
       "note": "La période se termine aujourd'hui."
+     },
+     {
+      "en": "We *have lived* here *for* five years.",
+      "fr": "Nous habitons ici depuis cinq ans.",
+      "note": "_For_ + une durée, et nous y habitons encore."
      }
     ]
    },
@@ -46,11 +59,21 @@
     "titre": "Past perfect : le passé d'avant le passé",
     "forme": "had + participe passé",
     "texte": "Quand deux actions sont passées, _had_ marque la plus ancienne. Indices : _by the time_ + prétérit, _before, when, already_. C'est l'équivalent de notre plus-que-parfait.",
+    "retenir": "Deux actions passées : la plus ancienne prend had.",
     "exemples": [
      {
       "en": "The train *had left* when we arrived.",
       "fr": "Le train était parti quand nous sommes arrivés.",
       "note": "1. Le train part. 2. Nous arrivons. La première action prend _had_."
+     },
+     {
+      "en": "When I called, she *had* already *left*.",
+      "fr": "Quand j'ai appelé, elle était déjà partie.",
+      "note": "Elle est partie avant mon appel : _had left_."
+     },
+     {
+      "en": "He *had worked* abroad *before* he joined us.",
+      "fr": "Il avait travaillé à l'étranger avant de nous rejoindre."
      }
     ]
    },
@@ -58,11 +81,21 @@
     "titre": "Futur : pas de _will_ juste après _when_",
     "forme": "will + verbe ... when + présent",
     "texte": "Après _when, as soon as, once, until, before_ et _after_, le verbe reste au présent, même si on parle du futur. _Will_ va dans l'autre moitié de la phrase. Le français fait l'inverse : « quand il arrivera ».",
+    "retenir": "Après when ou as soon as, le futur s'écrit au présent.",
     "exemples": [
      {
       "en": "I *will call* you when he *arrives*.",
       "fr": "Je t'appellerai quand il arrivera.",
       "note": "Un seul _will_, dans la partie principale."
+     },
+     {
+      "en": "*As soon as* the printer *is* fixed, we *will start*.",
+      "fr": "Dès que l'imprimante sera réparée, nous commencerons."
+     },
+     {
+      "en": "We *will send* the file *after* she *approves* it.",
+      "fr": "Nous enverrons le fichier après qu'elle l'aura approuvé.",
+      "note": "Le verbe après _after_ reste au présent."
      }
     ]
    },
@@ -70,6 +103,7 @@
     "titre": "Futur antérieur : déjà fini à une date future",
     "forme": "will have + participe passé",
     "texte": "_By_ + une date future annonce qu'à cette date, l'action sera terminée. On se place dans le futur et on regarde en arrière.",
+    "retenir": "By + date future : will have + participe passé.",
     "exemples": [
      {
       "en": "*By Friday*, we *will have finished* the report.",
@@ -78,6 +112,10 @@
      {
       "en": "*By* next May, he *will have spent* ten years here.",
       "fr": "En mai prochain, cela fera dix ans qu'il est ici."
+     },
+     {
+      "en": "*By* noon, the driver *will have delivered* the parcels.",
+      "fr": "À midi, le chauffeur aura livré les colis."
      }
     ]
    }
@@ -127,6 +165,7 @@
   "competence": "formes",
   "resume": "Nom, verbe, adjectif ou adverbe : la place du trou décide, pas le sens.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « adverbe » précise un verbe : _quickly_. Le « participe passé » est la forme du verbe qu'on place après _have_ : _signed, gone, written_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Une « terminaison » est la fin d'un mot : _-tion_ dans _information_. Un « article » est _the_, _a_ ou _an_. Un « possessif » dit à qui est la chose : _his, her, our_. Une « préposition » est un petit mot de lien : _of, to, in_. Une « famille de mots » est un groupe de mots qui viennent de la même racine : _apply, applicant, application_.",
    "Chaque mot a un métier dans la phrase. Le nom désigne (_success_), le verbe agit (_succeed_), l'adjectif décrit un nom (_successful_), l'adverbe précise comment (_successfully_).",
    "Une phrase ressemble à une prise électrique : seule la bonne forme de fiche y entre. Les quatre choix ont presque le même sens, mais un seul a la forme que la place demande.",
    "Tu peux donc souvent répondre sans connaître le mot : ses voisins et sa terminaison suffisent."
@@ -136,6 +175,7 @@
     "titre": "Nom : après _the, a, his_ ou une préposition",
     "forme": "the / a / his + NOM (+ of ...)",
     "texte": "Un article ou un possessif annonce un nom. Si aucun autre nom ne suit, c'est au trou de jouer ce rôle. Terminaisons fréquentes : -tion, -ment, -ness, -ity, -ance.",
+    "retenir": "Après the, a ou his, il faut un nom.",
     "exemples": [
      {
       "en": "the *success* of the launch",
@@ -146,6 +186,11 @@
       "en": "his *improvement* this year",
       "fr": "ses progrès cette année",
       "note": "Après _his_, sans autre nom derrière."
+     },
+     {
+      "en": "a *decision* about the budget",
+      "fr": "une décision sur le budget",
+      "note": "_A_ ouvre la place, _about_ la referme."
      }
     ]
    },
@@ -153,6 +198,7 @@
     "titre": "Adjectif : devant un nom, ou après _be_",
     "forme": "(a / the) + ADJECTIF + nom, ou be + ADJECTIF",
     "texte": "Il décrit un nom. En anglais, il se place avant ce nom et ne prend jamais de s. Après _be, become, seem_ ou _remain_, il décrit le sujet. Terminaisons : -ful, -ive, -able, -al, -ous.",
+    "retenir": "Devant un nom ou après be : adjectif.",
     "exemples": [
      {
       "en": "a *successful* launch",
@@ -163,6 +209,11 @@
       "en": "The launch was *successful*.",
       "fr": "Le lancement a été un succès.",
       "note": "Après _was_, il décrit _the launch_."
+     },
+     {
+      "en": "an *efficient* system",
+      "fr": "un système efficace",
+      "note": "Entre _an_ et _system_ : adjectif."
      }
     ]
    },
@@ -170,6 +221,7 @@
     "titre": "Adverbe : à côté d'un verbe",
     "forme": "ADVERBE + verbe, ou verbe (+ complément) + ADVERBE",
     "texte": "Il dit comment, quand ou à quel point l'action se fait. Si la phrase est déjà complète sans le trou, c'est presque toujours un adverbe. Terminaison habituelle : -ly.",
+    "retenir": "Pour préciser un verbe : un adverbe, souvent en -ly.",
     "exemples": [
      {
       "en": "They *successfully* launched the product.",
@@ -180,6 +232,11 @@
       "en": "Costs have *recently* increased.",
       "fr": "Les coûts ont récemment augmenté.",
       "note": "Entre _have_ et le participe."
+     },
+     {
+      "en": "She *quickly* answered the email.",
+      "fr": "Elle a vite répondu au courriel.",
+      "note": "Il précise _answered_."
      }
     ]
    },
@@ -187,17 +244,28 @@
     "titre": "Adverbe devant un adjectif",
     "forme": "ADVERBE + adjectif + nom",
     "texte": "L'adverbe peut aussi régler l'intensité d'un adjectif, comme un bouton de volume. Dans la suite « trou + adjectif + nom », demande-toi ce que le trou décrit : l'adjectif, donc un adverbe, ou le nom, donc un adjectif ?",
+    "retenir": "Pour préciser un adjectif : un adverbe, pas un adjectif.",
     "exemples": [
      {
       "en": "a *carefully* planned trip",
       "fr": "un voyage soigneusement préparé",
       "note": "C'est _planned_ qui est précisé : planifié comment ? Avec soin."
+     },
+     {
+      "en": "a *highly* skilled engineer",
+      "fr": "un ingénieur très compétent",
+      "note": "C'est _skilled_ qu'on précise."
+     },
+     {
+      "en": "an *extremely* useful tool",
+      "fr": "un outil extrêmement utile"
      }
     ]
    },
    {
     "titre": "Personne ou chose ?",
     "texte": "Deux noms de la même famille sont souvent proposés. -er, -or, -ant et -ee désignent souvent une personne. Le verbe de la phrase tranche : une personne signe ou décide, pas une chose.",
+    "retenir": "Le verbe de la phrase dit s'il faut une personne ou une chose.",
     "exemples": [
      {
       "en": "The *manager* approved the budget.",
@@ -208,6 +276,11 @@
       "en": "an *employer*, an *employee*",
       "fr": "un employeur, un salarié",
       "note": "-er fait l'action, -ee la reçoit."
+     },
+     {
+      "en": "The *applicant* sent a résumé.",
+      "fr": "Le candidat a envoyé un CV.",
+      "note": "Il envoie : c'est une personne."
      }
     ]
    }
@@ -262,6 +335,7 @@
   "competence": "prepositions",
   "resume": "Comprends la logique du temps et du lieu, et apprends le reste par couples.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, responsible_. Une « préposition » est un petit mot de lien : _at, on, in, for_. Une « durée » répond à « combien de temps ? » : _two hours_. Un « événement » est quelque chose qui a lieu : _the meeting_.",
    "Une préposition relie deux éléments : un moment, un lieu, une cause. Il y a deux familles. Les unes suivent une logique que tu peux comprendre (_at, on, in, by, until_). Les autres sont fixées par l'usage (_responsible for_).",
    "Pour la première famille, imagine un zoom : _at_ vise un point, _on_ une surface ou une journée, _in_ l'intérieur d'un espace ou d'une période.",
    "Pour la seconde, n'apprends jamais le mot seul. Retiens _comply with_ en un bloc, comme un numéro de téléphone."
@@ -270,6 +344,7 @@
    {
     "titre": "_At, on, in_ : du plus précis au plus large",
     "texte": "_At_ : une heure, un point précis. _On_ : un jour, une date, une surface. _In_ : un mois, une saison, une année, un espace fermé. Dès qu'un jour précis est donné, c'est _on_, même avec le mois.",
+    "retenir": "At pour l'heure, on pour le jour, in pour le mois.",
     "exemples": [
      {
       "en": "*at* 9 A.M., *on* Monday, *in* March",
@@ -290,6 +365,7 @@
    {
     "titre": "_By_ ou _until_ : date limite ou durée ?",
     "texte": "Le français dit souvent « jusqu'à » ou « avant » pour les deux. _By_ fixe une limite : l'action se fait une fois, à n'importe quel moment avant. _Until_ décrit une situation qui continue sans s'arrêter jusqu'à cette heure.",
+    "retenir": "By : avant la date, une fois. Until : sans s'arrêter jusqu'à la date.",
     "exemples": [
      {
       "en": "Send the form *by* Friday.",
@@ -300,12 +376,18 @@
       "en": "The office is closed *until* Friday.",
       "fr": "Le bureau est fermé jusqu'à vendredi.",
       "note": "Fermé lundi, mardi, mercredi... : l'état dure."
+     },
+     {
+      "en": "Submit your report *by* noon.",
+      "fr": "Rendez votre rapport avant midi.",
+      "note": "On le rend une seule fois."
      }
     ]
    },
    {
     "titre": "_Within, for, during_",
     "texte": "_Within_ : avant la fin d'un délai. _For_ répond à « combien de temps ? » et se place devant une durée. _During_ répond à « quand ? » et se place devant un événement.",
+    "retenir": "Within : dans un délai. For : une durée. During : un événement.",
     "exemples": [
      {
       "en": "*within* 24 hours",
@@ -316,12 +398,17 @@
       "en": "*for* two hours, *during* the meeting",
       "fr": "pendant deux heures, pendant la réunion",
       "note": "Le français dit « pendant » deux fois, l'anglais non."
+     },
+     {
+      "en": "Reply *within* two days.",
+      "fr": "Répondez en deux jours au plus."
      }
     ]
    },
    {
     "titre": "Les couples verbe + préposition",
     "texte": "Le verbe impose sa préposition, souvent différente du français.",
+    "retenir": "Apprends le verbe et sa préposition en un seul bloc.",
     "exemples": [
      {
       "en": "*comply with* the rules",
@@ -345,6 +432,7 @@
    {
     "titre": "Les couples adjectif + préposition",
     "texte": "Même principe : apprends le bloc entier.",
+    "retenir": "Apprends l'adjectif et sa préposition en un seul bloc.",
     "exemples": [
      {
       "en": "*responsible for* the budget",
@@ -409,6 +497,7 @@
   "competence": "connecteurs",
   "resume": "_Although_ ou _despite_ ? Le sens est le même, c'est ce qui suit qui décide.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adverbe » précise un verbe : _quickly_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_. Une « conjonction » relie deux phrases complètes : _although, because_. Une « préposition » relie un mot à un nom : _despite, because of_. Un « groupe nominal » est un nom avec ses petits mots : _the late hour_. Un « adverbe de liaison » commente le lien entre deux phrases : _however, therefore_. La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _confirm_. Une « phrase complète » a un sujet et un verbe, et rien ne lui manque. Un verbe « conjugué » a pris la forme de son sujet et de son temps : _she stayed_. La « forme en -ing » est le verbe terminé par _-ing_ : _working_.",
    "Un connecteur indique le lien entre deux idées : opposition, cause, but ou conséquence. Au TOEIC, plusieurs choix expriment souvent le même lien. Le sens ne suffit donc pas.",
    "La différence tient à ce que chacun sait tenir. Une conjonction porte une phrase entière, avec un sujet et un verbe. Une préposition ne porte qu'un groupe nominal. Un adverbe de liaison ne soude rien : il commente le lien entre deux phrases déjà complètes.",
    "Le français a la même logique : « bien qu'il pleuve » (verbe) mais « malgré la pluie » (nom)."
@@ -418,6 +507,7 @@
     "titre": "Opposition : _although_ ou _despite_",
     "forme": "although + sujet + verbe / despite + nom",
     "texte": "_Although, even though_ et _while_ sont suivis d'un sujet et d'un verbe. _Despite_ et _in spite of_ sont suivis d'un nom ou d'un verbe en -ing.",
+    "retenir": "Although + phrase complète. Despite + nom.",
     "exemples": [
      {
       "en": "*Although* it was late, she stayed.",
@@ -428,6 +518,10 @@
       "en": "*Despite* the late hour, she stayed.",
       "fr": "Malgré l'heure tardive, elle est restée.",
       "note": "_The late hour_ : un groupe nominal, sans verbe."
+     },
+     {
+      "en": "*Although* sales rose, profits fell.",
+      "fr": "Bien que les ventes aient augmenté, les bénéfices ont baissé."
      }
     ]
    },
@@ -435,6 +529,7 @@
     "titre": "Cause : _because_ ou _because of_",
     "forme": "because + sujet + verbe / because of + nom",
     "texte": "_Because_ et _since_ portent une phrase. _Because of, due to_ et _owing to_ portent un nom.",
+    "retenir": "Because + phrase complète. Because of + nom.",
     "exemples": [
      {
       "en": "We closed early *because* the heating failed.",
@@ -443,6 +538,10 @@
      {
       "en": "We closed early *because of* a heating failure.",
       "fr": "Nous avons fermé tôt à cause d'une panne de chauffage."
+     },
+     {
+      "en": "The train was late *because* there was a strike.",
+      "fr": "Le train était en retard parce qu'il y avait une grève."
      }
     ]
    },
@@ -450,6 +549,7 @@
     "titre": "But : _so that_ ou _in order to_",
     "forme": "so that + sujet + verbe / in order to + verbe",
     "texte": "_So that_ est suivi d'une phrase, souvent avec _can, could_ ou _will_. _In order to_ est suivi d'un verbe seul, à la forme de base.",
+    "retenir": "So that + phrase. In order to + verbe.",
     "exemples": [
      {
       "en": "Speak slowly *so that* everyone can follow.",
@@ -458,6 +558,10 @@
      {
       "en": "She called *in order to* confirm the date.",
       "fr": "Elle a appelé pour confirmer la date."
+     },
+     {
+      "en": "We left early *so that* we could avoid traffic.",
+      "fr": "Nous sommes partis tôt pour pouvoir éviter la circulation."
      }
     ]
    },
@@ -465,6 +569,7 @@
     "titre": "Adverbes de liaison : _however, therefore_",
     "forme": "phrase 1 ; ADVERBE , phrase 2",
     "texte": "Ils se placent après un point ou un point-virgule, et une virgule les suit. _However_ oppose, _therefore_ conclut, _moreover_ ajoute, _otherwise_ avertit (« sinon »).",
+    "retenir": "However, therefore et otherwise commencent une phrase et sont suivis d'une virgule.",
     "exemples": [
      {
       "en": "The room is small; *however*, it is bright.",
@@ -473,12 +578,17 @@
      {
       "en": "Save your work; *otherwise*, you may lose it.",
       "fr": "Enregistre ton travail, sinon tu risques de le perdre."
+     },
+     {
+      "en": "Prices rose. *Therefore*, demand fell.",
+      "fr": "Les prix ont augmenté. Par conséquent, la demande a baissé."
      }
     ]
    },
    {
     "titre": "Les paires",
     "texte": "Le premier mot oblige le second. Repère l'un, et l'autre est donné.",
+    "retenir": "Both appelle and, either appelle or, neither appelle nor.",
     "exemples": [
      {
       "en": "*either* today *or* tomorrow",
@@ -543,6 +653,7 @@
   "competence": "pronoms",
   "resume": "_He, him, his_ ou _himself_ : c'est le rôle dans la phrase qui choisit.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « pronom » remplace un nom : _she_ pour _Ms. Lee_. Le « sujet » fait l'action : _he_ dans _he called_. Le « complément » reçoit l'action : _him_ dans _I called him_. Un « possessif » dit à qui est la chose : _my_ office, _mine_. Un pronom « réfléchi » renvoie à la personne qui agit : _himself_. Une « préposition » est un petit mot de lien : _to, by, on_.",
    "Un pronom remplace un nom, et il change de forme selon son rôle. Le français fait pareil : « il », « le », « lui » et « son » désignent la même personne.",
    "Demande-toi ce que fait le pronom : il agit (sujet), il reçoit l'action (complément), il possède (possessif), ou il fait l'action sur lui-même (réfléchi) ?",
    "Une différence importante : en français, « son » s'accorde avec l'objet. En anglais, _his_ et _her_ s'accordent avec la personne qui possède."
@@ -552,6 +663,7 @@
     "titre": "Sujet ou complément",
     "forme": "SUJET + verbe + COMPLÉMENT",
     "texte": "Devant le verbe : _I, he, she, we, they_. Après un verbe ou une préposition : _me, him, her, us, them_.",
+    "retenir": "Avant le verbe : I, he, she. Après le verbe : me, him, her.",
     "exemples": [
      {
       "en": "*She* called *them*.",
@@ -561,6 +673,10 @@
       "en": "Send it to Paul and *me*.",
       "fr": "Envoie-le à Paul et à moi.",
       "note": "Pour vérifier, enlève Paul _and_ : _send it to me_, jamais _to I_."
+     },
+     {
+      "en": "*They* thanked *us*.",
+      "fr": "Ils nous ont remerciés."
      }
     ]
    },
@@ -568,6 +684,7 @@
     "titre": "Possessif : avec ou sans nom derrière",
     "forme": "their + nom / theirs seul",
     "texte": "_My, your, his, her, our_ et _their_ se placent devant un nom. _Mine, yours, his, hers, ours_ et _theirs_ remplacent le nom : rien ne suit.",
+    "retenir": "Un nom suit : my, her. Rien ne suit : mine, hers.",
     "exemples": [
      {
       "en": "*her* office",
@@ -578,12 +695,18 @@
       "en": "This office is *hers*.",
       "fr": "Ce bureau est le sien.",
       "note": "Aucun nom après : _hers_."
+     },
+     {
+      "en": "*Our* team won.",
+      "fr": "Notre équipe a gagné.",
+      "note": "Un nom suit : _team_."
      }
     ]
    },
    {
     "titre": "Réfléchi : l'action revient sur le sujet",
     "texte": "_Myself, himself, herself, itself, ourselves, themselves_. Le sujet et le complément sont la même personne. Il sert aussi à insister : « lui-même ».",
+    "retenir": "Himself, herself : l'action revient sur le sujet.",
     "exemples": [
      {
       "en": "He introduced *himself*.",
@@ -592,6 +715,10 @@
      {
       "en": "The director answered the call *herself*.",
       "fr": "La directrice a répondu elle-même à l'appel."
+     },
+     {
+      "en": "They gave *themselves* a week to finish.",
+      "fr": "Ils se sont donné une semaine pour finir."
      }
     ]
    },
@@ -599,6 +726,7 @@
     "titre": "Seul, sans aide : deux formules",
     "forme": "by + -self / on + possessif + own",
     "texte": "_By_ + _himself_ et _on_ + _his own_ ont le même sens. La préposition te dit laquelle compléter.",
+    "retenir": "By himself ou on his own : tout seul.",
     "exemples": [
      {
       "en": "He did it *by himself*.",
@@ -607,6 +735,10 @@
      {
       "en": "He did it *on his own*.",
       "fr": "Il l'a fait tout seul."
+     },
+     {
+      "en": "She fixed the printer *by herself*.",
+      "fr": "Elle a réparé l'imprimante toute seule."
      }
     ]
    }
@@ -656,6 +788,7 @@
   "competence": "relatives",
   "resume": "Le mot d'avant et le mot d'après le trou donnent le bon relatif.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Une « relative » est un bout de phrase qui donne une précision sur un nom : _who called_. Un « pronom relatif » relie ce bout au nom : _who, which, whose, where, when_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Un « article » est _the_, _a_ ou _an_. Une « phrase complète » a un sujet et un verbe, et rien ne lui manque. Une « préposition » est un petit mot de lien : _on, to_.",
    "Une relative ajoute une information sur un nom, sans commencer une nouvelle phrase. _The client called_ + _the client is angry_ devient _the client who called is angry_.",
    "Le relatif fait deux choses : il rappelle le nom d'avant, et il joue un rôle dans la suite. Regarde donc des deux côtés.",
    "Le français choisit qui ou que selon le rôle. L'anglais regarde d'abord la nature : _who_ pour une personne, _which_ pour une chose."
@@ -665,6 +798,7 @@
     "titre": "_Who_ et _which_",
     "forme": "personne + WHO + verbe / chose + WHICH + verbe",
     "texte": "_Who_ reprend une personne, _which_ une chose. _That_ peut remplacer les deux quand il n'y a pas de virgule.",
+    "retenir": "Who pour une personne, which pour une chose.",
     "exemples": [
      {
       "en": "the technician *who* repaired it",
@@ -675,6 +809,10 @@
       "en": "the machine *which* broke down",
       "fr": "la machine qui est tombée en panne",
       "note": "Une chose, puis un verbe. _That_ irait aussi."
+     },
+     {
+      "en": "the nurse *who* helped us",
+      "fr": "l'infirmière qui nous a aidés"
      }
     ]
    },
@@ -682,6 +820,7 @@
     "titre": "_Whose_ : dont, de qui",
     "forme": "nom + WHOSE + nom + verbe",
     "texte": "_Whose_ marque la possession. Il est toujours suivi directement d'un nom, sans _the_ ni _a_. Il s'emploie aussi pour une entreprise ou une chose.",
+    "retenir": "Whose + nom : dont le, dont la.",
     "exemples": [
      {
       "en": "the author *whose* book won a prize",
@@ -691,6 +830,11 @@
      {
       "en": "a firm *whose* clients are abroad",
       "fr": "une société dont les clients sont à l'étranger"
+     },
+     {
+      "en": "the colleague *whose* phone rang",
+      "fr": "le collègue dont le téléphone a sonné",
+      "note": "Le téléphone du collègue : possession."
      }
     ]
    },
@@ -698,6 +842,7 @@
     "titre": "_Where_ et _when_ : la suite est complète",
     "forme": "lieu + WHERE + phrase complète",
     "texte": "_Where_ reprend un lieu, _when_ un moment. Après eux, la phrase tient debout toute seule. Si un morceau y manque, c'est _which_.",
+    "retenir": "Where ou when : une phrase complète suit.",
     "exemples": [
      {
       "en": "the room *where* we met",
@@ -708,6 +853,11 @@
       "en": "the room *which* we booked",
       "fr": "la salle que nous avons réservée",
       "note": "Il manque le complément : _booked_ quoi ? La salle."
+     },
+     {
+      "en": "the year *when* we moved",
+      "fr": "l'année où nous avons déménagé",
+      "note": "_We moved_ est complet."
      }
     ]
    },
@@ -715,16 +865,26 @@
     "titre": "Avec des virgules",
     "forme": "nom, WHICH / WHO ..., suite",
     "texte": "Entre virgules, l'information est un simple plus : on pourrait la supprimer. _That_ y est interdit. On emploie _which, who_ ou _whose_.",
+    "retenir": "Après une virgule : which ou who, jamais that.",
     "exemples": [
      {
       "en": "Our Rome office, *which* opened in May, is busy.",
       "fr": "Notre bureau de Rome, qui a ouvert en mai, est très occupé."
+     },
+     {
+      "en": "Ms. Kim, *who* leads the team, spoke first.",
+      "fr": "Mme Kim, qui dirige l'équipe, a parlé la première."
+     },
+     {
+      "en": "The fee, *which* is small, is due today.",
+      "fr": "Les frais, qui sont modestes, sont dus aujourd'hui."
      }
     ]
    },
    {
     "titre": "Après une préposition",
     "texte": "On emploie _which_ pour une chose et _whom_ pour une personne. Jamais _that_ ni _who_.",
+    "retenir": "Après une préposition : which ou whom, jamais that.",
     "exemples": [
      {
       "en": "the project *on which* we work",
@@ -733,6 +893,10 @@
      {
       "en": "the colleague *to whom* I wrote",
       "fr": "le collègue à qui j'ai écrit"
+     },
+     {
+      "en": "the tool *with which* he works",
+      "fr": "l'outil avec lequel il travaille"
      }
     ]
    }
@@ -781,6 +945,7 @@
   "competence": "conditionnels",
   "resume": "Le verbe d'une moitié de la phrase donne le temps de l'autre.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _I work, he works_. Le « prétérit » est le verbe au passé pour une action finie et datée : _I worked_. Le « participe passé » est la forme après _have_ : _worked, gone_. La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _be, take_. Une « condition » est la moitié avec _if_. Le « résultat » est l'autre moitié. Le « subjonctif » est une façon de conjuguer après une demande : le verbe reste à sa forme de base. Une « inversion » est l'ordre changé : _had we_ au lieu de _if we had_.",
    "Une phrase avec _if_ a deux moitiés : la condition et le résultat. Leurs temps vont par paires, comme une clé et sa serrure. Au TOEIC, une moitié est donnée et tu complètes l'autre.",
    "Plus on s'éloigne du réel, plus l'anglais recule dans le passé. Possible : présent. Imaginaire : prétérit. Trop tard : _had_ + participe passé. Le prétérit n'indique donc pas ici un moment passé, mais une distance avec la réalité.",
    "Le français suit la même idée : « si j'avais le temps » est à l'imparfait, alors que l'on parle d'aujourd'hui."
@@ -790,10 +955,20 @@
     "titre": "Possible : cela peut arriver",
     "forme": "if + présent, will + verbe",
     "texte": "Condition au présent, résultat avec _will, can_ ou un impératif. Pas de _will_ dans la moitié qui contient _if_.",
+    "retenir": "Possible : if + présent, will + verbe.",
     "exemples": [
      {
       "en": "If it *rains*, we *will stay* inside.",
       "fr": "S'il pleut, nous resterons à l'intérieur."
+     },
+     {
+      "en": "If the bus *is* late, I *will take* a taxi.",
+      "fr": "Si le bus est en retard, je prendrai un taxi."
+     },
+     {
+      "en": "If you *finish* early, *call* me.",
+      "fr": "Si tu finis tôt, appelle-moi.",
+      "note": "Le résultat peut être un ordre."
      }
     ]
    },
@@ -801,6 +976,7 @@
     "titre": "Imaginaire : ce n'est pas le cas aujourd'hui",
     "forme": "if + prétérit, would + verbe",
     "texte": "Condition au prétérit, résultat avec _would_ ou _could_. Avec _be_, la forme soignée est _were_ à toutes les personnes.",
+    "retenir": "Imaginaire : if + prétérit, would + verbe.",
     "exemples": [
      {
       "en": "If we *had* more staff, we *would open* on Sundays.",
@@ -810,6 +986,11 @@
      {
       "en": "If I *were* you, I *would wait*.",
       "fr": "À ta place, j'attendrais."
+     },
+     {
+      "en": "If I *won* the prize, I *would travel*.",
+      "fr": "Si je gagnais le prix, je voyagerais.",
+      "note": "Je ne l'ai pas gagné : c'est imaginaire."
      }
     ]
    },
@@ -817,11 +998,20 @@
     "titre": "Trop tard : on refait le passé",
     "forme": "if + had + participe, would have + participe",
     "texte": "Rien ne peut plus changer. Condition avec _had_, résultat avec _would have_.",
+    "retenir": "Trop tard : if + had + participe, would have + participe.",
     "exemples": [
      {
       "en": "If she *had called*, we *would have helped*.",
       "fr": "Si elle avait appelé, nous l'aurions aidée.",
       "note": "Elle n'a pas appelé."
+     },
+     {
+      "en": "If they *had left* earlier, they *would have caught* the train.",
+      "fr": "S'ils étaient partis plus tôt, ils auraient eu le train."
+     },
+     {
+      "en": "If we *had known*, we *would have waited*.",
+      "fr": "Si nous l'avions su, nous aurions attendu."
      }
     ]
    },
@@ -829,6 +1019,7 @@
     "titre": "Sans _if_ : le verbe passe devant",
     "forme": "HAD + sujet + participe / SHOULD + sujet + verbe",
     "texte": "Dans un style soigné, on supprime _if_ et on place _had, should_ ou _were_ avant le sujet. Cette inversion n'est pas une question : il n'y a pas de point d'interrogation.",
+    "retenir": "Sans if : had, should ou were passe devant le sujet.",
     "exemples": [
      {
       "en": "*Had we known*, we would have called.",
@@ -839,6 +1030,11 @@
       "en": "*Should you need* help, call us.",
       "fr": "Si vous avez besoin d'aide, appelez-nous.",
       "note": "= _If you should need_"
+     },
+     {
+      "en": "*Were I* you, I would ask.",
+      "fr": "À votre place, je demanderais.",
+      "note": "= _If I were you_"
      }
     ]
    },
@@ -846,6 +1042,7 @@
     "titre": "_Recommend that, essential that_ : verbe de base",
     "forme": "recommend that + sujet + verbe de base",
     "texte": "Après une demande ou une nécessité (_recommend, request, insist, suggest that, it is essential that_), le verbe reste à la forme de base : pas de s avec _he_, et _be_ au lieu de _is_. C'est le subjonctif.",
+    "retenir": "Après recommend that : le verbe reste à sa forme de base.",
     "exemples": [
      {
       "en": "We request *that he be* on time.",
@@ -855,6 +1052,11 @@
       "en": "I suggest *that she take* a taxi.",
       "fr": "Je suggère qu'elle prenne un taxi.",
       "note": "_Take_, sans s."
+     },
+     {
+      "en": "It is essential *that* she *arrive* early.",
+      "fr": "Il est essentiel qu'elle arrive tôt.",
+      "note": "_Arrive_, sans s."
      }
     ]
    }
@@ -904,6 +1106,7 @@
   "competence": "passif",
   "resume": "Trouve le vrai sujet, puis demande-toi s'il fait l'action ou s'il la subit.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _be, take_. Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _he works_. Une phrase « active » : le sujet fait l'action. Une phrase « passive » : le sujet reçoit l'action ; le « passif » est cette construction. Le « participe passé » est la forme du verbe après _have_ ou _be_ : _written, approved_. « S'accorder », c'est prendre la bonne forme selon le sujet : _he has_, _they have_. Le « singulier » désigne un seul élément, le « pluriel » plusieurs. Un « modal » est un petit verbe comme _must, can, will, should_. Un nom « qui ne se compte pas » n'a pas de pluriel : _information_.",
    "Deux questions se cachent ici. Combien ? Le verbe s'accorde avec le vrai sujet, pas avec le nom le plus proche. Qui agit ? Si le sujet fait l'action, la phrase est active. S'il la subit, elle est passive.",
    "Une facture n'approuve rien : elle est approuvée. Cette simple question de bon sens règle beaucoup de phrases.",
    "Le passif est partout dans les textes professionnels, car il permet de ne pas dire qui agit : _Your order has been shipped_. Le français dit souvent « on »."
@@ -913,6 +1116,7 @@
     "titre": "Passif : _be_ + participe passé",
     "forme": "sujet + BE (au bon temps) + participe passé",
     "texte": "C'est _be_ qui porte le temps, et le participe ne change jamais. Indices : _by_ + celui qui agit, ou aucun complément après le verbe.",
+    "retenir": "Le sujet subit l'action : be + participe passé.",
     "exemples": [
      {
       "en": "Ana *wrote* the report.",
@@ -935,6 +1139,7 @@
     "titre": "Passif après _must, can, will, should_",
     "forme": "must / can / will / should + BE + participe passé",
     "texte": "Après ces verbes, _be_ reste à la forme de base. Entre _must_ et le participe, il y a donc toujours _be_.",
+    "retenir": "Après must ou can : be + participe passé.",
     "exemples": [
      {
       "en": "Orders *must be placed* online.",
@@ -943,6 +1148,10 @@
      {
       "en": "The fee *can be refunded*.",
       "fr": "Les frais peuvent être remboursés."
+     },
+     {
+      "en": "Tickets *should be bought* early.",
+      "fr": "Les billets devraient être achetés tôt."
      }
     ]
    },
@@ -950,6 +1159,7 @@
     "titre": "Accord : le vrai sujet se cache",
     "forme": "sujet (of / with + autre nom) + verbe accordé au sujet",
     "texte": "Ce qui suit _of, with, along with, as well as_ ou _in_ ne compte pas. Barre ce morceau dans ta tête et relis.",
+    "retenir": "Le verbe suit le vrai sujet, pas le mot voisin.",
     "exemples": [
      {
       "en": "The *box* of samples *is* heavy.",
@@ -960,12 +1170,17 @@
       "en": "The *manager*, as well as two clients, *was* late.",
       "fr": "Le responsable était en retard, ainsi que deux clients.",
       "note": "Le sujet reste _the manager_."
+     },
+     {
+      "en": "The *list* of names *is* long.",
+      "fr": "La liste des noms est longue."
      }
     ]
    },
    {
     "titre": "_A number of_ ou _the number of_",
     "texte": "_A number of_ veut dire « plusieurs » : pluriel. _The number of_ veut dire « le nombre de » : on parle d'un chiffre, donc singulier.",
+    "retenir": "A number of : pluriel. The number of : singulier.",
     "exemples": [
      {
       "en": "*A number of* clients *have* called.",
@@ -974,12 +1189,17 @@
      {
       "en": "*The number of* clients *has* doubled.",
       "fr": "Le nombre de clients a doublé."
+     },
+     {
+      "en": "*A number of* seats *are* free.",
+      "fr": "Plusieurs places sont libres."
      }
     ]
    },
    {
     "titre": "Toujours au singulier",
     "texte": "_Each, every, everyone_ et _one of the_ + pluriel. De même pour les noms qui ne se comptent pas : _equipment, information, furniture_.",
+    "retenir": "Each, every et les noms qui ne se comptent pas : singulier.",
     "exemples": [
      {
       "en": "*Each* of the offices *has* a printer.",
@@ -989,6 +1209,10 @@
       "en": "The *information is* correct.",
       "fr": "Les informations sont exactes.",
       "note": "Pluriel en français, singulier en anglais."
+     },
+     {
+      "en": "*Every* employee *has* a badge.",
+      "fr": "Chaque employé a un badge."
      }
     ]
    }
@@ -1038,6 +1262,7 @@
   "competence": "comparatifs",
   "resume": "_Than, as_ ou _the_ : le petit mot voisin dit quelle forme choisir.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « adverbe » décrit un verbe : _quickly, carefully_ (souvent un adjectif + _-ly_). Le « comparatif » compare deux choses : _cheaper, more useful_. Le « superlatif » désigne le plus ou le moins dans un groupe : _the cheapest_. Une « syllabe » est un bloc de son : _cheap_ en a une, _com-fort-a-ble_ en a quatre. Une « terminaison » est la fin d'un mot : _-er_ dans _cheaper_. Un mot « irrégulier » ne suit pas la règle : _good, better_. La « forme normale » est le mot sans -er ni _more_.",
    "Il y a trois façons de comparer. Deux éléments différents : plus que, moins que. Deux éléments égaux : aussi que. Un élément face à tout un groupe : le plus.",
    "Chaque façon a sa signature. _Than_ annonce un comparatif, _as_ appelle un second _as, the_ avec un groupe appelle un superlatif.",
    "Reste la longueur du mot. Un adjectif court prend une terminaison (_cheap, cheaper_), un long prend _more_ (_more expensive_). Jamais les deux à la fois."
@@ -1047,6 +1272,7 @@
     "titre": "Plus que, moins que",
     "forme": "court + -er than / MORE + long + than",
     "texte": "Adjectif d'une syllabe, ou de deux finissant par y : -er (_cheaper, easier_). Quelques autres adjectifs de deux syllabes aussi : _simpler, narrower, quieter_. Les autres : _more_. Moins : _less_. Irréguliers : _good_ → _better, bad_ → _worse, far_ → _farther_ ou _further_.",
+    "retenir": "Mot court : -er than. Mot long : more + mot + than.",
     "exemples": [
      {
       "en": "This chair is *cheaper than* that one.",
@@ -1056,6 +1282,10 @@
       "en": "It is also *more comfortable*.",
       "fr": "Elle est aussi plus confortable.",
       "note": "_Than_ peut être sous-entendu."
+     },
+     {
+      "en": "This route is *shorter than* the old one.",
+      "fr": "Ce trajet est plus court que l'ancien."
      }
     ]
    },
@@ -1063,11 +1293,20 @@
     "titre": "Comparer des actions",
     "forme": "verbe + MORE + adverbe + than",
     "texte": "Pour comparer une manière de faire, garde l'adverbe en -ly avec _more_.",
+    "retenir": "Pour comparer une action, more + adverbe en -ly.",
     "exemples": [
      {
       "en": "She works *more carefully than* before.",
       "fr": "Elle travaille plus soigneusement qu'avant.",
       "note": "On précise _works_, un verbe : adverbe."
+     },
+     {
+      "en": "He speaks *more clearly than* his colleague.",
+      "fr": "Il parle plus clairement que son collègue."
+     },
+     {
+      "en": "They work *more efficiently than* before.",
+      "fr": "Ils travaillent plus efficacement qu'avant."
      }
     ]
    },
@@ -1075,6 +1314,7 @@
     "titre": "Le plus : un face au groupe",
     "forme": "THE + -est / THE MOST + long",
     "texte": "Indices : _of the three, in the company, ever_. Court : _the_ + -est. Long : _the most_. Irréguliers : _the best, the worst_.",
+    "retenir": "Le plus : the + -est, ou the most + mot long.",
     "exemples": [
      {
       "en": "*the fastest* train *in* the country",
@@ -1083,6 +1323,10 @@
      {
       "en": "*the most useful* course I have *ever* taken",
       "fr": "le cours le plus utile que j'aie jamais suivi"
+     },
+     {
+      "en": "the *cheapest* option *of* all",
+      "fr": "l'option la moins chère de toutes"
      }
     ]
    },
@@ -1090,6 +1334,7 @@
     "titre": "Aussi que : _as ... as_",
     "forme": "as + adjectif ou adverbe + as",
     "texte": "Entre les deux _as_, le mot reste normal, sans -er ni _more_. Le verbe d'avant choisit entre adjectif (après _be_) et adverbe (après un verbe d'action).",
+    "retenir": "As + mot normal + as : aussi que.",
     "exemples": [
      {
       "en": "Our prices are *as low as* theirs.",
@@ -1098,6 +1343,10 @@
      {
       "en": "Answer *as clearly as* possible.",
       "fr": "Réponds aussi clairement que possible."
+     },
+     {
+      "en": "The new phone is *as fast as* the old one.",
+      "fr": "Le nouveau téléphone est aussi rapide que l'ancien."
      }
     ]
    },
@@ -1105,6 +1354,7 @@
     "titre": "Renforcer, et « plus... plus... »",
     "forme": "much / far / even + comparatif",
     "texte": "Devant un comparatif, on emploie _much, far, even, a lot_ ou _significantly_. _Very_ ne va qu'avec la forme normale (_very easy_). Pour « plus... plus... », répète _the_.",
+    "retenir": "Much, far ou even avant un comparatif. Jamais very.",
     "exemples": [
      {
       "en": "This version is *much easier*.",
@@ -1113,6 +1363,10 @@
      {
       "en": "*The sooner* we start, *the earlier* we finish.",
       "fr": "Plus nous commençons tôt, plus nous finissons tôt."
+     },
+     {
+      "en": "Trains are *far faster* than buses here.",
+      "fr": "Ici, les trains sont bien plus rapides que les bus."
      }
     ]
    }
@@ -1162,6 +1416,7 @@
   "competence": "gerondif",
   "resume": "_To_, -ing ou verbe seul : le mot d'avant décide.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « gérondif » est le verbe terminé par _-ing_ et utilisé comme un nom : _finishing_. L'« infinitif » est _to_ + verbe : _to wait_. La « forme de base » est le verbe seul : _wait_. Le « participe passé » est la forme du verbe après _have_ : _paid, written_. Une « préposition » est un petit mot de lien : _before, by, without_. Un « modal » est un petit verbe comme _can, must, should_.",
    "Quand deux verbes se suivent, le premier impose la forme du second. Le français fait pareil avec ses prépositions : « décider de », « hésiter à », « vouloir » sans rien.",
    "Une image aide souvent : _to_ regarde vers l'avant, vers une action encore à faire (_decide to, plan to, hope to_). -ing traite l'action comme une chose, une activité (_enjoy, finish, avoid_). Ce n'est qu'une tendance, pas une loi : la liste courte reste à apprendre.",
    "Une règle, elle, est très sûre : après une préposition, le verbe se met en -ing."
@@ -1171,6 +1426,7 @@
     "titre": "Verbes suivis de _to_",
     "forme": "decide / plan / agree + TO + verbe",
     "texte": "_Want, decide, plan, agree, hope, expect, offer, refuse, manage_, _would like_. L'action est souvent encore à venir.",
+    "retenir": "Decide, plan, hope : to + verbe.",
     "exemples": [
      {
       "en": "They *decided to wait*.",
@@ -1179,6 +1435,10 @@
      {
       "en": "We *expect to finish* soon.",
       "fr": "Nous pensons finir bientôt."
+     },
+     {
+      "en": "She *hopes to join* the team.",
+      "fr": "Elle espère rejoindre l'équipe."
      }
     ]
    },
@@ -1186,6 +1446,7 @@
     "titre": "Verbes suivis de -ing",
     "forme": "avoid / consider / finish + verbe + -ING",
     "texte": "_Avoid, consider, enjoy, finish, suggest, postpone, keep, mind_. L'action est vue comme une activité.",
+    "retenir": "Avoid, enjoy, finish, suggest : verbe en -ing.",
     "exemples": [
      {
       "en": "She *enjoys working* in a team.",
@@ -1194,6 +1455,10 @@
      {
       "en": "Have you *finished printing*?",
       "fr": "As-tu fini d'imprimer ?"
+     },
+     {
+      "en": "He *avoids driving* at night.",
+      "fr": "Il évite de conduire la nuit."
      }
     ]
    },
@@ -1201,6 +1466,7 @@
     "titre": "Après une préposition : -ing",
     "forme": "préposition + verbe + -ING",
     "texte": "_Before, after, by, without, instead of, interested in_. _By_ + -ing veut dire « en faisant ».",
+    "retenir": "Après une préposition : verbe en -ing.",
     "exemples": [
      {
       "en": "Check the address *before sending* it.",
@@ -1209,6 +1475,10 @@
      {
       "en": "You save time *by booking* online.",
       "fr": "Tu gagnes du temps en réservant en ligne."
+     },
+     {
+      "en": "She left *without saying* goodbye.",
+      "fr": "Elle est partie sans dire au revoir."
      }
     ]
    },
@@ -1216,6 +1486,7 @@
     "titre": "Quand _to_ est une préposition",
     "forme": "look forward TO + verbe + -ING",
     "texte": "Dans _look forward to, be committed to, be used to_ et _be dedicated to, to_ n'annonce pas un infinitif. Le test : peux-tu mettre un nom après ? _We look forward to the event_ fonctionne, donc c'est une préposition, donc -ing.",
+    "retenir": "Look forward to : to est une préposition, donc -ing.",
     "exemples": [
      {
       "en": "I *look forward to meeting* you.",
@@ -1225,6 +1496,10 @@
       "en": "She *is used to travelling*.",
       "fr": "Elle a l'habitude de voyager.",
       "note": "À ne pas confondre avec _used to travel_ : voyageait autrefois."
+     },
+     {
+      "en": "We *are committed to improving* service.",
+      "fr": "Nous nous engageons à améliorer le service."
      }
     ]
    },
@@ -1232,6 +1507,7 @@
     "titre": "Verbe seul, sans _to_",
     "forme": "let / make + personne + verbe de base",
     "texte": "Après _can, must, should, will_. Et après _let_ (laisser) et _make_ (obliger) + une personne. _Help_ accepte les deux.",
+    "retenir": "Après can, must, should, let, make : le verbe seul.",
     "exemples": [
      {
       "en": "They *let* us *use* the room.",
@@ -1240,6 +1516,10 @@
      {
       "en": "The noise *made* him *stop*.",
       "fr": "Le bruit l'a fait s'arrêter."
+     },
+     {
+      "en": "You *should arrive* early.",
+      "fr": "Tu devrais arriver tôt."
      }
     ]
    }
@@ -1289,6 +1569,7 @@
   "competence": "quantites",
   "resume": "Peut-on compter le nom qui suit ? Est-il au singulier ou au pluriel ?",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un nom « qui se compte » a un pluriel : _one chair, two chairs_. Un nom « qui ne se compte pas » n'a pas de pluriel : _information_ ; on l'appelle aussi nom de masse. Le « singulier » désigne un seul élément, le « pluriel » plusieurs. Une « quantité » dit combien il y en a : _many, much, few_.",
    "L'anglais sépare deux mondes. Ce qui se compte à l'unité : _one chair, two chairs_. Et ce qui forme une masse, comme l'eau : _furniture, information, money_.",
    "Les noms de masse n'ont pas de pluriel et refusent _a_. Pour en compter une part, on passe par un contenant : _a piece of information_, comme « un verre d'eau ».",
    "Le piège vient du français, où l'on dit « des informations » et « des meubles ». En anglais, ces mots restent au singulier."
@@ -1298,6 +1579,7 @@
     "titre": "Ce qu'on compte",
     "forme": "many / few / several + nom au pluriel",
     "texte": "_Many, few, a few_, _several_ et _a number of_ sont suivis d'un pluriel.",
+    "retenir": "Many, few, several : un nom au pluriel.",
     "exemples": [
      {
       "en": "*many* visitors, *several* options",
@@ -1306,6 +1588,10 @@
      {
       "en": "*a few* minutes",
       "fr": "quelques minutes"
+     },
+     {
+      "en": "*several* customers",
+      "fr": "plusieurs clients"
      }
     ]
    },
@@ -1313,6 +1599,7 @@
     "titre": "Ce qu'on ne compte pas",
     "forme": "much / little / amount of + nom sans s",
     "texte": "_Much, little, a little_ et _an amount of_ sont suivis d'un singulier. À retenir : _information, equipment, advice, furniture, luggage, research, money, work_.",
+    "retenir": "Much, little, amount of : un nom qui ne se compte pas.",
     "exemples": [
      {
       "en": "*much* time, *a little* advice",
@@ -1321,12 +1608,17 @@
      {
       "en": "*a large amount of* research",
       "fr": "beaucoup de recherches"
+     },
+     {
+      "en": "*much* information",
+      "fr": "beaucoup d'informations"
      }
     ]
    },
    {
     "titre": "_Few_ ou _a few, little_ ou _a little_",
     "texte": "Le petit _a_ change le sens. Avec _a_, il y en a un peu, et c'est positif. Sans _a_, il n'y en a presque pas, et c'est négatif.",
+    "retenir": "A few et a little : un peu. Few et little : presque pas.",
     "exemples": [
      {
       "en": "We have *a few* seats left.",
@@ -1337,6 +1629,11 @@
       "en": "We have *few* seats left.",
       "fr": "Il ne nous reste presque plus de places.",
       "note": "Mauvaise nouvelle."
+     },
+     {
+      "en": "There is *a little* time left.",
+      "fr": "Il reste un peu de temps.",
+      "note": "Bonne nouvelle."
      }
     ]
    },
@@ -1344,6 +1641,7 @@
     "titre": "_Every, each, all, most_",
     "forme": "every / each + singulier ; all / most + pluriel",
     "texte": "_Every_ et _each_ prennent un singulier. _All_ et _most_ prennent un pluriel (ou un nom de masse). Devant _the, my_ ou _these, most_ devient _most of_.",
+    "retenir": "Every et each : singulier. All et most : pluriel.",
     "exemples": [
      {
       "en": "*every* office, *all* offices",
@@ -1352,12 +1650,17 @@
      {
       "en": "*most* clients, *most of the* clients",
       "fr": "la plupart des clients, la plupart des clients en question"
+     },
+     {
+      "en": "*each* client",
+      "fr": "chaque client"
      }
     ]
    },
    {
     "titre": "_Another, other, the other_",
     "texte": "_Another_ = _an_ + _other_ : un de plus, donc un singulier. _Other_ + pluriel : d'autres. _The other_ : celui qui reste quand il y en a deux.",
+    "retenir": "Another : un de plus. Other : d'autres. The other : le dernier.",
     "exemples": [
      {
       "en": "*another* meeting, *other* meetings",
@@ -1367,6 +1670,11 @@
       "en": "One door is open; *the other* is locked.",
       "fr": "Une porte est ouverte, l'autre est verrouillée.",
       "note": "Deux portes en tout : la dernière est connue, donc _the_."
+     },
+     {
+      "en": "*another* option",
+      "fr": "une autre option",
+      "note": "_An_ + _other_ : un seul, de plus."
      }
     ]
    }
@@ -1415,6 +1723,7 @@
   "competence": "participes",
   "resume": "-ing pour ce qui agit, -ed pour ce qui subit.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « participe » est un verbe qui sert d'adjectif. Le « participe présent » se termine par _-ing_ : _boring_. Le « participe passé » se termine par _-ed_, ou a une forme irrégulière : _bored, written_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Un verbe « conjugué » a pris la forme de son sujet et de son temps : _she works_. Une « relative raccourcie » est une précision sur un nom où l'on a supprimé _who is_ ou _which was_. Une phrase « active » : le sujet fait l'action. Une phrase « passive » : il la reçoit ; le « passif » est cette construction.",
    "Un participe est un verbe qui sert d'adjectif : il décrit un nom. Une seule question suffit : ce nom fait-il l'action, ou la reçoit-il ?",
    "Pense à un film. Il ennuie : _a boring film_. Le public reçoit cet ennui : _a bored audience_. L'un envoie l'effet, l'autre le ressent.",
    "Le français a le même couple : « un film captivant », « un public captivé ». En cas de doute, traduis : -ant correspond à -ing, -é à -ed."
@@ -1424,6 +1733,7 @@
     "titre": "Décrire un effet ou un sentiment",
     "forme": "cause + -ING / personne qui ressent + -ED",
     "texte": "Ce qui provoque l'effet prend -ing, celui qui le ressent prend -ed. Une chose ne ressent rien : elle prend donc -ing.",
+    "retenir": "Ce qui provoque : -ing. Celui qui ressent : -ed.",
     "exemples": [
      {
       "en": "The news was *disappointing*.",
@@ -1434,6 +1744,10 @@
       "en": "The clients were *disappointed*.",
       "fr": "Les clients étaient déçus.",
       "note": "Ils la ressentent."
+     },
+     {
+      "en": "The speech was *boring*.",
+      "fr": "Le discours était ennuyeux."
      }
     ]
    },
@@ -1441,6 +1755,7 @@
     "titre": "Après un nom : -ed si le nom subit",
     "forme": "nom + PARTICIPE PASSÉ (+ by ...)",
     "texte": "C'est une relative raccourcie : on a supprimé _which was_ ou _which are_. Les participes irréguliers suivent la même règle : _written, made, sent, held_.",
+    "retenir": "Après un nom qui subit : participe passé.",
     "exemples": [
      {
       "en": "the goods *ordered* last week",
@@ -1451,6 +1766,10 @@
       "en": "a letter *written* by the director",
       "fr": "une lettre écrite par le directeur",
       "note": "_By_ signale souvent un passif."
+     },
+     {
+      "en": "the documents *signed* yesterday",
+      "fr": "les documents signés hier"
      }
     ]
    },
@@ -1458,6 +1777,7 @@
     "titre": "Après un nom : -ing si le nom agit",
     "forme": "nom + verbe-ING (+ complément)",
     "texte": "Là encore, une relative raccourcie, mais active. Souvent, un complément suit le participe.",
+    "retenir": "Après un nom qui agit : verbe en -ing.",
     "exemples": [
      {
       "en": "the man *carrying* the boxes",
@@ -1467,6 +1787,10 @@
      {
       "en": "a road *leading* to the port",
       "fr": "une route qui mène au port"
+     },
+     {
+      "en": "the staff *working* tonight",
+      "fr": "le personnel qui travaille ce soir"
      }
     ]
    },
@@ -1474,6 +1798,7 @@
     "titre": "En début de phrase",
     "forme": "PARTICIPE ..., sujet + verbe",
     "texte": "Le participe décrit le sujet placé juste après la virgule. Pose la question à ce sujet : il agit (-ing) ou il subit (-ed) ? _Having_ + participe passé indique que l'action est déjà finie.",
+    "retenir": "En début de phrase, le participe décrit le sujet après la virgule.",
     "exemples": [
      {
       "en": "*Located* near the sea, the hotel is popular.",
@@ -1535,6 +1860,7 @@
   "competence": "lexique",
   "resume": "Quatre mots possibles, un seul qui va avec ses voisins.",
   "comprendre": [
+   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « adverbe » précise un verbe : _quickly_. Un « faux ami » est un mot anglais qui ressemble à un mot français mais n'a pas le même sens. Un « groupe de mots » est une suite de mots qui vont toujours ensemble : _meet a deadline_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Une « préposition » est un petit mot de lien : _at, on, for_. La « nature » d'un mot dit son métier dans la phrase : nom, verbe, adjectif ou adverbe. Le « contexte » est le reste de la phrase autour du mot.",
    "Ici, la grammaire ne départage plus rien : les quatre choix ont la bonne forme. C'est le sens qui décide, et surtout l'habitude. Certains mots vont ensemble, d'autres non.",
    "En français, on « prend une décision » mais on ne « fait » pas une décision. Rien ne l'explique : c'est l'usage. L'anglais a ses propres couples, comme _meet a deadline_.",
    "Apprendre des mots isolés aide donc peu. Note toujours un mot avec son voisin habituel."
@@ -1543,6 +1869,7 @@
    {
     "titre": "Les groupes de mots",
     "texte": "Retiens le bloc entier. Le nom est souvent l'indice, et il faut trouver le verbe qui va avec.",
+    "retenir": "Apprends le verbe avec son nom : un bloc entier.",
     "exemples": [
      {
       "en": "*meet* a deadline",
@@ -1569,6 +1896,7 @@
    {
     "titre": "Les faux amis",
     "texte": "Ils ressemblent à un mot français mais ont un autre sens. Le TOEIC les propose comme pièges aux francophones.",
+    "retenir": "Un faux ami ressemble au français mais change de sens.",
     "exemples": [
      {
       "en": "*currently*",
@@ -1595,6 +1923,7 @@
    {
     "titre": "Les mots qui se ressemblent",
     "texte": "Ils partagent un début ou un son, mais pas le sens. Apprends-les par deux, avec leur différence.",
+    "retenir": "Apprends les mots qui se ressemblent par deux, avec leur différence.",
     "exemples": [
      {
       "en": "a *receipt*, a *recipe*",
@@ -1619,11 +1948,21 @@
    {
     "titre": "Se servir du contexte",
     "texte": "Un autre mot de la phrase oriente presque toujours : une cause, une conséquence, une durée. Trouve-le avant de regarder les choix.",
+    "retenir": "Les autres mots de la phrase indiquent le bon choix.",
     "exemples": [
      {
       "en": "*Because of the storm*, the flight was *delayed*.",
       "fr": "À cause de la tempête, le vol a été retardé.",
       "note": "_Storm_ annonce un problème : retard ou annulation."
+     },
+     {
+      "en": "*Since* the road was icy, drivers *slowed* down.",
+      "fr": "Comme la route était verglacée, les conducteurs ont ralenti.",
+      "note": "_Icy_ annonce la conséquence : ralentir."
+     },
+     {
+      "en": "The *price* rose *because of* high demand.",
+      "fr": "Le prix a augmenté à cause d'une forte demande."
      }
     ]
    }

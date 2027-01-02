@@ -37,6 +37,23 @@ describe('contenu fourni', () => {
       for (const p of l.points) for (const e of p.exemples) expect(e.en.split('*').length % 2, e.en).toBe(1)
     }
   })
+  it('donne à chaque règle de Part 5 au moins 3 exemples traduits et une phrase à retenir', () => {
+    for (const l of LECONS.filter((l) => (COMPETENCES[l.competence].parts as readonly number[]).includes(5))) {
+      for (const p of l.points) {
+        expect(p.exemples.length, p.titre).toBeGreaterThanOrEqual(3)
+        for (const e of p.exemples) expect(e.en.trim() && e.fr.trim(), p.titre).toBeTruthy()
+        expect(p.retenir?.trim(), p.titre).toBeTruthy()
+        expect(p.retenir!.split(/\s+/).length, p.titre).toBeLessThan(15)
+      }
+    }
+  })
+  it('ne reprend dans aucun exemple une question de Part 5', () => {
+    const phrases = new Set<string>()
+    for (const q of c.questions.values()) if (q.part === 5) for (const choix of q.choix) phrases.add(q.texte.replace('-------', choix).toLowerCase())
+    for (const l of LECONS) {
+      for (const p of l.points) for (const e of p.exemples) expect(phrases.has(e.en.replaceAll('*', '').toLowerCase()), e.en).toBe(false)
+    }
+  })
   it('varie la position de la bonne réponse', () => {
     for (const i of [0, 1, 2, 3]) expect([...c.questions.values()].filter((q) => q.reponse === i).length).toBeGreaterThan(40)
   })
