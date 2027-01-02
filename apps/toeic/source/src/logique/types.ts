@@ -70,8 +70,8 @@ export interface Lecon {
   resume: string
   /** L'idée générale, un paragraphe par case. */
   comprendre: string[]
-  /** forme : la construction à retenir, par exemple « have + participe passé ». */
-  points: { titre: string; forme?: string; texte: string; exemples: { en: string; fr: string; note?: string }[] }[]
+  /** forme : la construction à retenir, par exemple « have + participe passé ». retenir : la règle en une phrase courte (moins de 15 mots). */
+  points: { titre: string; forme?: string; texte: string; retenir?: string; exemples: { en: string; fr: string; note?: string }[] }[]
   pieges: { faux: string; juste: string; raison: string }[]
   /** Les étapes à suivre le jour de l'examen, dans l'ordre. */
   methode: string[]

@@ -34,6 +34,7 @@ export function Lecon({ competence }: { competence: string }) {
             <h3 className="text-lg font-bold"><Texte>{p.titre}</Texte></h3>
             <p className="mt-1"><Texte>{p.texte}</Texte></p>
             {p.forme && <p className="mt-3 rounded-lg bg-fond-accent px-3 py-2 font-semibold"><span className="sr-only">Construction : </span>{p.forme}</p>}
+            {p.retenir && <p className="mt-3 font-semibold"><span aria-hidden>★ </span>À retenir : <Texte>{p.retenir}</Texte></p>}
             <ul className="mt-3 space-y-3">{p.exemples.map((e) => (
               <li key={e.en} className="border-l-3 border-accent pl-3">
                 <span lang="en" className="block"><Marque texte={e.en} /></span>
