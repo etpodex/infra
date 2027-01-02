@@ -7,7 +7,7 @@
 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { api, choisirLAtelier, dansLAtelier, demanderUneCle, limiterLesDroits } from './commun.mjs';
 
@@ -124,21 +124,39 @@ function empreinte(chemins) {
   return h.digest('hex').slice(0, 16);
 }
 
-const nomSimple = (texte) => texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-$/, '') || 'projet';
+const mots = (texte) => texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const nomSimple = (texte) => mots(texte).slice(0, 50).replace(/-$/, '') || 'projet';
+
+// « dépôt: » ou « projet: », seul sur sa ligne, même recopié en citation ou avec son adresse complète
+const DEPOT = /^[\s>*`-]*d[ée]p[oô]t\s*:[\s`]*(?:https:\/\/github\.com\/)?([\w-]+\/[\w.-]*[\w-])[\s`/.]*$/im;
+const PROJET = /^[\s>*`-]*projet\s*:\s*([^`\n]+)`?.*$/im;
+
+// mes-applis.md : ce qui vaut toujours, plus les applis nommées dans la demande
+function reperes(tache) {
+  const demande = `-${mots(`${tache.title} ${tache.description ?? ''}`)}-`;
+  const parties = readFileSync(new URL('./mes-applis.md', import.meta.url), 'utf8').split(/^## /m).slice(1);
+  return parties.filter((partie) => {
+    const noms = partie.split('\n')[0].split(',').map(mots).filter(Boolean);
+    if (noms.includes('toujours')) return true;
+    return !PROJET.test(tache.description ?? '') && noms.some((nom) => demande.includes(`-${nom}-`));
+  }).map((partie) => `## ${partie.trim()}`).join('\n\n');
+}
 
 // Tout se déduit de la tâche : relancer l'arbitre retombe toujours sur les mêmes dossiers
-function lieux(tache) {
+function lieux(tache, messages) {
   const numero = tache.identifier ?? tache.id.slice(0, 8);
-  const depot = tache.description?.match(/^d[ée]p[oô]t\s*:\s*([\w-]+\/[\w.-]+)\s*$/im)?.[1];
+  // Le dernier message qui dit où travailler gagne. Un dépôt passe avant un projet.
+  const choix = messages.findLast((m) => DEPOT.test(m) || PROJET.test(m)) ?? '';
+  const depot = choix.match(DEPOT)?.[1];
   // Un dépôt : une copie neuve par tâche, pour partir de la dernière version de main
   const projet = depot ? nomSimple(`${depot.split('/')[1]} ${numero}`)
-    : nomSimple(tache.description?.match(/^projet\s*:\s*(.+)$/im)?.[1] ?? tache.title);
+    : nomSimple(choix.match(PROJET)?.[1] ?? tache.title);
   const boucle = `${tache.createdAt.slice(0, 10)} ${nomSimple(tache.title)} ${numero}`;
   const dossier = join(COFFRE, 'Boucles', boucle);
   return { projet: join(PROJETS, projet), nomProjet: projet, boucle, dossier, numero: nomSimple(numero),
     depot, pr: depot && join(dossier, 'PR.md'),
-    objectif: join(dossier, 'Objectif.md'), recherche: join(dossier, 'Recherche.md'),
+    question: join(dossier, 'Question.md'), objectif: join(dossier, 'Objectif.md'), recherche: join(dossier, 'Recherche.md'),
     documentation: join(COFFRE, 'Projets', `${projet}.md`) };
 }
 
@@ -162,12 +180,26 @@ async function arbitrer() {
   const resume = miennes.find((t) => t.executionRunId === lancement);
   if (!resume) return console.log('Aucune tâche : rien à faire.');
   const tache = await api(cle, 'GET', `/issues/${resume.id}`);
-  const ou = lieux(tache);
-  const agents = await api(cle, 'GET', `/companies/${organisation}/agents`);
   const commentaires = async (id) => (await api(cle, 'GET', `/issues/${id}/comments?order=asc`));
+  const dits = await commentaires(tache.id);
+  // Les critères figés (étape 1). Après eux, le dépôt ne change plus : la boucle perdrait son travail.
+  const FIGES = '**Critères figés**\n\n';
+  const gel = dits.findIndex((c) => c.authorAgentId === moi && c.body.startsWith(FIGES));
+  const figes = dits[gel]?.body.slice(FIGES.length);
+  const agents = await api(cle, 'GET', `/companies/${organisation}/agents`);
   const enfants = (await api(cle, 'GET', `/companies/${organisation}/issues?parentId=${tache.id}`))
     .filter((e) => e.createdByAgentId === moi)   // une étape inventée par un autre agent ne compte pas
     .map((e) => ({ ...e, etape: e.title.split(' : ')[0], fini: ['done', 'cancelled'].includes(e.status) }));
+
+  // Les repères sont recopiés une fois, au départ : changer la fiche ne dérange pas une boucle en cours
+  const REPERES = '**Repères, tirés de mes-applis.md**\n\n';
+  let repere = dits.find((c) => c.authorAgentId === moi && c.body.startsWith(REPERES))?.body.slice(REPERES.length);
+  if (!repere && !enfants.length) {
+    repere = reperes(tache);
+    if (repere) await api(cle, 'POST', `/issues/${tache.id}/comments`, { body: REPERES + repere });
+  }
+  const reponses = dits.slice(0, gel < 0 ? undefined : gel).filter((c) => c.authorUserId).map((c) => c.body);
+  const ou = lieux(tache, [repere ?? '', tache.description ?? '', ...reponses]);
 
   // Confie des étapes, puis attend : Paperclip relance l'arbitre quand toutes sont finies
   const confier = async (etapes) => {
@@ -201,9 +233,11 @@ async function arbitrer() {
   }
 
   // Tes messages comptent : « 2 tours » après un arrêt en ajoute deux
-  const dits = await commentaires(tache.id);
   const ajouts = dits.filter((c) => c.authorUserId).map((c) => Number(c.body.match(/(\d+)\s*tours?\b/i)?.[1] ?? 0));
   const limite = Number(tache.description?.match(/(\d+)\s*tours?\b/i)?.[1] ?? TOURS) + ajouts.reduce((a, b) => a + b, 0);
+  // Une appli d'un autre dépôt que celui que tu as choisi ne concerne pas cette demande
+  const utiles = (repere ?? '').split(/^## /m).slice(1).filter((p) => !DEPOT.test(p) || p.match(DEPOT)[1] === ou.depot);
+  const contexte = utiles.length ? `## Ce qui vaut pour cette demande\n\n${utiles.map((p) => `### ${p.trim()}`).join('\n\n')}\n\n` : '';
   const precisions = dits.filter((c) => c.authorUserId).map((c) => `> ${c.body.replaceAll('\n', '\n> ')}`).join('\n\n');
   const chemins = [`- Critères : \`${ou.objectif}\``, `- Projet : \`${ou.projet}\``,
     `- Documentation : \`${ou.documentation}\``,
@@ -221,23 +255,27 @@ async function arbitrer() {
   }
   // Dès qu'ils sont prêts, l'arbitre les recopie dans un commentaire, qu'aucun autre agent ne peut modifier.
   // C'est cette copie qui compte : elle est remise en place si quelqu'un a touché au fichier.
-  const FIGES = '**Critères figés**\n\n';
-  const figes = dits.find((c) => c.authorAgentId === moi && c.body.startsWith(FIGES))?.body.slice(FIGES.length);
   const vue = empreinte(ou);   // ce que les juges ont eu sous les yeux
   if (figes) writeFileSync(ou.objectif, `${figes}\n`);
+  if (!figes && existsSync(ou.question)) {   // l'éclaireur ne devine pas : il demande
+    const question = readFileSync(ou.question, 'utf8').trim();
+    for (const note of [ou.question, ou.objectif]) rmSync(note, { force: true });   // ta réponse peut tout changer
+    await rendre(`**J'ai besoin d'une précision avant de commencer.**\n\n${question}\n\nRéponds ici, puis rends-moi la tâche : *Assignee* sur **Arbitre**, *Status* sur **Todo**.`);
+    return;
+  }
   if (!criteresPrets(ou.objectif)) {
     const faits = essais('Cadrage').length;
     if (faits >= ESSAIS + ajouts.length) {
       return rendre(`**Les critères ne sont pas prêts** après ${faits} essais. Lis la réponse de l'éclaireur, précise ta demande ici, puis rends-moi la tâche.`);
     }
     return confier([{ etape: nomEssai('Cadrage'), agent: 'Éclaireur',
-      texte: `## La demande d'ethan\n\n**${tache.title}**\n\n${tache.description ?? ''}\n\n${precisions}\n\n## Où écrire\n\n- Critères : \`${ou.objectif}\`\n- Recherche : \`${ou.recherche}\`\n- Projet, s'il existe déjà, à lire seulement : \`${ou.projet}\`${ou.depot ? `. C'est une copie du dépôt \`${ou.depot}\` : lis aussi ses règles (\`AGENTS.md\`, \`CLAUDE.md\`, \`CONTRIBUTING.md\`)` : ''}` }]);
+      texte: `## La demande d'ethan\n\n**${tache.title}**\n\n${tache.description ?? ''}\n\n${precisions}\n\n${contexte}## Où écrire\n\n- Critères : \`${ou.objectif}\`\n- Recherche : \`${ou.recherche}\`\n- Question, si tu en as une : \`${ou.question}\`\n- Projet, à lire seulement : \`${ou.projet}\`${ou.depot ? `. C'est une copie du dépôt \`${ou.depot}\` : lis aussi ses règles (\`AGENTS.md\`, \`CLAUDE.md\`, \`CONTRIBUTING.md\`)` : vue ? '' : '. **Ce dossier est vide : tout serait créé de zéro**'}` }]);
   }
 
   // 2. Où en est-on ? Le dernier tour se lit dans les tâches déjà confiées.
   const tour = Math.max(0, ...enfants.map((e) => Number(e.etape.match(/^Tour (\d+)/)?.[1] ?? 0)));
   const produire = (numero, reproches) => confier([{ etape: nomEssai(`Tour ${numero}, artisan`), agent: 'Artisan',
-    texte: `## Le travail\n\n${chemins}\n- Recherche : \`${ou.recherche}\`\n- Nom du projet : \`${ou.nomProjet}\`\n\n${precisions && `## Ce qu'ethan a ajouté\n\n${precisions}\n\n`}${reproches ?? 'Premier tour : aucun reproche.'}` }]);
+    texte: `## Le travail\n\n${chemins}\n- Recherche : \`${ou.recherche}\`\n- Nom du projet : \`${ou.nomProjet}\`\n\n${contexte}${precisions && `## Ce qu'ethan a ajouté\n\n${precisions}\n\n`}${reproches ?? 'Premier tour : aucun reproche.'}` }]);
   if (!figes) await api(cle, 'POST', `/issues/${tache.id}/comments`, { body: FIGES + readFileSync(ou.objectif, 'utf8').trim() });
   if (!tour) return produire(1);
 

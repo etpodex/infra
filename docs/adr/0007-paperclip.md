@@ -1,6 +1,6 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Approuvé (29 décembre 2026 ; gauntlet loop, Obsidian et PR de la boucle le 2 janvier 2027)
+- **Statut** : Proposé pour le dépôt trouvé par `mes-applis.md`. Le reste est approuvé (29 décembre 2026 ; gauntlet loop, Obsidian et PR de la boucle le 2 janvier 2027)
 - **Date** : 2026-12-28
 - **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`, `scripts/paperclip.sh`, `.github/workflows/check.yml`
 
@@ -69,7 +69,9 @@ pour du code, sur le serveur, avec des agents dans Paperclip et la documentation
   premier tour, quatre à chaque tour suivant.
 - **Les juges n'ont pas les outils pour modifier un fichier**, mais gardent le terminal pour lancer les tests. Un avis
   ne compte que si le travail n'a pas changé depuis : l'Arbitre compare une empreinte.
-- **Le code validé reste dans l'atelier** (`/srv/data/paperclip-atelier/projets`), sauf si la tâche nomme le dépôt.
+- **Le code validé reste dans l'atelier** (`/srv/data/paperclip-atelier/projets`), sauf si la tâche nomme le dépôt,
+  ou une appli de `stack/paperclip/outils/mes-applis.md`. Nommer l'appli suffit donc pour qu'une PR publique s'ouvre après
+  l'accord des juges. Le dépôt retenu est écrit dans le premier commentaire de la tâche.
 - **Une PR de la boucle n'est qu'une proposition.** L'accord des juges n'est pas un mur : un agent piégé pourrait
   déposer un travail non validé. Les murs sont la clé hors de sa portée, les contrôles de `check.yml` et la lecture d'ethan :
   `accord-ethan` est toujours rouge sur une branche `paperclip/`, donc Hermes ne peut pas la fusionner.

@@ -66,28 +66,34 @@ Après un clic sur « Synchroniser », sur le serveur, dans le dossier du dépô
 
 ### La lancer
 
-Dans Paperclip : **New task**, ton objectif, et confie-la à **Arbitre**. Dans la description, trois réglages possibles :
+Dans Paperclip : **New task**, ton objectif, et confie-la à **Arbitre**. Une phrase suffit : « Plus de questions dans mon appli TOEIC ».
+
+**Ce que tu n'as pas à répéter** est dans la fiche `stack/paperclip/outils/mes-applis.md` : où est chaque appli, ses règles, comment la vérifier. L'Arbitre y prend la partie « Toujours », plus les applis que ta demande nomme, par exemple « mon appli TOEIC » ou « mon appli Tâches ». Il te montre ce qu'il a retenu dans le premier commentaire. Une appli ou une règle en plus : modifie la fiche par une PR, puis « Synchroniser ».
+
+Dans la description, trois réglages possibles :
 
 - `3 tours` : la limite. Sans rien dire, c'est 4.
-- `projet: mon-outil` : pour reprendre un projet existant.
+- `projet: mon-outil` : pour reprendre un projet existant de l'atelier.
+- `dépôt: etpodex/infra` : pour travailler sur ton dépôt, donc sur tes applis, et recevoir une **PR**. Inutile pour une appli de ta fiche. Une fois les critères écrits, il ne change plus : crée une nouvelle tâche.
 
-- `dépôt: etpodex/infra` : pour travailler sur ton dépôt et recevoir une **PR**.
+Pour une appli absente de la fiche, dis **où** est le travail. Dis toujours **combien** tu en veux, si ça compte.
 
 **Commence petit**, avec « 2 tours ». Chaque tour lance quatre agents sur ton abonnement, partagé avec Hermes et Claude du serveur.
 
 | La tâche te revient | Ce que tu fais |
 | --- | --- |
+| J'ai besoin d'une précision | Tu réponds en commentaire, puis tu la rends à Arbitre. Rien n'a encore été codé |
 | Validée | Tu relis, puis tu la passes à « Done ». Ou tu écris ce qui te manque et tu la rends à Arbitre : un tour de plus |
 | Pas validée, limite atteinte | Tu écris ta remarque, ou « 2 tours », en commentaire, puis tu la rends à Arbitre. Ou tu t'arrêtes là |
 | Critères pas prêts, ou avis illisible | Tu lis la tâche de l'agent, tu précises en commentaire, puis tu la rends à Arbitre |
 
-- **Le code** est sur le serveur, dans `/srv/data/paperclip-atelier/projets`. Il n'en sort que par une PR, si tu as donné un dépôt.
+- **Le code** est sur le serveur, dans `/srv/data/paperclip-atelier/projets`. Il n'en sort que par une PR, si tu as donné un dépôt ou nommé une appli de ta fiche.
 - **La documentation** arrive dans Obsidian : `Projets` pour chaque projet, `Boucles` pour le suivi et les avis.
 - **Arrêter tout de suite** : mets Arbitre et l'agent en cours en pause, dans Paperclip.
 
 ### Recevoir une PR
 
-Avec `dépôt:`, l'Arbitre fait une copie neuve de ton dépôt. Les juges lisent seulement ce qui change. Après leur accord, un conteneur à part ouvre la PR. Tu la lis, tu la fusionnes, puis tu cliques sur « Synchroniser ». Aucun agent ne touche au serveur.
+Avec `dépôt:`, ou une appli de ta fiche, l'Arbitre fait une copie neuve de ton dépôt. Les juges lisent seulement ce qui change. Après leur accord, un conteneur à part ouvre la PR. Tu la lis, tu la fusionnes, puis tu cliques sur « Synchroniser ». Aucun agent ne touche au serveur.
 
 **À préparer une fois** : sur GitHub, dans *Settings > Developer settings > Fine-grained tokens*, crée une clé limitée au dépôt `infra`, avec les seuls droits **Contents : Read and write** et **Pull requests : Read and write**. Puis lance `sudo ./scripts/paperclip.sh pr`.
 
@@ -286,33 +292,45 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### Retrouver les fichiers, lire les réponses
 
-@@ stack/paperclip/outils/gauntlet.mjs 78 156
+@@ stack/paperclip/outils/gauntlet.mjs 78 174
 
 - `empreinte` calcule un **hash** : un code qui change dès qu'un seul caractère change. C'est le scellé posé sur le travail avant de le montrer aux juges.
 - `difference` ne sert que pour un dépôt. Elle donne exactement ce que les juges ont lu : c'est cela, et rien d'autre, qui part dans la PR.
+- `reperes` cherche dans `mes-applis.md` les titres que ta demande cite, sans tenir compte des accents ni des majuscules. Un `projet:` dans la description désactive cette recherche.
 - `lireVerdict` cherche la ligne `VERDICT:`. Un avis sans verdict clair ne compte pas.
 
 ### Faire avancer la boucle
 
 **Nature du bloc : la définition de la fonction `arbitrer`.** Elle est relancée à chaque étape et ne retient rien : elle relit les tâches déjà confiées pour savoir où elle en est.
 
-@@ stack/paperclip/outils/gauntlet.mjs 157 212
+@@ stack/paperclip/outils/gauntlet.mjs 175 246
 
 - `confier` crée une tâche par agent, puis met la tienne en attente (`blocked`) jusqu'à ce qu'elles soient finies.
+- `repere` : l'extrait de ta fiche est recopié dans un commentaire au départ. La modifier ne change donc pas une boucle déjà lancée.
 - `idempotencyKey` : la même étape demandée deux fois ne crée qu'une tâche.
 - `createdByAgentId === moi` : une fausse étape créée par un autre agent est ignorée.
 
-@@ stack/paperclip/outils/gauntlet.mjs 213 250
+@@ stack/paperclip/outils/gauntlet.mjs 247 288
 
 - Les critères sont écrits avant le code, puis recopiés dans un commentaire que seul l'Arbitre peut écrire. Si l'Artisan les adoucit dans le fichier, la copie les remet.
+- `ou.question` : l'Éclaireur a un doute. L'Arbitre te rend la tâche avec sa question, puis relance l'Éclaireur avec ta réponse.
 
-@@ stack/paperclip/outils/gauntlet.mjs 251 268
+@@ stack/paperclip/outils/gauntlet.mjs 289 306
 
 - Un avis rendu sur une autre version est ignoré, et le juge recommence, une fois au plus.
 
-@@ stack/paperclip/outils/gauntlet.mjs 269 307
+@@ stack/paperclip/outils/gauntlet.mjs 307 345
 
 - Les avis deviennent des notes, puis vient la décision : validé, arrêté, ou un tour de plus avec les reproches.
+
+## stack/paperclip/outils/mes-applis.md
+
+**Rôle global** : ta fiche de contexte, ce que tu n'as plus à répéter. **Quand** : lue par l'Arbitre, au début de chaque boucle.
+
+@@ stack/paperclip/outils/mes-applis.md 1 25
+
+- Un titre `##` contient les mots qui font reconnaître l'appli, séparés par des virgules. La partie « Toujours » sert à chaque demande.
+- `dépôt:` dit où est le code. Les lignes suivantes deviennent des exigences, que les juges vérifient.
 
 ## stack/paperclip/outils/recherche.mjs
 
