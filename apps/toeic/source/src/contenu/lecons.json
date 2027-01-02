@@ -3,10 +3,20 @@
   "competence": "temps",
   "resume": "Le mot de temps dans la phrase (_yesterday, since, by next June_) donne presque toujours la réponse.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « participe passé » est la forme du verbe qu'on place après _have_ : _signed, gone, written_. Le « prétérit » est le verbe au passé pour une action finie et datée : _I signed, she left_ ; la forme ne change pas selon qui fait l'action (_I, he, they_). Le « present perfect » est _have_ ou _has_ + participe passé. Le « past perfect » est _had_ + participe passé. Le « futur antérieur » est _will have_ + participe passé. Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _I work, he works_. Un « indice » est un petit mot de la phrase qui donne la réponse : _yesterday, since_.",
    "Un temps anglais répond à une question simple : où se trouve l'action sur la ligne du temps, et touche-t-elle encore le présent ?",
    "Pense à un dossier. Classé à une date précise, il est fermé : c'est le prétérit. Encore ouvert sur ton bureau aujourd'hui, c'est le present perfect.",
    "Le français trompe ici : « j'ai signé » se traduit par _I signed_ ou par _I have signed_ selon le contexte. Ne traduis donc pas le verbe. Cherche le mot de temps."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Le « participe passé » est la forme du verbe qu'on place après _have_ : _signed, gone, written_.",
+   "Le « prétérit » est le verbe au passé pour une action finie et datée : _I signed, she left_ ; la forme ne change pas selon qui fait l'action (_I, he, they_).",
+   "Le « present perfect » est _have_ ou _has_ + participe passé.",
+   "Le « past perfect » est _had_ + participe passé.",
+   "Le « futur antérieur » est _will have_ + participe passé.",
+   "Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _I work, he works_.",
+   "Un « indice » est un petit mot de la phrase qui donne la réponse : _yesterday, since_."
   ],
   "points": [
    {
@@ -165,10 +175,23 @@
   "competence": "formes",
   "resume": "Nom, verbe, adjectif ou adverbe : la place du trou décide, pas le sens.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « adverbe » précise un verbe : _quickly_. Le « participe passé » est la forme du verbe qu'on place après _have_ : _signed, gone, written_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Une « terminaison » est la fin d'un mot : _-tion_ dans _information_. Un « article » est _the_, _a_ ou _an_. Un « possessif » dit à qui est la chose : _his, her, our_. Une « préposition » est un petit mot de lien : _of, to, in_. Une « famille de mots » est un groupe de mots qui viennent de la même racine : _apply, applicant, application_.",
    "Chaque mot a un métier dans la phrase. Le nom désigne (_success_), le verbe agit (_succeed_), l'adjectif décrit un nom (_successful_), l'adverbe précise comment (_successfully_).",
    "Une phrase ressemble à une prise électrique : seule la bonne forme de fiche y entre. Les quatre choix ont presque le même sens, mais un seul a la forme que la place demande.",
    "Tu peux donc souvent répondre sans connaître le mot : ses voisins et sa terminaison suffisent."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « adjectif » décrit un nom : _late, cheap_.",
+   "Un « adverbe » précise un verbe ou un adjectif : _quickly, extremely_.",
+   "Le « participe passé » est la forme du verbe qu'on place après _have_ : _signed, gone, written_.",
+   "Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_.",
+   "Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_.",
+   "Une « terminaison » est la fin d'un mot : _-tion_ dans _information_.",
+   "Un « article » est _the_, _a_ ou _an_.",
+   "Un « possessif » dit à qui est la chose : _his, her, our_.",
+   "Une « préposition » est un petit mot de lien : _of, to, in_.",
+   "Une « famille de mots » est un groupe de mots qui viennent de la même racine : _apply, applicant, application_."
   ],
   "points": [
    {
@@ -335,10 +358,17 @@
   "competence": "prepositions",
   "resume": "Comprends la logique du temps et du lieu, et apprends le reste par couples.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, responsible_. Une « préposition » est un petit mot de lien : _at, on, in, for_. Une « durée » répond à « combien de temps ? » : _two hours_. Un « événement » est quelque chose qui a lieu : _the meeting_.",
    "Une préposition relie deux éléments : un moment, un lieu, une cause. Il y a deux familles. Les unes suivent une logique que tu peux comprendre (_at, on, in, by, until_). Les autres sont fixées par l'usage (_responsible for_).",
    "Pour la première famille, imagine un zoom : _at_ vise un point, _on_ une surface ou une journée, _in_ l'intérieur d'un espace ou d'une période.",
    "Pour la seconde, n'apprends jamais le mot seul. Retiens _comply with_ en un bloc, comme un numéro de téléphone."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « adjectif » décrit un nom : _late, responsible_.",
+   "Une « préposition » est un petit mot de lien : _at, on, in, for_.",
+   "Une « durée » dit combien de temps : _two hours_.",
+   "Un « événement » est quelque chose qui a lieu : _the meeting_."
   ],
   "points": [
    {
@@ -497,10 +527,23 @@
   "competence": "connecteurs",
   "resume": "_Although_ ou _despite_ ? Le sens est le même, c'est ce qui suit qui décide.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adverbe » précise un verbe : _quickly_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_. Une « conjonction » relie deux phrases complètes : _although, because_. Une « préposition » relie un mot à un nom : _despite, because of_. Un « groupe nominal » est un nom avec ses petits mots : _the late hour_. Un « adverbe de liaison » commente le lien entre deux phrases : _however, therefore_. La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _confirm_. Une « phrase complète » a un sujet et un verbe, et rien ne lui manque. Un verbe « conjugué » a pris la forme de son sujet et de son temps : _she stayed_. La « forme en -ing » est le verbe terminé par _-ing_ : _working_.",
    "Un connecteur indique le lien entre deux idées : opposition, cause, but ou conséquence. Au TOEIC, plusieurs choix expriment souvent le même lien. Le sens ne suffit donc pas.",
    "La différence tient à ce que chacun sait tenir. Une conjonction porte une phrase entière, avec un sujet et un verbe. Une préposition ne porte qu'un groupe nominal. Un adverbe de liaison ne soude rien : il commente le lien entre deux phrases déjà complètes.",
    "Le français a la même logique : « bien qu'il pleuve » (verbe) mais « malgré la pluie » (nom)."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « adverbe » précise un verbe : _quickly_.",
+   "Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_.",
+   "Une « conjonction » relie deux phrases complètes : _although, because_.",
+   "Une « préposition » relie un mot à un nom : _despite, because of_.",
+   "Un « groupe nominal » est un nom avec ses petits mots : _the late hour_.",
+   "Un « adverbe de liaison » commente le lien entre deux phrases : _however, therefore_.",
+   "La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _confirm_.",
+   "Une « phrase complète » a un sujet et un verbe, et rien ne lui manque.",
+   "Un verbe « conjugué » a pris la forme de son sujet et de son temps : _she stayed_.",
+   "La « forme en -ing » est le verbe terminé par _-ing_ : _working_."
   ],
   "points": [
    {
@@ -653,10 +696,19 @@
   "competence": "pronoms",
   "resume": "_He, him, his_ ou _himself_ : c'est le rôle dans la phrase qui choisit.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « pronom » remplace un nom : _she_ pour _Ms. Lee_. Le « sujet » fait l'action : _he_ dans _he called_. Le « complément » reçoit l'action : _him_ dans _I called him_. Un « possessif » dit à qui est la chose : _my_ office, _mine_. Un pronom « réfléchi » renvoie à la personne qui agit : _himself_. Une « préposition » est un petit mot de lien : _to, by, on_.",
    "Un pronom remplace un nom, et il change de forme selon son rôle. Le français fait pareil : « il », « le », « lui » et « son » désignent la même personne.",
    "Demande-toi ce que fait le pronom : il agit (sujet), il reçoit l'action (complément), il possède (possessif), ou il fait l'action sur lui-même (réfléchi) ?",
    "Une différence importante : en français, « son » s'accorde avec l'objet. En anglais, _his_ et _her_ s'accordent avec la personne qui possède."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « pronom » remplace un nom : _she_ pour _Ms. Lee_.",
+   "Le « sujet » fait l'action : _he_ dans _he called_.",
+   "Le « complément » reçoit l'action : _him_ dans _I called him_.",
+   "Un « possessif » dit à qui est la chose : _my_ office, _mine_.",
+   "Un pronom « réfléchi » renvoie à la personne qui agit : _himself_.",
+   "Une « préposition » est un petit mot de lien : _to, by, on_."
   ],
   "points": [
    {
@@ -788,10 +840,20 @@
   "competence": "relatives",
   "resume": "Le mot d'avant et le mot d'après le trou donnent le bon relatif.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Une « relative » est un bout de phrase qui donne une précision sur un nom : _who called_. Un « pronom relatif » relie ce bout au nom : _who, which, whose, where, when_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Un « article » est _the_, _a_ ou _an_. Une « phrase complète » a un sujet et un verbe, et rien ne lui manque. Une « préposition » est un petit mot de lien : _on, to_.",
    "Une relative ajoute une information sur un nom, sans commencer une nouvelle phrase. _The client called_ + _the client is angry_ devient _the client who called is angry_.",
    "Le relatif fait deux choses : il rappelle le nom d'avant, et il joue un rôle dans la suite. Regarde donc des deux côtés.",
    "Le français choisit qui ou que selon le rôle. L'anglais regarde d'abord la nature : _who_ pour une personne, _which_ pour une chose."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Une « relative » est un bout de phrase qui donne une précision sur un nom : _who called_.",
+   "Un « pronom relatif » relie ce bout au nom : _who, which, whose, where, when_.",
+   "Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_.",
+   "Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_.",
+   "Un « article » est _the_, _a_ ou _an_.",
+   "Une « phrase complète » a un sujet et un verbe, et rien ne lui manque.",
+   "Une « préposition » est un petit mot de lien : _on, to_."
   ],
   "points": [
    {
@@ -945,10 +1007,22 @@
   "competence": "conditionnels",
   "resume": "Le verbe d'une moitié de la phrase donne le temps de l'autre.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _I work, he works_. Le « prétérit » est le verbe au passé pour une action finie et datée : _I worked_. Le « participe passé » est la forme après _have_ : _worked, gone_. La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _be, take_. Une « condition » est la moitié avec _if_. Le « résultat » est l'autre moitié. Le « subjonctif » est une façon de conjuguer après une demande : le verbe reste à sa forme de base. Une « inversion » est l'ordre changé : _had we_ au lieu de _if we had_.",
    "Une phrase avec _if_ a deux moitiés : la condition et le résultat. Leurs temps vont par paires, comme une clé et sa serrure. Au TOEIC, une moitié est donnée et tu complètes l'autre.",
    "Plus on s'éloigne du réel, plus l'anglais recule dans le passé. Possible : présent. Imaginaire : prétérit. Trop tard : _had_ + participe passé. Le prétérit n'indique donc pas ici un moment passé, mais une distance avec la réalité.",
    "Le français suit la même idée : « si j'avais le temps » est à l'imparfait, alors que l'on parle d'aujourd'hui."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_.",
+   "Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _I work, he works_.",
+   "Le « prétérit » est le verbe au passé pour une action finie et datée : _I worked_.",
+   "Le « participe passé » est la forme après _have_ : _worked, gone_.",
+   "La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _be, take_.",
+   "Une « condition » est la moitié avec _if_.",
+   "Le « résultat » est l'autre moitié.",
+   "Le « subjonctif » est une façon de conjuguer après une demande : le verbe reste à sa forme de base.",
+   "Une « inversion » est l'ordre changé : _had we_ au lieu de _if we had_."
   ],
   "points": [
    {
@@ -1106,10 +1180,24 @@
   "competence": "passif",
   "resume": "Trouve le vrai sujet, puis demande-toi s'il fait l'action ou s'il la subit.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _be, take_. Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _he works_. Une phrase « active » : le sujet fait l'action. Une phrase « passive » : le sujet reçoit l'action ; le « passif » est cette construction. Le « participe passé » est la forme du verbe après _have_ ou _be_ : _written, approved_. « S'accorder », c'est prendre la bonne forme selon le sujet : _he has_, _they have_. Le « singulier » désigne un seul élément, le « pluriel » plusieurs. Un « modal » est un petit verbe comme _must, can, will, should_. Un nom « qui ne se compte pas » n'a pas de pluriel : _information_.",
    "Deux questions se cachent ici. Combien ? Le verbe s'accorde avec le vrai sujet, pas avec le nom le plus proche. Qui agit ? Si le sujet fait l'action, la phrase est active. S'il la subit, elle est passive.",
    "Une facture n'approuve rien : elle est approuvée. Cette simple question de bon sens règle beaucoup de phrases.",
    "Le passif est partout dans les textes professionnels, car il permet de ne pas dire qui agit : _Your order has been shipped_. Le français dit souvent « on »."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _the report_ dans _the report is ready_.",
+   "Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_.",
+   "La « forme de base » est le verbe tel qu'il est dans le dictionnaire, sans _-s_, _-ed_ ni _-ing_ : _be, take_.",
+   "Le « présent » est le temps de ce qui est vrai maintenant ou qui se répète : _he works_.",
+   "Une phrase « active » : le sujet fait l'action.",
+   "Une phrase « passive » : le sujet reçoit l'action ; le « passif » est cette construction.",
+   "Le « participe passé » est la forme du verbe après _have_ ou _be_ : _written, approved_.",
+   "« S'accorder », c'est prendre la bonne forme selon le sujet : _he has_, _they have_.",
+   "Le « singulier » désigne un seul élément, le « pluriel » plusieurs.",
+   "Un « modal » est un petit verbe comme _must, can, will, should_.",
+   "Un nom « qui ne se compte pas » n'a pas de pluriel : _information_."
   ],
   "points": [
    {
@@ -1262,10 +1350,21 @@
   "competence": "comparatifs",
   "resume": "_Than, as_ ou _the_ : le petit mot voisin dit quelle forme choisir.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « adverbe » décrit un verbe : _quickly, carefully_ (souvent un adjectif + _-ly_). Le « comparatif » compare deux choses : _cheaper, more useful_. Le « superlatif » désigne le plus ou le moins dans un groupe : _the cheapest_. Une « syllabe » est un bloc de son : _cheap_ en a une, _com-fort-a-ble_ en a quatre. Une « terminaison » est la fin d'un mot : _-er_ dans _cheaper_. Un mot « irrégulier » ne suit pas la règle : _good, better_. La « forme normale » est le mot sans -er ni _more_.",
    "Il y a trois façons de comparer. Deux éléments différents : plus que, moins que. Deux éléments égaux : aussi que. Un élément face à tout un groupe : le plus.",
    "Chaque façon a sa signature. _Than_ annonce un comparatif, _as_ appelle un second _as, the_ avec un groupe appelle un superlatif.",
    "Reste la longueur du mot. Un adjectif court prend une terminaison (_cheap, cheaper_), un long prend _more_ (_more expensive_). Jamais les deux à la fois."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « adjectif » décrit un nom : _late, cheap_.",
+   "Un « adverbe » décrit un verbe : _quickly, carefully_ (souvent un adjectif + _-ly_).",
+   "Le « comparatif » compare deux choses : _cheaper, more useful_.",
+   "Le « superlatif » désigne le plus ou le moins dans un groupe : _the cheapest_.",
+   "Une « syllabe » est un bloc de son : _cheap_ en a une, _com-fort-a-ble_ en a quatre.",
+   "Une « terminaison » est la fin d'un mot : _-er_ dans _cheaper_.",
+   "Un mot « irrégulier » ne suit pas la règle : _good, better_.",
+   "La « forme normale » est le mot sans -er ni _more_."
   ],
   "points": [
    {
@@ -1416,10 +1515,19 @@
   "competence": "gerondif",
   "resume": "_To_, -ing ou verbe seul : le mot d'avant décide.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Le « gérondif » est le verbe terminé par _-ing_ et utilisé comme un nom : _finishing_. L'« infinitif » est _to_ + verbe : _to wait_. La « forme de base » est le verbe seul : _wait_. Le « participe passé » est la forme du verbe après _have_ : _paid, written_. Une « préposition » est un petit mot de lien : _before, by, without_. Un « modal » est un petit verbe comme _can, must, should_.",
    "Quand deux verbes se suivent, le premier impose la forme du second. Le français fait pareil avec ses prépositions : « décider de », « hésiter à », « vouloir » sans rien.",
    "Une image aide souvent : _to_ regarde vers l'avant, vers une action encore à faire (_decide to, plan to, hope to_). -ing traite l'action comme une chose, une activité (_enjoy, finish, avoid_). Ce n'est qu'une tendance, pas une loi : la liste courte reste à apprendre.",
    "Une règle, elle, est très sûre : après une préposition, le verbe se met en -ing."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Le « gérondif » est le verbe terminé par _-ing_ et utilisé comme un nom : _finishing_.",
+   "L'« infinitif » est _to_ + verbe : _to wait_.",
+   "La « forme de base » est le verbe seul : _wait_.",
+   "Le « participe passé » est la forme du verbe après _have_ : _paid, written_.",
+   "Une « préposition » est un petit mot de lien : _before, by, without_.",
+   "Un « modal » est un petit verbe comme _can, must, should_."
   ],
   "points": [
    {
@@ -1569,10 +1677,17 @@
   "competence": "quantites",
   "resume": "Peut-on compter le nom qui suit ? Est-il au singulier ou au pluriel ?",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un nom « qui se compte » a un pluriel : _one chair, two chairs_. Un nom « qui ne se compte pas » n'a pas de pluriel : _information_ ; on l'appelle aussi nom de masse. Le « singulier » désigne un seul élément, le « pluriel » plusieurs. Une « quantité » dit combien il y en a : _many, much, few_.",
    "L'anglais sépare deux mondes. Ce qui se compte à l'unité : _one chair, two chairs_. Et ce qui forme une masse, comme l'eau : _furniture, information, money_.",
    "Les noms de masse n'ont pas de pluriel et refusent _a_. Pour en compter une part, on passe par un contenant : _a piece of information_, comme « un verre d'eau ».",
    "Le piège vient du français, où l'on dit « des informations » et « des meubles ». En anglais, ces mots restent au singulier."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un nom « qui se compte » a un pluriel : _one chair, two chairs_.",
+   "Un nom « qui ne se compte pas » n'a pas de pluriel : _information_ ; on l'appelle aussi nom de masse.",
+   "Le « singulier » désigne un seul élément, le « pluriel » plusieurs.",
+   "Une « quantité » dit combien il y en a : _many, much, few_."
   ],
   "points": [
    {
@@ -1723,10 +1838,23 @@
   "competence": "participes",
   "resume": "-ing pour ce qui agit, -ed pour ce qui subit.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « participe » est un verbe qui sert d'adjectif. Le « participe présent » se termine par _-ing_ : _boring_. Le « participe passé » se termine par _-ed_, ou a une forme irrégulière : _bored, written_. Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Un verbe « conjugué » a pris la forme de son sujet et de son temps : _she works_. Une « relative raccourcie » est une précision sur un nom où l'on a supprimé _who is_ ou _which was_. Une phrase « active » : le sujet fait l'action. Une phrase « passive » : il la reçoit ; le « passif » est cette construction.",
    "Un participe est un verbe qui sert d'adjectif : il décrit un nom. Une seule question suffit : ce nom fait-il l'action, ou la reçoit-il ?",
    "Pense à un film. Il ennuie : _a boring film_. Le public reçoit cet ennui : _a bored audience_. L'un envoie l'effet, l'autre le ressent.",
    "Le français a le même couple : « un film captivant », « un public captivé ». En cas de doute, traduis : -ant correspond à -ing, -é à -ed."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « adjectif » décrit un nom : _late, cheap_.",
+   "Un « participe » est un verbe qui sert d'adjectif.",
+   "Le « participe présent » se termine par _-ing_ : _boring_.",
+   "Le « participe passé » se termine par _-ed_, ou a une forme irrégulière : _bored, written_.",
+   "Le « sujet » est celui qui fait l'action, ou dont on dit quelque chose : _she_ dans _she stayed_, _the report_ dans _the report is ready_.",
+   "Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_.",
+   "Un verbe « conjugué » a pris la forme de son sujet et de son temps : _she works_.",
+   "Une « relative raccourcie » est une précision sur un nom où l'on a supprimé _who is_ ou _which was_.",
+   "Une phrase « active » : le sujet fait l'action.",
+   "Une phrase « passive » : il la reçoit ; le « passif » est cette construction."
   ],
   "points": [
    {
@@ -1860,10 +1988,21 @@
   "competence": "lexique",
   "resume": "Quatre mots possibles, un seul qui va avec ses voisins.",
   "comprendre": [
-   "Les mots de grammaire de cette leçon. Un « nom » désigne une chose ou une personne : _contract, manager_. Un « verbe » dit ce qu'on fait : _sign, work_. Un « adjectif » décrit un nom : _late, cheap_. Un « adverbe » précise un verbe : _quickly_. Un « faux ami » est un mot anglais qui ressemble à un mot français mais n'a pas le même sens. Un « groupe de mots » est une suite de mots qui vont toujours ensemble : _meet a deadline_. Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_. Une « préposition » est un petit mot de lien : _at, on, for_. La « nature » d'un mot dit son métier dans la phrase : nom, verbe, adjectif ou adverbe. Le « contexte » est le reste de la phrase autour du mot.",
    "Ici, la grammaire ne départage plus rien : les quatre choix ont la bonne forme. C'est le sens qui décide, et surtout l'habitude. Certains mots vont ensemble, d'autres non.",
    "En français, on « prend une décision » mais on ne « fait » pas une décision. Rien ne l'explique : c'est l'usage. L'anglais a ses propres couples, comme _meet a deadline_.",
    "Apprendre des mots isolés aide donc peu. Note toujours un mot avec son voisin habituel."
+  ],
+  "mots": [
+   "Un « nom » désigne une chose ou une personne : _contract, manager_.",
+   "Un « verbe » dit ce qu'on fait : _sign, work_.",
+   "Un « adjectif » décrit un nom : _late, cheap_.",
+   "Un « adverbe » précise un verbe : _quickly_.",
+   "Un « faux ami » est un mot anglais qui ressemble à un mot français mais n'a pas le même sens.",
+   "Un « groupe de mots » est une suite de mots qui vont toujours ensemble : _meet a deadline_.",
+   "Le « complément » est ce qui suit le verbe et le complète : _the contract_ dans _she signed the contract_.",
+   "Une « préposition » est un petit mot de lien : _at, on, for_.",
+   "La « nature » d'un mot dit son métier dans la phrase : nom, verbe, adjectif ou adverbe.",
+   "Le « contexte » est le reste de la phrase autour du mot."
   ],
   "points": [
    {

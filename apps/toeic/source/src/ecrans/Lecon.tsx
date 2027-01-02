@@ -9,6 +9,9 @@ import { lancerLibre } from './Libre'
 /** Dans une phrase française, les mots anglais écrits _entre tirets bas_ passent en italique. */
 const Texte = ({ children }: { children: string }) =>
   children.split('_').map((m, i) => (i % 2 ? <em key={i} lang="en" className="font-medium [h3_&]:font-bold">{m}</em> : m))
+/** Met en gras le mot défini, écrit entre « guillemets ». */
+const Definition = ({ children }: { children: string }) =>
+  children.split(/(« [^»]+ »)/).map((m, i) => (i % 2 ? <strong key={i}>{m.slice(2, -2)}</strong> : <Texte key={i}>{m}</Texte>))
 /** Dans un exemple anglais, met en valeur les mots écrits *entre étoiles*. */
 const Marque = ({ texte }: { texte: string }) =>
   texte.split('*').map((m, i) => (i % 2 ? <strong key={i} className="text-accent underline underline-offset-4">{m}</strong> : m))
@@ -27,6 +30,12 @@ export function Lecon({ competence }: { competence: string }) {
         <SousTitre>L'idée</SousTitre>
         {lecon.comprendre.map((p) => <p key={p}><Texte>{p}</Texte></p>)}
       </section>
+      {lecon.mots && (
+        <details className="rounded-xl border border-trait bg-carte p-4">
+          <summary className="cursor-pointer py-1 font-semibold text-accent">Un mot de grammaire t'échappe ?</summary>
+          <ul className="mt-3 space-y-2">{lecon.mots.map((m) => <li key={m}><Definition>{m}</Definition></li>)}</ul>
+        </details>
+      )}
       <section className="space-y-3">
         <SousTitre>{grammaire ? 'Les règles' : 'Ce qu\'il faut repérer'}</SousTitre>
         {lecon.points.map((p) => (

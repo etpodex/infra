@@ -29,7 +29,7 @@ describe('contenu fourni', () => {
   it('a des leçons complètes, dont aucun exemple ne reprend une question', () => {
     const questions = new Set([...c.questions.values()].map((q) => q.texte))
     for (const l of LECONS) {
-      for (const t of [l.resume, ...l.comprendre, ...l.methode, ...l.exemple.etapes, ...l.pieges.map((p) => p.raison), ...l.points.map((p) => p.texte)]) expect(t.split('_').length % 2, t).toBe(1)
+      for (const t of [l.resume, ...l.comprendre, ...l.mots ?? [], ...l.methode, ...l.exemple.etapes, ...l.pieges.map((p) => p.raison), ...l.points.map((p) => p.texte)]) expect(t.split('_').length % 2, t).toBe(1)
       expect(l.comprendre.length && l.pieges.length && l.methode.length && l.points.length, l.competence).toBeGreaterThan(0)
       expect(new Set(l.exemple.choix).size, l.competence).toBe(4)
       expect(l.exemple.choix[l.exemple.reponse], l.competence).toBeDefined()
@@ -37,8 +37,10 @@ describe('contenu fourni', () => {
       for (const p of l.points) for (const e of p.exemples) expect(e.en.split('*').length % 2, e.en).toBe(1)
     }
   })
-  it('donne à chaque règle de Part 5 au moins 3 exemples traduits et une phrase à retenir', () => {
+  it('donne à chaque règle de Part 5 au moins 3 exemples traduits, une phrase à retenir, et définit ses mots de grammaire', () => {
     for (const l of LECONS.filter((l) => (COMPETENCES[l.competence].parts as readonly number[]).includes(5))) {
+      expect(l.mots?.length, l.competence).toBeGreaterThan(0)
+      for (const m of l.mots!) expect(m, l.competence).toMatch(/« [^»]+ »/)
       for (const p of l.points) {
         expect(p.exemples.length, p.titre).toBeGreaterThanOrEqual(3)
         for (const e of p.exemples) expect(e.en.trim() && e.fr.trim(), p.titre).toBeTruthy()

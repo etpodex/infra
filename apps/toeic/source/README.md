@@ -43,7 +43,7 @@ correspond plus au code, ou si la version n'a pas changé.
 | `part6.json` | 8 textes à trous, 32 questions |
 | `part7.json` | 15 groupes de documents, 54 questions |
 | `vocabulaire.json` | 300 mots en 7 thèmes |
-| `lecons.json` | Un cours par compétence : idée, règles, pièges, méthode, exemple guidé |
+| `lecons.json` | Un cours par compétence : idée, mots de grammaire, règles, pièges, méthode, exemple guidé |
 
 ### `src/logique/` : les règles, sans affichage
 
