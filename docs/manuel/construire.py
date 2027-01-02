@@ -30,12 +30,13 @@ ONGLETS = {
     "Droits et clés": ["droits", "cles", "portes"],
     "Apprendre": ["schemas", "bases", "maitrise"],
 }
-LANGAGES = {".sh": "bash", ".yml": "yaml", ".yaml": "yaml", ".j2": "ini", ".cfg": "ini", ".js": "javascript", ".py": "python",
+LANGAGES = {".sh": "bash", ".yml": "yaml", ".yaml": "yaml", ".j2": "ini", ".cfg": "ini", ".js": "javascript", ".mjs": "javascript", ".py": "python",
             ".md": "markdown", ".hujson": "javascript"}
 # Textes et modèles volontairement résumés, ou fichiers de la doc elle-même
 IGNORES = ("README.md", "docs/", "apps/doc/site/", "apps/taches/site/", "apps/taches/nginx.conf",
            "apps/toeic/site/", "apps/toeic/source/", "apps/toeic/nginx.conf", "stack/dashboard/bouton/site/",
-           "stack/claude/skills/")
+           "stack/claude/skills/", "stack/paperclip/outils/roles/", "stack/paperclip/atelier/Accueil.md",
+           "stack/paperclip/atelier/Tableau.base")
 
 
 def langage(chemin):

@@ -1,8 +1,8 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Approuvé
+- **Statut** : Approuvé (29 décembre 2026 ; mise à jour de la gauntlet loop, d'une vraie IA et d'Obsidian le 2 janvier 2027)
 - **Date** : 2026-12-28
-- **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`
+- **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`, `scripts/paperclip.sh`
 
 ## Contexte
 
@@ -39,20 +39,45 @@ sort sur le serveur, comme le veut l'ADR 0002, mais par Ansible et non par `inst
 « Synchroniser » ne pose pas de questions. Une fois le compte d'ethan créé, une petite PR passe
 `PAPERCLIP_AUTH_DISABLE_SIGN_UP` à `"true"` : plus personne ne peut s'inscrire.
 
+### Mise à jour du 2 janvier 2027 : la gauntlet loop
+
+ethan veut qu'un agent reprenne son travail tant que des juges très exigeants ne l'ont pas validé. C'est
+pour du code, sur le serveur, avec des agents dans Paperclip et la documentation dans Obsidian.
+
+| Sujet | Choix |
+| --- | --- |
+| Les agents | Un éclaireur, un artisan et trois juges, sur l'abonnement Claude |
+| Qui décide | L'Arbitre, un programme et non une IA : il exige l'accord des trois juges sur la même version. La relecture intégrée à Paperclip se contente d'un accord par étape |
+| Limite | 4 tours par défaut, puis ethan reprend la main. Il valide aussi chaque réussite |
+| Internet | L'atelier reste coupé. Une passerelle, `paperclip-passerelle`, ouvre 12 sites : Claude, GitHub, npm et PyPI |
+| Obsidian | Un dépôt GitHub privé. Un conteneur à part, `paperclip-notes`, y copie les notes : lui seul a la clé |
+
+Écarté : la boucle dans Claude du serveur, qui a `sudo` (ADR 0006), et un accès libre à Internet.
+
 ## Conséquences
 
 - **Positives** : un seul endroit pour suivre les agents, et l'IA se choisit plus tard, agent par agent.
 - **Négatives** : environ 11 Go sur le disque, 700 Mo de mémoire au repos, et un deuxième tableau de
   tâches à côté de Tâches.
+- **Une vraie IA travaille dans l'atelier.** Elle y est lancée sans demander de permission : le mur, c'est
+  l'atelier. La connexion Claude s'y trouve (`/srv/data/paperclip-atelier/.claude`), donc chaque agent peut
+  la lire, et il pourrait l'envoyer vers un des sites ouverts, GitHub par exemple. En cas de doute, la couper chez Claude.
+- **Tous les programmes de l'atelier ont le même compte Linux**, Arbitre compris. Un agent piégé pourrait donc
+  lui voler sa clé, valable le temps d'un lancement, et confier des tâches. Accepté : tout reste dans l'atelier.
+- **La boucle consomme l'abonnement partagé** avec Hermes et Claude du serveur : au moins cinq agents au
+  premier tour, quatre à chaque tour suivant.
+- **Les juges n'ont pas les outils pour modifier un fichier**, mais gardent le terminal pour lancer les tests. Un avis
+  ne compte que si le travail n'a pas changé depuis : l'Arbitre compare une empreinte.
+- **Le code validé reste dans l'atelier** (`/srv/data/paperclip-atelier/projets`). Aucun agent ne publie sur GitHub.
 - **Les agents sont isolés.** Par défaut, Paperclip lance ses agents chez lui, où ils peuvent lire le mot
   de passe de la base et la clé des secrets, donc contourner leurs droits. Ici, il les lance par SSH dans
-  l'atelier (`paperclip-atelier`) : aucun secret de Paperclip, ni base, ni Internet, ni accès au serveur,
+  l'atelier (`paperclip-atelier`) : aucun secret de Paperclip, ni base, ni accès au serveur,
   et un seul dossier où écrire. L'agent n'y reçoit que sa propre clé, valable pour sa tâche.
 - **Ce que l'isolation ne fait pas** : un agent créé à la main avec le lieu « Local » retourne chez
   Paperclip. Tous les agents partagent le même atelier. La fonction « Environments » de Paperclip, qui
   fait de l'atelier le lieu par défaut, est encore expérimentale.
-- **Une vraie IA** devra joindre son fournisseur : il faudra ouvrir une sortie à l'atelier, et essayer.
-  Avec le faux agent, tout le trajet est essayé ; avec une vraie IA, non.
+- **Pas encore essayé** : une vraie IA dans Paperclip. Toute la boucle a été essayée avec le vrai programme
+  Claude Code et de fausses réponses.
 - **La « confiance basse » (*Low-trust*) ne marche pas ici** : elle exige un bac à sable en ligne, pas un atelier SSH. Les droits
   de Recherche sont donc fermés un par un. Il peut encore créer un skill et lire les autres tâches.
 - **Base de Paperclip en panne** : la sauvegarde copie quand même tout le reste, garde son dernier bon

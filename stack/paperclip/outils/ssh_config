@@ -1,4 +1,4 @@
-# Le chemin de Paperclip vers l'atelier. Lu à chaque lancement de l'agent Recherche.
+# Le chemin de Paperclip vers l'atelier. Lu à chaque lancement de Recherche ou d'Arbitre.
 Host atelier
   User node
   Port 2222

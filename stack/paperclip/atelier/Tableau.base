@@ -1,0 +1,32 @@
+# Le tableau des boucles et des projets, affiché dans la page Accueil d'Obsidian.
+formulas:
+  boucle: link(file, objectif)
+properties:
+  formula.boucle:
+    displayName: Boucle
+  statut:
+    displayName: Statut
+  tour:
+    displayName: Tour
+  limite:
+    displayName: Limite
+views:
+  - type: table
+    name: Boucles
+    filters:
+      and:
+        - type == "boucle"
+    order:
+      - formula.boucle
+      - statut
+      - tour
+      - limite
+      - file.mtime
+  - type: table
+    name: Projets
+    filters:
+      and:
+        - type == "projet"
+    order:
+      - file.name
+      - file.mtime

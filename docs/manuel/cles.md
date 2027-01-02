@@ -20,6 +20,8 @@ Une **clé** (ou jeton, ou mot de passe) prouve qui tu es. Celui qui la possède
 | --- | --- | --- | --- |
 | Connexion Claude d'Hermes | Ton abonnement Claude | `/srv/data/hermes/claude` | `sudo ./scripts/connecter-claude.sh` |
 | Connexion Claude du serveur | Ton abonnement Claude | `/home/claude/.claude` | `sudo ./scripts/claude-serveur.sh connecter` |
+| Connexion Claude des agents de Paperclip | Ton abonnement Claude | `/srv/data/paperclip-atelier/.claude` | `sudo ./scripts/paperclip.sh connecter` |
+| `jeton` | Ton dépôt de notes, et lui seul | `/etc/infra/secrets/paperclip/notes` | `sudo ./scripts/paperclip.sh notes` |
 | `GITHUB_TOKEN` de Claude, facultatif | Ouvrir une PR | `/etc/infra/secrets/claude.env` | `sudo ./scripts/claude-serveur.sh github` |
 | `GITHUB_TOKEN` d'Hermes, facultatif | Ouvrir une PR avec le compte robot | `/etc/infra/secrets/stack/hermes.env` | `sudo ./install.sh --reconfigure` |
 | `TELEGRAM_BOT_TOKEN`, facultatif | Parler à Hermes par Telegram | `/etc/infra/secrets/stack/hermes.env` | `sudo ./install.sh --reconfigure` |

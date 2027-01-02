@@ -2,7 +2,7 @@
 
 **En schéma** : [le trajet d'un clic](#schema-clic).
 
-Six petits programmes dans `scripts/`. Ils tournent sur le serveur.
+Sept petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/infra-sync.sh
 
@@ -82,6 +82,16 @@ Six petits programmes dans `scripts/`. Ils tournent sur le serveur.
 - `github` demande la clé **après** le lancement. Écrite dans la commande, elle resterait dans l'historique du terminal et dans le journal de `sudo`. `read -s` n'affiche rien, `umask 077` et `chmod 600` réservent le fichier à root.
 - `couper` crée d'abord le fichier qui interdit le démarrage, puis arrête le service. Dans l'autre ordre, le service pourrait repartir entre les deux.
 - `systemctl stop` arrête aussi les programmes lancés par Claude, même en root : systemd les garde dans un même groupe. Un conteneur qu'il a démarré continue, car il dépend de Docker.
+
+## scripts/paperclip.sh
+
+**Rôle global** : les trois réglages à faire à la main pour les agents de Paperclip. **Quand** : une fois, dans l'ordre du fichier.
+
+@@ scripts/paperclip.sh 1 39
+
+- `connecter` lance la vraie commande `claude` dans l'atelier. `sed` y relit la ligne `SetEnv` de la porte SSH : Claude a donc les mêmes réglages que les agents, écrits à un seul endroit.
+- `=~` compare la réponse à un modèle. Une réponse mal écrite s'arrête avant de changer quoi que ce soit.
+- `chown --reference` donne les fichiers au propriétaire du dossier, le compte du conteneur des notes.
 
 ## scripts/sauvegarder.sh
 
