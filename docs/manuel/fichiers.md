@@ -30,7 +30,7 @@ Lu à chaque « Synchroniser ». `installer.yml` donne l'ordre, chaque étape es
 | `ansible/serveur/pc-toujours-allume.yml` | Pas de veille, même écran fermé | Étape 3 |
 | `ansible/conteneurs/installer-docker.yml` | Installe Docker et crée les réseaux | Étape 4 |
 | `ansible/conteneurs/secrets-paperclip.yml` | Tire au sort les mots de passe de Paperclip | Étape 5, une seule fois |
-| `ansible/conteneurs/cles-atelier.yml` | Fabrique les clés entre Paperclip et l'atelier, et prépare la place de celle des notes | Étape 6 |
+| `ansible/conteneurs/cles-atelier.yml` | Fabrique les clés entre Paperclip et l'atelier, et prépare la place des clés GitHub | Étape 6 |
 | `ansible/conteneurs/copier-les-fichiers.yml` | Met le dépôt et les secrets à leur place | Étape 7 |
 | `ansible/serveur/sauvegarde.yml` | Programme la copie de chaque nuit | Étape 8 |
 | `ansible/serveur/carte-tailscale.yml` | Programme la liste des appareils du tableau de bord | Étape 9 |
@@ -50,7 +50,7 @@ Lu à chaque « Synchroniser ». `installer.yml` donne l'ordre, chaque étape es
 | `scripts/carte-tailscale.py` | Écrit la liste de tes appareils | Chaque minute |
 | `scripts/connecter-claude.sh` | Relie ton abonnement Claude à Hermes | À la main, quand la connexion expire |
 | `scripts/claude-serveur.sh` | Connecte, coupe ou remet Claude | À la main |
-| `scripts/paperclip.sh` | Connecte Claude à l'atelier, crée les agents, règle l'envoi des notes | À la main, une fois |
+| `scripts/paperclip.sh` | Connecte Claude à l'atelier, crée les agents, règle l'envoi des notes et des PR | À la main, une fois |
 | `scripts/desinstaller.sh` | Arrête tous les conteneurs, garde les données | À la main |
 
 ## stack/ : les services de base
@@ -74,11 +74,12 @@ Lu à chaque « Synchroniser ». `installer.yml` donne l'ordre, chaque étape es
 | `stack/claude/CLAUDE.md` | Les consignes de Claude sur le serveur | Au début de chaque tâche |
 | `stack/claude/managed-settings.json` | Ses limites : ce qu'il ne doit jamais faire | À chaque action de Claude |
 | `stack/claude/skills/` | Ses cinq fiches de méthode | Quand le sujet correspond |
-| `stack/paperclip/compose.yaml` | Décrit Paperclip, l'atelier, la passerelle, l'envoi des notes et la base | À chaque « Synchroniser » |
+| `stack/paperclip/compose.yaml` | Décrit Paperclip, l'atelier, la passerelle, l'envoi des notes, l'ouverture des PR et la base | À chaque « Synchroniser » |
 | `stack/paperclip/atelier/Dockerfile` | La recette de l'image de l'atelier | Quand elle a changé |
 | `stack/paperclip/atelier/sshd_config` | La porte de l'atelier : une seule clé l'ouvre | Au démarrage de l'atelier |
 | `stack/paperclip/atelier/passerelle.mjs` | La seule sortie des agents vers Internet, avec la liste des sites | En permanence |
 | `stack/paperclip/atelier/envoyer-notes.sh` | Envoie les notes vers ton dépôt privé | Chaque minute |
+| `stack/paperclip/atelier/ouvrir-pr.mjs` | Ouvre une PR avec le code validé | Chaque minute |
 | `stack/paperclip/atelier/Accueil.md` | La première page de ton coffre Obsidian | Copiée une fois dans ton dépôt de notes |
 | `stack/paperclip/atelier/Tableau.base` | Le tableau des boucles, dans cette page | Copié une fois dans ton dépôt de notes |
 | `stack/paperclip/outils/ssh_config` | Le chemin de Paperclip vers l'atelier | À chaque lancement de Recherche ou d'Arbitre |

@@ -16,24 +16,25 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 - `branches: [main]` : seules les PR vers `main` comptent. Sinon, une PR vers une fausse branche donnerait un vert trompeur au même commit.
 - `permissions: contents: read` : le jeton automatique de GitHub ne peut que lire.
 
-### Lignes 14 à 35 : cette PR attend-elle ethan ?
+### Lignes 14 à 42 : cette PR attend-elle ethan ?
 
-@@ .github/workflows/check.yml 14 35
+@@ .github/workflows/check.yml 14 42
 
+- Une branche `paperclip/` vient des agents de la gauntlet loop : ce contrôle y échoue toujours, pour que toi seul puisses fusionner.
 - **Nature du bloc** : un job à part, `accord-ethan`. Son résultat ne dit pas si la PR est bonne, mais **qui** peut la fusionner. Vert : Hermes, après ton oui. Rouge : toi seul.
 - `actions/checkout@v4` télécharge le dépôt. `fetch-depth: 0` prend tout l'historique, nécessaire pour comparer avec `main`.
 - `if:` : l'étape est sautée pour une PR de Claude (branche `claude/…`, ouverte avec ton compte), si le dernier geste vient de ton compte. Une branche à toi avec un autre nom passe donc le contrôle : s'il est rouge, tu peux passer outre.
 - `git show HEAD^1:…` sort la version de `main` du script. Sinon, une PR pourrait modifier le contrôle qui la juge.
 
-### Lignes 36 à 44 : le job qui vérifie la qualité
+### Lignes 43 à 51 : le job qui vérifie la qualité
 
-@@ .github/workflows/check.yml 36 44
+@@ .github/workflows/check.yml 43 51
 
 - Les deux jobs tournent en même temps, chacun sur sa machine jetable.
 
-### Lignes 45 à 68 : le statut ADR
+### Lignes 52 à 75 : le statut ADR
 
-@@ .github/workflows/check.yml 45 68
+@@ .github/workflows/check.yml 52 75
 
 - Cette étape s'applique à **toutes** les PR, y compris les tiennes.
 - `perl -0pe` lit tout le texte d'un coup et retire les commentaires `<!-- … -->` du modèle de PR.
@@ -43,25 +44,25 @@ Le vocabulaire : un **workflow** (un fichier) contient des **jobs** (une machine
 - Les deux dernières conditions comparent l'annonce et les fichiers : la fiche annoncée doit être modifiée, et « pas d'impact » interdit d'en toucher une.
 - Le contrôle voit que le statut est **présent**, pas qu'il est **juste**.
 
-### Lignes 70 à 86 : secrets et scripts
+### Lignes 77 à 93 : secrets et scripts
 
-@@ .github/workflows/check.yml 70 86
+@@ .github/workflows/check.yml 77 93
 
 - `git ls-files` liste les fichiers suivis par Git. Si l'un d'eux finit par `.env`, le job échoue : les secrets restent sur le serveur.
 - `gitleaks` cherche des formes connues de jetons. `--redact` les masque dans le journal, sinon le contrôle créerait lui-même une fuite.
 - `shellcheck` repère par exemple une variable sans guillemets.
 
-### Lignes 88 à 108 : YAML, Ansible, Compose
+### Lignes 95 à 115 : YAML, Ansible, Compose
 
-@@ .github/workflows/check.yml 88 108
+@@ .github/workflows/check.yml 95 115
 
 - `pipx` installe un outil Python dans son propre environnement. `inject` ajoute `ansible-lint` à côté d'Ansible.
 - `docker compose config --quiet` lit et valide sans rien démarrer.
 - Ce qui n'est **pas** vérifié : que les images existent, que le conteneur démarre, ni que l'appli est sûre. Une PR verte n'est pas une PR sans danger.
 
-### Lignes 110 à 124 : l'appli TOEIC
+### Lignes 117 à 131 : l'appli TOEIC
 
-@@ .github/workflows/check.yml 110 124
+@@ .github/workflows/check.yml 117 131
 
 - Le serveur distribue `apps/toeic/site/` sans le fabriquer. Cette étape refabrique l'appli à partir de `source/` et refuse la PR si le résultat diffère : on ne peut pas cacher autre chose dans les fichiers compressés, illisibles à l'œil.
 - `npm ci` installe les versions exactes de `package-lock.json`. `--ignore-scripts` empêche un paquet piégé de lancer une commande pendant son installation.

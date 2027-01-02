@@ -85,7 +85,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `scripts/infra-sync.sh` | Récupère `main` sur GitHub et relance l'installation si ça a changé | À chaque clic sur « Synchroniser » |
 | `scripts/connecter-claude.sh` | Connecte ton compte Claude dans le conteneur d'Hermes | Fin de `install.sh`, ou à la main |
 | `scripts/claude-serveur.sh` | Connecte, coupe ou remet Claude sur le serveur | À la main |
-| `scripts/paperclip.sh` | Connecte Claude aux agents de Paperclip, les crée, règle l'envoi des notes | À la main, une fois |
+| `scripts/paperclip.sh` | Connecte Claude aux agents de Paperclip, les crée, règle l'envoi des notes et des PR | À la main, une fois |
 | `scripts/sauvegarder.sh` | Copie les données et les secrets dans `/var/backups/infra` | Chaque nuit, et avant chaque nouvelle tâche de Claude |
 | `stack/claude/` | La file des tâches de Claude, ses consignes et ses limites | En permanence |
 | `ansible/installer.yml` | **La liste des étapes** de l'installation, dans l'ordre. Les étapes sont rangées dans `serveur/`, `conteneurs/`, `hermes/` et `acces/` | Par `install.sh` |
@@ -95,7 +95,7 @@ Document de conception complet : *Architecture du serveur d'agents IA autonomes*
 | `.github/workflows/check.yml` | Vérifie une PR **sans aucun secret** (syntaxe, secrets en clair, statut ADR) | À chaque pull request |
 | `.github/verifier-hermes.py` | Dit si Hermes peut fusionner la PR, ou si elle t'attend | Par `check.yml`, sauf sur les PR de Claude |
 | `stack/<service>/compose.yaml` | Un service de base | Lancé par Ansible (`conteneurs/lancer.yml`) |
-| `stack/paperclip/atelier/` | L'atelier : le conteneur isolé où travaillent les agents de Paperclip, sa sortie vers Internet et l'envoi des notes | En permanence |
+| `stack/paperclip/atelier/` | L'atelier : le conteneur isolé où travaillent les agents de Paperclip, sa sortie vers Internet, l'envoi des notes et l'ouverture des PR | En permanence |
 | `stack/paperclip/outils/recherche.mjs` | Le faux agent « Recherche », pour apprendre Paperclip | Une fois à la main (`creer`), puis par Paperclip à chaque tâche |
 | `stack/paperclip/outils/gauntlet.mjs` | La gauntlet loop : un travail repris jusqu'à l'accord de trois juges ([mode d'emploi](docs/manuel/paperclip.md)) | Une fois à la main (`creer`), puis par Paperclip |
 | `apps/<nom>/compose.yaml` | **Une appli = un dossier.** Ajouter un dossier = déployer une appli | Lancé par Ansible (`conteneurs/lancer.yml`) |

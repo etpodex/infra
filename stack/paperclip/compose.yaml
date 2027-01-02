@@ -74,6 +74,7 @@ services:
       # agent pourrait y remplacer leur dossier par un lien vers un dossier du serveur
       - /srv/data/paperclip-atelier:/travail
       - /srv/data/paperclip-notes:/obsidian
+      - /srv/data/paperclip-pr:/publier
     read_only: true
     tmpfs: [/tmp]
     networks: [atelier]                  # il ne joint que Paperclip et la passerelle
@@ -121,6 +122,27 @@ services:
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
 
+  # Ouvre une PR avec le travail validé. Hors de portée des agents : lui seul a la clé, toi seul fusionnes.
+  pr:
+    build: ./atelier
+    container_name: paperclip-pr
+    restart: unless-stopped
+    user: "1000:1000"
+    entrypoint: [node, /opt/coffre/ouvrir-pr.mjs]
+    environment: { HOME: /tmp }
+    volumes:
+      - /srv/data/paperclip-pr:/publier:ro
+      - /etc/infra/secrets/paperclip/pr:/cles:ro      # rempli par scripts/paperclip.sh pr
+    read_only: true
+    tmpfs: [/tmp]
+    init: true
+    networks: [internet]
+    dns: [1.1.1.1, 9.9.9.9]
+    mem_limit: 512m
+    pids_limit: 64
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
   # Sa base de données : comptes, agents, tâches, droits. Seul Paperclip peut la joindre.
   base:
     image: postgres:17.12-alpine
@@ -149,7 +171,7 @@ services:
 
 networks:
   sortie: {}
-  internet: {}                           # à part de « sortie » : la passerelle et les notes, sans Paperclip
+  internet: {}                           # à part de « sortie » : la passerelle, les notes et les PR, sans Paperclip
   base:
     internal: true                       # coupé d'Internet
   atelier:

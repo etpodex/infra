@@ -25,6 +25,7 @@ La référence réelle à égaler, trouvée pendant la recherche : son nom, son 
 Ce qu'on ne fait pas.
 ```
 
+- Chaque exigence de la demande devient un critère, sans l'adoucir : « sans l'afficher » ne devient pas une option.
 - Garde les mots de la demande, et rien de plus qu'elle. Un critère doit pouvoir se vérifier dans cet atelier, sans
   Docker ni `sudo`.
 - Si la demande peut donner deux résultats vraiment différents, pose la question à ethan dans cette tâche, avec les

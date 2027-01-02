@@ -33,6 +33,7 @@ Chaque ligne est un conteneur : un programme enfermé dans sa boîte, avec seule
 | `paperclip-atelier` | La pièce isolée où travaillent les agents de Paperclip | aucune |
 | `paperclip-passerelle` | La seule sortie des agents vers Internet, limitée à 12 sites | aucune |
 | `paperclip-notes` | Envoie les notes des agents vers ton dépôt privé, pour Obsidian | aucune |
+| `paperclip-pr` | Ouvre une PR avec le code validé par les juges | aucune |
 | `paperclip-base` | La base de données de Paperclip | aucune |
 | `doc-du-code` | Cette page | `https://<serveur>:8444` |
 | `journaux` | Les journaux de tous les conteneurs | `https://<serveur>:10000` |

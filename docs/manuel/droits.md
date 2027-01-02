@@ -14,6 +14,7 @@ Un **droit**, c'est une porte qu'un programme peut ouvrir. La règle du serveur 
 | **Paperclip** | ✕ Non | ✕ Non | ✓ Oui | ✕ Non |
 | **Atelier** (ses agents) | ✕ Non | ✕ Non | ◐ 12 sites, par la passerelle | ✕ Non |
 | **Notes** (`paperclip-notes`) | ✕ Non | ✕ Non | ✓ Oui | ✕ Non, seulement ton dépôt de notes |
+| **PR** (`paperclip-pr`) | ✕ Non | ✕ Non | ✓ Oui | ◐ Propose ; il a ta clé, mais son programme ne fusionne pas |
 | **Base de Paperclip** | ✕ Non | ✕ Non | ✕ Non | ✕ Non |
 | **Bouton Synchroniser** | ✕ Non | ✕ Non | ✓ Oui, sans s'en servir | ✕ Non |
 | **Filtre Docker** | ◐ Privilégié dans sa boîte | ◐ Lecture seule | ✕ Non | ✕ Non |
@@ -32,6 +33,8 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | Hermes ne commande pas Docker | ✓ Mur | Docker n'est pas dans sa boîte |
 | L'atelier ne voit ni les secrets de Paperclip, ni sa base, ni la clé de tes notes | ✓ Mur | Autre conteneur, réseau fermé |
 | L'atelier n'atteint que 12 sites | ✓ Mur | La [passerelle](#code:stack/paperclip/atelier/passerelle.mjs) est sa seule sortie. Mais GitHub en fait partie : un agent piégé pourrait y envoyer ce qu'il lit |
+| Un agent de la boucle ne pousse ni ne fusionne rien sur GitHub | ✓ Mur | La clé est dans un autre conteneur, qui n'ouvre que des PR |
+| Une PR de la boucle a l'accord des juges | ◐ Consigne | Un agent piégé pourrait déposer un travail non validé. Lis avant de fusionner |
 | Un juge ne modifie pas le travail | ◐ Contrôlé par l'Arbitre | Il a un terminal. Si un fichier change, les avis sont annulés |
 | Le tableau de bord et les journaux ne lisent ni les variables, ni les fichiers des conteneurs, donc pas leurs mots de passe | ✓ Mur | Le [filtre](#code:stack/dashboard/filtre-docker/demandes-permises.cfg) refuse ces demandes |
 | Le bouton ne sait que « sonner » | ✓ Mur | Un seul dossier où écrire, sans secret |
@@ -90,6 +93,7 @@ Toutes les limites ne se valent pas. Un **mur** tient même si l'agent est piég
 | `/srv/data/paperclip` | Consignes, skills et fichiers de Paperclip | Paperclip |
 | `/srv/data/paperclip-atelier` | Les projets et la connexion Claude des agents | L'atelier |
 | `/srv/data/paperclip-notes` | Les notes des agents | L'atelier, et `paperclip-notes` en lecture |
+| `/srv/data/paperclip-pr` | Le code validé, en attente de PR | L'atelier, et `paperclip-pr` en lecture |
 | `/srv/data/paperclip-base` | La base de données | La base de Paperclip |
 | `/srv/data/toeic` | Ta progression au TOEIC | L'appli TOEIC |
 | `/srv/data/bouton` | Le fichier « clic » | Le bouton |

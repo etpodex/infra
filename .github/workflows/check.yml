@@ -21,6 +21,13 @@ jobs:
         with:
           fetch-depth: 0   # tout l'historique, pour comparer avec main
 
+      # La clé de la boucle n'a pas le droit de modifier ce fichier : ce blocage ne se contourne pas.
+      - name: Une PR de la gauntlet loop attend toujours ethan (ADR 0007)
+        if: startsWith(github.head_ref, 'paperclip/')
+        run: |
+          echo "::error::Écrite par des agents : ethan la lit et la fusionne lui-même"
+          exit 1
+
       # Sauté seulement pour une PR d'etpodex, touchée en dernier par lui, sur une branche claude/ :
       # Hermes ne peut pas pousser sur ces branches (README.md). Ailleurs, il pourrait ajouter un commit.
       - name: Zones réservées et droits des applis

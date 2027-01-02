@@ -336,20 +336,20 @@ Sous chaque bloc de code, tu trouves :
 
 **Rôle global** : fabriquer les clés qui relient Paperclip à l'atelier de ses agents. **Quand** : à chaque passage d'Ansible, mais il n'agit que la première fois.
 
-@@ ansible/conteneurs/cles-atelier.yml 1 28
+@@ ansible/conteneurs/cles-atelier.yml 1 29
 
 - `ssh-keygen` fabrique une **paire** : une moitié privée, qui ouvre, et une moitié publique, qui reconnaît la première. Comme une clé et sa serrure.
 - Deux paires : l'une pour que Paperclip entre dans l'atelier, l'autre pour que l'atelier prouve son identité.
 - `known_hosts` est la liste des machines connues : Paperclip refuse de parler à une autre.
 - `creates` : si le dossier existe, la tâche est sautée. **À savoir** : ne l'efface pas. Paperclip garde une copie de la première clé, il faudrait la lui redonner.
-- La seconde tâche prépare un dossier vide pour la clé GitHub de tes notes. Elle est à part, car `creates` saute la première sur un serveur déjà installé.
+- La seconde tâche prépare deux dossiers vides, un par clé GitHub : les notes et les PR. Elle est à part, car `creates` saute la première sur un serveur déjà installé.
 - **Vérifier** : `sudo ls -lR /etc/infra/secrets/paperclip`
 
 ## ansible/conteneurs/copier-les-fichiers.yml
 
 ### Les dossiers
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 1 24
+@@ ansible/conteneurs/copier-les-fichiers.yml 1 25
 
 - **Effet** : crée les dossiers absents et corrige le propriétaire ou les droits s'ils ont changé.
 - Lire les droits : trois chiffres pour le propriétaire, le groupe, les autres. 7 = tout, 5 = lire et entrer, 0 = rien. `0750` ferme donc le dossier aux autres utilisateurs.
@@ -360,7 +360,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Arrêter ce qui a été supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 26 41
+@@ ansible/conteneurs/copier-les-fichiers.yml 27 42
 
 - **Effet** : pour chaque service et chaque appli installés, cherche son double dans le dépôt. `/opt/infra/apps/taches/compose.yaml` devient `/home/ethan/infra/apps/taches/compose.yaml`. Si ce fichier n'existe pas, son conteneur est arrêté.
 - `register` garde la liste trouvée. `depth: 2` limite la recherche à `stack/<nom>/` et `apps/<nom>/`.
@@ -369,7 +369,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Copier le dépôt
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 43 49
+@@ ansible/conteneurs/copier-les-fichiers.yml 44 50
 
 - **Effet** : `rsync` compare la taille et la date de chaque fichier, envoie seulement les différences, et supprime ce qui n'est plus dans Git.
 - **Utilité** : le dépôt dans `~/infra` appartient à ton compte. `/opt/infra` est fermé aux autres par root, car il contient les secrets.
@@ -379,7 +379,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Les secrets
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 51 69
+@@ ansible/conteneurs/copier-les-fichiers.yml 52 70
 
 - **Effet** : copie chaque secret en `.env` à côté du `compose.yaml` qui en a besoin. Le mode `0600` le rend lisible par root seulement.
 - `splitext | first` enlève l'extension : `…/apps/meteo.env` devient `…/apps/meteo`, le dossier de destination.
@@ -390,7 +390,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### Retirer un secret supprimé
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 71 90
+@@ ansible/conteneurs/copier-les-fichiers.yml 72 91
 
 - **Effet** : cherche chaque `.env` dans `/opt/infra/stack/<nom>/` et `/opt/infra/apps/<nom>/`, puis l'efface si son secret n'est plus dans `/etc/infra/secrets`. Sans cela, la vieille copie resterait pour toujours, car `rsync` ne touche pas aux `.env`.
 - Le calcul inverse celui de la tâche d'avant : `/opt/infra/stack/dashboard/.env` donne le dossier `/opt/infra/stack/dashboard`, puis `/etc/infra/secrets/stack/dashboard` et enfin `…/dashboard.env`.
@@ -401,7 +401,7 @@ Sous chaque bloc de code, tu trouves :
 
 ### L'adresse du serveur
 
-@@ ansible/conteneurs/copier-les-fichiers.yml 92 97
+@@ ansible/conteneurs/copier-les-fichiers.yml 93 98
 
 - **Effet** : écrit une ligne, par exemple `SERVER_FQDN=vps.<ton-réseau>.ts.net`. Compose l'utilise pour remplacer `${SERVER_FQDN}` dans les fichiers, comme les liens du tableau de bord.
 - **Utilité** : ton adresse privée n'est pas écrite dans ces fichiers, qui sont publics.

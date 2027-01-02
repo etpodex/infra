@@ -1,8 +1,8 @@
 # ADR 0007 : Paperclip gère les agents, dans son propre conteneur
 
-- **Statut** : Approuvé (29 décembre 2026 ; mise à jour de la gauntlet loop, d'une vraie IA et d'Obsidian le 2 janvier 2027)
+- **Statut** : Proposé (mise à jour du 2 janvier 2027 : la boucle ouvre des PR). Le reste est approuvé, gauntlet loop et Obsidian compris
 - **Date** : 2026-12-28
-- **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`, `scripts/paperclip.sh`
+- **Fichiers concernés** : `stack/paperclip/`, `ansible/conteneurs/secrets-paperclip.yml`, `ansible/conteneurs/cles-atelier.yml`, `ansible/conteneurs/copier-les-fichiers.yml`, `ansible/acces/adresses-web.yml`, `ansible/reglages.yml`, `ansible/serveur/sauvegarde.yml`, `scripts/sauvegarder.sh`, `scripts/paperclip.sh`, `.github/workflows/check.yml`
 
 ## Contexte
 
@@ -51,6 +51,7 @@ pour du code, sur le serveur, avec des agents dans Paperclip et la documentation
 | Limite | 4 tours par défaut, puis ethan reprend la main. Il valide aussi chaque réussite |
 | Internet | L'atelier reste coupé. Une passerelle, `paperclip-passerelle`, ouvre 12 sites : Claude, GitHub, npm et PyPI |
 | Obsidian | Un dépôt GitHub privé. Un conteneur à part, `paperclip-notes`, y copie les notes : lui seul a la clé |
+| Publier (proposé) | Un conteneur à part, `paperclip-pr`, ouvre une PR avec le travail validé. Lui seul a la clé, limitée au dépôt `infra`, sans le droit `workflow`. ethan seul fusionne |
 
 Écarté : la boucle dans Claude du serveur, qui a `sudo` (ADR 0006), et un accès libre à Internet.
 
@@ -68,7 +69,13 @@ pour du code, sur le serveur, avec des agents dans Paperclip et la documentation
   premier tour, quatre à chaque tour suivant.
 - **Les juges n'ont pas les outils pour modifier un fichier**, mais gardent le terminal pour lancer les tests. Un avis
   ne compte que si le travail n'a pas changé depuis : l'Arbitre compare une empreinte.
-- **Le code validé reste dans l'atelier** (`/srv/data/paperclip-atelier/projets`). Aucun agent ne publie sur GitHub.
+- **Le code validé reste dans l'atelier** (`/srv/data/paperclip-atelier/projets`), sauf si la tâche nomme le dépôt.
+- **Une PR de la boucle n'est qu'une proposition.** L'accord des juges n'est pas un mur : un agent piégé pourrait
+  déposer un travail non validé. Les murs sont la clé hors de sa portée, les contrôles de `check.yml` et la lecture d'ethan :
+  `accord-ethan` est toujours rouge sur une branche `paperclip/`, donc Hermes ne peut pas la fusionner.
+- **La clé des PR est celle du compte d'ethan**, qui peut passer outre la protection de `main` par une PR. Le programme ne
+  fusionne jamais, mais qui volerait cette clé le pourrait. Le compte robot prévu pour Hermes (ADR 0004) ferait mieux, une fois créé.
+- **Une PR est publique dès son ouverture**, avant toute lecture. Un filtre refuse ce qui ressemble à une clé.
 - **Les agents sont isolés.** Par défaut, Paperclip lance ses agents chez lui, où ils peuvent lire le mot
   de passe de la base et la clé des secrets, donc contourner leurs droits. Ici, il les lance par SSH dans
   l'atelier (`paperclip-atelier`) : aucun secret de Paperclip, ni base, ni accès au serveur,
