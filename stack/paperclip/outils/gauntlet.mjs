@@ -7,7 +7,7 @@
 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, renameSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { api, choisirLAtelier, dansLAtelier, demanderUneCle, limiterLesDroits } from './commun.mjs';
 
@@ -25,6 +25,7 @@ const AGENTS = {
 const JUGES = Object.keys(AGENTS).filter((nom) => nom.startsWith('Juge'));
 const COFFRE = '/obsidian';             // envoyé vers ton dépôt de notes par le conteneur paperclip-notes
 const PROJETS = '/travail/projets';
+const PUBLIER = '/publier';             // lu par le conteneur paperclip-pr, qui ouvre la PR
 const IGNORES = new Set(['.git', 'node_modules', '__pycache__', '.venv', '.pytest_cache']);
 
 // ---------- creer ----------
@@ -77,6 +78,18 @@ async function creer() {
 // ---------- Les fichiers ----------
 const present = (chemin) => { try { return lstatSync(chemin); } catch { return null; } };   // même un lien cassé
 
+// Sur un dépôt existant, le travail est la différence entre le départ de la copie et le dernier commit.
+// Les juges la lisent avec la même commande : la PR contient donc exactement ce qu'ils ont vu.
+const GIT = ['-c', 'core.fsmonitor=false', '-c', 'core.quotePath=false'];
+const DIFFERENCE = 'git diff $(git merge-base origin/HEAD HEAD) HEAD';
+function difference(projet) {
+  if (!present(join(projet, '.git'))) return Buffer.alloc(0);
+  const git = (...args) => execFileSync('git', ['-C', projet, ...GIT, ...args], { maxBuffer: 64 * 1024 * 1024 });
+  let depart;
+  try { depart = git('merge-base', 'origin/HEAD', 'HEAD').toString().trim(); } catch { return Buffer.alloc(0); }   // l'historique a été refait
+  return git('diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', depart, 'HEAD');
+}
+
 // L'empreinte change dès qu'un octet du travail, de sa doc ou des critères change.
 // Un avis ne vaut donc que pour la version que le juge a vue.
 function empreinte(chemins) {
@@ -92,6 +105,11 @@ function empreinte(chemins) {
     h.update(`${nom}\0`).update(genre.isFile() ? readFileSync(chemin) : readlinkSync(chemin));
   };
   const { projet, ...notes } = chemins;
+  if (chemins.depot) {
+    const travail = difference(projet);
+    if (!travail.length) return null;   // aucun commit
+    h.update(travail);
+  }
   if (existsSync(join(projet, '.git'))) {   // ce que Git suit, plus les nouveaux fichiers, sans ce qu'il ignore
     // fsmonitor : un programme que le projet pourrait faire lancer par Git
     const noms = execFileSync('git', ['-C', projet, '-c', 'core.fsmonitor=false', 'ls-files', '-zco', '--exclude-standard'],
@@ -102,7 +120,7 @@ function empreinte(chemins) {
     }
   } else if (existsSync(projet)) ajouter(projet, projet);
   if (!fichiers) return null;   // rien à juger
-  for (const note of [notes.objectif, notes.documentation]) if (existsSync(note)) ajouter(note, COFFRE);
+  for (const note of [notes.objectif, notes.documentation, notes.pr]) if (existsSync(note)) ajouter(note, COFFRE);
   return h.digest('hex').slice(0, 16);
 }
 
@@ -111,10 +129,15 @@ const nomSimple = (texte) => texte.normalize('NFD').replace(/[\u0300-\u036f]/g, 
 
 // Tout se déduit de la tâche : relancer l'arbitre retombe toujours sur les mêmes dossiers
 function lieux(tache) {
-  const projet = nomSimple(tache.description?.match(/^projet\s*:\s*(.+)$/im)?.[1] ?? tache.title);
-  const boucle = `${tache.createdAt.slice(0, 10)} ${nomSimple(tache.title)} ${tache.identifier ?? tache.id.slice(0, 8)}`;
+  const numero = tache.identifier ?? tache.id.slice(0, 8);
+  const depot = tache.description?.match(/^d[ée]p[oô]t\s*:\s*([\w-]+\/[\w.-]+)\s*$/im)?.[1];
+  // Un dépôt : une copie neuve par tâche, pour partir de la dernière version de main
+  const projet = depot ? nomSimple(`${depot.split('/')[1]} ${numero}`)
+    : nomSimple(tache.description?.match(/^projet\s*:\s*(.+)$/im)?.[1] ?? tache.title);
+  const boucle = `${tache.createdAt.slice(0, 10)} ${nomSimple(tache.title)} ${numero}`;
   const dossier = join(COFFRE, 'Boucles', boucle);
-  return { projet: join(PROJETS, projet), nomProjet: projet, boucle, dossier,
+  return { projet: join(PROJETS, projet), nomProjet: projet, boucle, dossier, numero: nomSimple(numero),
+    depot, pr: depot && join(dossier, 'PR.md'),
     objectif: join(dossier, 'Objectif.md'), recherche: join(dossier, 'Recherche.md'),
     documentation: join(COFFRE, 'Projets', `${projet}.md`) };
 }
@@ -183,10 +206,19 @@ async function arbitrer() {
   const limite = Number(tache.description?.match(/(\d+)\s*tours?\b/i)?.[1] ?? TOURS) + ajouts.reduce((a, b) => a + b, 0);
   const precisions = dits.filter((c) => c.authorUserId).map((c) => `> ${c.body.replaceAll('\n', '\n> ')}`).join('\n\n');
   const chemins = [`- Critères : \`${ou.objectif}\``, `- Projet : \`${ou.projet}\``,
-    `- Documentation : \`${ou.documentation}\``].join('\n');
+    `- Documentation : \`${ou.documentation}\``,
+    ...(ou.depot ? [`- Texte de la PR : \`${ou.pr}\``,
+      `- Ce projet est une copie du dépôt \`${ou.depot}\`. Ses règles (\`AGENTS.md\`, \`CLAUDE.md\`, \`CONTRIBUTING.md\`) s'appliquent. Le travail à rendre et à juger est : \`${DIFFERENCE}\``] : [])].join('\n');
 
   // 1. Les critères. L'éclaireur les écrit une fois, puis ils ne bougent plus.
   for (const d of [ou.dossier, ou.projet, join(COFFRE, 'Projets')]) mkdirSync(d, { recursive: true });
+  if (ou.depot && !existsSync(join(ou.projet, '.git'))) {
+    try {
+      execFileSync('git', ['clone', '-q', `https://github.com/${ou.depot}.git`, ou.projet], { stdio: 'pipe', timeout: 45000 });
+    } catch (erreur) {
+      return rendre(`**Impossible de copier \`${ou.depot}\`.** Vérifie son nom. L'atelier n'a aucune clé GitHub : le dépôt doit être public.\n\n${String(erreur.stderr ?? erreur.message).slice(0, 500)}`);
+    }
+  }
   // Dès qu'ils sont prêts, l'arbitre les recopie dans un commentaire, qu'aucun autre agent ne peut modifier.
   // C'est cette copie qui compte : elle est remise en place si quelqu'un a touché au fichier.
   const FIGES = '**Critères figés**\n\n';
@@ -199,7 +231,7 @@ async function arbitrer() {
       return rendre(`**Les critères ne sont pas prêts** après ${faits} essais. Lis la réponse de l'éclaireur, précise ta demande ici, puis rends-moi la tâche.`);
     }
     return confier([{ etape: nomEssai('Cadrage'), agent: 'Éclaireur',
-      texte: `## La demande d'ethan\n\n**${tache.title}**\n\n${tache.description ?? ''}\n\n${precisions}\n\n## Où écrire\n\n- Critères : \`${ou.objectif}\`\n- Recherche : \`${ou.recherche}\`\n- Projet, s'il existe déjà, à lire seulement : \`${ou.projet}\`` }]);
+      texte: `## La demande d'ethan\n\n**${tache.title}**\n\n${tache.description ?? ''}\n\n${precisions}\n\n## Où écrire\n\n- Critères : \`${ou.objectif}\`\n- Recherche : \`${ou.recherche}\`\n- Projet, s'il existe déjà, à lire seulement : \`${ou.projet}\`${ou.depot ? `. C'est une copie du dépôt \`${ou.depot}\` : lis aussi ses règles (\`AGENTS.md\`, \`CLAUDE.md\`, \`CONTRIBUTING.md\`)` : ''}` }]);
   }
 
   // 2. Où en est-on ? Le dernier tour se lit dans les tâches déjà confiées.
@@ -211,9 +243,10 @@ async function arbitrer() {
 
   const actuelle = empreinte(ou);
   if (!actuelle && essais(`Tour ${tour}, artisan`).length < ESSAIS + ajouts.length) {
-    return produire(tour, 'Le dossier du projet est resté vide : rien n’a été rendu.');
+    return produire(tour, ou.depot ? 'Aucun commit par rapport au départ de la copie : rien n’a été rendu. Ne refais pas `git init`.'
+      : 'Le dossier du projet est resté vide : rien n’a été rendu.');
   }
-  if (!actuelle) return rendre(`**Rien n'a été produit** au tour ${tour} : le dossier \`${ou.projet}\` est vide. Lis la réponse de l'artisan.`);
+  if (!actuelle) return rendre(`**Rien n'a été produit** au tour ${tour} : \`${ou.projet}\` ${ou.depot ? 'ne contient aucun nouveau commit' : 'est vide'}. Lis la réponse de l'artisan.`);
 
   // 3. Les avis rendus sur cette version exacte
   const avis = {};
@@ -251,6 +284,14 @@ async function arbitrer() {
     + readdirSync(join(ou.dossier, 'Verdicts')).sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).map((n) => `- [[Boucles/${ou.boucle}/Verdicts/${n.slice(0, -3)}|${n.slice(0, -3)}]] : ${/^verdict: (.*)$/m.exec(readFileSync(join(ou.dossier, 'Verdicts', n), 'utf8'))?.[1]}`).join('\n') + '\n');
   if (!refus.length && !relance) {
     suivre('validé');
+    if (ou.depot) {
+      // Écrit à côté, puis renommé : le conteneur des PR ne lit jamais un fichier à moitié écrit
+      const fichier = join(PUBLIER, `${ou.numero}.json`);
+      writeFileSync(`${fichier}.tmp`, JSON.stringify({ depot: ou.depot, branche: `paperclip/${ou.numero}`, titre: tache.title.replace(/\s+/g, ' ').slice(0, 200),
+        description: existsSync(ou.pr) ? readFileSync(ou.pr, 'utf8') : '', patch: difference(ou.projet).toString('base64') }));
+      renameSync(`${fichier}.tmp`, fichier);
+      return rendre(`**Validé par les trois juges, au tour ${tour}.** Sa PR s'ouvre dans la minute : https://github.com/${ou.depot}/pulls\n\nÀ toi de la lire, puis de la fusionner. Une remarque : écris-la ici et rends-moi la tâche, la même PR sera mise à jour.\n\nRien ne s'ouvre ? La raison est dans \`sudo docker logs paperclip-pr\`.`);
+    }
     return rendre(`**Validé par les trois juges, au tour ${tour}.** À toi de relire, puis de passer la tâche à « Done ».\n\n- Projet : \`${ou.projet}\` dans l'atelier\n- Documentation : \`Projets/${ou.nomProjet}.md\` dans Obsidian`);
   }
   if (tour >= limite && !relance) {

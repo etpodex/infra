@@ -85,13 +85,13 @@ Sept petits programmes dans `scripts/`. Ils tournent sur le serveur.
 
 ## scripts/paperclip.sh
 
-**Rôle global** : les trois réglages à faire à la main pour les agents de Paperclip. **Quand** : une fois, dans l'ordre du fichier.
+**Rôle global** : les quatre réglages à faire à la main pour les agents de Paperclip. **Quand** : une fois, dans l'ordre du fichier.
 
-@@ scripts/paperclip.sh 1 39
+@@ scripts/paperclip.sh 1 50
 
 - `connecter` lance la vraie commande `claude` dans l'atelier. `sed` y relit la ligne `SetEnv` de la porte SSH : Claude a donc les mêmes réglages que les agents, écrits à un seul endroit.
 - `=~` compare la réponse à un modèle. Une réponse mal écrite s'arrête avant de changer quoi que ce soit.
-- `chown --reference` donne les fichiers au propriétaire du dossier, le compte du conteneur des notes.
+- `chown --reference` donne les fichiers au propriétaire du dossier, le compte du conteneur qui lira la clé.
 
 ## scripts/sauvegarder.sh
 

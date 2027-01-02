@@ -8,7 +8,8 @@ toi, par Tailscale (port 8445)
      ├─ paperclip-base        la base
      └─ paperclip-atelier     les agents
          ├─ paperclip-passerelle  leur seule sortie, vers 12 sites
-         └─ leurs notes ─ paperclip-notes ─ ton dépôt privé ─ Obsidian
+         ├─ leurs notes ─ paperclip-notes ─ ton dépôt privé ─ Obsidian
+         └─ leur code ─── paperclip-pr ──── une PR, que toi seul fusionnes
 ```
 
 ## Pourquoi un atelier à part ?
@@ -22,7 +23,8 @@ Le bureau garde les mots de passe et les dossiers de tout le monde. Un agent qui
 | Aller sur Internet | ◐ 12 sites, par la passerelle |
 | Joindre le serveur | ✕ Coupé |
 | Modifier un programme de l'atelier | ✕ Lecture seule |
-| Écrire dans `/travail` et `/obsidian` | ✓ Oui |
+| Écrire dans `/travail`, `/obsidian` et `/publier` | ✓ Oui |
+| Écrire sur GitHub avec ta clé | ✕ Elle n'y est pas |
 | Parler à Paperclip, avec sa clé | ✓ Oui |
 
 - **Une vraie IA a besoin d'Internet.** Elle sort par la passerelle, qui refuse tout le reste.
@@ -64,10 +66,12 @@ Après un clic sur « Synchroniser », sur le serveur, dans le dossier du dépô
 
 ### La lancer
 
-Dans Paperclip : **New task**, ton objectif, et confie-la à **Arbitre**. Dans la description, deux réglages possibles :
+Dans Paperclip : **New task**, ton objectif, et confie-la à **Arbitre**. Dans la description, trois réglages possibles :
 
 - `3 tours` : la limite. Sans rien dire, c'est 4.
 - `projet: mon-outil` : pour reprendre un projet existant.
+
+- `dépôt: etpodex/infra` : pour travailler sur ton dépôt et recevoir une **PR**.
 
 **Commence petit**, avec « 2 tours ». Chaque tour lance quatre agents sur ton abonnement, partagé avec Hermes et Claude du serveur.
 
@@ -77,9 +81,21 @@ Dans Paperclip : **New task**, ton objectif, et confie-la à **Arbitre**. Dans l
 | Pas validée, limite atteinte | Tu écris ta remarque, ou « 2 tours », en commentaire, puis tu la rends à Arbitre. Ou tu t'arrêtes là |
 | Critères pas prêts, ou avis illisible | Tu lis la tâche de l'agent, tu précises en commentaire, puis tu la rends à Arbitre |
 
-- **Le code** est sur le serveur, dans `/srv/data/paperclip-atelier/projets`. Aucun agent ne le publie.
+- **Le code** est sur le serveur, dans `/srv/data/paperclip-atelier/projets`. Il n'en sort que par une PR, si tu as donné un dépôt.
 - **La documentation** arrive dans Obsidian : `Projets` pour chaque projet, `Boucles` pour le suivi et les avis.
 - **Arrêter tout de suite** : mets Arbitre et l'agent en cours en pause, dans Paperclip.
+
+### Recevoir une PR
+
+Avec `dépôt:`, l'Arbitre fait une copie neuve de ton dépôt. Les juges lisent seulement ce qui change. Après leur accord, un conteneur à part ouvre la PR. Tu la lis, tu la fusionnes, puis tu cliques sur « Synchroniser ». Aucun agent ne touche au serveur.
+
+**À préparer une fois** : sur GitHub, dans *Settings > Developer settings > Fine-grained tokens*, crée une clé limitée au dépôt `infra`, avec les seuls droits **Contents : Read and write** et **Pull requests : Read and write**. Puis lance `sudo ./scripts/paperclip.sh pr`.
+
+- **Une remarque sur la PR ?** Écris-la dans la tâche Paperclip et rends-la à Arbitre : la même PR sera mise à jour.
+- **`accord-ethan` est toujours rouge** sur ces PR, exprès : seul toi peux les fusionner, en cochant la case qui permet de passer outre. `check`, lui, doit être vert.
+- **Tu l'as modifiée à la main ?** La boucle n'y touche plus, pour ne pas effacer ton travail. Exception : une retouche faite en réglant un conflit de fusion n'est pas repérée.
+- **Rien ne s'ouvre ?** `sudo docker logs paperclip-pr` donne la raison. Après une attente, `sudo docker restart paperclip-pr` relance tout de suite.
+- **Lis vraiment la PR.** Les juges sont des IA : ils peuvent se tromper, ou se faire piéger par un texte. Ta lecture est le dernier contrôle avant que du code tourne en root sur ton serveur.
 
 ## Avant le premier clic sur « Synchroniser »
 
@@ -101,7 +117,7 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ## stack/paperclip/compose.yaml
 
-**Rôle global** : décrit les cinq conteneurs. **Quand** : lu à chaque passage d'Ansible, par `conteneurs/lancer.yml`.
+**Rôle global** : décrit les six conteneurs. **Quand** : lu à chaque passage d'Ansible, par `conteneurs/lancer.yml`.
 
 ### Le bureau : paperclip
 
@@ -117,31 +133,37 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### La pièce des agents : atelier
 
-@@ stack/paperclip/compose.yaml 63 84
+@@ stack/paperclip/compose.yaml 63 85
 
 - Pas de ligne `env_file` : c'est ce qui le prive des secrets de Paperclip.
 - `entrypoint` : au lieu de Paperclip, il lance `sshd`, un programme qui attend qu'on frappe à la porte avec la bonne clé.
-- `read_only: true` : tout est en lecture seule, sauf `/travail`, `/obsidian` et `/tmp`.
+- `read_only: true` : tout est en lecture seule, sauf `/travail`, `/obsidian`, `/publier` et `/tmp`.
 - **Vérifier** : `sudo docker logs paperclip-atelier` montre chaque entrée, avec « Accepted publickey ».
 
 ### La sortie vers Internet : passerelle
 
-@@ stack/paperclip/compose.yaml 86 100
+@@ stack/paperclip/compose.yaml 87 101
 
 - Elle est dans deux réseaux, `atelier` et `internet` : c'est la seule porte entre les deux.
 
 ### Le chemin vers Obsidian : notes
 
-@@ stack/paperclip/compose.yaml 102 122
+@@ stack/paperclip/compose.yaml 103 123
 
 - Ce conteneur voit les notes en lecture seule (`:ro`) et la clé GitHub. Les agents, eux, ne voient pas la clé. C'est le **Need to Know**.
 - **Vérifier** : `sudo docker logs paperclip-notes`
 
+### Le chemin vers tes PR : pr
+
+@@ stack/paperclip/compose.yaml 125 144
+
+- Même principe que les notes : il lit ce que les agents déposent, et lui seul a la clé.
+
 ### La base et les réseaux
 
-@@ stack/paperclip/compose.yaml 124 158
+@@ stack/paperclip/compose.yaml 146 180
 
-- Quatre réseaux : `base` relie Paperclip à PostgreSQL, `atelier` le relie à ses agents, `sortie` lui donne Internet, et `internet` sert à la passerelle et aux notes. L'atelier ne voit donc jamais la base.
+- Quatre réseaux : `base` relie Paperclip à PostgreSQL, `atelier` le relie à ses agents, `sortie` lui donne Internet, et `internet` sert à la passerelle, aux notes et aux PR. L'atelier ne voit donc jamais la base.
 - `internal: true` coupe Internet. `isolated` retire aussi l'adresse du serveur dans ce réseau : l'atelier ne peut même pas frapper à sa porte.
 - `user: "70:70"` : le compte `postgres` de l'image `alpine`. Le dossier `/srv/data/paperclip-base` lui appartient.
 - **Vérifier** : `sudo docker exec paperclip-base psql -U paperclip -c '\dt'` liste les tables.
@@ -154,7 +176,7 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 - `FROM` part de l'image de Paperclip : Docker ne garde qu'une copie des 11 Go communs.
 - `rm … ssh_host_*` efface les clés créées par l'installation : une clé rangée dans une image serait la même partout. Les vraies viennent du serveur.
-- `COPY` : la passerelle et l'envoi des notes sont dans la même image. Un agent peut lire ces programmes, pas les modifier.
+- `COPY` : la passerelle, l'envoi des notes et l'ouverture des PR sont dans la même image. Un agent peut lire ces programmes, pas les modifier.
 - `USER node` : après l'installation, plus rien ne tourne en root.
 
 ## stack/paperclip/atelier/sshd_config
@@ -189,6 +211,25 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 - `git reset` repart toujours de GitHub : ce que tu as écrit entre-temps est gardé.
 - `find` ne prend que de vrais fichiers de notes. Un lien posé par un agent vers un fichier secret ne serait pas suivi.
 - Une note effacée par un agent reste dans ton dépôt. Si un dossier prend le nom d'une note déjà envoyée, il est ignoré, et le journal le dit.
+
+## stack/paperclip/atelier/ouvrir-pr.mjs
+
+**Rôle global** : ouvrir une PR avec le travail validé. **Quand** : chaque minute, dans `paperclip-pr`.
+
+### Les outils
+
+@@ stack/paperclip/atelier/ouvrir-pr.mjs 1 42
+
+- `SECRET` est une **expression régulière** : elle reconnaît la forme d'une clé. Elle arrête une erreur, pas un agent malin qui déguiserait la clé.
+- `class Refus` sépare deux cas : un refus est définitif, une panne se retente, de plus en plus rarement.
+
+### Vérifier, puis publier
+
+@@ stack/paperclip/atelier/ouvrir-pr.mjs 43 115
+
+- Un **patch** est un fichier qui décrit seulement les différences. `git apply --cached` l'applique dans la mémoire de Git : rien n'est lancé.
+- Un seul dépôt, des branches `paperclip/` seulement, aucun lien symbolique : tout le reste est refusé. Au-delà de cinq PR ouvertes, il attend.
+- Il n'écrase jamais l'historique : une mise à jour est un commit de plus.
 
 ## stack/paperclip/outils/ssh_config
 
@@ -231,13 +272,13 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### Les réglages
 
-@@ stack/paperclip/outils/gauntlet.mjs 1 29
+@@ stack/paperclip/outils/gauntlet.mjs 1 30
 
 - `TOURS` est le réglage que tu pourrais vouloir changer. `MODELE` ne sert qu'à la création : ensuite, l'IA se choisit dans Paperclip.
 
 ### Créer les agents
 
-@@ stack/paperclip/outils/gauntlet.mjs 30 76
+@@ stack/paperclip/outils/gauntlet.mjs 31 77
 
 - `runner: 'legacy'` lance la commande `claude` de l'atelier, connectée à ton abonnement.
 - `--disallowedTools` retire aux juges les outils qui modifient un fichier.
@@ -245,30 +286,31 @@ sudo docker pull ghcr.io/paperclipai/paperclip:2026.1221.0@sha256:44a97d91f39f46
 
 ### Retrouver les fichiers, lire les réponses
 
-@@ stack/paperclip/outils/gauntlet.mjs 77 133
+@@ stack/paperclip/outils/gauntlet.mjs 78 156
 
 - `empreinte` calcule un **hash** : un code qui change dès qu'un seul caractère change. C'est le scellé posé sur le travail avant de le montrer aux juges.
+- `difference` ne sert que pour un dépôt. Elle donne exactement ce que les juges ont lu : c'est cela, et rien d'autre, qui part dans la PR.
 - `lireVerdict` cherche la ligne `VERDICT:`. Un avis sans verdict clair ne compte pas.
 
 ### Faire avancer la boucle
 
 **Nature du bloc : la définition de la fonction `arbitrer`.** Elle est relancée à chaque étape et ne retient rien : elle relit les tâches déjà confiées pour savoir où elle en est.
 
-@@ stack/paperclip/outils/gauntlet.mjs 134 187
+@@ stack/paperclip/outils/gauntlet.mjs 157 212
 
 - `confier` crée une tâche par agent, puis met la tienne en attente (`blocked`) jusqu'à ce qu'elles soient finies.
 - `idempotencyKey` : la même étape demandée deux fois ne crée qu'une tâche.
 - `createdByAgentId === moi` : une fausse étape créée par un autre agent est ignorée.
 
-@@ stack/paperclip/outils/gauntlet.mjs 188 217
+@@ stack/paperclip/outils/gauntlet.mjs 213 250
 
 - Les critères sont écrits avant le code, puis recopiés dans un commentaire que seul l'Arbitre peut écrire. Si l'Artisan les adoucit dans le fichier, la copie les remet.
 
-@@ stack/paperclip/outils/gauntlet.mjs 218 235
+@@ stack/paperclip/outils/gauntlet.mjs 251 268
 
 - Un avis rendu sur une autre version est ignoré, et le juge recommence, une fois au plus.
 
-@@ stack/paperclip/outils/gauntlet.mjs 236 266
+@@ stack/paperclip/outils/gauntlet.mjs 269 307
 
 - Les avis deviennent des notes, puis vient la décision : validé, arrêté, ou un tour de plus avec les reproches.
 

@@ -54,7 +54,7 @@ Deux conteneurs ne se voient que s'ils partagent un **réseau**. C'est comme des
 | Celui du bouton | `bouton-synchroniser` | ✓ Oui |
 | `sortie` | `paperclip` | ✓ Oui |
 | `atelier` | `paperclip`, `paperclip-atelier`, `paperclip-passerelle` | ✕ Non |
-| `internet` | `paperclip-passerelle`, `paperclip-notes` | ✓ Oui |
+| `internet` | `paperclip-passerelle`, `paperclip-notes`, `paperclip-pr` | ✓ Oui |
 | `base` | `paperclip`, `paperclip-base` | ✕ Non |
 
 ## Vérifier toi-même
